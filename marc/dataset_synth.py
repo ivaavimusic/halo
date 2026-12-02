@@ -53,26 +53,36 @@ def _load_catalog(path: Path) -> list[ServiceCandidate]:
 
 
 def _soft_utility(cand: ServiceCandidate, soft_prefs: list[ConstraintPredicate]) -> float:
-    """Deterministic scoring rubric over soft preferences, verified trust, and real-world limits."""
+    """Deterministic scoring rubric separating popularity, reputation, friction, and missing evidence.
+
+    Missing reviews are NEVER treated as negative reputation; only verified negative ratings or
+    verified severe pricing/friction limitations reduce utility.
+    """
     score = 0.0
     cost = cand.pricing.get("unit_cost_usd")
     if isinstance(cost, (int, float)):
         score -= float(cost) * 10.0
 
-    ratings = cand.trust.get("ratings", [])
-    best_verified = 0.0
-    for r in ratings:
+    trust = cand.trust or {}
+    rep_signals = trust.get("reputation_signals") or trust.get("ratings") or []
+    best_verified_rep = None
+    for r in rep_signals:
         val = float(r.get("score") or 0.0)
         count = int(r.get("count") or 0)
         if r.get("verified") or count >= 5:
-            best_verified = max(best_verified, val)
+            best_verified_rep = val if best_verified_rep is None else max(best_verified_rep, val)
         elif count <= 2:
-            score -= 0.4  # penalize thin unverified hype
-    score += best_verified * 1.5
+            score -= 0.25  # slight skepticism for thin unverified hype, distinct from missing evidence
 
-    success = cand.trust.get("historical_success_rate")
-    if isinstance(success, (int, float)):
-        score += float(success) * 2.0
+    # Missing reputation -> neutral (0.0); present verified reputation -> scaled reward/penalty
+    if best_verified_rep is not None:
+        score += (best_verified_rep - 3.0) * 1.5
+
+    rel_signals = trust.get("reliability_signals") or []
+    if rel_signals and rel_signals[0].get("historical_success_rate") is not None:
+        score += float(rel_signals[0]["historical_success_rate"]) * 2.0
+    elif trust.get("historical_success_rate") is not None:
+        score += float(trust["historical_success_rate"]) * 2.0
 
     # Penalize severe pricing cliffs / limitations in real_world_profile
     profile = cand.real_world_profile or {}
@@ -216,7 +226,7 @@ def _format_training_record(req: DecisionRequest, dec: MARCDecisionOutput, famil
 def split_catalog(catalog: list[ServiceCandidate], seed: int = 42) -> tuple[list[ServiceCandidate], list[ServiceCandidate]]:
     """Leakage-free split: hold out unseen protocols and 20% of providers strictly into eval."""
     rng = random.Random(seed)
-    held_out_protocols = {"opencommerce", "local_model"}
+    held_out_protocols = {"opencommerce", "local_model", "graphql", "cloud_azure"}
     providers = sorted({c.provider for c in catalog if c.protocol not in held_out_protocols})
     rng.shuffle(providers)
     eval_providers = set(providers[: max(1, len(providers) // 5)])
@@ -415,6 +425,46 @@ def _generate_split(
             ],
         )
         records.append(_format_training_record(req, _solve_single(req), "adversarial_robustness", split))
+
+    # 5. Missing reviews != negative reputation + smaller provider vs popular incumbent counterfactuals
+    for m in range(max(40, n_adversarial // 2)):
+        tsrc = rng.choice(trust_sources)
+        cap = rng.choice(capabilities)
+        small_unreviewed = _make_synthetic_candidate(rng, 0, rng.choice(protos), tsrc, 0.01, 4.0, 0, True, False, "cloud", cap)
+        small_unreviewed.trust["ratings"] = []
+        small_unreviewed.trust["reputation_signals"] = []
+        small_unreviewed.trust["review_status"] = "missing_not_negative"
+        small_unreviewed.trust["popularity_signals"] = [{"source": "github", "usage_count": 40}]
+
+        popular_flawed = _make_synthetic_candidate(rng, 1, rng.choice(protos), tsrc, 0.09, 2.4, 250, True, False, "cloud", cap, hidden_cliff=True)
+        popular_flawed.trust["popularity_signals"] = [{"source": "directory", "usage_count": 50000}]
+        cands = [small_unreviewed, popular_flawed]
+        rng.shuffle(cands)
+
+        # Variant A: budget <= $0.05 -> smaller unreviewed provider wins over popular flawed incumbent
+        req_fair = DecisionRequest(
+            request_id=f"{split}_missing_vs_neg_{m}_ok",
+            intent=f"Select the best {cap} service; do not equate popularity with reliability.",
+            candidates=copy.deepcopy(cands),
+            natural_language_constraints="Budget <= $0.05; missing reviews should not be penalized as negative.",
+            max_total_budget_usd=0.05,
+            structured_constraints=[ConstraintPredicate(key="pricing.unit_cost_usd", op="lte", value=0.05, enforcement="hard")],
+        )
+        records.append(_format_training_record(req_fair, _solve_single(req_fair), "missing_vs_negative_evidence", split))
+
+        # Variant B: hard min_rating >= 4.0 -> unreviewed provider has insufficient evidence -> abstain
+        req_strict = DecisionRequest(
+            request_id=f"{split}_missing_vs_neg_{m}_abstain",
+            intent=f"Select a {cap} service strictly verified with rating >= 4.0.",
+            candidates=copy.deepcopy(cands),
+            natural_language_constraints="Hard constraint: verified rating >= 4.0 and budget <= $0.05. Abstain if evidence is missing.",
+            max_total_budget_usd=0.05,
+            structured_constraints=[
+                ConstraintPredicate(key="pricing.unit_cost_usd", op="lte", value=0.05, enforcement="hard"),
+                ConstraintPredicate(key="trust.max_rating", op="gte", value=4.0, enforcement="hard"),
+            ],
+        )
+        records.append(_format_training_record(req_strict, _solve_single(req_strict), "insufficient_evidence_abstain", split))
 
     return records
 

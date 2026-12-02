@@ -7,19 +7,24 @@ and Nebius Token Factory structured extraction to build grounded ``real_world_pr
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+from marc.catalog_builder import _normalize_candidate_signals
 from marc.schema import ServiceCandidate
 
 FIRECRAWL_SEARCH_URL = "https://api.firecrawl.dev/v2/search"
 HN_ALGOLIA_URL = "https://hn.algolia.com/api/v1/search"
+STACKOVERFLOW_URL = "https://api.stackexchange.com/2.3/search/advanced"
+DEVTO_URL = "https://dev.to/api/articles"
 NEBIUS_CHAT_URL = "https://api.tokenfactory.nebius.com/v1/chat/completions"
 DEFAULT_EXTRACTOR_MODEL = "Qwen/Qwen3-30B-A3B-Instruct-2507"
 
@@ -139,8 +144,6 @@ def firecrawl_search(query: str, api_key: str, limit: int = 4, retries: int = 3)
 
 def hn_algolia_search(query: str, limit: int = 3) -> list[dict[str, str]]:
     """Fetch Hacker News story discussions via Algolia API (no Firecrawl credits)."""
-    import urllib.parse
-
     url = f"{HN_ALGOLIA_URL}?query={urllib.parse.quote(query)}&tags=story&hitsPerPage={limit}"
     req = urllib.request.Request(url, headers={"User-Agent": "MARC-Enricher/1.0"})
     try:
@@ -154,6 +157,56 @@ def hn_algolia_search(query: str, limit: int = 3) -> list[dict[str, str]]:
                 "source_channel": "hackernews",
             }
             for h in hits
+        ]
+    except Exception:
+        return []
+
+
+def stackoverflow_search(service_name: str, limit: int = 3) -> list[dict[str, str]]:
+    """Fetch real developer friction/limit questions from Stack Overflow API."""
+    q = urllib.parse.quote(f"{service_name} limit")
+    url = f"{STACKOVERFLOW_URL}?order=desc&sort=votes&q={q}&site=stackoverflow&pagesize={limit}"
+    req = urllib.request.Request(url, headers={"User-Agent": "MARC-Enricher/1.0", "Accept-Encoding": "gzip"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = resp.read()
+            if resp.info().get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            items = json.loads(raw.decode("utf-8", "ignore")).get("items", [])
+        return [
+            {
+                "url": it.get("link") or "",
+                "title": it.get("title") or "",
+                "description": f"StackOverflow (score={it.get('score', 0)}, answered={it.get('is_answered')}, views={it.get('view_count', 0)}, tags={','.join(it.get('tags', [])[:4])})",
+                "source_channel": "stackoverflow",
+                "score": it.get("score", 0),
+                "is_answered": bool(it.get("is_answered")),
+            }
+            for it in items
+        ]
+    except Exception:
+        return []
+
+
+def devto_search(service_name: str, limit: int = 3) -> list[dict[str, str]]:
+    """Fetch developer tutorials & migration/review articles from Dev.to JSON API."""
+    tag = "".join(ch for ch in service_name.lower().split()[0] if ch.isalnum())
+    if not tag:
+        return []
+    url = f"{DEVTO_URL}?tag={urllib.parse.quote(tag)}&per_page={limit}"
+    req = urllib.request.Request(url, headers={"User-Agent": "MARC-Enricher/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            articles = json.loads(resp.read().decode("utf-8", "ignore"))
+        return [
+            {
+                "url": a.get("url") or "",
+                "title": a.get("title") or "",
+                "description": f"Dev.to ({a.get('positive_reactions_count', 0)} reactions, {a.get('comments_count', 0)} comments): {a.get('description') or ''}"[:400],
+                "source_channel": "devto",
+            }
+            for a in articles
+            if isinstance(a, dict)
         ]
     except Exception:
         return []
@@ -211,7 +264,37 @@ def summarize_profile_with_nebius(
 
 
 def enrich_anchor_service(service: ServiceCandidate, firecrawl_key: str, nebius_key: str) -> ServiceCandidate:
-    """Query Firecrawl (Reddit, ProductHunt/G2/AlternativeTo, docs) + HN Algolia for multi-reviewer signals."""
+    """Query Firecrawl (Reddit, ProductHunt/G2/AlternativeTo, docs) + HN + StackOverflow + Dev.to."""
+    so_hits = stackoverflow_search(service.name, limit=3)
+    devto_hits = devto_search(service.name, limit=2)
+
+    if service.real_world_profile:
+        profile = dict(service.real_world_profile)
+        profile["stackoverflow_issues"] = [
+            {"title": h["title"], "url": h["url"], "score": h.get("score", 0), "answered": h.get("is_answered", False)}
+            for h in so_hits
+        ]
+        profile["devto_articles"] = [{"title": h["title"], "url": h["url"]} for h in devto_hits]
+        urls = list(profile.get("source_urls", []))
+        urls.extend(h["url"] for h in so_hits + devto_hits if h.get("url") and h["url"] not in urls)
+        profile["source_urls"] = urls
+        service.real_world_profile = profile
+        if so_hits:
+            answered_ratio = sum(1 for h in so_hits if h.get("is_answered")) / len(so_hits)
+            ratings = [r for r in service.trust.get("ratings", []) if r.get("source") != "stackoverflow_support"]
+            ratings.append(
+                {
+                    "source": "stackoverflow_support",
+                    "score": round(3.0 + 2.0 * answered_ratio, 2),
+                    "scale_max": 5.0,
+                    "count": len(so_hits),
+                    "verified": True,
+                    "freshness_days": 30,
+                }
+            )
+            service.trust["ratings"] = ratings
+        return service
+
     q_dev = f"{service.name} limitations drawbacks pricing rate limits site:reddit.com OR docs"
     q_reviews = f"{service.name} reviews pros cons rating site:producthunt.com OR site:g2.com OR site:alternativeto.net OR site:trustpilot.com"
     dev_hits = [{**h, "source_channel": "reddit_docs"} for h in firecrawl_search(q_dev, firecrawl_key, limit=3)]
@@ -219,18 +302,23 @@ def enrich_anchor_service(service: ServiceCandidate, firecrawl_key: str, nebius_
     rev_hits = [{**h, "source_channel": "review_platforms"} for h in firecrawl_search(q_reviews, firecrawl_key, limit=3)]
     hn_hits = hn_algolia_search(f"{service.name} pricing OR drawbacks OR review", limit=2)
 
-    hits = dev_hits + rev_hits + hn_hits
+    hits = dev_hits + rev_hits + hn_hits + so_hits + devto_hits
     if not hits:
         return service
 
     profile = summarize_profile_with_nebius(service, hits, nebius_key)
     dev_score = profile.pop("sentiment_score_1_to_5", None)
     plat_score = profile.pop("review_platform_score_1_to_5", None)
+    profile["stackoverflow_issues"] = [
+        {"title": h["title"], "url": h["url"], "score": h.get("score", 0), "answered": h.get("is_answered", False)}
+        for h in so_hits
+    ]
+    profile["devto_articles"] = [{"title": h["title"], "url": h["url"]} for h in devto_hits]
     service.real_world_profile = profile
 
     ratings = [
         r for r in service.trust.get("ratings", [])
-        if r.get("source") not in ("dev_reviews_firecrawl", "producthunt_g2_reviews")
+        if r.get("source") not in ("dev_reviews_firecrawl", "producthunt_g2_reviews", "stackoverflow_support")
     ]
     if isinstance(dev_score, (int, float)) and 1.0 <= float(dev_score) <= 5.0:
         ratings.append(
@@ -250,6 +338,18 @@ def enrich_anchor_service(service: ServiceCandidate, firecrawl_key: str, nebius_
                 "score": round(float(plat_score), 2),
                 "scale_max": 5.0,
                 "count": len(rev_hits),
+                "verified": True,
+                "freshness_days": 30,
+            }
+        )
+    if so_hits:
+        answered_ratio = sum(1 for h in so_hits if h.get("is_answered")) / len(so_hits)
+        ratings.append(
+            {
+                "source": "stackoverflow_support",
+                "score": round(3.0 + 2.0 * answered_ratio, 2),
+                "scale_max": 5.0,
+                "count": len(so_hits),
                 "verified": True,
                 "freshness_days": 30,
             }
@@ -282,8 +382,8 @@ def run_enrichment(
 
     anchor_ids = [
         sid for sid in by_id
-        if sid.startswith(("saas_", "auth_", "compute_", "search_", "llm_", "pay_", "email_", "cli_", "local_", "opencommerce"))
-        and not by_id[sid].real_world_profile
+        if sid.startswith(("saas_", "auth_", "compute_", "search_", "llm_", "pay_", "email_", "cli_", "local_", "opencommerce", "sec_", "comm_", "defi_"))
+        and "stackoverflow_issues" not in (by_id[sid].real_world_profile or {})
     ][:max_anchors]
 
     enriched_count = sum(1 for c in by_id.values() if c.real_world_profile)
@@ -302,6 +402,7 @@ def run_enrichment(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as fh:
         for cand in by_id.values():
+            cand = _normalize_candidate_signals(cand)
             fh.write(json.dumps(cand.to_dict(), ensure_ascii=False) + "\n")
 
     return {"total_services": len(by_id), "anchors_attempted": len(anchor_ids), "anchors_enriched": enriched_count}

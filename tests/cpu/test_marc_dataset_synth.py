@@ -53,3 +53,39 @@ def test_build_datasets_zero_leakage_and_valid_decisions(tmp_path: Path):
                         bucket.add(c.provider)
 
     assert train_providers.isdisjoint(eval_providers)
+
+
+def test_missing_reviews_not_treated_as_negative():
+    from marc.catalog_builder import _normalize_candidate_signals
+    from marc.dataset_synth import _soft_utility
+
+    unreviewed = _normalize_candidate_signals(
+        ServiceCandidate(
+            service_id="small_new",
+            name="Small New Tool",
+            provider="small_co",
+            protocol="rest",
+            endpoint_or_command="https://small.example",
+            description="New tool with no reviews yet",
+            pricing={"unit_cost_usd": 0.01},
+            trust={"ratings": [{"source": "github", "score": 3.0, "count": 5}]},
+        )
+    )
+    # Give it explicitly empty reputation signals vs verified bad rating
+    unreviewed.trust["reputation_signals"] = []
+    unreviewed.trust["ratings"] = []
+    unreviewed.trust["review_status"] = "missing_not_negative"
+
+    flawed = _normalize_candidate_signals(
+        ServiceCandidate(
+            service_id="big_flawed",
+            name="Big Flawed Tool",
+            provider="big_co",
+            protocol="rest",
+            endpoint_or_command="https://big.example",
+            description="Popular tool with poor verified rating",
+            pricing={"unit_cost_usd": 0.01},
+            trust={"ratings": [{"source": "producthunt_g2_reviews", "score": 2.0, "count": 200, "verified": True}]},
+        )
+    )
+    assert _soft_utility(unreviewed, []) > _soft_utility(flawed, [])
