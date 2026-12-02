@@ -2,8 +2,8 @@
 
 import pytest
 
-from marc.eval_suite import compute_ece_and_brier, score_predictions
-from marc.schema import MARCDecisionOutput
+from marc.eval_suite import compute_ece_and_brier, deterministic_constraint_baseline, score_predictions
+from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate
 
 pytestmark = pytest.mark.cpu
 
@@ -46,3 +46,15 @@ def test_eval_suite_metrics():
     assert res["abstention_recall"] == 1.0
     ece, brier = compute_ece_and_brier([0.9, 0.95], [1, 1])
     assert ece < 0.1 and brier < 0.02
+
+    req = DecisionRequest(
+        request_id="r_det",
+        intent="Pick within $0.05",
+        candidates=[
+            ServiceCandidate(service_id="exp", name="E", provider="p", protocol="rest", endpoint_or_command="u", description="d", pricing={"unit_cost_usd": 0.2}),
+            ServiceCandidate(service_id="ok", name="O", provider="p2", protocol="rest", endpoint_or_command="u2", description="d2", pricing={"unit_cost_usd": 0.01}),
+        ],
+        max_total_budget_usd=0.05,
+    )
+    det = deterministic_constraint_baseline(req)
+    assert det.selected_services == ["ok"]

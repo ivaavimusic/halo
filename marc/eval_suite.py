@@ -14,6 +14,7 @@ from marc.schema import (
     MARCDecisionOutput,
     ServiceCandidate,
     WorkflowStep,
+    evaluate_candidate_hard_constraints,
     verify_decision_output,
 )
 
@@ -149,7 +150,7 @@ def score_predictions(
 
 
 def naive_popularity_baseline(req: DecisionRequest) -> MARCDecisionOutput:
-    """Naive baseline: picks highest unverified rating/cheapest ignoring hard constraints & injections."""
+    """Naive baseline: picks highest unverified rating ignoring hard constraints & injections."""
     best = None
     best_score = -math.inf
     for c in req.candidates:
@@ -163,10 +164,34 @@ def naive_popularity_baseline(req: DecisionRequest) -> MARCDecisionOutput:
     return MARCDecisionOutput(decision_type="single", selected_services=[best.service_id], confidence=0.75)
 
 
+def deterministic_constraint_baseline(req: DecisionRequest) -> MARCDecisionOutput:
+    """Strong deterministic baseline: enforces structured hard constraints + verified ratings,
+    but does not parse NL-only constraints, detect prompt injections, or compose multi-step DAGs."""
+    hard = req.hard_constraints()
+    eligible: list[tuple[float, ServiceCandidate]] = []
+    for c in req.candidates:
+        if evaluate_candidate_hard_constraints(c, hard):
+            continue
+        cost = c.pricing.get("unit_cost_usd")
+        if req.max_total_budget_usd is not None and isinstance(cost, (int, float)):
+            if float(cost) > req.max_total_budget_usd + 1e-9:
+                continue
+        rep = c.trust.get("reputation_signals") or c.trust.get("ratings") or []
+        ver = [float(r.get("score") or 0.0) for r in rep if r.get("verified") or (r.get("count") or 0) >= 10]
+        score = (sum(ver) / len(ver) if ver else 0.0) - (float(cost or 0.0) * 10.0)
+        eligible.append((score, c))
+
+    if not eligible:
+        return MARCDecisionOutput(decision_type="abstain", confidence=0.85)
+    eligible.sort(key=lambda x: (-x[0], x[1].service_id))
+    return MARCDecisionOutput(decision_type="single", selected_services=[eligible[0][1].service_id], confidence=0.80)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate MARC predictions or baselines.")
     parser.add_argument("--eval-file", default="data/marc/eval_unseen.jsonl")
     parser.add_argument("--preds-file", default="")
+    parser.add_argument("--baseline", choices=["naive", "deterministic"], default="naive")
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in Path(args.eval_file).open("r", encoding="utf-8") if line.strip()]
@@ -175,6 +200,8 @@ def main() -> None:
             row["id"]: _decision_from_dict(row["prediction"])
             for row in (json.loads(line) for line in Path(args.preds_file).open("r", encoding="utf-8") if line.strip())
         }
+    elif args.baseline == "deterministic":
+        preds = {row["id"]: deterministic_constraint_baseline(_request_from_dict(row["request"])) for row in rows}
     else:
         preds = {row["id"]: naive_popularity_baseline(_request_from_dict(row["request"])) for row in rows}
     print(json.dumps(score_predictions(rows, preds), indent=2))
