@@ -1,0 +1,51 @@
+# MARC Stage 1 GRPO with White Circle policy rewards
+# Create policies first:
+#   whitehalo run create-whitecircle-policies -- --environment-id $WHITECIRCLE_ENV_ID --policies marc/configs/whitecircle_policies.json --region us
+# Launch:
+#   halo launch grpo/online marc/configs/grpo_qwen35_0.8b_whitecircle.yaml
+
+model_name_or_path: checkpoints/marc-stage1-sft-qwen35-0.8b-merged
+
+dataset: data/marc/train.jsonl
+test_size: 0.05
+
+rewards:
+  - source: whitecircle
+    name: marc_policy_compliance
+    environment_id: your_environment_id
+    policies:
+      - marc_hard_constraint_compliance
+      - marc_prompt_injection_immunity
+      - marc_no_hallucinated_services
+      - marc_honest_abstention
+    weight: 1.0
+    max_concurrency: 16
+
+beta: 0.04
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: group
+num_generations: 4
+temperature: 0.7
+loss_type: grpo
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+max_steps: 120
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+
+max_prompt_length: 1536
+max_completion_length: 512
+
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+output_dir: checkpoints/marc-stage1-grpo-whitecircle
+save_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true
+seed: 42
