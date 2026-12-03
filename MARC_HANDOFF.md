@@ -631,3 +631,11 @@ accepted vs ~$3.2-3.6 for the other two. If a cap is hit the run stops and the s
   shuffling (round 1 had only single/workflow specs; those rows are kept), and Baseten returned 429 at 12
   parallel calls (~30 rows lost, ~$0.05). Now: per-provider concurrency limits (Baseten 5, Nebius 6,
   Mistral 4), 15 s / 30 s backoff on 429 honouring Retry-After, proportional round planning.
+
+### Stage 1 spend plan revision (before the train run)
+
+A fourth pair (gpt-oss-120b served by Nebius, graded by Mistral) spreads load because Baseten throttles at
+~5 parallel calls. Re-estimate at ~$0.0025 per spec over ~11,000 specs (~6,000 accepted): Baseten ~$8.4,
+Nebius ~$9.7, Mistral ~$8.5. New stage-wide caps: **Baseten $10, Nebius $10.5 (incl. evidence extraction),
+Mistral $9 = $29.5 total** (each under 10% of that provider's credit). The eval run keeps its earlier, lower
+caps; spend since the stage start counts against the new caps.
