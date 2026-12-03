@@ -447,3 +447,27 @@ python3 -m marc.eval_suite --help
 2. Confirm White Circle dashboard `environment_id` and upload `marc/configs/whitecircle_policies.json`.
 3. Decide whether to train only `MARC-0.8B` or also a `MARC-Lite` (`SmolLM2-135M`) variant after dataset audit.
 4. Confirm whether a `Jev` (`typesafe.ai`) API key is available for proprietary peer benchmarking.
+
+---
+
+## Progress (dataset lead, from 2026-12-04)
+
+Spend rules from the founder (binding): check credit before spending; write a spend plan here first; never
+exceed 50% of a provider's remaining credit before the pilot review; pilot under about $15 total; 1-5 row test
+calls before any batch; capped `max_tokens`; at most 2 retries; nothing unattended; Firecrawl 50 services
+first, hard cap 3,000 credits before review; no GPU spend.
+
+### Credit on hand (2026-12-04)
+
+| Provider | Remaining | How checked |
+|---|---|---|
+| Firecrawl | 10,781 credits | `GET /v2/team/credit-usage` |
+| Nebius Token Factory | about $100 (minus earlier small runs) | no balance API; from the earlier handoff, founder to confirm in dashboard |
+| Baseten | about $200 | no balance API; key works |
+| Mistral | about $100 | no balance API; key works |
+
+### Phase A: model inventory (done)
+
+`marc/MODELS.md`: every model each API lists, licence from its HF page, provider terms on outputs, roles.
+Authors are open-weight Apache/MIT models only (gpt-oss-120b, DeepSeek-V4-Flash, GLM-5.3-Flash); graders come
+from a different family than the author.
