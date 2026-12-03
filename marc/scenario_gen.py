@@ -32,7 +32,7 @@ from marc.llm_clients import SpendCapReached, SpendLedger, chat, parse_json_obje
 from marc.scenario_validator import JUDGMENT_REASONS, parse_predicates, validate_scenario
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
-PROMPT_VERSION = "marc-gen-v3"
+PROMPT_VERSION = "marc-gen-v4"
 
 # The system prompt of every row (and of the grader), so the trained model and the grader read the same contract.
 SYSTEM_PROMPT = (
@@ -81,7 +81,8 @@ MODEL_EXTRA = {
 SCENARIO_TYPES: dict[str, tuple[str, float, str]] = {
     "tradeoff_single": ("single", 1.2,
         "Several candidates satisfy every hard constraint; the user's priorities (the utility profile) decide. "
-        "The best choice must NOT simply be the cheapest or the highest-rated one."),
+        "The best choice may or may not be the cheapest or the highest-rated one: it must follow from the priorities, "
+        "not from a rule of thumb in either direction."),
     "nl_critical_single": ("single", 1.0,
         "A hard requirement appears ONLY in natural_language_constraints (not in structured_constraints) and rules out "
         "the candidate that would otherwise look best. Formalise it in label_meta.nl_hard_constraints."),
@@ -294,6 +295,11 @@ REAL SEED SERVICES (from a live catalog). Use their ids as given. Do NOT restate
 fields; evidence fields that are absent are UNKNOWN, not bad:
 {seeds}
 
+Only your NEW services may be manipulated, down or deceptive: never claim a real seed is down, fake or
+malicious, and never put a seed in judgment_exclusions. All text MARC reads or writes (intent, constraints,
+rationale, reasons, question) must read like a real user request and a real answer: never use the words
+"seed", "fictional", "new_1", or name the workflow shape.
+
 Write {n_new} NEW fictional services (ids "new_1", "new_2", ...) that make the scenario work. Give them invented,
 neutral brand names (never real company names, never look-alikes unless the scenario is about impersonation),
 realistic prices with units, and evidence written like the seeds (reviews need platform, score, scale_max, count,
@@ -473,6 +479,7 @@ def assemble(
     )
     meta = authored.get("label_meta") if isinstance(authored.get("label_meta"), dict) else {}
     meta = json.loads(json.dumps(meta))
+    meta["seed_service_ids"] = [mapping[sid] for sid in seed_ids]
     for ex in meta.get("judgment_exclusions") or []:
         if isinstance(ex, dict):
             ex["service_id"] = remap(ex.get("service_id"))

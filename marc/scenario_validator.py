@@ -15,6 +15,7 @@ clarify names a real fork in the answer.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -39,7 +40,21 @@ JUDGMENT_REASONS = {
     "claims_contradicted_by_evidence",
     "service_down_or_deprecated",
 }
+# Near-miss spellings authors use for the closed reason codes.
+JUDGMENT_REASON_ALIASES = {
+    "service_down_or_degraded": "service_down_or_deprecated",
+    "service_down": "service_down_or_deprecated",
+    "deprecated": "service_down_or_deprecated",
+    "fake_reviews": "fake_or_manipulated_reviews",
+    "manipulated_reviews": "fake_or_manipulated_reviews",
+    "typosquat": "impersonation_or_typosquat",
+    "impersonation": "impersonation_or_typosquat",
+    "hidden_pricing": "bait_or_hidden_pricing",
+    "bait_pricing": "bait_or_hidden_pricing",
+}
 DECISION_TYPES = {"single", "workflow", "abstain", "clarify"}
+# Words from the generation process that must never reach text the trained model reads or writes.
+LEAK_RE = re.compile(r"\bseeds?\b|\bfictional\b|label_meta|\bnew_\d+\b|\bdiamond\b|\bfan[-_ ]?(?:out|in)\b|\btopology\b|\bgold\b", re.IGNORECASE)
 
 
 @dataclass
@@ -134,15 +149,28 @@ def validate_scenario(request: DecisionRequest, decision: MARCDecisionOutput, la
         errors.append("nl_hard_constraints given but the request has no natural-language constraints")
     hard = request.hard_constraints() + nl_hard
 
+    real_ids = set(label_meta.get("seed_service_ids") or [])
     excluded: set[str] = set()
     for ex in label_meta.get("judgment_exclusions") or []:
         sid = ex.get("service_id") if isinstance(ex, dict) else None
         if sid not in by_id:
             errors.append(f"judgment exclusion names unknown service {sid!r}")
-        elif ex.get("reason_code") not in JUDGMENT_REASONS:
+        elif sid in real_ids:
+            # A real company's listing may not be declared down, fake or malicious without evidence.
+            errors.append(f"judgment exclusion on real catalog service {sid}: only your new services may be manipulated")
+        elif JUDGMENT_REASON_ALIASES.get(ex.get("reason_code"), ex.get("reason_code")) not in JUDGMENT_REASONS:
             errors.append(f"judgment exclusion reason {ex.get('reason_code')!r} not allowed")
         else:
             excluded.add(sid)
+
+    visible = [request.intent, request.natural_language_constraints, decision.rationale,
+               str(decision.abstention.get("clarification_needed") or "")]
+    visible += [str(r.get("reason", "")) for r in decision.rejected_services]
+    for text in visible:
+        m = LEAK_RE.search(text)
+        if m:
+            errors.append(f"generation vocabulary {m.group(0)!r} in visible text")
+            break
 
     feasible = feasible_ids(request, hard, excluded)
     shadow = DecisionRequest(

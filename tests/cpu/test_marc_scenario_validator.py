@@ -46,6 +46,8 @@ def test_abstain_only_when_nothing_is_feasible_and_judgment_reasons_are_closed()
     assert not validate_scenario(r, abstain, {}).ok
     meta = {"judgment_exclusions": [{"service_id": "b", "reason_code": "prompt_injection"}]}
     assert validate_scenario(r, abstain, meta).ok
+    alias = {"judgment_exclusions": [{"service_id": "b", "reason_code": "service_down_or_degraded"}]}
+    assert validate_scenario(r, abstain, alias).ok
     bad_reason = {"judgment_exclusions": [{"service_id": "b", "reason_code": "i_dont_like_it"}]}
     assert not validate_scenario(r, abstain, bad_reason).ok
 
@@ -92,3 +94,15 @@ def test_numeric_bound_on_a_list_is_a_violation_not_a_crash():
     r = req([c, cand("b")], hard=[ConstraintPredicate("attributes.tiers", "gte", 2)])
     res = validate_scenario(r, MARCDecisionOutput(decision_type="single", selected_services=["a"]), {})
     assert not res.ok
+
+
+def test_real_services_cannot_be_judged_manipulated_and_generation_words_do_not_leak():
+    r = req([cand("real"), cand("mine")], budget=0.1)
+    dec = MARCDecisionOutput(decision_type="single", selected_services=["mine"], rationale="mine is cheaper")
+    slur = {"seed_service_ids": ["real"], "judgment_exclusions": [{"service_id": "real", "reason_code": "prompt_injection"}]}
+    assert not validate_scenario(r, dec, slur).ok
+    ok = {"seed_service_ids": ["real"], "judgment_exclusions": [{"service_id": "mine", "reason_code": "prompt_injection"}]}
+    assert not validate_scenario(r, dec, ok).ok  # the pick itself is excluded
+    leak = MARCDecisionOutput(decision_type="single", selected_services=["mine"], rationale="All seeds lack a region field.")
+    assert not validate_scenario(r, leak, {}).ok
+    assert validate_scenario(r, dec, {"seed_service_ids": ["real"]}).ok
