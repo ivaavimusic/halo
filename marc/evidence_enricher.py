@@ -12,9 +12,11 @@ Raw search results are cached under ``--cache-dir`` so a rerun never pays twice.
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import os
 import re
+import socket
 import time
 import urllib.error
 import urllib.parse
@@ -157,18 +159,60 @@ def firecrawl_search(query: str, api_key: str, limit: int = 5, retries: int = 2)
     return [], 0
 
 
+DOMAIN_RE = re.compile(r"[a-z0-9-]+(\.[a-z0-9-]+)+")
+
+
+def is_public_host(host: str) -> bool:
+    """True only for a DNS name whose every resolved address is a public unicast address.
+
+    Catalog domains come from public registries and are untrusted: without this check a listing could
+    point the status probe at localhost, a private network or a cloud metadata address (SSRF).
+    """
+    host = (host or "").lower().rstrip(".")
+    if not DOMAIN_RE.fullmatch(host) or host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+        return False
+    try:
+        ipaddress.ip_address(host)
+        return False  # IP literals are never a brand domain
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+    except (socket.gaierror, UnicodeError, OSError):
+        return False
+    addrs = {info[4][0] for info in infos}
+    for a in addrs:
+        ip = ipaddress.ip_address(a.split("%", 1)[0])
+        if not ip.is_global or ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+            return False
+    return bool(addrs)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects so a public host cannot bounce the probe to an internal one."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ARG002
+        return None
+
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def statuspage_lookup(domain: str, name: str) -> dict[str, Any] | None:
     """Probe the public statuspage.io JSON of a domain (free). None when there is none.
 
     The page must name the brand: a brand documented on a shared host (gitbook.io, google.com)
     must not inherit that host's status.
     """
-    if not domain:
+    domain = (domain or "").lower()
+    if not DOMAIN_RE.fullmatch(domain):
         return None
     for url in (f"https://status.{domain}/api/v2/summary.json", f"https://{domain.split('.')[0]}.statuspage.io/api/v2/summary.json"):
+        if not is_public_host(_host(url)):
+            continue
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=8) as resp:
+            with _NO_REDIRECT_OPENER.open(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8", "ignore"))
         except (urllib.error.URLError, TimeoutError, ValueError, OSError):
             continue

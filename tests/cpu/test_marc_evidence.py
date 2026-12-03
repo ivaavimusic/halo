@@ -1,8 +1,19 @@
 """CPU tests for the evidence grounding checks: a number survives only in the form its snippet uses."""
 
+import socket
+
 import pytest
 
-from marc.evidence_enricher import _price_in, _rating_in, brand_key, domain_matches_brand, ground_profile, source_type
+from marc.evidence_enricher import (
+    _price_in,
+    _rating_in,
+    brand_key,
+    domain_matches_brand,
+    ground_profile,
+    is_public_host,
+    source_type,
+    statuspage_lookup,
+)
 
 pytestmark = pytest.mark.cpu
 
@@ -60,3 +71,17 @@ def test_parent_company_domains_give_no_brand_signals():
     assert domain_matches_brand("vast.ai", "Vast.ai")
     assert not domain_matches_brand("google.com", "Firebase")
     assert not domain_matches_brand("amazon.com", "AWS Lambda")
+
+
+def test_status_probe_refuses_internal_and_malformed_hosts(monkeypatch):
+    def fake_dns(host, *args, **kwargs):
+        table = {"internal.example.com": "10.0.0.5", "meta.example.com": "169.254.169.254", "ok.example.com": "93.184.216.34"}
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (table.get(host, "127.0.0.1"), 443))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", fake_dns)
+    for bad in ("localhost", "127.0.0.1", "10.0.0.5", "internal.example.com", "meta.example.com", "a.local",
+                "evil.com/x?y=", "evil.com:8080", "foo.internal", "", "nodot"):
+        assert not is_public_host(bad), bad
+    assert is_public_host("ok.example.com")
+    # A malformed catalog domain never reaches a fetch.
+    assert statuspage_lookup("evil.com/../x", "Evil") is None
