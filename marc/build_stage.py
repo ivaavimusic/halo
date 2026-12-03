@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from marc.dataset_report import shortcut_rates
-from marc.llm_clients import SpendCapReached, SpendLedger
+from marc.llm_clients import SpendCapReached, SpendLedger, set_concurrency
 from marc.scenario_gen import run_spec, plan_specs, split_pools
 
 # Scenario types that produce each decision, with their sampling weights inside the decision.
@@ -215,7 +215,10 @@ def main() -> None:
     parser.add_argument("--max-rounds", type=int, default=12)
     parser.add_argument("--idx-start", type=int, default=0)
     parser.add_argument("--seed", type=int, default=20261205)
+    parser.add_argument("--concurrency", default="", help="per-provider limits for this process, e.g. baseten=3,nebius=8")
     args = parser.parse_args()
+    if args.concurrency:
+        set_concurrency({k: int(v) for k, v in (kv.split("=") for kv in args.concurrency.split(","))})
     if args.command == "generate":
         if not args.since:
             parser.error("--since is required for generate (stage start time)")

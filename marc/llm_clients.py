@@ -44,6 +44,15 @@ MAX_CONCURRENCY = {"baseten": 5, "nebius": 6, "mistral": 6}
 _SEMAPHORES = {p: threading.BoundedSemaphore(n) for p, n in MAX_CONCURRENCY.items()}
 
 
+def set_concurrency(limits: dict[str, int]) -> None:
+    """Override per-provider limits for this process (call before any request is sent)."""
+    for provider, n in limits.items():
+        if provider not in PROVIDER_URLS or n < 1:
+            raise ValueError(f"bad concurrency {provider}={n}")
+        MAX_CONCURRENCY[provider] = n
+        _SEMAPHORES[provider] = threading.BoundedSemaphore(n)
+
+
 class SpendCapReached(RuntimeError):
     """Raised before a call that would run past a provider's cap."""
 
