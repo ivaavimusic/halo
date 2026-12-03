@@ -388,12 +388,20 @@ def _remap_text(text: str, mapping: dict[str, str]) -> str:
     return text
 
 
+PROTOCOL_ALIASES = {"rest_api": "rest", "http": "rest", "https": "rest", "openapi_rest": "rest", "x402_pay_per_request": "x402"}
+
+
+def normalize_protocol(p: Any) -> str:
+    key = re.sub(r"[\s-]+", "_", str(p or "rest").strip().lower())
+    return PROTOCOL_ALIASES.get(key, key)
+
+
 def _candidate_from(d: dict[str, Any]) -> ServiceCandidate:
     return ServiceCandidate(
         service_id=str(d["service_id"]),
         name=str(d.get("name") or d["service_id"]),
         provider=str(d.get("provider") or "unknown"),
-        protocol=str(d.get("protocol") or "rest"),
+        protocol=normalize_protocol(d.get("protocol")),
         endpoint_or_command=str(d.get("endpoint_or_command") or ""),
         description=str(d.get("description") or ""),
         categories=[str(x) for x in d.get("categories") or []],

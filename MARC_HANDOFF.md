@@ -540,3 +540,52 @@ Per attempt: author ~2k prompt + 2-4k output tokens; grader (only if the code va
 
 Total hard cap across LLM providers for the pilot: $10 (founder limit $15). Each cap is far under 50% of the
 provider's credit. Order: 3 test rows (one per pair), inspect, then the remaining ~297.
+
+### Phase C status (stopped for the pilot review)
+
+- Security fix first: the status-page probe built URLs from catalog domains (SSRF). Now: strict domain regex,
+  no IP literals/localhost, every resolved address must be public, redirects refused (commit `9fa18826`).
+- 320 brands enriched (attached to 435 catalog services). Of the 250 checked mid-run: pricing 219, aggregate
+  reviews 53, status page 88, HN 199. Every number is grounded in its cited snippet; missing fields are listed
+  in `missing`.
+- Firecrawl used: **648 credits** of the 3,000 cap (10,133 left). Stopped at review so nothing runs unattended.
+- Resume (skips done brands, re-uses the search cache):
+  `python3 -m marc.evidence_enricher --max-brands 1130 --credit-cap 2350 --nebius-cap-usd 0.6 --workers 2`
+- Files (gitignored, to be published with the dataset): `data/evidence/brand_evidence.jsonl`,
+  `data/evidence/search_cache/`, `data/catalog/enriched_catalog.jsonl`, `data/catalog/pilot_snapshot.jsonl`.
+
+### Phase D pilot (done, waiting for the lead's go)
+
+Generator: `marc/scenario_gen.py` (author -> code validator -> one repair round -> blind grader from another
+family). Validator: `marc/scenario_validator.py`. Report: `marc/dataset_report.py`. Dedup: `marc/dedup.py`.
+
+| Run | Prompt | Specs | Accepted | Pass rate | Notes |
+|---|---|---|---|---|---|
+| v1 | marc-gen-v1 | 100 | 14 of 52 recorded | 27% | a validator TypeError stopped the loop; 48 paid rows lost (fixed) |
+| v2 | marc-gen-v2 | 200 | 89 | 44.5% | workflows 3/30 |
+| v3 | marc-gen-v3 | 100 | 58 | 58% | repair round (+11), workflows 10/22 |
+| v4 | marc-gen-v4 | 40 | 23 | **57.5%** | strictest validator; workflows 4/9; 7 via repair |
+
+Stricter validator rules added after reading accepted rows (applied retroactively): no judgment exclusion of a
+real catalog service (authors called api.video and AWS SSM "down" with no evidence), and no generation words
+("seed", "new_1", "diamond") in visible text. v1-v3 accepted rows re-checked: 124 survive; with v4 the clean
+pilot set is **147 rows** (`data/marc_llm/pilot_clean.train.jsonl`, 2.8 MB, gitignored).
+
+Clean set: single 100, abstain 19, clarify 17, workflow 11 (linear 6, diamond 2, fan_in 2, fan_out 1).
+Authors: gpt-oss-120b 58, GLM-5.3-Flash 50, DeepSeek-V4-Flash 39. Exact/near duplicates within the set: 0.
+Shortcuts on single picks: cheapest 0.28, top-rated 0.09, first-listed 0.18, chance 0.19.
+Neutrality: own-brand (Singularity/x402layer) 0.5% of candidates, 0 picks.
+
+Cost per 1,000 accepted rows (v4, strict validator): Baseten $2.10, Nebius $1.45, Mistral $1.13 = **$4.68**.
+At that rate 20k rows cost about $95 across the three providers.
+
+Actual spend to date (from `data/spend/ledger.jsonl`): Baseten $0.447, Nebius $0.410 (generation $0.337 +
+evidence extraction $0.072), Mistral $0.224; **total $1.08**. Firecrawl 648 credits. GPU $0.
+
+Open issues for scale:
+1. Label balance is single-heavy (68%). Raise workflow/abstain/clarify weights; workflows also pass least.
+2. Top-rated picks run below chance (0.09 vs 0.19) and cheapest above (0.28): rebalance at selection time
+   with the shortcut audit, and the tradeoff guidance was neutralised in v4 (not yet measured at volume).
+3. DeepSeek-V4-Flash as author -> gpt-oss grader passes least in v2-v3; watch per-pair rates.
+4. Eval split (`--split eval_unseen`) not generated yet; brand-level split has 0 overlap (796 eval services).
+5. Protocol spellings now normalised (`REST`, `rest_api` -> `rest`) for new rows.

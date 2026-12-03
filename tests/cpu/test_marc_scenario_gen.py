@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from marc.scenario_gen import Spec, assemble, grader_agrees, split_pools
+from marc.scenario_gen import Spec, assemble, grader_agrees, normalize_protocol, split_pools
 from marc.schema import MARCDecisionOutput, WorkflowStep
 
 pytestmark = pytest.mark.cpu
@@ -63,3 +63,9 @@ def test_split_pools_never_puts_one_brand_in_both_splits():
     train = {r["name"] for r in pools["train"]}
     ev = {r["name"] for r in pools["eval_unseen"]}
     assert train and ev and not train & ev
+
+
+def test_protocol_spellings_are_normalised():
+    assert {normalize_protocol(p) for p in ("REST", "rest_api", "Rest", "https")} == {"rest"}
+    assert normalize_protocol("x402 pay-per-request") == "x402"
+    assert normalize_protocol("GraphQL") == "graphql"
