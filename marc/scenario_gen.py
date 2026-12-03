@@ -72,6 +72,7 @@ PAIRS = [
     # gpt-oss served by Nebius as well: Baseten's gpt-oss endpoint rate-limits (429) at ~5 parallel calls.
     (("nebius", "openai/gpt-oss-120b"), ("mistral", "mistral-large-2512")),
     (("baseten", "deepseek-ai/DeepSeek-V4-Flash-0731"), ("mistral", "mistral-large-2512")),
+    (("nebius", "openai/gpt-oss-120b"), ("nebius", "zai-org/GLM-5.3-Flash")),
 ]
 # Hidden reasoning is switched down: it costs output tokens and truncated the JSON in the first test rows.
 MODEL_EXTRA = {

@@ -639,3 +639,13 @@ A fourth pair (gpt-oss-120b served by Nebius, graded by Mistral) spreads load be
 Nebius ~$9.7, Mistral ~$8.5. New stage-wide caps: **Baseten $10, Nebius $10.5 (incl. evidence extraction),
 Mistral $9 = $29.5 total** (each under 10% of that provider's credit). The eval run keeps its earlier, lower
 caps; spend since the stage start counts against the new caps.
+
+### Stage 1 run notes (2026-12-05 early UTC)
+
+- Baseten's gpt-oss endpoint returned 429 under parallel load: 67 eval rows and ~30 train rows were lost
+  (some after the author call was paid). gpt-oss is now mostly served by Nebius and Baseten concurrency is 2-4.
+- Measured cost per accepted row: gpt-oss@Baseten->GLM $0.0031 (73% pass), DeepSeek->gpt-oss $0.0045 (39%),
+  GLM->Mistral $0.0067 (61%), gpt-oss@Nebius->Mistral $0.0071 (55%). GLM now grades most rows, Mistral ~15%.
+- Caps rebalanced within the same $29.5 total: **Baseten $13, Nebius $11.5, Mistral $5**. The eval and train
+  processes run in parallel and both read the shared ledger, so the caps hold across them. If a cap stops the
+  run, the shortfall is reported rather than raising the budget.

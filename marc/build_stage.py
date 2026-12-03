@@ -32,10 +32,11 @@ TYPES_BY_DECISION = {
     "clarify": [("underspecified_clarify", 1.0)],
 }
 PILOT_PASS = {"single": 0.68, "workflow": 0.45, "clarify": 0.58, "abstain": 0.42}
-# Weights over scenario_gen.PAIRS. Baseten's gpt-oss endpoint throttles, so it carries little; DeepSeek
-# (also on Baseten, separate limit) and gpt-oss on Nebius carry most authoring; GLM and Mistral grade.
-PAIR_WEIGHTS = [0.20, 0.08, 0.17, 0.40, 0.15]
-SINGLE_OVERSAMPLE = 1.15  # extra singles so selection can steer the shortcut rates toward chance
+# Weights over scenario_gen.PAIRS, set from measured stage-1 cost per accepted row: GLM grades most rows
+# (about a third of Mistral's cost per call); Mistral grades ~15% for a third grader family; Baseten's gpt-oss
+# endpoint throttles, so it carries a small share.
+PAIR_WEIGHTS = [0.38, 0.15, 0.05, 0.05, 0.05, 0.32]
+SINGLE_OVERSAMPLE = 1.10  # extra singles so selection can steer the shortcut rates toward chance
 
 
 def load_rows(path: Path) -> list[dict[str, Any]]:
