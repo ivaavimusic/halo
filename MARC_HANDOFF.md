@@ -649,3 +649,6 @@ caps; spend since the stage start counts against the new caps.
 - Caps rebalanced within the same $29.5 total: **Baseten $13, Nebius $11.5, Mistral $5**. The eval and train
   processes run in parallel and both read the shared ledger, so the caps hold across them. If a cap stops the
   run, the shortfall is reported rather than raising the budget.
+- 2026-12-05 21:45 UTC: measured $0.0037 per accepted row; Nebius projected to ~$13.2 (over its cap) while
+  Baseten ~$9.7 and Mistral ~$2.7. Caps moved within the same total: **Nebius $14, Baseten $10.5,
+  Mistral $5 = $29.5** (Nebius 14% of its credit).
