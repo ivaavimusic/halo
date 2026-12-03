@@ -4,8 +4,8 @@ import random
 
 import pytest
 
-from marc.scenario_gen import Spec, assemble, grader_agrees, normalize_protocol, split_pools
-from marc.schema import MARCDecisionOutput, WorkflowStep
+from marc.scenario_gen import Spec, assemble, grader_agrees, normalize_protocol, price_role_error, split_pools
+from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
 pytestmark = pytest.mark.cpu
 
@@ -69,3 +69,14 @@ def test_protocol_spellings_are_normalised():
     assert {normalize_protocol(p) for p in ("REST", "rest_api", "Rest", "https")} == {"rest"}
     assert normalize_protocol("x402 pay-per-request") == "x402"
     assert normalize_protocol("GraphQL") == "graphql"
+
+
+def test_price_role_is_enforced_for_single_picks():
+    cands = [ServiceCandidate(service_id=i, name=i, provider=i, protocol="rest", endpoint_or_command="u",
+                              description="d", pricing={"unit_cost_usd": c}) for i, c in (("a", 0.01), ("b", 0.05))]
+    req = DecisionRequest(request_id="r", intent="x", candidates=cands)
+    cheap = MARCDecisionOutput(decision_type="single", selected_services=["a"])
+    pricey = MARCDecisionOutput(decision_type="single", selected_services=["b"])
+    assert price_role_error(req, cheap, True) == "" and price_role_error(req, pricey, False) == ""
+    assert price_role_error(req, cheap, False) and price_role_error(req, pricey, True)
+    assert price_role_error(req, cheap, None) == ""

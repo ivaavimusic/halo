@@ -655,3 +655,8 @@ caps; spend since the stage start counts against the new caps.
 - 2026-12-05 21:55 UTC: Nebius projected ~$16.4 vs Mistral ~$2.3. Train run moved more authoring to DeepSeek on
   Baseten (pair weights 0.50/0.15/0.03/0.03/0.07/0.22) and caps to **Nebius $15.5, Baseten $11, Mistral $3
   = $29.5** (Nebius 15.5% of its credit).
+- 2026-12-05 ~22:55 UTC, **cheapest-pick shortcut found at volume**: stage-1 single picks were the cheapest
+  candidate 46% (train) / 38% (eval) vs ~20% chance, in every scenario type; selection alone cannot fix it.
+  Prompt v5 gives each single spec a price role (answer IS the cheapest with p = 0.2, else NOT), enforced by
+  code (`price_role_error`) and fed to the repair round. Train continues on v5; eval gets ~165 extra v5
+  singles so its single selection can be balanced too.

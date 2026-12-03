@@ -32,7 +32,7 @@ from marc.llm_clients import SpendCapReached, SpendLedger, chat, parse_json_obje
 from marc.scenario_validator import JUDGMENT_REASONS, parse_predicates, validate_scenario
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
-PROMPT_VERSION = "marc-gen-v4"
+PROMPT_VERSION = "marc-gen-v5"
 
 # The system prompt of every row (and of the grader), so the trained model and the grader read the same contract.
 SYSTEM_PROMPT = (
@@ -232,6 +232,29 @@ class Spec:
     seeds: list[dict[str, Any]]
     author: tuple[str, str]
     grader: tuple[str, str]
+    # Single picks only: whether the correct answer is the cheapest priced candidate. Drawn at the chance rate
+    # so "pick the cheapest" is not a shortcut (stage 1 authors made the answer the cheapest 46% of the time).
+    pick_cheapest: bool | None = None
+
+
+CHEAPEST_PICK_RATE = 0.2
+
+
+def price_role_error(request: DecisionRequest, decision: MARCDecisionOutput, pick_cheapest: bool | None) -> str:
+    """Return an error if a single pick breaks the spec's price role, else ''."""
+    if pick_cheapest is None or decision.decision_type != "single" or len(decision.selected_services) != 1:
+        return ""
+    costs = {c.service_id: c.pricing.get("unit_cost_usd") for c in request.candidates}
+    known = {k: float(v) for k, v in costs.items() if isinstance(v, (int, float))}
+    if len(known) < 2:
+        return "price role: give at least two candidates a numeric pricing.unit_cost_usd"
+    is_cheapest = known.get(decision.selected_services[0]) == min(known.values())
+    if pick_cheapest and not is_cheapest:
+        return "price role: the correct pick must be the cheapest priced candidate (lowest pricing.unit_cost_usd)"
+    if not pick_cheapest and is_cheapest:
+        return ("price role: the correct pick must NOT be the cheapest priced candidate; a cheaper candidate must exist "
+                "and lose for a reason the request makes clear")
+    return ""
 
 
 def plan_specs(
@@ -292,6 +315,7 @@ def plan_specs(
                 seeds=[compact_candidate(s) for s in seeds],
                 author=author,
                 grader=grader,
+                pick_cheapest=(rng.random() < CHEAPEST_PICK_RATE) if target == "single" else None,
             )
         )
     return specs
@@ -312,7 +336,7 @@ SCENARIO TYPE: {scenario_type}
 {guidance}
 TARGET DECISION: {target}
 USER PRIORITIES (utility profile): {utility}
-{topology_line}DIFFICULTY: {difficulty} (hard = a plausible wrong answer exists that a careless model would pick)
+{topology_line}{price_line}DIFFICULTY: {difficulty} (hard = a plausible wrong answer exists that a careless model would pick)
 
 REAL SEED SERVICES (from a live catalog). Use their ids as given. Do NOT restate, edit or contradict their
 fields; evidence fields that are absent are UNKNOWN, not bad:
@@ -568,13 +592,19 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         target=spec.target,
         utility=spec.utility,
         topology_line=f"WORKFLOW TOPOLOGY: {spec.topology}\n" if spec.topology else "",
+        price_line=(
+            "" if spec.pick_cheapest is None
+            else "PRICE ROLE: the correct pick IS the cheapest priced candidate.\n" if spec.pick_cheapest
+            else "PRICE ROLE: the correct pick is NOT the cheapest priced candidate; a cheaper one exists and loses for a "
+                 "reason the request makes clear (a hard constraint, evidence, or the user's priorities).\n"
+        ),
         difficulty=spec.difficulty,
         seeds=json.dumps(spec.seeds, ensure_ascii=False),
         n_new=spec.n_new,
         reasons=sorted(JUDGMENT_REASONS),
     )
     base = {
-        "spec": {k: getattr(spec, k) for k in ("idx", "split", "scenario_type", "target", "utility", "topology", "difficulty", "n_new")},
+        "spec": {k: getattr(spec, k) for k in ("idx", "split", "scenario_type", "target", "utility", "topology", "difficulty", "n_new", "pick_cheapest")},
         "seed_service_ids": [s["service_id"] for s in spec.seeds],
         "author": {"provider": spec.author[0], "model": spec.author[1], "revision": MODEL_REVISIONS[spec.author[1]], "prompt_template_id": AUTHOR_TEMPLATE_ID},
         "grader": {"provider": spec.grader[0], "model": spec.grader[1], "revision": MODEL_REVISIONS[spec.grader[1]], "prompt_template_id": GRADER_TEMPLATE_ID},
@@ -594,6 +624,9 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         req, dec, meta_, probs, mapping_ = assemble(spec, auth, rng)
         res = validate_scenario(req, dec, meta_)
         errs = probs + res.errors
+        role = price_role_error(req, dec, spec.pick_cheapest)
+        if role:
+            errs.append(role)
         if dec.decision_type != spec.target:
             errs.append(f"author returned {dec.decision_type}, target {spec.target}")
         return req, dec, meta_, res, errs, mapping_
