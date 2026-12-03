@@ -21,6 +21,9 @@ _MASK = (1 << 61) - 1
 
 
 def row_text(row: dict[str, Any]) -> str:
+    if "request" not in row:  # auxiliary chat rows: what the model reads is the user turns
+        text = " ".join(m["content"] for m in row.get("messages", []) if m.get("role") == "user")
+        return re.sub(r"\s+", " ", text.lower()).strip()
     req = row["request"]
     parts = [req.get("intent", ""), req.get("natural_language_constraints", "")]
     for c in sorted(req.get("candidates", []), key=lambda c: c.get("name", "")):
