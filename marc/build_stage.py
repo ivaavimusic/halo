@@ -185,7 +185,9 @@ def select(args: argparse.Namespace) -> None:
         rng.shuffle(rows)
         final += rows[: round(args.n * share)]
     # Singles fill the rest, never above their share, and are chosen against the shortcut audit.
-    n_single = min(round(args.n * args.mix[0]), len(by["single"]), max(0, args.n - len(final)))
+    # Never above the single share of the ACTUAL final set, even when another mode fell short of its quota.
+    cap_by_share = math.floor(len(final) * args.mix[0] / (1 - args.mix[0]))
+    n_single = min(round(args.n * args.mix[0]), len(by["single"]), max(0, args.n - len(final)), cap_by_share)
     final += select_singles(by["single"], n_single, args.seed)
     rng.shuffle(final)
     path = Path(args.out_dir) / f"{args.split}.final.jsonl"
