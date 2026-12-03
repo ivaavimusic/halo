@@ -39,6 +39,11 @@ PRICES_PER_M = {
 }
 
 
+# Concurrent requests allowed per provider; Baseten's model APIs returned 429 at 12 parallel calls.
+MAX_CONCURRENCY = {"baseten": 5, "nebius": 6, "mistral": 4}
+_SEMAPHORES = {p: threading.BoundedSemaphore(n) for p, n in MAX_CONCURRENCY.items()}
+
+
 class SpendCapReached(RuntimeError):
     """Raised before a call that would run past a provider's cap."""
 
@@ -120,12 +125,14 @@ def chat(
         ledger.check(provider)
         req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _SEMAPHORES[provider], urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = json.loads(resp.read().decode("utf-8", "ignore"))
         except urllib.error.HTTPError as exc:
             last_error = exc
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(4.0 * (attempt + 1))
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                wait = float(retry_after) if retry_after and retry_after.replace(".", "", 1).isdigit() else 0.0
+                time.sleep(max(wait, (15.0 if exc.code == 429 else 4.0) * (attempt + 1)))
                 continue
             detail = exc.read().decode("utf-8", "ignore")[:300]
             raise RuntimeError(f"{provider}/{model} HTTP {exc.code}: {detail}") from exc

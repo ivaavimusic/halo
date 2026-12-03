@@ -140,19 +140,22 @@ def generate(args: argparse.Namespace) -> None:
         rej = load_rows(rej_path)
         have = collections.Counter(r["decision_type"] for r in acc)
         tried = collections.Counter((r.get("provenance") or r).get("spec", {}).get("target") for r in acc + rej)
-        types: list[str] = []
         rng = random.Random(args.seed + state["round"])
+        need: dict[str, int] = {}
         for dec, tgt in targets.items():
             gap = tgt - have.get(dec, 0)
             if gap <= 0:
                 continue
             rate = (have.get(dec, 0) + 2 * PILOT_PASS[dec]) / (tried.get(dec, 0) + 2) if tried.get(dec) else PILOT_PASS[dec]
-            n_specs = min(args.round_size, math.ceil(gap / max(0.15, rate) * 1.05))
-            names, w = zip(*TYPES_BY_DECISION[dec], strict=True)
-            types += rng.choices(names, w, k=n_specs)
-        if not types:
+            need[dec] = math.ceil(gap / max(0.15, rate) * 1.05)
+        if not need:
             break
-        types = types[: args.round_size * 2]
+        # Scale every decision's spec count by the same factor so a round never starves a decision type.
+        scale = min(1.0, args.round_size / sum(need.values()))
+        types: list[str] = []
+        for dec, k in need.items():
+            names, w = zip(*TYPES_BY_DECISION[dec], strict=True)
+            types += rng.choices(names, w, k=max(1, round(k * scale)))
         rng.shuffle(types)
         specs = plan_specs(pools, len(types), args.split, args.seed * 1000 + state["round"], types=types,
                            pair_weights=PAIR_WEIGHTS, idx_base=state["next_idx"])
