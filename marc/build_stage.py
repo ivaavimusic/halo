@@ -35,7 +35,7 @@ PILOT_PASS = {"single": 0.68, "workflow": 0.45, "clarify": 0.58, "abstain": 0.42
 # Weights over scenario_gen.PAIRS, set from measured stage-1 cost per accepted row: GLM grades most rows
 # (about a third of Mistral's cost per call); Mistral grades ~15% for a third grader family; Baseten's gpt-oss
 # endpoint throttles, so it carries a small share.
-PAIR_WEIGHTS = [0.38, 0.15, 0.05, 0.05, 0.05, 0.32]
+PAIR_WEIGHTS = [0.50, 0.15, 0.03, 0.03, 0.07, 0.22]
 SINGLE_OVERSAMPLE = 1.10  # extra singles so selection can steer the shortcut rates toward chance
 
 

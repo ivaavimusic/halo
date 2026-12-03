@@ -652,3 +652,6 @@ caps; spend since the stage start counts against the new caps.
 - 2026-12-05 21:45 UTC: measured $0.0037 per accepted row; Nebius projected to ~$13.2 (over its cap) while
   Baseten ~$9.7 and Mistral ~$2.7. Caps moved within the same total: **Nebius $14, Baseten $10.5,
   Mistral $5 = $29.5** (Nebius 14% of its credit).
+- 2026-12-05 21:55 UTC: Nebius projected ~$16.4 vs Mistral ~$2.3. Train run moved more authoring to DeepSeek on
+  Baseten (pair weights 0.50/0.15/0.03/0.03/0.07/0.22) and caps to **Nebius $15.5, Baseten $11, Mistral $3
+  = $29.5** (Nebius 15.5% of its credit).
