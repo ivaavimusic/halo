@@ -606,3 +606,28 @@ Budget: <= $30 LLM, <= 2,350 more Firecrawl credits, no GPU. Caps are enforced f
 Expected: ~1,000 eval + ~5,000 train accepted rows at ~$3.5-4.5 per 1,000 = $21-27. Pair volume
 0.35 / 0.45 / 0.20 (DeepSeek->gpt-oss / gpt-oss->GLM / GLM->Mistral): the GLM pair costs ~$6.2 per 1,000
 accepted vs ~$3.2-3.6 for the other two. If a cap is hit the run stops and the shortfall is reported.
+
+### Stage 1 auxiliary data (built 2026-12-05, no LLM spend)
+
+- **Warm-up: 3,000 rows** from `MaziyarPanahi/AgentToolDecisions-180K` (the set xMESH used), train split only,
+  `data/aux/warmup_atd.jsonl` (2 MB). Every train row records `source_license = cc-by-4.0` (When2Call and
+  Nemotron-SFT-Agentic-v2 upstream), so the permissive filter keeps all; each row stores dataset/upstream
+  revision, row id and license. One row per decision group (3,000 distinct agent states). Families: tool
+  selection 900, next action 750, tool-or-text 600, response preference 450, argument completeness 300.
+  Agent states compacted (duplicate system prompt dropped, long text clipped; tool names/required params/tool
+  calls untouched); median prompt ~5.7k chars.
+  Why 3,000: about 4M tokens, roughly a fifth of the MARC tokens at 5k rows and a tenth at 10k. That is enough
+  to prime typed agent decisions over thousands of unseen tool schemas, and small enough that its labels
+  (programmatic, partly noisy per its card) and answer format do not pull the model away from MARC's
+  decision contract.
+- **General instruction: OpenAssistant/oasst2** (Apache-2.0, human-written, so no model-output terms apply).
+  Pool of 2,000 English first-turn prompts with the reviewers' top-ranked human reply, toxicity/PII/spam
+  filtered (`data/aux/general_oasst2.jsonl`, 3.7 MB). Use about 1,100 rows at stage 1 (12% of 5k MARC + 3k
+  warm-up) and about 1,800 at 10k MARC. Fallback considered: databricks-dolly-15k (CC BY-SA 3.0; share-alike
+  would bind the derived set), rejected.
+- Attribution: `marc/THIRD_PARTY_NOTICES.md`. Builder: `marc/aux_data.py` (pandas/pyarrow on the host via
+  `uv run --no-project --with pandas --with pyarrow`; inputs downloaded by hand to scratch).
+- Driver bugs found and fixed on the first eval round: the round planner truncated the type list before
+  shuffling (round 1 had only single/workflow specs; those rows are kept), and Baseten returned 429 at 12
+  parallel calls (~30 rows lost, ~$0.05). Now: per-provider concurrency limits (Baseten 5, Nebius 6,
+  Mistral 4), 15 s / 30 s backoff on 429 honouring Retry-After, proportional round planning.
