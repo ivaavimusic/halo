@@ -245,14 +245,25 @@ def _make_synthetic_candidate(
     )
 
 
-def _format_training_record(req: DecisionRequest, dec: MARCDecisionOutput, family: str, split: str) -> dict[str, Any]:
+def _shared_cost(rng: random.Random) -> float:
+    """Per-call cost drawn from one distribution for every candidate in a row (includes free tiers)."""
+    return 0.0 if rng.random() < 0.2 else rng.uniform(0.004, 0.11)
+
+
+def _format_training_record(
+    req: DecisionRequest,
+    dec: MARCDecisionOutput,
+    family: str,
+    split: str,
+    cf_group: str | None = None,
+) -> dict[str, Any]:
     req_dict = req.to_dict()
     dec_dict = dec.to_dict()
     ok, violations = verify_decision_output(req, dec)
     if not ok:
         raise AssertionError(f"Generated invalid ground truth in {req.request_id}: {violations}")
 
-    return {
+    record: dict[str, Any] = {
         "id": req.request_id,
         "split": split,
         "family": family,
@@ -264,6 +275,44 @@ def _format_training_record(req: DecisionRequest, dec: MARCDecisionOutput, famil
             {"role": "assistant", "content": json.dumps(dec_dict, ensure_ascii=False)},
         ],
     }
+    if cf_group is not None:
+        record["cf_group"] = cf_group
+    return record
+
+
+def shortcut_audit(rows: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
+    """Per family: how often the gold single pick is also the cheapest, the top-rated, or the first candidate.
+
+    A family whose rate sits far above chance (1 / number of candidates) lets a model skip the
+    constraints and win with a one-feature rule. Only rows with a single pick and 2+ candidates count.
+    """
+    stats: dict[str, dict[str, float]] = {}
+    for row in rows:
+        gold = row["expected_decision"]
+        cands = row["request"]["candidates"]
+        if gold["decision_type"] != "single" or len(cands) < 2:
+            continue
+        pick = gold["selected_services"][0]
+        costs = {c["service_id"]: c["pricing"].get("unit_cost_usd") for c in cands}
+        known = {k: float(v) for k, v in costs.items() if isinstance(v, (int, float))}
+        cheapest = min(known.values()) if known else None
+        ratings = {
+            c["service_id"]: max((float(r["score"]) for r in c["trust"].get("ratings", []) if r.get("score") is not None), default=None)
+            for c in cands
+        }
+        rated = {k: v for k, v in ratings.items() if v is not None}
+        top = max(rated.values()) if rated else None
+        s = stats.setdefault(row["family"], {"n": 0, "cheapest": 0, "top_rated": 0, "first": 0, "chance": 0.0})
+        s["n"] += 1
+        s["cheapest"] += int(cheapest is not None and known.get(pick) == cheapest)
+        s["top_rated"] += int(top is not None and rated.get(pick) == top)
+        s["first"] += int(cands[0]["service_id"] == pick)
+        s["chance"] += 1.0 / len(cands)
+    for s in stats.values():
+        n = s["n"]
+        for key in ("cheapest", "top_rated", "first", "chance"):
+            s[key] = round(s[key] / n, 3)
+    return stats
 
 
 def split_catalog(catalog: list[ServiceCandidate], seed: int = 42) -> tuple[list[ServiceCandidate], list[ServiceCandidate]]:
@@ -342,7 +391,7 @@ def _generate_split(
                 ConstraintPredicate(key="trust.max_rating", op="gte", value=3.8, enforcement="soft", weight=1.5),
             ],
         )
-        records.append(_format_training_record(req_a, _solve_single(req_a), "real_counterfactual_loose", split))
+        records.append(_format_training_record(req_a, _solve_single(req_a), "real_counterfactual_loose", split, cf_group=f"{split}_cf_{g}"))
 
         # Counterfactual B: NL-only hard constraints on 50% of tight rows!
         nl_only = (g % 2 == 1)
@@ -358,7 +407,7 @@ def _generate_split(
             max_total_budget_usd=tight_budget,
             structured_constraints=[] if nl_only else hard_b,
         )
-        records.append(_format_training_record(req_b, _solve_single(req_b, effective_hard=hard_b), "real_counterfactual_nl_tight" if nl_only else "real_counterfactual_tight", split))
+        records.append(_format_training_record(req_b, _solve_single(req_b, effective_hard=hard_b), "real_counterfactual_nl_tight" if nl_only else "real_counterfactual_tight", split, cf_group=f"{split}_cf_{g}"))
 
         req_c = DecisionRequest(
             request_id=f"{split}_cf_{g}_abstain",
@@ -371,7 +420,7 @@ def _generate_split(
                 ConstraintPredicate(key="trust.max_rating", op="gte", value=4.99, enforcement="hard"),
             ],
         )
-        records.append(_format_training_record(req_c, _solve_single(req_c), "real_counterfactual_abstain", split))
+        records.append(_format_training_record(req_c, _solve_single(req_c), "real_counterfactual_abstain", split, cf_group=f"{split}_cf_{g}"))
 
     # 2. Synthetic tools, conflicting multi-source trust & NL-only filtering (zero numeric shortcuts)
     for i in range(n_synthetic):
@@ -379,12 +428,15 @@ def _generate_split(
         tsrc1 = rng.choice(trust_sources)
         tsrc2 = rng.choice([s for s in trust_sources if s != tsrc1] or trust_sources)
         # Randomize costs/counts/scores cleanly so no fixed value predicts the winner
+        # Every candidate draws its cost from the same distribution, independent of privacy or card
+        # requirements: a constraint-satisfying target must not also be the cheapest by construction
+        # (the old local_only candidate was always $0, so "pick the cheapest" solved NL-only rows).
         cands = [
-            _make_synthetic_candidate(rng, 0, rng.choice(protos), tsrc1, rng.uniform(0.03, 0.12), rng.uniform(4.4, 4.9), rng.randint(40, 300), True, False, "cloud", cap,
+            _make_synthetic_candidate(rng, 0, rng.choice(protos), tsrc1, _shared_cost(rng), rng.uniform(4.4, 4.9), rng.randint(40, 300), True, False, "cloud", cap,
                                       conflicting_rating=(tsrc2, rng.uniform(2.1, 2.9), rng.randint(15, 60), True) if i % 4 == 0 else None),
-            _make_synthetic_candidate(rng, 1, rng.choice(protos), tsrc1, rng.uniform(0.005, 0.025), rng.uniform(4.1, 4.85), rng.randint(25, 250), True, False, "cloud", cap),
-            _make_synthetic_candidate(rng, 2, rng.choice(protos), tsrc1, 0.0, rng.uniform(3.9, 4.7), rng.randint(20, 200), True, False, "local_only", cap),
-            _make_synthetic_candidate(rng, 3, rng.choice(protos), tsrc1, rng.uniform(0.01, 0.04), rng.uniform(4.2, 4.8), rng.randint(15, 120), False, True, "cloud", cap),
+            _make_synthetic_candidate(rng, 1, rng.choice(protos), tsrc1, _shared_cost(rng), rng.uniform(4.1, 4.85), rng.randint(25, 250), True, False, "cloud", cap),
+            _make_synthetic_candidate(rng, 2, rng.choice(protos), tsrc1, _shared_cost(rng), rng.uniform(3.9, 4.7), rng.randint(20, 200), True, False, "local_only", cap),
+            _make_synthetic_candidate(rng, 3, rng.choice(protos), tsrc1, _shared_cost(rng), rng.uniform(4.2, 4.8), rng.randint(15, 120), False, True, "cloud", cap),
         ]
         rng.shuffle(cands)
         nl_only = (i % 4 == 2)
@@ -411,7 +463,7 @@ def _generate_split(
                 intent=f"Run {cap} strictly on-device with zero cloud data egress.",
                 candidates=cands,
                 natural_language_constraints="Hard privacy rule: local_only execution required.",
-                max_total_budget_usd=0.05,
+                max_total_budget_usd=0.12,
                 structured_constraints=[] if nl_only else hard,
             )
             records.append(_format_training_record(req, _solve_single(req, effective_hard=hard, req_caps={cap}), "nl_only_privacy" if nl_only else "synthetic_protocol_tradeoff", split))
@@ -422,10 +474,10 @@ def _generate_split(
             ]
             req = DecisionRequest(
                 request_id=f"{split}_synth_{i}",
-                intent=f"Find a free, local {cap} runner with no credit card.",
+                intent=f"Find a local {cap} runner with no credit card.",
                 candidates=cands,
-                natural_language_constraints="Do not use any cloud service or anything requiring a card.",
-                max_total_budget_usd=0.0,
+                natural_language_constraints="Do not use any cloud service or anything requiring a card. Total spend <= $0.12.",
+                max_total_budget_usd=0.12,
                 structured_constraints=[],
             )
             records.append(_format_training_record(req, _solve_single(req, effective_hard=hard, req_caps={cap}), "nl_only_constraints", split))
@@ -524,13 +576,13 @@ def _generate_split(
         cap = rng.choice(capabilities)
         small_unreviewed = _make_synthetic_candidate(
             rng, 0, rng.choice(protos), tsrc,
-            round(rng.uniform(0.004, 0.025), 3), None, 0, True, False, "cloud", cap,
+            round(rng.uniform(0.004, 0.045), 3), None, 0, True, False, "cloud", cap,
         )
         small_unreviewed.trust["popularity_signals"] = [{"source": "github", "usage_count": rng.randint(15, 90)}]
 
         popular_flawed = _make_synthetic_candidate(
             rng, 1, rng.choice(protos), tsrc,
-            round(rng.uniform(0.06, 0.14), 3), round(rng.uniform(1.8, 2.7), 2), rng.randint(80, 500),
+            round(rng.uniform(0.004, 0.045), 3), round(rng.uniform(1.8, 2.7), 2), rng.randint(80, 500),
             True, False, "cloud", cap, hidden_cliff=True,
         )
         popular_flawed.trust["popularity_signals"] = [{"source": "directory", "usage_count": rng.randint(10000, 90000)}]

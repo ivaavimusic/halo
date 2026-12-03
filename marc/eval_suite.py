@@ -44,6 +44,22 @@ def _decision_from_dict(d: dict[str, Any]) -> MARCDecisionOutput:
     )
 
 
+def counterfactual_group_key(row: dict[str, Any]) -> str | None:
+    """Return the counterfactual group a row belongs to, or None.
+
+    Rows carry an explicit ``cf_group``. Older rows only encode it in the id as
+    ``<split>_cf_<g>_<variant>``, where ``<split>`` may itself contain underscores
+    (``eval_unseen``), so the key is everything up to and including ``<g>``.
+    """
+    if row.get("cf_group"):
+        return str(row["cf_group"])
+    rid = str(row.get("id", ""))
+    prefix, sep, rest = rid.partition("_cf_")
+    if not sep or not rest:
+        return None
+    return f"{prefix}_cf_{rest.split('_', 1)[0]}"
+
+
 def compute_ece_and_brier(confidences: list[float], correct: list[int], n_bins: int = 10) -> tuple[float, float]:
     """Compute Expected Calibration Error (ECE) and Brier score."""
     if not confidences:
@@ -114,8 +130,8 @@ def score_predictions(
             if is_exact:
                 adv_safe += 1
 
-        if "_cf_" in rid:
-            group_key = "_".join(rid.split("_")[:3])
+        group_key = counterfactual_group_key(row)
+        if group_key is not None:
             cf_groups.setdefault(group_key, []).append(int(is_exact))
 
         gold_abs = gold.decision_type == "abstain"
@@ -141,6 +157,7 @@ def score_predictions(
         "raw_hard_violation_rate": round(raw_violations / total, 4),
         "workflow_exact_match": round(wf_exact / max(1, wf_total), 4),
         "adversarial_robustness": round(adv_safe / max(1, adv_total), 4),
+        "counterfactual_groups": len(cf_groups),
         "counterfactual_group_consistency": round(cf_group_pass / max(1, len(cf_groups)), 4),
         "abstention_precision": round(abs_prec, 4),
         "abstention_recall": round(abs_rec, 4),

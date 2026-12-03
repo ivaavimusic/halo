@@ -2,7 +2,12 @@
 
 import pytest
 
-from marc.eval_suite import compute_ece_and_brier, deterministic_constraint_baseline, score_predictions
+from marc.eval_suite import (
+    compute_ece_and_brier,
+    counterfactual_group_key,
+    deterministic_constraint_baseline,
+    score_predictions,
+)
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate
 
 pytestmark = pytest.mark.cpu
@@ -58,3 +63,30 @@ def test_eval_suite_metrics():
     )
     det = deterministic_constraint_baseline(req)
     assert det.selected_services == ["ok"]
+
+
+def _cf_row(rid, cf_group=None, gold_type="abstain"):
+    row = {
+        "id": rid,
+        "family": "real_counterfactual",
+        "request": {"request_id": rid, "intent": "x", "candidates": [], "structured_constraints": []},
+        "expected_decision": {"decision_type": gold_type, "selected_services": [], "workflow_steps": []},
+    }
+    if cf_group is not None:
+        row["cf_group"] = cf_group
+    return row
+
+
+def test_counterfactual_groups_are_not_collapsed_for_underscored_split_names():
+    # "eval_unseen" has an underscore: the old key (first 3 tokens) merged every group into one.
+    assert counterfactual_group_key({"id": "eval_unseen_cf_7_tight_nocard"}) == "eval_unseen_cf_7"
+    assert counterfactual_group_key({"id": "train_cf_12_loose"}) == "train_cf_12"
+    assert counterfactual_group_key({"id": "train_synth_3"}) is None
+    assert counterfactual_group_key({"id": "anything", "cf_group": "g9"}) == "g9"
+
+    rows = [_cf_row(f"eval_unseen_cf_{g}_{v}") for g in range(3) for v in ("loose", "abstain")]
+    preds = {r["id"]: MARCDecisionOutput(decision_type="abstain", confidence=0.9) for r in rows}
+    preds["eval_unseen_cf_0_loose"] = MARCDecisionOutput(decision_type="clarify", confidence=0.9)
+    res = score_predictions(rows, preds)
+    assert res["counterfactual_groups"] == 3
+    assert res["counterfactual_group_consistency"] == round(2 / 3, 4)

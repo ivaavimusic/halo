@@ -471,3 +471,36 @@ first, hard cap 3,000 credits before review; no GPU spend.
 `marc/MODELS.md`: every model each API lists, licence from its HF page, provider terms on outputs, roles.
 Authors are open-weight Apache/MIT models only (gpt-oss-120b, DeepSeek-V4-Flash, GLM-5.3-Flash); graders come
 from a different family than the author.
+
+### Phase B: audited bugs (done)
+
+- **Counterfactual grouping** (`marc/eval_suite.py`): the key took the first 3 `_` tokens, so every
+  `eval_unseen_cf_<g>_*` row fell into one group and the metric read 0.0. Rows now carry `cf_group`; ids
+  without it are parsed as `<split>_cf_<g>`. The output also reports `counterfactual_groups`. Test:
+  `test_counterfactual_groups_are_not_collapsed_for_underscored_split_names`.
+- **NL-only cost shortcut** (`marc/dataset_synth.py`): every candidate in the synthetic rows now draws cost
+  from one distribution (`_shared_cost`), so the local_only target is no longer always the $0 one.
+  New `shortcut_audit(rows)` reports, per family, how often the gold pick is the cheapest / top-rated /
+  first candidate against chance. Measured at seed 42:
+
+  | family | cheapest-pick before | after | chance |
+  |---|---|---|---|
+  | nl_only_constraints | 1.00 | 0.26 | 0.25 |
+  | synthetic_protocol_tradeoff (incl. nl_only_privacy) | 1.00 | 0.27 | 0.25 |
+  | missing_vs_negative_evidence | 1.00 | 0.50 | 0.50 |
+
+  **Still open (found by the audit, not fixed in the template):** `real_counterfactual_tight` /
+  `_nl_tight` pick the cheapest 0.95-0.98 of the time, `_loose` picks the top-rated 0.98. These families
+  also attach invented prices and ratings to real brand names. Plan: replace them with LLM rows that
+  anonymise any real service whose evidence is perturbed, and keep the audit as an acceptance gate.
+- **Catalog bloat** (`marc/review_enricher.py`): `run_enrichment` read its own output file back in, so
+  rows from older raw catalogs survived (6,234 raw became 10,134). It now reads only the raw catalog;
+  `--reuse-profiles-from` keeps already-paid profiles for services still in raw. Rebuilt offline (no API
+  calls): **6,250 = 6,234 raw + 16 hand-written anchors, 65 profiles kept, 0 dropped**. Test:
+  `test_enrichment_never_reads_its_own_output_back`. The old 10,134-row file is kept outside the repo.
+- **Dataset count, explained and reproduced**: 7,900 = commit `5492a453` at `--scale 5` (1,580 rows per
+  scale unit). 6,902 = commit `fd9d9c0d` at `--scale 4` (1,720 per unit = 6,880) + 22 Nebius rows. Both
+  re-run from git and matched exactly; the 6,880 ids equal `data/marc/train.jsonl` minus Nebius rows. No
+  rows were lost: the generator changed and the scale dropped from 5 to 4.
+- Backlog: 20 pre-existing ruff findings in `marc/` (prints, unused vars, an inline test import). Not
+  touched here.

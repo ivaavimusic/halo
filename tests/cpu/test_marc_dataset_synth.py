@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from marc.catalog_builder import curated_foundation_catalog
-from marc.dataset_synth import build_datasets
+from marc.dataset_synth import build_datasets, shortcut_audit
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep, verify_decision_output
 
 pytestmark = pytest.mark.cpu
@@ -89,3 +89,22 @@ def test_missing_reviews_not_treated_as_negative():
         )
     )
     assert _soft_utility(unreviewed, []) > _soft_utility(flawed, [])
+
+
+def test_nl_only_targets_are_not_the_cheapest_by_construction(tmp_path: Path):
+    # The NL-only privacy rows used to give the local_only target a $0 price, so "pick the
+    # cheapest" scored 100% without reading the constraint. The target may still be cheapest by
+    # chance, so the rate must stay near 1 / number of candidates.
+    cat_path = tmp_path / "catalog.jsonl"
+    with cat_path.open("w", encoding="utf-8") as fh:
+        for c in curated_foundation_catalog():
+            fh.write(json.dumps(c.to_dict()) + "\n")
+    build_datasets(cat_path, tmp_path / "out", seed=7, train_scale=1)
+    rows = [json.loads(line) for line in (tmp_path / "out" / "train.jsonl").open(encoding="utf-8")]
+    audit = shortcut_audit(rows)
+    for family in ("nl_only_constraints", "synthetic_protocol_tradeoff", "nl_only_privacy", "missing_vs_negative_evidence"):
+        if family not in audit or audit[family]["n"] < 20:
+            continue
+        assert audit[family]["cheapest"] <= audit[family]["chance"] + 0.15, (family, audit[family])
+    cf_rows = [r for r in rows if r["family"].startswith("real_counterfactual")]
+    assert cf_rows and all(r["cf_group"].startswith("train_cf_") for r in cf_rows)

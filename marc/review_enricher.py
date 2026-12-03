@@ -363,22 +363,40 @@ def run_enrichment(
     out_path: Path,
     max_anchors: int = 35,
     workers: int = 1,
+    reuse_profiles_from: Path | None = None,
 ) -> dict[str, int]:
-    """Merge expanded anchor services, enrich anchors via Firecrawl+Nebius, and write enriched catalog."""
-    firecrawl_key = os.environ["FIRECRAWL_API_KEY"]
-    nebius_key = os.environ["NEBIUS_API_KEY"]
+    """Build the enriched catalog from the raw catalog alone, then enrich up to ``max_anchors`` anchors.
 
+    The output is never read back as input: an earlier version merged ``out_path`` into the
+    catalog, so every run carried forward rows from older raw catalogs (6,234 raw became 10,134).
+    ``reuse_profiles_from`` copies already-paid-for ``real_world_profile`` and ratings onto
+    services that are still in the raw catalog, and adds nothing else.
+    """
     by_id: dict[str, ServiceCandidate] = {}
-    for src_path in (raw_catalog_path, out_path):
-        if src_path.exists():
-            with src_path.open("r", encoding="utf-8") as fh:
-                for line in fh:
-                    if line.strip():
-                        d = json.loads(line)
-                        by_id[d["service_id"]] = ServiceCandidate(**d)
+    with raw_catalog_path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                d = json.loads(line)
+                by_id[d["service_id"]] = ServiceCandidate(**d)
 
     for extra in expanded_anchor_services():
         by_id.setdefault(extra.service_id, extra)
+
+    reused = 0
+    if reuse_profiles_from is not None and reuse_profiles_from.exists():
+        with reuse_profiles_from.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                d = json.loads(line)
+                cand = by_id.get(d["service_id"])
+                if cand is None or not d.get("real_world_profile"):
+                    continue
+                cand.real_world_profile = d["real_world_profile"]
+                cand.trust["ratings"] = d.get("trust", {}).get("ratings", cand.trust.get("ratings", []))
+                for key in ("reputation_signals", "developer_friction_signals", "review_status"):
+                    cand.trust.pop(key, None)
+                reused += 1
 
     anchor_ids = [
         sid for sid in by_id
@@ -386,18 +404,18 @@ def run_enrichment(
         and "stackoverflow_issues" not in (by_id[sid].real_world_profile or {})
     ][:max_anchors]
 
-    enriched_count = sum(1 for c in by_id.values() if c.real_world_profile)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = {pool.submit(enrich_anchor_service, by_id[sid], firecrawl_key, nebius_key): sid for sid in anchor_ids}
-        for fut in as_completed(futs):
-            sid = futs[fut]
-            try:
-                by_id[sid] = fut.result()
-                if by_id[sid].real_world_profile:
-                    enriched_count += 1
-            except Exception as exc:
-                print(f"[warn] enrich {sid} failed: {exc}")
-            time.sleep(1.5)
+    if anchor_ids:
+        firecrawl_key = os.environ["FIRECRAWL_API_KEY"]
+        nebius_key = os.environ["NEBIUS_API_KEY"]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {pool.submit(enrich_anchor_service, by_id[sid], firecrawl_key, nebius_key): sid for sid in anchor_ids}
+            for fut in as_completed(futs):
+                sid = futs[fut]
+                try:
+                    by_id[sid] = fut.result()
+                except Exception as exc:
+                    print(f"[warn] enrich {sid} failed: {exc}")
+                time.sleep(1.5)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as fh:
@@ -405,7 +423,12 @@ def run_enrichment(
             cand = _normalize_candidate_signals(cand)
             fh.write(json.dumps(cand.to_dict(), ensure_ascii=False) + "\n")
 
-    return {"total_services": len(by_id), "anchors_attempted": len(anchor_ids), "anchors_enriched": enriched_count}
+    return {
+        "total_services": len(by_id),
+        "profiles_reused": reused,
+        "anchors_attempted": len(anchor_ids),
+        "with_real_world_profile": sum(1 for c in by_id.values() if c.real_world_profile),
+    }
 
 
 def main() -> None:
@@ -414,8 +437,15 @@ def main() -> None:
     parser.add_argument("--out", default="data/catalog/enriched_catalog.jsonl")
     parser.add_argument("--max-anchors", type=int, default=35)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--reuse-profiles-from", default="", help="earlier enriched catalog whose profiles to keep")
     args = parser.parse_args()
-    stats = run_enrichment(Path(args.inp), Path(args.out), max_anchors=args.max_anchors, workers=args.workers)
+    stats = run_enrichment(
+        Path(args.inp),
+        Path(args.out),
+        max_anchors=args.max_anchors,
+        workers=args.workers,
+        reuse_profiles_from=Path(args.reuse_profiles_from) if args.reuse_profiles_from else None,
+    )
     print(json.dumps(stats, indent=2))
 
 
