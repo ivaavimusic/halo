@@ -1,0 +1,223 @@
+"""Quota-driven MARC generation for one split, then a shortcut-balanced final selection.
+
+Each round counts accepted rows per decision type, estimates the pass rate of each type from this run
+(falling back to the pilot's rates), and plans just enough specs to close the gap. Spend caps apply to the
+whole stage: spend already in the ledger since ``--since`` counts against them, so a restart cannot overspend.
+
+``select`` writes the final file: every non-single row up to its quota, and single rows chosen so the share
+that are also the cheapest / top-rated candidate stays near chance (1 / number of candidates).
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import math
+import random
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+from marc.dataset_report import shortcut_rates
+from marc.llm_clients import SpendCapReached, SpendLedger
+from marc.scenario_gen import run_spec, plan_specs, split_pools
+
+# Scenario types that produce each decision, with their sampling weights inside the decision.
+TYPES_BY_DECISION = {
+    "single": [("tradeoff_single", 1.2), ("nl_critical_single", 1.0), ("conflicting_evidence", 0.9),
+               ("missing_evidence", 0.8), ("adversarial_listing", 0.9)],
+    "workflow": [("workflow_dag", 1.0)],
+    "abstain": [("infeasible_abstain", 0.6), ("workflow_abstain", 0.4)],
+    "clarify": [("underspecified_clarify", 1.0)],
+}
+PILOT_PASS = {"single": 0.68, "workflow": 0.45, "clarify": 0.58, "abstain": 0.42}
+# (deepseek->gpt-oss, gpt-oss->glm, glm->mistral): cheaper and higher-pass pairs get more volume.
+PAIR_WEIGHTS = [0.35, 0.45, 0.20]
+SINGLE_OVERSAMPLE = 1.15  # extra singles so selection can steer the shortcut rates toward chance
+
+
+def load_rows(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()] if path.exists() else []
+
+
+def spent_since(ledger_path: Path, since: str) -> dict[str, float]:
+    out: dict[str, float] = collections.defaultdict(float)
+    for r in load_rows(ledger_path):
+        if r["ts"] >= since:
+            out[r["provider"]] += r["cost_usd"]
+    return dict(out)
+
+
+def shortcut_flags(row: dict[str, Any]) -> tuple[bool, bool, float]:
+    cands = row["request"]["candidates"]
+    pick = row["expected_decision"]["selected_services"][0]
+    costs = {c["service_id"]: c["pricing"].get("unit_cost_usd") for c in cands if isinstance(c["pricing"].get("unit_cost_usd"), (int, float))}
+    ratings = {}
+    for c in cands:
+        vals = [float(x["score"]) / float(x.get("scale_max") or 5) for x in c["trust"].get("ratings") or [] if isinstance(x.get("score"), (int, float))]
+        if vals:
+            ratings[c["service_id"]] = max(vals)
+    cheap = bool(costs) and costs.get(pick) == min(costs.values())
+    top = bool(ratings) and ratings.get(pick) == max(ratings.values())
+    return cheap, top, 1.0 / len(cands)
+
+
+def select_singles(rows: list[dict[str, Any]], k: int, seed: int) -> list[dict[str, Any]]:
+    """Greedily pick ``k`` single rows keeping cheapest- and top-rated-pick rates close to chance."""
+    rng = random.Random(seed)
+    cells: dict[tuple[bool, bool], list[tuple[float, dict[str, Any]]]] = collections.defaultdict(list)
+    for r in rows:
+        cheap, top, chance = shortcut_flags(r)
+        cells[(cheap, top)].append((chance, r))
+    for v in cells.values():
+        rng.shuffle(v)
+    chosen: list[dict[str, Any]] = []
+    n_cheap = n_top = 0
+    chance_sum = 0.0
+    while len(chosen) < k and any(cells.values()):
+        best, best_score = None, math.inf
+        for key, items in cells.items():
+            if not items:
+                continue
+            ch = items[-1][0]
+            n = len(chosen) + 1
+            c_rate = (n_cheap + key[0]) / n
+            t_rate = (n_top + key[1]) / n
+            chance = (chance_sum + ch) / n
+            score = abs(c_rate - chance) + abs(t_rate - chance)
+            if score < best_score:
+                best, best_score = key, score
+        ch, row = cells[best].pop()
+        chosen.append(row)
+        n_cheap += best[0]
+        n_top += best[1]
+        chance_sum += ch
+    return chosen
+
+
+def run_round(specs, ledger, seed, workers, acc_path, rej_path) -> tuple[int, int, str]:
+    acc_n = rej_n = 0
+    stopped = ""
+    with ThreadPoolExecutor(max_workers=workers) as pool, acc_path.open("a", encoding="utf-8") as acc, rej_path.open("a", encoding="utf-8") as rej:
+        futs = [pool.submit(run_spec, s, ledger, seed) for s in specs]
+        for fut in as_completed(futs):
+            try:
+                rec = fut.result()
+            except SpendCapReached as exc:
+                stopped = str(exc)
+                for f in futs:
+                    f.cancel()
+                continue
+            except Exception as exc:  # one malformed row must never lose the rest of the run
+                rec = {"accepted": False, "stage": "crash", "reasons": [f"{type(exc).__name__}: {exc}"[:300]]}
+            fh = acc if rec["accepted"] else rej
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fh.flush()
+            if rec["accepted"]:
+                acc_n += 1
+            else:
+                rej_n += 1
+    return acc_n, rej_n, stopped
+
+
+def generate(args: argparse.Namespace) -> None:
+    catalog = [json.loads(line) for line in Path(args.catalog).open(encoding="utf-8") if line.strip()]
+    pools = split_pools(catalog)
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    acc_path, rej_path = out / f"{args.split}.accepted.jsonl", out / f"{args.split}.rejected.jsonl"
+    state_path = out / f"{args.split}.state.json"
+    state = json.loads(state_path.read_text()) if state_path.exists() else {"next_idx": args.idx_start, "round": 0}
+    targets = {"single": round(args.n * args.mix[0] * SINGLE_OVERSAMPLE), "workflow": round(args.n * args.mix[1]),
+               "abstain": round(args.n * args.mix[2]), "clarify": round(args.n * args.mix[3])}
+    caps = {"nebius": args.cap_nebius, "baseten": args.cap_baseten, "mistral": args.cap_mistral}
+    ledger = SpendLedger(Path(args.ledger), caps_usd=caps, spent_usd=spent_since(Path(args.ledger), args.since))
+    print(json.dumps({"targets": targets, "caps": caps, "spent_at_start": ledger.summary()}))
+
+    for _ in range(args.max_rounds):
+        acc = load_rows(acc_path)
+        rej = load_rows(rej_path)
+        have = collections.Counter(r["decision_type"] for r in acc)
+        tried = collections.Counter((r.get("provenance") or r).get("spec", {}).get("target") for r in acc + rej)
+        types: list[str] = []
+        rng = random.Random(args.seed + state["round"])
+        for dec, tgt in targets.items():
+            gap = tgt - have.get(dec, 0)
+            if gap <= 0:
+                continue
+            rate = (have.get(dec, 0) + 2 * PILOT_PASS[dec]) / (tried.get(dec, 0) + 2) if tried.get(dec) else PILOT_PASS[dec]
+            n_specs = min(args.round_size, math.ceil(gap / max(0.15, rate) * 1.05))
+            names, w = zip(*TYPES_BY_DECISION[dec], strict=True)
+            types += rng.choices(names, w, k=n_specs)
+        if not types:
+            break
+        types = types[: args.round_size * 2]
+        rng.shuffle(types)
+        specs = plan_specs(pools, len(types), args.split, args.seed * 1000 + state["round"], types=types,
+                           pair_weights=PAIR_WEIGHTS, idx_base=state["next_idx"])
+        state["next_idx"] += len(types)
+        state["round"] += 1
+        state_path.write_text(json.dumps(state))
+        a, r, stopped = run_round(specs, ledger, args.seed, args.workers, acc_path, rej_path)
+        print(json.dumps({"round": state["round"], "specs": len(types), "accepted": a, "rejected": r,
+                          "have": dict(collections.Counter(x["decision_type"] for x in load_rows(acc_path))),
+                          "spend": ledger.summary()}), flush=True)
+        if stopped:
+            print(json.dumps({"stopped": stopped}))
+            break
+
+
+def select(args: argparse.Namespace) -> None:
+    acc = load_rows(Path(args.out_dir) / f"{args.split}.accepted.jsonl")
+    by = collections.defaultdict(list)
+    for r in acc:
+        by[r["decision_type"]].append(r)
+    rng = random.Random(args.seed)
+    final = []
+    for dec, share in zip(("workflow", "abstain", "clarify"), args.mix[1:], strict=True):
+        rows = by[dec][:]
+        rng.shuffle(rows)
+        final += rows[: round(args.n * share)]
+    # Singles fill the rest, never above their share, and are chosen against the shortcut audit.
+    n_single = min(round(args.n * args.mix[0]), len(by["single"]), max(0, args.n - len(final)))
+    final += select_singles(by["single"], n_single, args.seed)
+    rng.shuffle(final)
+    path = Path(args.out_dir) / f"{args.split}.final.jsonl"
+    with path.open("w", encoding="utf-8") as fh:
+        for r in final:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    mix = collections.Counter(r["decision_type"] for r in final)
+    print(json.dumps({"rows": len(final), "mix": {k: f"{v} ({v / max(1, len(final)):.1%})" for k, v in mix.items()},
+                      "shortcuts_single": shortcut_rates(final), "path": str(path)}, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Quota-driven MARC generation and balanced selection.")
+    parser.add_argument("command", choices=["generate", "select"])
+    parser.add_argument("--split", choices=["train", "eval_unseen"], required=True)
+    parser.add_argument("--n", type=int, required=True, help="final rows wanted")
+    parser.add_argument("--mix", type=float, nargs=4, default=[0.50, 0.20, 0.15, 0.15], metavar=("SINGLE", "WORKFLOW", "ABSTAIN", "CLARIFY"))
+    parser.add_argument("--catalog", default="data/catalog/enriched_catalog.jsonl")
+    parser.add_argument("--out-dir", default="data/marc_llm/stage1")
+    parser.add_argument("--ledger", default="data/spend/ledger.jsonl")
+    parser.add_argument("--since", default="", help="ISO time; ledger spend since then counts against the caps")
+    parser.add_argument("--cap-nebius", type=float, default=0.0)
+    parser.add_argument("--cap-baseten", type=float, default=0.0)
+    parser.add_argument("--cap-mistral", type=float, default=0.0)
+    parser.add_argument("--workers", type=int, default=12)
+    parser.add_argument("--round-size", type=int, default=400)
+    parser.add_argument("--max-rounds", type=int, default=12)
+    parser.add_argument("--idx-start", type=int, default=0)
+    parser.add_argument("--seed", type=int, default=20261205)
+    args = parser.parse_args()
+    if args.command == "generate":
+        if not args.since:
+            parser.error("--since is required for generate (stage start time)")
+        generate(args)
+    else:
+        select(args)
+
+
+if __name__ == "__main__":
+    main()

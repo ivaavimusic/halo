@@ -589,3 +589,20 @@ Open issues for scale:
 3. DeepSeek-V4-Flash as author -> gpt-oss grader passes least in v2-v3; watch per-pair rates.
 4. Eval split (`--split eval_unseen`) not generated yet; brand-level split has 0 overlap (796 eval services).
 5. Protocol spellings now normalised (`REST`, `rest_api` -> `rest`) for new rows.
+
+## Stage 1 (founder GO 2026-12-04 night)
+
+### Spend plan (written before spend; stage start 2026-12-03T20:54:10+00:00)
+
+Budget: <= $30 LLM, <= 2,350 more Firecrawl credits, no GPU. Caps are enforced for the whole stage by
+`marc/build_stage.py` (ledger spend since the start time counts, so restarts cannot overspend).
+
+| Provider | Role | Cap | Share of credit |
+|---|---|---|---|
+| Baseten | DeepSeek-V4-Flash + gpt-oss-120b authors, gpt-oss grader | $14 | 7% of ~$200 |
+| Nebius | GLM-5.3-Flash author + grader, evidence extraction | $9 (incl. <= $0.6 extraction) | 9% of ~$100 |
+| Mistral | mistral-large-2512 grader | $4 | 4% of ~$100 |
+
+Expected: ~1,000 eval + ~5,000 train accepted rows at ~$3.5-4.5 per 1,000 = $21-27. Pair volume
+0.35 / 0.45 / 0.20 (DeepSeek->gpt-oss / gpt-oss->GLM / GLM->Mistral): the GLM pair costs ~$6.2 per 1,000
+accepted vs ~$3.2-3.6 for the other two. If a cap is hit the run stops and the shortfall is reported.

@@ -230,35 +230,54 @@ class Spec:
     grader: tuple[str, str]
 
 
-def plan_specs(pools: dict[str, list[dict[str, Any]]], n: int, split: str, seed: int) -> list[Spec]:
+def plan_specs(
+    pools: dict[str, list[dict[str, Any]]],
+    n: int,
+    split: str,
+    seed: int,
+    types: list[str] | None = None,
+    pair_weights: list[float] | None = None,
+    idx_base: int = 0,
+) -> list[Spec]:
+    """Plan ``n`` specs. ``types`` fixes the scenario type of each spec (quota-driven runs); otherwise types
+    are drawn by their default weights. ``idx_base`` keeps spec ids unique across rounds."""
     rng = random.Random(seed)
     pool = pools[split]
-    with_ev = [r for r in pool if (r.get("real_world_profile") or {}).get("evidence")]
     by_cat: dict[str, list[dict[str, Any]]] = {}
     for r in pool:
         by_cat.setdefault(((r.get("categories") or ["General"])[0] or "General").strip(), []).append(r)
     cats = [c for c, rows in by_cat.items() if len(rows) >= 2]
-    types = list(SCENARIO_TYPES)
-    weights = [SCENARIO_TYPES[t][1] for t in types]
+    ev_by_cat = {c: [r for r in rows if (r.get("real_world_profile") or {}).get("evidence")] for c, rows in by_cat.items()}
+    ev_any = [r for rows in ev_by_cat.values() for r in rows]
+    all_types = list(SCENARIO_TYPES)
+    weights = [SCENARIO_TYPES[t][1] for t in all_types]
     specs = []
     for i in range(n):
-        st = rng.choices(types, weights)[0]
+        st = types[i] if types else rng.choices(all_types, weights)[0]
         target = SCENARIO_TYPES[st][0]
         multi = st in ("workflow_dag", "workflow_abstain")
         k = rng.randint(2, 4)
         if multi:
-            seeds = [rng.choice(by_cat[c]) for c in rng.sample(cats, min(k, len(cats)))]
+            chosen = rng.sample(cats, min(k, len(cats)))
+            # Prefer services with evidence for each step category when the pool has them.
+            seeds = [rng.choice(ev_by_cat[c]) if ev_by_cat.get(c) and rng.random() < 0.6 else rng.choice(by_cat[c]) for c in chosen]
         else:
             cat = rng.choice(cats)
             seeds = rng.sample(by_cat[cat], min(k, len(by_cat[cat])))
-        if with_ev and rng.random() < 0.6:
-            anchor = rng.choice(with_ev)
-            if all(s["service_id"] != anchor["service_id"] for s in seeds):
-                seeds[0] = anchor
-        author, grader = PAIRS[i % len(PAIRS)]
+            # An evidence-rich anchor from the SAME category keeps the candidate set coherent.
+            same = [r for r in ev_by_cat.get(cat, []) if all(r["service_id"] != s["service_id"] for s in seeds)]
+            if same and rng.random() < 0.7:
+                seeds[0] = rng.choice(same)
+            elif ev_any and not ev_by_cat.get(cat) and rng.random() < 0.3:
+                cat2 = rng.choice([c for c in cats if ev_by_cat.get(c)] or [cat])
+                seeds = [rng.choice(ev_by_cat.get(cat2) or by_cat[cat2])] + rng.sample(
+                    by_cat[cat2], min(k - 1, len(by_cat[cat2]))
+                )
+                seeds = list({s["service_id"]: s for s in seeds}.values())
+        author, grader = rng.choices(PAIRS, pair_weights)[0] if pair_weights else PAIRS[i % len(PAIRS)]
         specs.append(
             Spec(
-                idx=i,
+                idx=idx_base + i,
                 split=split,
                 scenario_type=st,
                 target=target,
