@@ -1,0 +1,449 @@
+# MARC (Multi-protocol Agentic Reasoning & Commerce) — Engineering & Research Handoff
+
+**Last Updated:** 2026-12-02  
+**Target Handoff Path:** `/Users/avigaba/Documents/Development/Halo/halo-private/MARC_HANDOFF.md`  
+**Repository:** `/Users/avigaba/Documents/Development/Halo/halo-private` (Branch: `work`, Remote: `https://github.com/ivaavimusic/halo-private`, Commit: `fd9d9c0d`)  
+**Public Fork:** `https://github.com/ivaavimusic/halo` (Base Commit: `e4048dd7cbbfbc71dacf58281fa0f9063675af9f`)  
+**Related Workspace (Read-Only Reference):** `/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio`  
+**Earlier High-Level Credit/Plan Note (Parent Dir):** `/Users/avigaba/Documents/Development/Halo/MARC_HANDOFF.md`
+
+---
+
+> [!IMPORTANT]
+> **Immediate Priority & Hard Hold on Training:**
+> Do **not** start SFT, GRPO, or Stage-2 joint-head training yet. Our immediate priority is designing and validating the highest-quality **behavioural** training dataset possible and resolving every audited bug first:
+> 1. Fix the counterfactual grouping bug in `marc/eval_suite.py:117-119`.
+> 2. Eliminate synthetic shortcuts (`cost == 0.0` leaking `local_only` NL constraints) and rigid template heuristics (`_soft_utility` linear formula, linear-only 3-step chains).
+> 3. Independently verify the `7,900 -> 6,902` dataset delta and clean up the `6,234 -> 10,134` catalog merge discrepancy.
+> 4. Fix `scripts/training/marc_joint_decision.py` (`Qwen3_5ForConditionalGeneration` text-only loading + unfreezing/LoRA vs. frozen backbone) and `marc/configs/grpo_qwen35_0.8b_whitecircle.yaml` (real `environment_id`, prompt-only GRPO dataset, single-GPU vs. `vllm_mode: server`).
+> 5. Re-run independent dataset quality, ground-truth optimality, evaluation integrity, and HALO eligibility reviews before launching GPU runs.
+
+---
+
+## 1. Project Vision, Objectives & Research Hypotheses
+
+### Vision
+Build **MARC (Multi-protocol Agentic Reasoning & Commerce)**: a fast, calibrated, System-1 decision model (~0.8B parameters, base `Qwen/Qwen3.5-0.8B` text-only) capable of making verifiable, constraint-faithful, multi-protocol service selection, DAG workflow composition, abstention, clarification, and trust/economic trade-off decisions across heterogeneous ecosystems (MCP, REST/OpenAPI, GraphQL, x402, CLI tools, cloud APIs, workflow automation nodes, AI models, and DeFi/crypto services).
+
+### Core Objectives
+1. **Behavioral Generalization, Not Catalog Memorization ("Train Behavior, Not Marketplace"):** The model must evaluate structured constraints, natural-language requirements, evidence profiles, and candidate schemas **in-context at inference time**, generalizing to completely unseen providers, protocols, endpoints, and reputation sources.
+2. **Protocol & Provider Neutrality:** Balanced representation across protocols, categories, and provider sizes—explicitly including smaller and lesser-known competitors alongside AWS/GCP/Azure/Cloudflare, and strictly enforcing **zero favoritism toward Singularity Layer / Event Horizon Labs services**.
+3. **Principled Multi-Signal Trust Reasoning:** Explicitly decouple **popularity**, **adoption**, **reputation**, **reliability**, and **developer friction**, preserving source attribution, timestamps, rating scales, and pricing units. **Missing review data must never be treated as negative reputation.**
+4. **Hard vs. Soft Constraint Separation & Safe Abstention:** Hard feasibility constraints are non-negotiable (`0%` target violation rate); infeasible, underspecified, or adversarially manipulated candidate sets must trigger `abstain` or `clarify` rather than hallucinated picks.
+5. **HALO Competition Submission (`ft-hf` track):** Deliver a reproducible 2-stage post-training pipeline executed inside the unmodified **Halo 1.3.0** framework/container before the **Dec 10, 2026 (23:59 CET)** cutoff.
+
+### Core Research Hypotheses
+- **H1 (Two-Stage Conditioning):** Combining Halo Stage-1 RL/post-training (`SFT` + online `GRPO` with White Circle policy compliance) with a Stage-2 permutation-invariant `MARCJointHead` yields higher counterfactual consistency and lower calibration error (`ECE`/`Brier`) than pure generative prompting or naive autoregressive classification at `0.8B` scale.
+- **H2 (Constraint-First + Evidence-Grounded Training):** Explicitly contrasting `single`, `workflow` (multi-service DAGs), `abstain`, and `clarify` modes over unseen-provider counterfactual pairs teaches transferable commerce decision rules rather than popularity bias or synthetic cost shortcuts.
+- **H3 (System-1 Latency/Accuracy Pareto):** A specialized `0.8B` text-only Qwen3.5 backbone with a structured joint decision head can rival or outperform larger general/System-1 peers (`Jev`, `Laya`, `Kev`, `CLEF`, `CLEF-Flash`, `xMESH`) on commerce-specific constraints, unseen-provider generalization, abstention, and cost/latency.
+
+---
+
+## 2. Implementation Status Legend
+
+Throughout this document, every component is tagged with its verified state as of commit `fd9d9c0d`:
+- **`[IMPLEMENTED & TESTED]`**: Code exists on `work` and passed CPU/PyTorch unit checks (`tests/cpu/test_marc_*.py` or `wan2gp` env).
+- **`[IMPLEMENTED, UNTESTED]`**: Code/configs exist on `work` but have **not** been executed end-to-end (notably all GPU/Halo/White Circle training & live inference paths).
+- **`[KNOWN BUG / LIMITATION]`**: Verified defect, shortcut, data anomaly, or eligibility risk found during recent audits.
+- **`[PROPOSED / PENDING]`**: Designed or scoped in discussion/research, not yet built or executed.
+
+---
+
+## 3. Architectural Decisions & Relationship to xMESH
+
+### Existing xMESH Architecture (`/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio`)
+- **HuggingFace Artifact Inspected:** `singularity-layer/Singularity-xMESH-0.8B` (Apache-2.0).
+- **Architecture:** Built on `Qwen3_5ForConditionalGeneration` with a `Clef`-style `joint_head`.
+- **Workspace Reference Files Inspected (Read-Only):**
+  - `/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio/.agents/DiscussionRoom/work/2026-10-19-claude-xmesh-release-page.md`
+  - `/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio/singularity/scripts/discover_marketplace.py`
+  - `/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio/src/app/api/marketplace/route.ts` (L1–120)
+  - `/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio/src/app/api/marketplace/agents/route.ts` (L1–60)
+  - `/Users/avigaba/Documents/Development/EventHorizonLabs/x402Studio/SGLCompute_Backend/README.md` (L1–80) & `CLOUDFLARE_DOMAINS.md` (L1–60)
+- **Relationship to MARC:**
+  - xMESH demonstrated single-pass System-1 decision-making with a `joint_head` on `Qwen3.5-0.8B` inside the Event Horizon Labs / Singularity ecosystem.
+  - MARC generalizes that direction away from ecosystem-specific assumptions toward: (a) strict provider/protocol neutrality (`21+` registries), (b) explicit hard-vs-soft constraint predicates and counterfactual pairs, (c) multi-service DAG composition (`workflow`) plus `abstain`/`clarify` action modes, (d) multi-signal real-world trust reasoning (`popularity`, `adoption`, `reputation`, `reliability`, `developer_friction`), and (e) full compliance with Halo 1.3.0 (`sft` + `grpo` + Halo-native Stage-2 script).
+
+### Key Architectural Justifications
+1. **Why `Qwen/Qwen3.5-0.8B` + `text_only_model: true`:** Fits comfortably in Halo's System-1 / fast-edge footprint, supports dense `qwen3_5_text` stripping of vision weights cleanly (`agent-docs/models/qwen3_5.md`), and enables direct apples-to-apples comparison with `Singularity-xMESH-0.8B` and `kev-0.8b`.
+2. **Why Two-Stage Halo Hybrid (Stage 1 SFT/GRPO -> Stage 2 `MARCJointHead`):**
+   - Stage 1 aligns the backbone to follow structured commerce policies, natural-language constraints, and White Circle safety/anti-manipulation rules.
+   - Stage 2 attaches a permutation-invariant candidate scoring/decision head (`MARCJointHead`) for single-pass calibrated scoring (`ECE`/`Brier`), hard-violation filtering, and decision mode selection.
+3. **Why Custom External Inference Runtime / CF Worker WASM Was Deferred:** Scoped out of the 8-day Halo sprint (`Dec 2 – Dec 10`); competition judging runs inside Halo's unmodified 1.3.0 Docker image.
+
+---
+
+## 4. Complete MARC Architecture & Halo Training Stages
+
+### Stage 1A: Supervised Fine-Tuning (`[IMPLEMENTED, UNTESTED]`)
+- **Config:** [`marc/configs/sft_qwen35_0.8b.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/configs/sft_qwen35_0.8b.yaml) (48 lines).
+- **Target Trainer:** Halo `sft.py` (`Qwen/Qwen3.5-0.8B`, `text_only_model: true`).
+- **Status:** Untested; requires Linux/CUDA GPU inside Halo 1.3.0 environment.
+
+### Stage 1B: Online GRPO + White Circle Policy Rewards (`[IMPLEMENTED, UNTESTED]` — `[KNOWN BUG]`)
+- **Config:** [`marc/configs/grpo_qwen35_0.8b_whitecircle.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/configs/grpo_qwen35_0.8b_whitecircle.yaml) (51 lines).
+- **Policies:** [`marc/configs/whitecircle_policies.json`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/configs/whitecircle_policies.json) (20 lines).
+- **Scorer Reference:** [`halo/rewards/scorers/whitecircle.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/halo/rewards/scorers/whitecircle.py) (`WHITECIRCLE_API_KEY`, `POST /api/events`).
+- **Blocking Bugs in GRPO Config:**
+  1. Uses placeholder `environment_id: your_environment_id` — no White Circle environment has been created or synced with `whitecircle_policies.json`.
+  2. Points `dataset:` to `data/marc/train.jsonl`, which contains full assistant turns; Halo's `scripts/training/grpo/online.py` requires **prompt-only** rows.
+  3. Sets `vllm_mode: server`, which requires `2+` GPUs (incompatible with single-GPU runs unless switched to colocate/standard generation).
+
+### Stage 2: Joint Decision Head (`MARCJointHead`) (`[IMPLEMENTED & PARTIALLY TESTED]` — `[KNOWN BUG]`)
+- **Head Module:** [`marc/joint_decision.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/joint_decision.py) (132 lines) `[IMPLEMENTED & TESTED on CPU PyTorch]`.
+  - Verified in `wan2gp` Python 3.10 PyTorch: `permutation_max_drift = 2.9802322387695312e-08` and finite `loss = 1.9387418031692505`.
+- **Training Script:** [`scripts/training/marc_joint_decision.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/scripts/training/marc_joint_decision.py) (264 lines) `[IMPLEMENTED, UNTESTED ON GPU]`.
+  - Key symbols: imports `AutoModelForCausalLM, AutoTokenizer` (L19), initializes `backbone` and freezes all backbone parameters via `p.requires_grad_(False)` (L160–163), `encode_dataset(rows)` (L174).
+  - **Blocking Architectural Bugs (`scripts/training/marc_joint_decision.py:19, 160-163`):**
+    1. **Multimodal Loader Mismatch:** Calls `AutoModelForCausalLM.from_pretrained(args.model, ...)`. `Qwen/Qwen3.5-0.8B` natively uses `Qwen3_5ForConditionalGeneration` (multimodal vision+text); per [`agent-docs/models/qwen3_5.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/agent-docs/models/qwen3_5.md), Halo provides `load_base_model(..., text_only=True)` to strip the vision tower cleanly. Using `AutoModelForCausalLM` directly against an unmodified Qwen3.5 checkpoint is untested and risks weight-loading failure.
+    2. **Frozen Backbone Mean Pooling:** Freezing all parameters (`p.requires_grad_(False)`) before mean-pooling hidden states prevents joint representation fine-tuning (or LoRA adaptation) of the `0.8B` backbone for candidate/constraint discrimination.
+
+### Orchestration Script (`[IMPLEMENTED, UNTESTED]`)
+- [`marc/run_marc_pipeline.sh`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/run_marc_pipeline.sh) (33 lines): Untested end-to-end; cannot run on macOS (no CUDA GPU).
+
+---
+
+## 5. Repository Structure & File Inventory
+
+All custom MARC files live inside `/Users/avigaba/Documents/Development/Halo/halo-private/`:
+
+| File Path | Lines | Purpose | Verified Status |
+| :--- | :--- | :--- | :--- |
+| [`marc/__init__.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/__init__.py) | 25 | Package exports | `[IMPLEMENTED & TESTED]` |
+| [`marc/schema.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/schema.py) | 368 | Service, evidence, constraint, DAG workflow, and decision schemas | `[IMPLEMENTED & TESTED]` |
+| [`marc/catalog_builder.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/catalog_builder.py) | 1153 | Multi-registry ingestion (21 sources) and normalization | `[IMPLEMENTED & TESTED]` (merge anomaly on enrichment side; see §7) |
+| [`marc/review_enricher.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/review_enricher.py) | 423 | Firecrawl v2 + HN/Reddit/SO/Dev.to + Nebius signal extraction | `[IMPLEMENTED, PARTIALLY RUN]` (only `65` services enriched) |
+| [`marc/dataset_synth.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/dataset_synth.py) | 656 | Train/eval split (`split_catalog` L269), `_soft_utility` (L52), scenario synthesis | `[IMPLEMENTED & TESTED]` — `[KNOWN SHORTCUTS & RIGIDITY]` |
+| [`marc/nebius_scenarios.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/nebius_scenarios.py) | 332 | LLM-generated complex scenario synthesis & strict validation | `[IMPLEMENTED, PARTIALLY RUN]` (`30/90` acceptance rate) |
+| [`marc/eval_suite.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/eval_suite.py) | 211 | Metrics, counterfactual check (`L117-119`), `naive_popularity_baseline` (`L152`), `deterministic_constraint_baseline` (`L167`) | `[IMPLEMENTED & TESTED]` — `[KNOWN BUG L117-119]` |
+| [`marc/joint_decision.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/joint_decision.py) | 132 | `MARCJointHead` permutation-invariant scorer | `[IMPLEMENTED & TESTED]` (CPU PyTorch in `wan2gp`) |
+| [`scripts/training/marc_joint_decision.py`](file:///Users/avigaba/Documents/Development/Halo/halo-private/scripts/training/marc_joint_decision.py) | 264 | Halo-native Stage-2 training entrypoint (`encode_dataset` L174) | `[IMPLEMENTED, UNTESTED ON GPU]` — `[KNOWN LOADER/FREEZE BUG]` |
+| [`marc/configs/sft_qwen35_0.8b.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/configs/sft_qwen35_0.8b.yaml) | 48 | Halo SFT config for `Qwen/Qwen3.5-0.8B` | `[IMPLEMENTED, UNTESTED]` |
+| [`marc/configs/grpo_qwen35_0.8b_whitecircle.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/configs/grpo_qwen35_0.8b_whitecircle.yaml) | 51 | Online GRPO + White Circle config | `[IMPLEMENTED, UNTESTED]` — `[BLOCKING CONFIG BUGS]` |
+| [`marc/configs/whitecircle_policies.json`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/configs/whitecircle_policies.json) | 20 | White Circle behavioral policy definitions | `[IMPLEMENTED, UNTESTED]` |
+| [`marc/run_marc_pipeline.sh`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/run_marc_pipeline.sh) | 33 | End-to-end shell runner for SFT -> GRPO -> Stage 2 | `[IMPLEMENTED, UNTESTED]` |
+| [`marc/docs/DATA_SOURCES.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/docs/DATA_SOURCES.md) | 81 | Documentation of catalog data sources | `[DOC]` |
+| [`marc/docs/PIPELINE_AND_ARCHITECTURE.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/docs/PIPELINE_AND_ARCHITECTURE.md) | 84 | Documentation of MARC pipeline & design | `[DOC]` |
+| `tests/cpu/test_marc_{schema,catalog,dataset_synth,eval,joint_head}.py` | — | CPU unit test suite | `8 passed, 1 skipped` in base `python3.13`; `joint_head` checked in `wan2gp` |
+| [`competition/SUBMISSION.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/competition/SUBMISSION.md) & [`competition/submission.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/competition/submission.yaml) | 45 / 165 | Competition registration (`ft-hf`, `Qwen/Qwen3.5-0.8B`, acknowledgment) | `[REGISTERED; FINETUNE FIELDS PENDING]` |
+
+**Gitignored Artifacts on Disk (`data/` & `.env`):**
+- `.gitignore` (L1–116) excludes `/data/`, `.env`, `.env.*`, `checkpoints/*`, `/out/`, `/trajectories/`.
+- `data/catalog/raw_catalog.jsonl` (`6,234` rows, `7.0M`)
+- `data/catalog/enriched_catalog.jsonl` (`10,134` rows, `12M`)
+- `data/marc/train.jsonl` (`6,902` rows, `95M`)
+- `data/marc/train_nebius.jsonl` (`22` rows, `289K`)
+- `data/marc/eval_unseen.jsonl` (`948` rows, `13M`)
+- `data/marc/eval_nebius_unseen.jsonl` (`8` rows, `114K`)
+
+---
+
+## 6. Data Sources, Catalog Structures & Enrichment Methodology
+
+### Raw Catalog (`data/catalog/raw_catalog.jsonl`: `6,234` rows, `7.0M`)
+Ingested across **21 sources** by `marc/catalog_builder.py`:
+- `curated_foundation`: `29`
+- `singularity_x402`: `22`
+- `coinbase_bazaar_x402`: `600`
+- `smithery_mcp`: `258`
+- `npm_mcp`: `248`
+- `public_apis`: `600`
+- `graphql_apis`: `68`
+- `official_mcp`: `13`
+- `awesome_mcp`: `600`
+- `awesome_cli`: `400`
+- `awesome_ai_agents`: `214`
+- `zapier_apps`: `600`
+- `aws_services`: `276`
+- `gcp_apis`: `404`
+- `azure_services`: `93`
+- `cloudflare_services`: `80`
+- `n8n_nodes`: `299`
+- `pipedream_components`: `500`
+- `apis_guru`: `600`
+- `openrouter_models`: `250`
+- `huggingface_local_models`: `80`
+
+> [!NOTE]
+> **Action Item on Requested Providers:** The user explicitly asked to ensure inclusion of **DigitalOcean, Hetzner, Vercel, Railway, Uniswap, Hyperliquid, Doppler, Meteora, Jupiter, Streamflow, Render, RunPod, Vast.ai, Lambda, Twilio, Stripe, and crypto/DeFi APIs**, plus smaller/lesser-known providers, while preserving endpoint-level capabilities & schemas inside product-level groupings. Audit `marc/catalog_builder.py` and `raw_catalog.jsonl` directly to confirm which of these are represented as dedicated connectors vs. subsets inside `apis_guru`/`public_apis`/`curated_foundation` vs. missing.
+
+### Enrichment Methodology (`marc/review_enricher.py`)
+- Multi-source evidence enrichment attaches a `real_world_profile` structure separating independent trust dimensions: `popularity`, `adoption`, `reputation`, `reliability`, `developer_friction`, alongside source attribution, timestamps, rating scales, and pricing units.
+- **Sources Queried:** Firecrawl v2 search (Product Hunt, G2, AlternativeTo, Trustpilot, Reddit, official docs) + HN Algolia + StackOverflow v2.3 + Dev.to, structured via Nebius extraction.
+- **Explicit Policy Enforced:** ERC-8004 agent items were removed per user instruction. Missing review evidence must **not** be coerced into low/negative reputation scores.
+
+---
+
+## 7. Dataset Generation, Schemas, Distributions & Validation
+
+### Decision Schema (`marc/schema.py`)
+- Outputs distinguish four decision modes:
+  - `single` — select one service candidate matching all hard constraints and best optimizing soft preferences/evidence.
+  - `workflow` — compose a multi-service DAG pipeline matching sequence/capability requirements.
+  - `abstain` — refuse selection when hard constraints cannot be satisfied, evidence is critically absent/contradictory, or candidate metadata exhibits adversarial manipulation.
+  - `clarify` — ask for disambiguation when user intent or hard bounds are genuinely underspecified.
+- Enforces separation between structured hard constraints, structured soft preferences, natural-language constraints, and evidence signals.
+
+### Split Isolation (`marc/dataset_synth.py:269`)
+- `split_catalog(catalog, seed=42)` creates disjoint provider-level/protocol-level splits.
+- `data/marc/eval_unseen.jsonl` (`948` rows) has **`0` shared real providers** with `data/marc/train.jsonl` (`6,902` rows).
+
+### Current Dataset Statistics (`data/marc/`)
+- **Training (`data/marc/train.jsonl`: `6,902` rows, `95M`):**
+  - `single`: `4,109` (`59.53%`)
+  - `abstain`: `1,331` (`19.28%`)
+  - `workflow`: `960` (`13.91%`)
+  - `clarify`: `480` (`6.95%`)
+  - Plus `22` Nebius complex rows merged from `data/marc/train_nebius.jsonl` (`289K`) — (`6,880` synthetic template rows + `22` Nebius rows = `6,902`).
+- **Unseen Evaluation (`data/marc/eval_unseen.jsonl`: `948` rows, `13M`):**
+  - `single`: `569` (`60.02%`)
+  - `abstain`: `181` (`19.09%`)
+  - `workflow`: `120` (`12.66%`)
+  - `clarify`: `70` (`7.38%`)
+  - Plus `8` Nebius complex rows merged from `data/marc/eval_nebius_unseen.jsonl` (`114K`) — (`940` synthetic rows + `8` Nebius rows = `948`).
+
+### Nebius Complex Scenario Generation (`marc/nebius_scenarios.py`)
+- **Run 1 (`max_tokens=1600`):** `0%` pass rate (100% failed with `JSONDecodeError` due to output truncation).
+- **Run 2 (`max_tokens=3200`, compact JSON):** `30 / 90` (`33.3%`) accepted overall (`22 / 60` train, `8 / 30` eval).
+- **Primary Rejection Reasons from Strict Validator:**
+  1. Malformed JSON / unsupported constraint operators.
+  2. Proposed `selected_services` violating the scenario's own hard constraints.
+  3. Invalid DAG structures in `workflow` scenarios.
+  4. Inconsistent `abstain` ground-truth labels where a feasible candidate actually existed (or vice versa).
+
+---
+
+## 8. Audited Shortcomings, Bugs, Leaks & Ground-Truth Risks
+
+Every item below was verified in the codebase or dataset on disk during the pre-training audit:
+
+### 1. Evaluator Counterfactual Grouping Bug (`[KNOWN BUG]`)
+- **Location:** [`marc/eval_suite.py:117-119`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/eval_suite.py#L117-L119)
+- **Bug:** `if "_cf_" in rid: group_key = "_".join(rid.split("_")[:3])` splits IDs like `eval_unseen_cf_<g>_*` using only the first 3 underscore tokens, collapsing **all** counterfactual groups into a single key `"eval_unseen_cf"` instead of `[:4]` (`"eval_unseen_cf_<g>"`).
+- **Impact:** Reported `counterfactual_group_consistency: 0.0` for `deterministic_constraint_baseline` even though individual counterfactual slice accuracies were `loose: 88/90`, `abstain: 90/90`, `tight: 43/45`, `nl_tight: 43/45`.
+
+### 2. Synthetic Shortcut in Natural-Language-Only Constraints (`[KNOWN BUG]`)
+- **Location:** [`marc/dataset_synth.py:348, 390, 431`](file:///Users/avigaba/Documents/Development/Halo/halo-private/marc/dataset_synth.py#L348)
+- **Bug:** In `nl_only` and `nl_only_constraints` scenarios requiring `local_only`, the target `local_only` candidate also happened to have the **lowest cost (`cost = 0.0`)**.
+- **Impact:** `deterministic_constraint_baseline` has **no NL constraint parser**, yet scored **`60/60`** on these cases purely by picking the cheapest candidate (`cost = 0.0` shortcut). Any model trained on these rows can ignore the natural-language constraint text and cheat via cost minimization.
+
+### 3. Over-Reliance on Rigid Templates & Linear Utility (`[KNOWN LIMITATION]`)
+- **Overwhelming Template Ratio:** `6,880 / 6,902` (`99.68%`) of `train.jsonl` comes from Python rule/template generation; only `22` rows (`0.32%`) are LLM-synthesized Nebius complex scenarios.
+- **Linear Utility Ground Truth (`marc/dataset_synth.py:52`):** `_soft_utility(cand, soft_prefs, req_caps)` computes ground-truth rankings via fixed linear heuristic weights (`cost * -12`, `rep * 1.6`, `rel * 2.0`, `cliffs * -0.2`). This checks validity against one hand-coded linear formula rather than genuine multi-objective commerce optimality (non-linear trade-offs, risk-adjusted SLAs, domain-dependent weights, missing vs. conflicting evidence).
+- **Linear-Only Workflows:** All `960` template `workflow` training examples are fixed 3-step linear chains rather than branching/diamond/parallel DAG topologies.
+
+### 4. Sparse Real-World Trust Evidence (`[KNOWN LIMITATION]`)
+- Only **`65 / 10,134` (`0.64%`)** catalog services actually have an enriched `real_world_profile`.
+- **Risk:** A model trained on `0.64%` dense multi-source trust coverage and `99.36%` minimally enriched metadata risks overfitting to synthetic confidence/missingness templates rather than learning nuanced real-world trust conflict resolution.
+
+### 5. Unexplained Dataset Shrinkage (`7,900 -> 6,902`) & Enriched Catalog Bloat (`6,234 -> 10,134`)
+- **Unresolved Audit Question #1 (`7,900 -> 6,902`):** Prior to commit `fd9d9c0d`, an earlier synthetic build produced `7,900` train examples; post-audit regeneration produced `6,902` (`6,880` synth + `22` Nebius). Exact per-slice diff between the old `7,900` snapshot and current `6,902` file was **not** captured before overwrite and should be reconstructed from git history (`c197c3e4` / `5492a453` vs `fd9d9c0d` in `marc/dataset_synth.py`) before trusting class balance.
+- **Catalog Merge Discrepancy:** `data/catalog/enriched_catalog.jsonl` (`10,134` rows) is larger than `data/catalog/raw_catalog.jsonl` (`6,234` rows) because running `review_enricher.py` with `--max-anchors 0` merged an older `6,559`-row enriched snapshot with newer raw items rather than enriching purely from the clean current raw catalog.
+
+### 6. Deterministic Baseline Coverage Gaps (`marc/eval_suite.py:167`)
+- `deterministic_constraint_baseline` only emits `single` or `abstain` — zero workflow DAG planner (`workflow_exact_match: 0.0`), zero `clarify` handling (`0/70`), and zero NL constraint extraction. It achieves `0.7658` overall EM only because `single` + `abstain` comprise `~79%` of `eval_unseen.jsonl` and template patterns are uniform.
+
+### 7. Training Pipeline Bugs & HALO Compatibility Risks
+- `scripts/training/marc_joint_decision.py:19, 160-163` uses `AutoModelForCausalLM` instead of Halo's `load_base_model(..., text_only=True)` on `Qwen/Qwen3.5-0.8B` (`Qwen3_5ForConditionalGeneration`), freezes the entire backbone, and has never run on GPU.
+- `marc/configs/grpo_qwen35_0.8b_whitecircle.yaml` has placeholder `environment_id: your_environment_id`, non-prompt-only `dataset: data/marc/train.jsonl`, and `vllm_mode: server`.
+- Neither `train` nor `eval_unseen` is pushed to HuggingFace Hub yet, and `competition/submission.yaml` still needs final `finetune` metadata before submission.
+
+---
+
+## 9. Baseline Measurements & Existing Test Results
+
+### Baseline Evaluations on `data/marc/eval_unseen.jsonl`
+| Baseline | Dataset Size Run | Overall EM | Raw Hard Violation | Workflow EM | Adversarial Robustness | CF Consistency | Abstention Prec / Rec | ECE / Brier |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `naive_popularity_baseline` (`marc/eval_suite.py:152`) | `940` rows (pre-Nebius merge) | `0.1979` | `0.5298` | `0.0000` | `0.0417` | *not recorded* | *not recorded* | `0.5521` / `0.4636` |
+| `deterministic_constraint_baseline` (`marc/eval_suite.py:167`) | `948` rows (with 8 Nebius rows) | `0.7658` | `0.0000` | `0.0000` | `0.8667` | `0.0000` *(L117-119 bug)* | `0.9837` / `1.0000` | `0.0439` / `0.1774` |
+
+*(Counterfactual slice passes for deterministic baseline before bug collapse: `loose: 88/90`, `abstain: 90/90`, `tight: 43/45`, `nl_tight: 43/45`.)*
+
+### Unit Tests Observed
+- Command in base `python3.13`: `pytest tests/cpu/test_marc_*.py` -> **`8 passed, 1 skipped in 0.91s`** (`test_marc_joint_head.py` skipped because `torch` is absent in base `python3.13`).
+- `MARCJointHead` check in `wan2gp` conda env (`python3.10` with CPU PyTorch): passed (`permutation_max_drift: 2.9802322387695312e-08`, `loss: 1.9387418031692505`).
+
+---
+
+## 10. Git History, Branch State & Task Tracker
+
+### Git Status & History (`ivaavimusic/halo-private`, Branch: `work`)
+- `base_commit`: `e4048dd7cbbfbc71dacf58281fa0f9063675af9f`
+- `6090566c` — `competition: record acknowledgment and ft-hf MARC track`
+- `c197c3e4` — `marc: extensible schema, multi-registry catalog, Firecrawl reviews, dataset synth, evals, and Halo 2-stage configs`
+- `5492a453` — `marc: add AWS/GCP/Azure/Cloudflare, Zapier/n8n/Pipedream, DeFi, StackOverflow/Dev.to, and missing-vs-negative trust splits`
+- `fd9d9c0d` (`HEAD -> work, origin/work`) — `marc: audit fixes, zero-leakage eval expansion, deterministic baseline, and Nebius complex scenarios`
+
+### Task Status Summary
+- **Completed:**
+  - Halo repo initialization (`setup.sh --yes`), acknowledgment & `competition/submission.yaml` / `SUBMISSION.md` registration.
+  - `.env` setup with `NEBIUS_API_KEY`, `FIRECRAWL_API_KEY`, `WHITECIRCLE_API_KEY` (verified gitignored).
+  - Core schemas, 21-source catalog builder, Firecrawl+community review enricher, initial synth/eval suite, CPU unit tests, `MARCJointHead` math verification, and initial Nebius scenario pipeline.
+  - Pre-training dataset/code audit and peer model survey.
+- **Partially Completed:**
+  - Real-world review enrichment (`65` services enriched out of `10,134`; merge issue present).
+  - Nebius complex scenario synthesis (`22` train + `8` eval validated; needs schema/prompt tightening to raise `33.3%` acceptance and cover far higher diversity).
+  - Credit onboarding across GPU/compute providers (see §12).
+  - Stage-1 & Stage-2 Halo training integration (configs & scripts written, untested on GPU, 2 known blocking bugs).
+- **Pending (Pre-Training Gate First):**
+  1. Fix `eval_suite.py:117-119` counterfactual grouping & upgrade `deterministic_constraint_baseline` to test/diagnose DAG + NL + `clarify` cleanly.
+  2. Cleanly rebuild `enriched_catalog.jsonl` from verified `raw_catalog.jsonl` (fixing `--max-anchors 0` legacy bloat) and audit provider coverage for all user-requested providers (DigitalOcean, Hetzner, Vercel, Railway, Uniswap, Hyperliquid, Doppler, Meteora, Jupiter, Streamflow, Render, RunPod, Vast.ai, Lambda, Twilio, Stripe, crypto/DeFi).
+  3. Expand real-world trust/review enrichment well beyond `65` services using remaining Firecrawl/Nebius budget, preserving multi-signal separation and missing-vs-negative rules.
+  4. Remove synthetic `cost=0.0` shortcuts in `nl_only`/`nl_only_constraints`, diversify ground-truth utility beyond fixed linear `_soft_utility`, introduce branching/parallel DAG workflows, and scale Nebius/LLM-generated hard scenarios (conflicting trust, unseen protocols, ambiguity/abstention, adversarial metadata).
+  5. Independently verify zero dataset leakage, balanced capability coverage, and exact `7,900 -> 6,902` lineage.
+  6. Fix `marc_joint_decision.py` (`load_base_model(..., text_only=True)` + trainable/LoRA strategy) and `grpo_qwen35_0.8b_whitecircle.yaml` (real White Circle `environment_id`, prompt-only dataset, GPU topology).
+  7. Push final datasets to HF Hub, run smoke + full training on cloud GPUs inside Halo 1.3.0 container, and benchmark against System-1 peers (`xMESH`, `Kev`, `CLEF`, `CLEF-Flash`, `Laya`, `Jev`).
+  8. Complete `competition/submission.yaml` (`finetune` command, Hub dataset IDs, final model ID) & push final submission before cutoff.
+
+---
+
+## 11. HALO Competition Requirements, Deadlines & Eligibility
+
+- **Submission Cutoff:** **December 10, 2026 at 11:59 PM CET** (**December 11, 2026 at 4:29 AM IST**).
+- **Track:** `ft-hf` (`partner_tracks: [firecrawl, nebius, white-circle, lovable]`, `extra: {model: "Qwen/Qwen3.5-0.8B", project: "MARC"}`).
+- **Acknowledgment:** Recorded `@ivaavimusic, 2026-12-02` for all 5 required items in `AGENTS.md`.
+- **Schema Integrity:** `competition/submission.yaml` must keep all 20 schema keys matching `halo/competition:competition/submission.yaml`.
+- **Critical Eligibility Constraints (`AGENTS.md` / Terms §4.2):**
+  1. **Unmodified Halo 1.3.0 Runtime:** Top-5 finalists are re-verified/re-run on an unmodified Halo 1.3.0 Docker image with **no `pip install` allowed**. Any custom packages break eligibility. Stage 1 (`sft.py`, `grpo/online.py`) and Stage 2 (`scripts/training/marc_joint_decision.py` + `marc/joint_decision.py`) must run purely on baked-in dependencies (`torch`, `transformers`, `safetensors`, etc.).
+  2. **One-Command Reproducibility:** Must be retrainable via a single `finetune.command` referencing public HuggingFace datasets (`finetune.dataset` and `finetune.eval_data` published on HF Hub prior to cutoff).
+  3. **No External Standalone Heads:** Training a custom head outside Halo violates `Terms §4.2`. Stage 2 **must** stay integrated inside Halo's `scripts/training/` workflow.
+  4. **Halo Tip Watchout:** `Dec 2, 06:27` upstream `AGENTS.md` update added Muse Glimmer/Spark & Inkling collator notes — check upstream Halo conventions before finalizing SFT/GRPO YAML fields.
+
+---
+
+## 12. Infrastructure, Compute Credits, API Providers & Budget Constraints
+
+- **Account Identity:** Email `ivaavi@ehlabs.xyz`, GitHub `ivaavimusic`.
+- **Secret Handling:** Actual keys live exclusively in `.env` (gitignored). Required env variable names:
+  - `NEBIUS_API_KEY`
+  - `FIRECRAWL_API_KEY`
+  - `WHITECIRCLE_API_KEY`
+  - `HF_TOKEN` *(needed for HuggingFace Hub pushes/training)*
+- **Available / Active Credits:**
+  - **Firecrawl:** `10,857` remaining credits (`10,000` initial + plan credits).
+  - **White Circle:** `$500`.
+  - **Nebius Token Factory:** `$100`.
+  - **Lovable:** `100` credits (Pro, with Free downgrade scheduled).
+- **Pending / Waiting Approval:**
+  - **HuggingFace:** `150` credits (account created under `ivaavi@ehlabs.xyz`, waiting on email/org invite).
+  - **NVIDIA Brev:** `$100` GPUs (account created; redemption opens **Thursday, Dec 4**).
+  - **Baseten:** `$200` (submitted; under 24h account review).
+  - **Nebius Builders:** `+$25/$25` (under 2-day review).
+  - **Mistral:** `$100` + 2mo Pro (billing saved; waiting on batch email).
+- **Paused / Blocked / Avoid Relying On:**
+  - **OpenAI (`$100`) & OpenRouter (`$15`):** Paused per `competition@email.whitecircle.ai`.
+  - **Modal (`$200` GPUs):** Workspace `ivaavimusic`, blocked by Stripe declining Indian Visa/forex/Revolut cards; support emailed (`billing@modal.com` / `support@modal.com`).
+  - **Meta (`$100`):** Not started; requires card hold; deadline Dec 9, 3 PM PST.
+
+---
+
+## 13. Proposed Benchmarking Methodology (`[PROPOSED]` — Not Yet Executed)
+
+### Target Peer Systems Investigated
+| Model / System | Type / Source | License / Access | Notes / Compatibility |
+| :--- | :--- | :--- | :--- |
+| `singularity-layer/Singularity-xMESH-0.8B` | HuggingFace (`Qwen3_5ForConditionalGeneration` + Clef `joint_head`) | Apache-2.0 | Direct 0.8B architectural sibling |
+| `jaredpalmer/kev-0.8b` (+ `kev-4b`, `kev-9b`) | HuggingFace (`Qwen/Qwen3.5-0.8B-Base` LoRA) | Apache-2.0 | System-1 typed decision baseline at exact `0.8B` size |
+| `Cloudflare/clef` (27B), `clef-flash` (`Qwen/Qwen3.5-9B`), `clef-omni` | HuggingFace | Apache-2.0 (`clef-flash`) | Larger System-1 reference tier |
+| `convaiinnovations/laya` (`LayaTypedDecisions`) + `laya-typed-decisions` | HuggingFace / PyPI (`pip install laya`) | Apache-2.0 | Dedicated System-1 typed decision library |
+| `Jev` (`typesafe.ai`) | Proprietary API | API key required | Closed System-1 commercial peer *(key availability unresolved)* |
+
+### Benchmarks to Run
+1. **Commerce-Specific Evaluation (`data/marc/eval_unseen.jsonl` + clean expanded suite):** Zero-leakage unseen providers, protocols, counterfactual groups, workflows, abstention/clarification, and adversarial metadata.
+2. **Public Typed-Decision Benchmarks:**
+   - `LocalLLaMA/typed-decisions`
+   - `pngwn/typed-decisions`
+   - `pngwn/typed-decisions-v2`
+   - `ericlewis/cybersec-typed-decisions`
+
+### Fair Comparison Protocol (`[PROPOSED]`)
+- Feed **identical evidence profiles, candidate sets, hard/soft constraint predicates, and budget limits** into all evaluated models (translating schema format monotonically via thin per-model prompt/head adapters without altering semantic inputs).
+- Measure all models across 10 axes:
+  1. Decision accuracy (overall EM & per-mode EM)
+  2. Joint decision consistency & **fixed** counterfactual group consistency
+  3. Workflow composition exact/structural DAG match
+  4. Trust & conflicting-evidence reasoning accuracy
+  5. Unseen-provider & unseen-protocol generalization
+  6. Abstention precision / recall & `clarify` appropriateness
+  7. Confidence calibration (`ECE`, `Brier score`)
+  8. Inference latency (p50 / p95 ms per decision)
+  9. Peak VRAM / RAM memory consumption
+  10. Estimated inference cost per 1M decisions
+
+*(Important for Competition Compliance: Keep third-party evaluation packages like `laya` strictly in a separate benchmarking environment—never add them as runtime dependencies inside the Halo 1.3.0 submission training/eval script.)*
+
+---
+
+## 14. Relevant Docs & Halo References
+
+Inside `/Users/avigaba/Documents/Development/Halo/halo-private/`:
+- [`AGENTS.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/AGENTS.md) (L1–160) — Competition rules, setup checks, Halo 1.3.0 container rules, Muse/Inkling notes.
+- [`README.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/README.md) (L1–60) — Dates, setup instructions, changes since Dec 1.
+- [`agent-docs/models/README.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/agent-docs/models/README.md) & [`agent-docs/models/qwen3_5.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/agent-docs/models/qwen3_5.md) — `qwen3_5` / `qwen3_5_text`, `text_only_model: true` usage.
+- [`agent-docs/training-methods/classification.md`](file:///Users/avigaba/Documents/Development/Halo/halo-private/agent-docs/training-methods/classification.md) & `reward-modeling.md` — Halo classification & `transformers 5.24` Qwen3.5 `SequenceClassification` support.
+- Reference Halo configs:
+  - [`examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml)
+  - [`examples/grpo/online/whitecircle/qwen3-4b-code-whitecircle.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/examples/grpo/online/whitecircle/qwen3-4b-code-whitecircle.yaml)
+  - [`examples/grpo/online/qwen3_5/online-grpo-qwen3.6-35b-a3b-dapo-math.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/examples/grpo/online/qwen3_5/online-grpo-qwen3.6-35b-a3b-dapo-math.yaml)
+  - [`examples/classification/qwen3_5/clf-qwen3.5-9b-mage.yaml`](file:///Users/avigaba/Documents/Development/Halo/halo-private/examples/classification/qwen3_5/clf-qwen3.5-9b-mage.yaml)
+- External papers/specs inspected: `Singularity-xMESH-0.8B`, `kev`, `clef`/`clef-flash`, `laya`, `Jev` (`typesafe.ai`), `typed-decisions` HuggingFace datasets.
+
+---
+
+## 15. Environment Setup & Reproduction Commands
+
+### Local Environment Notes
+- **OS:** macOS (no CUDA GPU available locally).
+- **Python Envs Observed:**
+  - Base `python3.13`: lacks `torch`; runs schema/catalog/dataset/eval CPU unit tests.
+  - Conda `wan2gp` (`python3.10`): has PyTorch installed; verified `MARCJointHead` forward/backward + permutation invariance on CPU.
+- **Environment File:** `.env` in `/Users/avigaba/Documents/Development/Halo/halo-private/.env` (gitignored; contains `NEBIUS_API_KEY`, `FIRECRAWL_API_KEY`, `WHITECIRCLE_API_KEY`).
+
+### Verified Local Reproduction Commands
+```bash
+cd /Users/avigaba/Documents/Development/Halo/halo-private
+
+# 1. Verify git state & commit history
+git status
+git log -n 5 --oneline
+
+# 2. Run CPU unit tests (in base python3.13: 8 passed, 1 skipped [joint_head skipped w/o torch])
+pytest tests/cpu/test_marc_*.py
+
+# 3. Inspect dataset line counts & distributions on disk
+wc -l data/catalog/*.jsonl data/marc/*.jsonl
+
+# 4. Run MARCJointHead check inside PyTorch-enabled env (e.g., conda wan2gp python3.10)
+conda run -n wan2gp pytest tests/cpu/test_marc_joint_head.py
+
+# 5. Re-run deterministic & popularity baselines against eval_unseen.jsonl (once inspecting CLI flags in marc/eval_suite.py)
+python3 -m marc.eval_suite --help
+```
+
+> [!WARNING]
+> **Untested Commands (Do Not Assume Working Without Fixes):**
+> `marc/run_marc_pipeline.sh`, `marc/configs/sft_qwen35_0.8b.yaml`, `marc/configs/grpo_qwen35_0.8b_whitecircle.yaml`, and `scripts/training/marc_joint_decision.py` have **never been executed on GPU**. Always inspect `--help` and CLI flags inside `marc/catalog_builder.py`, `marc/review_enricher.py`, `marc/dataset_synth.py`, `marc/nebius_scenarios.py`, `marc/eval_suite.py`, and `marc/run_marc_pipeline.sh` before running any generation or training step.
+
+---
+
+## 16. Summary of Explicit User Decisions
+
+### Explicitly Approved
+- Project identity: **MARC** on **`ft-hf`** track with base **`Qwen/Qwen3.5-0.8B` (`text_only_model: true`)**.
+- Two-stage Halo architecture (`SFT + White Circle GRPO` -> Halo-native `MARCJointHead`).
+- Strict behavioral generalization ("train behavior, not marketplace") with zero Singularity favoritism.
+- Broad ecosystem coverage (major clouds + smaller providers + DeFi/crypto + MCP/x402/OpenAPI/GraphQL/workflow tools) with decoupled trust signals and **missing != negative**.
+- Holding all training/generation until dataset quality, ground-truth optimality, evaluation integrity, and architectural readiness are audited and fixed.
+- Short-form, clear, direct user communication style.
+
+### Explicitly Rejected
+- **ERC-8004 agents** in catalog/datasets (removed per user direction).
+- Training standalone custom heads outside Halo (`Terms §4.2` violation).
+- Building a custom Cloudflare Worker / WASM runtime inside the 8-day competition scope.
+
+### Open / Unresolved Questions for Next Agent to Resolve with User
+1. Confirm GPU compute provider once HuggingFace (`150` credits) / NVIDIA Brev (`$100`, Dec 4) / Modal (`$200`, Stripe card unblock) activates.
+2. Confirm White Circle dashboard `environment_id` and upload `marc/configs/whitecircle_policies.json`.
+3. Decide whether to train only `MARC-0.8B` or also a `MARC-Lite` (`SmolLM2-135M`) variant after dataset audit.
+4. Confirm whether a `Jev` (`typesafe.ai`) API key is available for proprietary peer benchmarking.
