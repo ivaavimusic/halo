@@ -1,10 +1,12 @@
 """CPU tests for the shortcut-balanced single selection."""
 
+import json
 import random
 
 import pytest
 
 from marc.build_stage import select_singles, shortcut_flags
+from marc.llm_clients import SpendCapReached, SpendLedger
 
 pytestmark = pytest.mark.cpu
 
@@ -28,3 +30,11 @@ def test_selection_pulls_shortcut_rates_toward_chance():
     top = sum(f[1] for f in flags) / len(flags)
     assert len(chosen) == 150
     assert abs(cheap - 0.25) < 0.05 and abs(top - 0.25) < 0.05
+
+
+def test_ledger_caps_count_spend_written_by_other_processes(tmp_path):
+    path = tmp_path / "ledger.jsonl"
+    path.write_text(json.dumps({"ts": "2026-12-05T00:00:00+00:00", "provider": "nebius", "cost_usd": 1.5}) + "\n")
+    ledger = SpendLedger(path, caps_usd={"nebius": 1.0}, since="2026-12-04T00:00:00+00:00")
+    with pytest.raises(SpendCapReached):
+        ledger.check("nebius")

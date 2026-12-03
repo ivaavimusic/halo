@@ -134,7 +134,7 @@ def generate(args: argparse.Namespace) -> None:
     targets = {"single": round(args.n * args.mix[0] * SINGLE_OVERSAMPLE), "workflow": round(args.n * args.mix[1]),
                "abstain": round(args.n * args.mix[2]), "clarify": round(args.n * args.mix[3])}
     caps = {"nebius": args.cap_nebius, "baseten": args.cap_baseten, "mistral": args.cap_mistral}
-    ledger = SpendLedger(Path(args.ledger), caps_usd=caps, spent_usd=spent_since(Path(args.ledger), args.since))
+    ledger = SpendLedger(Path(args.ledger), caps_usd=caps, spent_usd=spent_since(Path(args.ledger), args.since), since=args.since)
     print(json.dumps({"targets": targets, "caps": caps, "spent_at_start": ledger.summary()}))
 
     for _ in range(args.max_rounds):

@@ -65,10 +65,29 @@ class SpendLedger:
     caps_usd: dict[str, float]
     spent_usd: dict[str, float] = field(default_factory=dict)
     calls: dict[str, int] = field(default_factory=dict)
+    since: str = ""  # when set, caps count every ledger line since this ISO time, from any process
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    _synced: float = 0.0
+
+    def _resync(self) -> None:
+        """Recompute spend from the shared ledger file so parallel processes respect one set of caps."""
+        totals: dict[str, float] = {}
+        if self.path.exists():
+            with self.path.open(encoding="utf-8") as fh:
+                for line in fh:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    if r.get("ts", "") >= self.since:
+                        totals[r["provider"]] = totals.get(r["provider"], 0.0) + float(r["cost_usd"])
+        self.spent_usd = totals
+        self._synced = time.time()
 
     def check(self, provider: str) -> None:
         with self._lock:
+            if self.since and time.time() - self._synced > 60:
+                self._resync()
             cap = self.caps_usd.get(provider, 0.0)
             if self.spent_usd.get(provider, 0.0) >= cap:
                 raise SpendCapReached(f"{provider}: spent ${self.spent_usd.get(provider, 0.0):.4f} of cap ${cap:.2f}")
