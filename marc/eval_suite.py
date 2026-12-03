@@ -41,6 +41,7 @@ def _decision_from_dict(d: dict[str, Any]) -> MARCDecisionOutput:
         abstention=dict(d.get("abstention", {"abstained": False, "reason_code": "", "unmet_constraints": []})),
         evidence_refs=list(d.get("evidence_refs", [])),
         preference_tradeoffs=list(d.get("preference_tradeoffs", [])),
+        rationale=str(d.get("rationale", "")),
     )
 
 

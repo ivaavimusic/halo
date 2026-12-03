@@ -196,6 +196,7 @@ class MARCDecisionOutput:
     )
     evidence_refs: list[str] = field(default_factory=list)
     preference_tradeoffs: list[str] = field(default_factory=list)
+    rationale: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -207,6 +208,7 @@ class MARCDecisionOutput:
             "abstention": self.abstention,
             "evidence_refs": self.evidence_refs,
             "preference_tradeoffs": self.preference_tradeoffs,
+            "rationale": self.rationale,
         }
 
 

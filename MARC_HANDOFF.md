@@ -504,3 +504,39 @@ from a different family than the author.
   rows were lost: the generator changed and the scale dropped from 5 to 4.
 - Backlog: 20 pre-existing ruff findings in `marc/` (prints, unused vars, an inline test import). Not
   touched here.
+
+### Phase C spend plan (written before any spend)
+
+| Step | Provider | Model / API | Units | Est. cost |
+|---|---|---|---|---|
+| Test (done) | Firecrawl | `/v2/search`, limit 5 | 1 search | 2 credits (measured) |
+| Quality check | Firecrawl | 1 search per brand | 50 brands | 100 credits |
+| Quality check | Nebius | `Qwen/Qwen3-30B-A3B-Instruct-2507` extraction (Apache-2.0) | 50 calls, ~1.5k in / 400 out | < $0.02 |
+| Batch (only after the 50 look right) | Firecrawl | 1 search per brand | up to 1,400 brands | <= 2,800 credits (hard cap 3,000 total) |
+| Batch | Nebius | same extractor | up to 1,400 calls | < $0.40 |
+| Free | statuspage.io JSON, HN Algolia | no key | per brand | $0 |
+
+### Phase C quality check (50 brands) and batch
+
+- 50-brand check: 102 credits, $0.008 Nebius. Pricing found for 43/50 (numeric price 25), aggregate reviews
+  11/50, status page 22/50, HN 38/50. Fixed before scaling: percentages read as prices (Stripe "5.99%"),
+  one reviewer's stars read as the aggregate (Trustpilot alt text), HN name collisions (Render, Slack),
+  parent-company domains (Firebase on google.com), and 429s at 3 workers (now 2).
+- Batch started 2026-12-04: `--max-brands 1450 --credit-cap 2890 --nebius-cap-usd 0.6 --workers 2`
+  (total stays under the 3,000-credit cap).
+
+### Phase D spend plan (pilot, written before any spend)
+
+Per attempt: author ~2k prompt + 2-4k output tokens; grader (only if the code validator passes) ~4k prompt +
+0.5-1.5k output. Pairs rotate so spend splits across three providers.
+
+| Provider | Role | Model | Attempts | Est. cost | Hard cap in code |
+|---|---|---|---|---|---|
+| Baseten | author | DeepSeek-V4-Flash-0731 | 100 | ~$0.10 | |
+| Baseten | author + grader | gpt-oss-120b | 100 + ~100 | ~$0.40 | **$4** (both Baseten roles) |
+| Nebius | author + grader | GLM-5.3-Flash | 100 + ~100 | ~$0.40 | **$3** |
+| Mistral | grader | mistral-large-2512 | ~100 | ~$0.40 | **$3** |
+| Firecrawl / Nebius extraction | evidence (phase C) | | | < $0.6 + <= 2,890 credits | already capped |
+
+Total hard cap across LLM providers for the pilot: $10 (founder limit $15). Each cap is far under 50% of the
+provider's credit. Order: 3 test rows (one per pair), inspect, then the remaining ~297.

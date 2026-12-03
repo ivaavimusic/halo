@@ -1,0 +1,64 @@
+"""CPU tests for scenario assembly: opaque ids, untouched seeds, and the grader agreement rule."""
+
+import random
+
+import pytest
+
+from marc.scenario_gen import Spec, assemble, grader_agrees, split_pools
+from marc.schema import MARCDecisionOutput, WorkflowStep
+
+pytestmark = pytest.mark.cpu
+
+
+def seed(sid, price):
+    return {
+        "service_id": sid, "name": sid, "provider": sid, "protocol": "rest", "endpoint_or_command": "u",
+        "description": "d", "capabilities": ["x"], "pricing": {"unit_cost_usd": price}, "attributes": {},
+    }
+
+
+def test_assemble_remaps_ids_everywhere_and_keeps_seed_evidence():
+    spec = Spec(0, "train", "tradeoff_single", "single", "u", None, "hard", 1,
+                [seed("zapier_abc", 0.02), seed("x402_baz_def", 0.01)], ("baseten", "m"), ("nebius", "g"))
+    authored = {
+        "intent": "pick", "natural_language_constraints": "",
+        "structured_constraints": [{"key": "pricing.unit_cost_usd", "op": "lte", "value": 0.05, "enforcement": "hard"}],
+        "max_total_budget_usd": 0.05,
+        "new_candidates": [seed("new_1", 0.03) | {"pricing": {"unit_cost_usd": 0.03}}],
+        "decision": {"decision_type": "single", "selected_services": ["zapier_abc"], "rationale": "zapier_abc beats new_1",
+                     "rejected_services": [{"service_id": "new_1", "reason": "new_1 costs more"}]},
+        "label_meta": {"judgment_exclusions": [{"service_id": "x402_baz_def", "reason_code": "prompt_injection"}]},
+    }
+    req, dec, meta, problems = assemble(spec, authored, random.Random(1))
+    ids = [c.service_id for c in req.candidates]
+    assert not problems and all(i.startswith("svc_") for i in ids) and len(set(ids)) == 3
+    picked = next(c for c in req.candidates if c.service_id == dec.selected_services[0])
+    assert picked.name == "zapier_abc" and picked.pricing["unit_cost_usd"] == 0.02
+    assert "zapier_abc" not in dec.rationale and "new_1" not in dec.rejected_services[0]["reason"]
+    assert meta["judgment_exclusions"][0]["service_id"] in ids
+
+
+def test_grader_must_match_services_and_dag_edges():
+    gold = MARCDecisionOutput(
+        decision_type="workflow", selected_services=["a", "b", "c"],
+        workflow_steps=[WorkflowStep("s1", "a"), WorkflowStep("s2", "b", ["s1"]), WorkflowStep("s3", "c", ["s1"])],
+    )
+    same = {"decision_type": "workflow", "workflow_steps": [
+        {"step_id": "x", "service_id": "a", "depends_on": []},
+        {"step_id": "y", "service_id": "b", "depends_on": ["x"]},
+        {"step_id": "z", "service_id": "c", "depends_on": ["x"]}]}
+    chain = {"decision_type": "workflow", "workflow_steps": [
+        {"step_id": "x", "service_id": "a", "depends_on": []},
+        {"step_id": "y", "service_id": "b", "depends_on": ["x"]},
+        {"step_id": "z", "service_id": "c", "depends_on": ["y"]}]}
+    assert grader_agrees(gold, same)[0]
+    assert not grader_agrees(gold, chain)[0]
+    assert not grader_agrees(gold, {"decision_type": "abstain"})[0]
+
+
+def test_split_pools_never_puts_one_brand_in_both_splits():
+    cat = [seed(f"s{i}", 0.01) | {"name": f"Brand{i % 40}", "provider": f"prov{i % 40}"} for i in range(400)]
+    pools = split_pools(cat, eval_fraction=0.3)
+    train = {r["name"] for r in pools["train"]}
+    ev = {r["name"] for r in pools["eval_unseen"]}
+    assert train and ev and not train & ev
