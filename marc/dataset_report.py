@@ -88,6 +88,7 @@ def report(out_dir: Path, split: str) -> dict[str, Any]:
         per_pair[pair][1] += int(r["accepted"])
         for role in ("author", "grader"):
             spend[p[role]["provider"]] += _cost(p[role]["provider"], p[role]["model"], p[role].get("usage"))
+        spend[p["author"]["provider"]] += _cost(p["author"]["provider"], p["author"]["model"], p["author"].get("repair_usage"))
     reasons = collections.Counter()
     for r in rej:
         for why in r.get("reasons") or []:
@@ -101,6 +102,7 @@ def report(out_dir: Path, split: str) -> dict[str, Any]:
         "top_reject_reasons": reasons.most_common(12),
         "pass_by_scenario_type": {k: f"{v[1]}/{v[0]}" for k, v in sorted(per_type.items())},
         "pass_by_author_grader": {k: f"{v[1]}/{v[0]}" for k, v in per_pair.items()},
+        "accepted_after_repair": sum(1 for r in acc if _prov(r).get("repaired")),
         "accepted_decision_types": dict(collections.Counter(r["decision_type"] for r in acc)),
         "accepted_topologies": dict(collections.Counter(r.get("topology") for r in acc if r.get("topology"))),
         "accepted_protocols": dict(collections.Counter(c["protocol"] for r in acc for c in r["request"]["candidates"]).most_common(12)),

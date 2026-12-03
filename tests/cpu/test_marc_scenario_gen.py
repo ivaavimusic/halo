@@ -29,7 +29,8 @@ def test_assemble_remaps_ids_everywhere_and_keeps_seed_evidence():
                      "rejected_services": [{"service_id": "new_1", "reason": "new_1 costs more"}]},
         "label_meta": {"judgment_exclusions": [{"service_id": "x402_baz_def", "reason_code": "prompt_injection"}]},
     }
-    req, dec, meta, problems = assemble(spec, authored, random.Random(1))
+    req, dec, meta, problems, mapping = assemble(spec, authored, random.Random(1))
+    assert set(mapping) == {"zapier_abc", "x402_baz_def", "new_1"}
     ids = [c.service_id for c in req.candidates]
     assert not problems and all(i.startswith("svc_") for i in ids) and len(set(ids)) == 3
     picked = next(c for c in req.candidates if c.service_id == dec.selected_services[0])

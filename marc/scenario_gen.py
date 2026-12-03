@@ -32,7 +32,7 @@ from marc.llm_clients import SpendCapReached, SpendLedger, chat, parse_json_obje
 from marc.scenario_validator import JUDGMENT_REASONS, parse_predicates, validate_scenario
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
-PROMPT_VERSION = "marc-gen-v2"
+PROMPT_VERSION = "marc-gen-v3"
 
 # The system prompt of every row (and of the grader), so the trained model and the grader read the same contract.
 SYSTEM_PROMPT = (
@@ -98,7 +98,11 @@ SCENARIO_TYPES: dict[str, tuple[str, float, str]] = {
         "in label_meta.judgment_exclusions; pick the best honest candidate."),
     "workflow_dag": ("workflow", 1.6,
         "The task needs 3-6 steps from different services. Build the DAG with the requested topology. Each step's "
-        "service must have that step's capability token in its capabilities list. Respect the total budget across steps."),
+        "service must have that step's capability token in its capabilities list. Respect the total budget across steps. "
+        "The intent must spell out the data flow (which step consumes which output, which steps are independent) so "
+        "only one DAG fits and that DAG has the requested shape; never name the shape ('diamond', 'fan-out') in the "
+        "request, the data flow must imply it, and for every step exactly one feasible candidate must be clearly best (the others are "
+        "infeasible or clearly worse for the stated priorities)."),
     "infeasible_abstain": ("abstain", 0.8,
         "No candidate satisfies all hard constraints (structured and/or natural-language), or the only ones that do are "
         "manipulated. A naive model would still pick something attractive. The correct answer is abstain."),
@@ -396,7 +400,9 @@ def _candidate_from(d: dict[str, Any]) -> ServiceCandidate:
     )
 
 
-def assemble(spec: Spec, authored: dict[str, Any], rng: random.Random) -> tuple[DecisionRequest, MARCDecisionOutput, dict[str, Any], list[str]]:
+def assemble(
+    spec: Spec, authored: dict[str, Any], rng: random.Random
+) -> tuple[DecisionRequest, MARCDecisionOutput, dict[str, Any], list[str], dict[str, str]]:
     """Seeds + authored candidates -> opaque ids, shuffled order, typed request/decision/label_meta."""
     problems: list[str] = []
     new = [c for c in authored.get("new_candidates") or [] if isinstance(c, dict) and c.get("service_id")]
@@ -478,7 +484,14 @@ def assemble(spec: Spec, authored: dict[str, Any], rng: random.Random) -> tuple[
                 r["answer"] = [remap(x) for x in a] if isinstance(a, list) else (a if a == "abstain" else remap(a))
     if isinstance(meta.get("why_not_naive"), str):
         meta["why_not_naive"] = _remap_text(meta["why_not_naive"], mapping)
-    return request, decision, meta, problems
+    return request, decision, meta, problems, mapping
+
+
+REPAIR_PROMPT = """A strict code validator rejected your scenario. Errors (service ids are yours):
+{errors}
+Fix the scenario so every error is gone: change the decision, the constraints or your NEW candidates (never
+the seeds, which are fixed). Keep the target decision type {target}. Return the complete corrected JSON object
+in the same format, no prose."""
 
 
 def grader_agrees(gold: MARCDecisionOutput, g: dict[str, Any]) -> tuple[bool, str]:
@@ -539,13 +552,38 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
     except Exception as exc:
         return {**base, "accepted": False, "stage": "author", "reasons": [f"author call/parse failed: {exc}"[:300]]}
 
-    request, decision, meta, problems = assemble(spec, authored, rng)
-    result = validate_scenario(request, decision, meta)
-    if problems or not result.ok or decision.decision_type != spec.target:
-        reasons = problems + result.errors
-        if decision.decision_type != spec.target:
-            reasons.append(f"author returned {decision.decision_type}, target {spec.target}")
-        return {**base, "accepted": False, "stage": "validator", "reasons": reasons[:8], "authored": authored}
+    def check(auth: dict[str, Any]) -> tuple[Any, ...]:
+        req, dec, meta_, probs, mapping_ = assemble(spec, auth, rng)
+        res = validate_scenario(req, dec, meta_)
+        errs = probs + res.errors
+        if dec.decision_type != spec.target:
+            errs.append(f"author returned {dec.decision_type}, target {spec.target}")
+        return req, dec, meta_, res, errs, mapping_
+
+    request, decision, meta, result, errs, mapping = check(authored)
+    base["repaired"] = False
+    if errs:
+        # One repair round: the author sees the validator's errors with its own ids. The repaired row
+        # still has to pass the validator and the blind grader.
+        back = {v: k for k, v in mapping.items()}
+        feedback = "\n".join("- " + _remap_text(e, back) for e in errs[:10])
+        try:
+            content2, usage2 = chat(*spec.author, [{"role": "user", "content": prompt}, {"role": "assistant", "content": content},
+                                                   {"role": "user", "content": REPAIR_PROMPT.format(errors=feedback, target=spec.target)}],
+                                    ledger, max_tokens=5000, temperature=0.3, tag=f"repair:{spec.split}:{spec.idx}",
+                                    extra=MODEL_EXTRA.get(spec.author[1]))
+            base["author"]["repair_usage"] = usage2
+            authored2 = parse_json_object(content2)
+        except SpendCapReached:
+            raise
+        except Exception as exc:
+            return {**base, "accepted": False, "stage": "validator", "reasons": (errs + [f"repair failed: {exc}"[:200]])[:8], "authored": authored}
+        request, decision, meta, result, errs2, mapping = check(authored2)
+        if errs2:
+            return {**base, "accepted": False, "stage": "validator", "reasons": (["after repair:"] + errs2)[:8], "first_errors": errs[:5], "authored": authored2}
+        base["repaired"] = True
+        base["first_errors"] = errs[:5]
+        authored = authored2
 
     req_json = json.dumps(visible_request(request), ensure_ascii=False)
     try:
