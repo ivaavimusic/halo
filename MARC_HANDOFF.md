@@ -660,3 +660,4 @@ caps; spend since the stage start counts against the new caps.
   Prompt v5 gives each single spec a price role (answer IS the cheapest with p = 0.2, else NOT), enforced by
   code (`price_role_error`) and fed to the repair round. Train continues on v5; eval gets ~165 extra v5
   singles so its single selection can be balanced too.
+- 2026-12-05 23:10 UTC: caps moved again within $29.5: **Baseten $12.6, Nebius $14.2, Mistral $2.7** (Baseten projected ~$12.5).
