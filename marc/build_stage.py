@@ -32,10 +32,9 @@ TYPES_BY_DECISION = {
     "clarify": [("underspecified_clarify", 1.0)],
 }
 PILOT_PASS = {"single": 0.68, "workflow": 0.45, "clarify": 0.58, "abstain": 0.42}
-# Weights over scenario_gen.PAIRS (deepseek->gpt-oss, gpt-oss@baseten->glm, glm->mistral,
-# gpt-oss@nebius->mistral): cheaper, higher-pass pairs get more volume, and load is spread so no provider's
-# concurrency limit is the only bottleneck.
-PAIR_WEIGHTS = [0.30, 0.25, 0.15, 0.30]
+# Weights over scenario_gen.PAIRS. Baseten's gpt-oss endpoint throttles, so it carries little; DeepSeek
+# (also on Baseten, separate limit) and gpt-oss on Nebius carry most authoring; GLM and Mistral grade.
+PAIR_WEIGHTS = [0.20, 0.08, 0.17, 0.40, 0.15]
 SINGLE_OVERSAMPLE = 1.15  # extra singles so selection can steer the shortcut rates toward chance
 
 
