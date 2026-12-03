@@ -69,6 +69,8 @@ PAIRS = [
     (("baseten", "deepseek-ai/DeepSeek-V4-Flash-0731"), ("baseten", "openai/gpt-oss-120b")),
     (("baseten", "openai/gpt-oss-120b"), ("nebius", "zai-org/GLM-5.3-Flash")),
     (("nebius", "zai-org/GLM-5.3-Flash"), ("mistral", "mistral-large-2512")),
+    # Same model as pair 2 served by another provider, graded by a third family: spreads rate limits.
+    (("nebius", "openai/gpt-oss-120b"), ("mistral", "mistral-large-2512")),
 ]
 # Hidden reasoning is switched down: it costs output tokens and truncated the JSON in the first test rows.
 MODEL_EXTRA = {

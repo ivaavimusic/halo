@@ -40,7 +40,7 @@ PRICES_PER_M = {
 
 
 # Concurrent requests allowed per provider; Baseten's model APIs returned 429 at 12 parallel calls.
-MAX_CONCURRENCY = {"baseten": 5, "nebius": 6, "mistral": 4}
+MAX_CONCURRENCY = {"baseten": 5, "nebius": 6, "mistral": 6}
 _SEMAPHORES = {p: threading.BoundedSemaphore(n) for p, n in MAX_CONCURRENCY.items()}
 
 

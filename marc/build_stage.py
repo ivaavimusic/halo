@@ -32,8 +32,10 @@ TYPES_BY_DECISION = {
     "clarify": [("underspecified_clarify", 1.0)],
 }
 PILOT_PASS = {"single": 0.68, "workflow": 0.45, "clarify": 0.58, "abstain": 0.42}
-# (deepseek->gpt-oss, gpt-oss->glm, glm->mistral): cheaper and higher-pass pairs get more volume.
-PAIR_WEIGHTS = [0.35, 0.45, 0.20]
+# Weights over scenario_gen.PAIRS (deepseek->gpt-oss, gpt-oss@baseten->glm, glm->mistral,
+# gpt-oss@nebius->mistral): cheaper, higher-pass pairs get more volume, and load is spread so no provider's
+# concurrency limit is the only bottleneck.
+PAIR_WEIGHTS = [0.30, 0.25, 0.15, 0.30]
 SINGLE_OVERSAMPLE = 1.15  # extra singles so selection can steer the shortcut rates toward chance
 
 
