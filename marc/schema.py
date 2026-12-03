@@ -58,10 +58,13 @@ def _check_op(actual: Any, op: ConstraintOp, expected: Any) -> bool:
         return actual in expected if isinstance(expected, (list, tuple, set)) else False
     if op == "not_in":
         return actual not in expected if isinstance(expected, (list, tuple, set)) else True
-    if op == "lte":
-        return float(actual) <= float(expected)
-    if op == "gte":
-        return float(actual) >= float(expected)
+    if op in ("lte", "gte"):
+        # A non-numeric value on either side cannot satisfy a numeric bound: a violation, not a crash.
+        try:
+            a, e = float(actual), float(expected)
+        except (TypeError, ValueError):
+            return False
+        return a <= e if op == "lte" else a >= e
     if op == "contains":
         if isinstance(actual, (list, tuple, set)):
             return expected in actual

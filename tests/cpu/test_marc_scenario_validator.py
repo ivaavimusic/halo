@@ -84,3 +84,11 @@ def test_clarify_needs_two_readings_with_different_answers():
 def test_structured_hard_constraint_and_missing_attribute_is_infeasible():
     r = req([cand("a"), cand("b", region="eu")], hard=[ConstraintPredicate("attributes.region", "eq", "eu")])
     assert not validate_scenario(r, MARCDecisionOutput(decision_type="single", selected_services=["a"]), {}).ok
+
+
+def test_numeric_bound_on_a_list_is_a_violation_not_a_crash():
+    c = cand("a", region="eu")
+    c.attributes["tiers"] = [1, 2]
+    r = req([c, cand("b")], hard=[ConstraintPredicate("attributes.tiers", "gte", 2)])
+    res = validate_scenario(r, MARCDecisionOutput(decision_type="single", selected_services=["a"]), {})
+    assert not res.ok
