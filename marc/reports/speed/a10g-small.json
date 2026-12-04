@@ -1,0 +1,20 @@
+{
+ "label": "hf-jobs-a10g-small",
+ "model": "singularity-layer/Singularity-MARC-0.8B",
+ "rows": 100,
+ "runtime": "vllm 0.32.0",
+ "hardware": "NVIDIA A10G",
+ "dtype": "bfloat16",
+ "batched_decisions_per_s": 5.689,
+ "batched_output_tokens_per_s": 1705.5731815970587,
+ "peak_memory_gb": 8.32,
+ "memory_note": "GPU used, KV cache fixed at 4 GiB",
+ "p50_s": 1.214,
+ "p95_s": 2.215,
+ "hourly_usd": 1.0,
+ "usd_per_1k_decisions": 0.0488,
+ "exact_match": 0.95,
+ "valid_json_rate": 1.0,
+ "hard_violation_rate": 0.02,
+ "date": "2026-12-04"
+}

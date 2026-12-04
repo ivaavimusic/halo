@@ -1,0 +1,20 @@
+{
+ "label": "hf-jobs-t4-small",
+ "model": "singularity-layer/Singularity-MARC-0.8B",
+ "rows": 100,
+ "runtime": "vllm 0.32.0",
+ "hardware": "Tesla T4",
+ "dtype": "float16",
+ "batched_decisions_per_s": 0.916,
+ "batched_output_tokens_per_s": 273.59853562331887,
+ "peak_memory_gb": 9.33,
+ "memory_note": "GPU used, KV cache fixed at 4 GiB",
+ "p50_s": 3.068,
+ "p95_s": 5.619,
+ "hourly_usd": 0.4,
+ "usd_per_1k_decisions": 0.1212,
+ "exact_match": 0.95,
+ "valid_json_rate": 1.0,
+ "hard_violation_rate": 0.02,
+ "date": "2026-12-04"
+}

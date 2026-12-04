@@ -44,11 +44,17 @@ MARC scores), training seed 42. Every point, base then trained:
 - general check: ARC-Challenge 0.6203 / 0.6672; MMLU 1,000-question samples, seeds 0/1/2: 0.454, 0.481, 0.442 /
   0.466, 0.534, 0.429
 
-Round 3 vs round 1 (same rows and seeds): better on exact match (0.926 to 0.932), workflow (0.82 to 0.855), abstain
+Round 1 vs final (round 3), same rows and seeds: better on exact match (0.926 to 0.932), workflow (0.82 to 0.855), abstain
 (0.90 to 0.953), valid workflow (0.85 to 0.89), violations (2.3% to 1.5%), ARC, MMLU and typed-decisions; slightly
 lower on single picks (0.962 to 0.946), the held-out dev split (0.943 to 0.927), candidate-order consistency (mean
 0.948 to 0.936), abstain precision (0.978 to 0.953), clarify (0.973 to 0.967) and valid JSON (0.997 to 0.995).
-Token-probability ECE is unchanged (0.0233 / 0.0234). Full table: `marc/reports/round3/gate.json`.
+Token-probability ECE is unchanged (0.0233 / 0.0234). Full table: `marc/reports/round3/gate.json`. A round 4 and
+weight averages of rounds 3 and 4 were judged against round 3 with no tolerance and rejected
+(`marc/reports/round4/`, `marc/reports/blend/`); training has stopped.
+
+Speed (round 3, 100 fixed eval rows, `marc/reports/speed/`): 0.46 s per decision and 32.8 decisions/s batched on
+one H200 ($0.042 per 1,000); 0.67 s on an A100, 1.2 s on an A10G, 3.1 s on a T4; 7 s with MLX 4-bit on a 16 GB
+Apple M4 Mac (3.1 GB memory); over 2 minutes on an 8-vCPU CPU.
 
 ## How to reproduce
 
@@ -76,7 +82,7 @@ The eval comes from the same generation pipeline as the training data (different
 duplicates), and rows were kept only when a blind grader agreed, which favours clear-cut cases. Stated confidence is
 less calibrated than its accuracy; the decision-token probability is the calibrated signal. On 53 real posted
 questions with a two-model answer key (`marc/reports/realworld/`) it scores 0.585 exact match (GPT-6.1-Terra 0.755):
-it picks a service too often when nothing meets the poster's limits. Only SFT was run (round 2 was dropped); no GRPO
+it picks a service too often when nothing meets the poster's limits. Only SFT was run (rounds 2 and 4 and the round 3/4 weight averages were dropped); no GRPO
 and no joint decision head. English only.
 
 ## Acknowledgment

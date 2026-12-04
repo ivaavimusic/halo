@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $42.42 (HF Jobs $37.83, Modal $0.00, Nebius + Mistral + HN/StackExchange/Tavily APIs $0.98, Nebius Token Factory $2.61, OpenRouter $0.82, TypeSafe API $0.18).
+Total recorded cost: $50.62 (HF Jobs $46.03, Modal $0.00, Nebius + Mistral + HN/StackExchange/Tavily APIs $0.98, Nebius Token Factory $2.61, OpenRouter $0.82, TypeSafe API $0.18).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -41,4 +41,8 @@ Total recorded cost: $42.42 (HF Jobs $37.83, Modal $0.00, Nebius + Mistral + HN/
 | hf-6b12db23 | round 3 eval: MARC-eval (3 seeds), held-out dev, typed-decisions; MARC-realworld (r1, r3, base, xMESH); H200 speed bench (failed: vLLM max_num_seqs) | 2026-12-04T15:24:19Z | 21.2 | HF Jobs | h200 (1x H200) | a4b28261 | 0,1,2 | 1.83 | COMPLETED | round 3 REJECTED by the zero-regression gate (single 0.946<0.962, held-out 0.927<0.943, order consistency 0.936<0.948, abstain precision, clarify, token ECE 0.0234>0.0233) despite typed-decisions 0.760 and EM 0.932; round 1 stays final |
 | hf-6b12e08d | speed bench: H200, vLLM, 100 fixed MARC-eval rows (rerun with max_num_seqs 128) | 2026-12-04T15:50:00Z | 10.1 | HF Jobs | h200 (1x H200) | a1fe1dff | 0 | 0.92 | COMPLETED | p50 0.46 s, 32.8 decisions/s batched, $0.042 per 1k |
 | hf-6b12e0a8 | speed bench: A10G 24GB (replaces L4, no capacity), vLLM, 100 fixed MARC-eval rows | 2026-12-04T15:51:00Z | 8.8 | HF Jobs | a10g-small (1x A10G) | a1fe1dff | 0 | 0.15 | COMPLETED | p50 1.21 s, 5.7 decisions/s batched, $0.049 per 1k |
-| hf-6b12e8fa | round 4: continue from r3 (Hub ec819b0a), r4_refresh (reordered MARC rows + replay), 1 epoch, lr 1e-5 | 2026-12-04T16:23:23Z |  | HF Jobs | h200 (1x H200) | 8423b808 | 42 | None | RUNNING | running |
+| hf-6b12e8fa | round 4: continue from r3 (Hub ec819b0a), r4_refresh (reordered MARC rows + replay), 1 epoch, lr 1e-5 | 2026-12-04T16:23:23Z | 29 | HF Jobs | h200 (1x H200) | 8423b808 | 42 | 2.42 | COMPLETED | trained 194 steps in 917 s; rejected at the gate (see hf-6b12efd2) |
+| hf-6b12d84c | speed bench: CPU (cpu-upgrade), transformers fp32, 100 fixed MARC-eval rows | 2026-12-04T15:12:00Z | 233 | HF Jobs | cpu-upgrade (8 vCPU) | a1fe1dff | 0 | 0.12 | CANCELED | did not finish 100 rows in 232 min (> ~2.3 min per decision); cancelled |
+| hf-6b12efd2 | round 4 eval: MARC-eval 3 seeds, held-out, typed, realworld, Laya, ARC/MMLU | 2026-12-04T16:52:00Z | 23 | HF Jobs | h200 (1x H200) | 8423b808 | 0 | 1.92 | COMPLETED | round 4 REJECTED vs r3: single 0.960 and order 0.946 up; held-out 0.917, EM 0.931, workflow, abstain, MMLU down; r3 stays |
+| hf-6b12f55a | reproduce: manifest eval command, Hub main revision | 2026-12-04T17:16:00Z | 11 | HF Jobs | h200 (1x H200) | 9c988bab | 0 | 0.92 | COMPLETED | reproduce of the manifest eval command against Hub main (r3): matches r3 exactly (EM 0.932) |
+| hf-6b130e62 | blend eval: linear weight average r3/r4, 3 alphas, MARC-eval 3 seeds, held-out, typed, realworld | 2026-12-04T19:03:00Z | 34 | HF Jobs | h200 (1x H200) | 95f921ff | 0 | 2.83 | COMPLETED | blends of r3/r4 at alpha 0.5/0.7/0.3 all REJECTED vs r3 (EM, workflow, abstain, violations, ECE, MMLU down); r3 final |

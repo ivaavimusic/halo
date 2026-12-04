@@ -136,12 +136,12 @@ imperfect (some agreed labels are arguable) and 53 rows is small.
 | ARC-Challenge (1,172) | 0.620 | 0.667 |
 | MMLU, 1,000-question samples, seeds 0 / 1 / 2 | 0.454 / 0.481 / 0.442 | 0.466 / 0.534 / 0.429 |
 
-### Round 3 vs round 1
+### Round 1 vs final (round 3)
 
-Round 3 is the release. It is better on most metrics and slightly worse on a few; every number is on the same rows and
-seeds.
+Round 3 is the final release. It is better on most metrics and slightly worse on a few; every number is on the same
+rows and seeds.
 
-| | Round 1 | Round 3 |
+| | Round 1 | Final (round 3) |
 |---|---:|---:|
 | Exact match / single / workflow | 0.926 / 0.962 / 0.820 | 0.932 / **0.946** / 0.855 |
 | Abstain / clarify | 0.900 / 0.973 | 0.953 / **0.967** |
@@ -157,6 +157,28 @@ seeds.
 
 Bold marks the drops.
 
+### Speed and memory
+
+Round-3 weights, the same 100 fixed MARC-eval-unseen rows on every machine (first 100 by id), measured 2026-12-04.
+Latency is one request at a time; throughput is all 100 sent at once. GPU memory includes a vLLM KV cache fixed at
+4 GiB on every card. Cost uses the Hugging Face Jobs hourly rate. Exact match on these 100 rows is 0.95 on every GPU.
+
+| Hardware | Runtime | Precision | p50 / p95 per decision | Decisions/s batched | Peak memory | $ per 1k decisions | Run |
+|---|---|---|---:|---:|---:|---:|---|
+| 1x H200 | vLLM 0.32.0 | bf16 | 0.46 s / 0.83 s | 32.8 | 10.1 GB | $0.042 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12e08ddccc34da944e1587) |
+| 1x A100 80GB | vLLM 0.32.0 | bf16 | 0.67 s / 1.18 s | 15.9 | 11.9 GB | $0.044 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d6d0dccc34da944df5b1) |
+| 1x A10G 24GB | vLLM 0.32.0 | bf16 | 1.21 s / 2.22 s | 5.7 | 8.3 GB | $0.049 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12e0a8dccc34da944e15d6) |
+| 1x T4 16GB | vLLM 0.32.0 | fp16 | 3.07 s / 5.62 s | 0.92 | 9.3 GB | $0.121 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d6dcdccc34da944df5c4) |
+| HF CPU, 8 vCPU | transformers, fp32 | fp32 | over 2 min | did not finish 100 rows in 232 min | | | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d84cdccc34da944dfa92) |
+| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | 4-bit | 7.0 s / 15.6 s | 0.16 | 3.1 GB | local | EM 0.92 |
+| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | 8-bit | 6.7 s / 12.3 s | 0.15 | 3.3 GB | local | EM 0.93 |
+| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | bf16 | 12.2 s / 23.7 s | 0.09 | 3.9 GB | local | EM 0.94 |
+
+The Mac runs use `mlx_lm.server` with 8 concurrent requests; memory is the server's peak physical footprint. On the
+Mac the 4-bit and 8-bit models lose 1 to 3 exact-match points on these rows. Not measured: H100 (no Hugging Face
+Jobs flavour), L4 (no capacity on the day), llama.cpp (the converted GGUF stops on a state-shape assertion at load
+time in build b9430).
+
 ## Training
 
 - Halo SFT, full fine-tune of the text tower (`text_only_model: true`), recipe `marc/configs/sft_qwen35_0.8b_r3.yaml`.
@@ -166,9 +188,11 @@ Bold marks the drops.
   rows are about 75% of the tokens. 2% of each config held out for eval loss.
 - 2 epochs, 622 steps, packed rows of 8,192 tokens, learning rate 2e-5 cosine, 20 warm-up steps, Halo's bf16 AdamW,
   seed 42.
-- Hardware: one NVIDIA H200 on Hugging Face Jobs. Round 3: 43 minutes of training (53-minute job, $4.45). Round 1: 38.5
-  minutes (job $4.25). All jobs, with cost, are in the code repository's `marc/runs/registry.jsonl`.
-- Round 2 (workflow and abstain rows twice) was worse than round 1 and was not released.
+- Hardware: one NVIDIA H200 on Hugging Face Jobs. Round 3: 43 minutes of training (54-minute job, $4.50). Round 1: 38.5
+  minutes (job $4.42). All jobs, with cost, are in the code repository's `marc/runs/registry.jsonl`.
+- Not released, each judged against the release with no tolerance: round 2 (workflow and abstain rows twice), round 4
+  (one more epoch from round 3 on reordered-candidate rows plus replay) and weight averages of rounds 3 and 4. Each
+  raised one or two metrics and lowered others. Training has stopped.
 
 Reproduce (Halo image, from the root of the code repository):
 

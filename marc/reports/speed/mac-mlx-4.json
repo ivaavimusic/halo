@@ -1,0 +1,19 @@
+{
+ "label": "mac-mlx-r3-4",
+ "model": "mlx-r3-4",
+ "rows": 100,
+ "runtime": "mlx-lm 0.32.2 (mlx 0.32.5), Metal",
+ "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "dtype": "",
+ "batched_decisions_per_s": 0.155,
+ "peak_memory_gb": 3.06,
+ "memory_note": "server process peak physical footprint (unified memory, incl. GPU buffers), 8 concurrent requests",
+ "p50_s": 7.01,
+ "p95_s": 15.587,
+ "hourly_usd": 0.0,
+ "usd_per_1k_decisions": 0.0,
+ "exact_match": 0.92,
+ "valid_json_rate": 1.0,
+ "hard_violation_rate": 0.02,
+ "date": "2026-12-04"
+}

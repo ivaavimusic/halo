@@ -1,0 +1,51 @@
+{
+ "rows": 53,
+ "key_modes": {
+  "single": 23,
+  "abstain": 29,
+  "workflow": 1
+ },
+ "table": {
+  "MARC r3": {
+   "exact_match": 0.5849,
+   "mode_accuracy": 0.6792,
+   "single_pick_accuracy": 0.4783,
+   "abstain_recall": 0.6897,
+   "picked_when_nothing_fits": "8/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.2432,
+   "valid_json_rate": 1.0
+  },
+  "blend0.5": {
+   "exact_match": 0.6038,
+   "mode_accuracy": 0.6981,
+   "single_pick_accuracy": 0.5652,
+   "abstain_recall": 0.6552,
+   "picked_when_nothing_fits": "9/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.2191,
+   "valid_json_rate": 1.0
+  },
+  "blend0.7": {
+   "exact_match": 0.6038,
+   "mode_accuracy": 0.6792,
+   "single_pick_accuracy": 0.5652,
+   "abstain_recall": 0.6552,
+   "picked_when_nothing_fits": "9/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.2245,
+   "valid_json_rate": 1.0
+  },
+  "blend0.3": {
+   "exact_match": 0.5472,
+   "mode_accuracy": 0.6415,
+   "single_pick_accuracy": 0.5652,
+   "abstain_recall": 0.5517,
+   "picked_when_nothing_fits": "12/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.2789,
+   "valid_json_rate": 1.0
+  }
+ },
+ "misses": []
+}

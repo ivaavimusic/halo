@@ -10,8 +10,6 @@ short_description: A 0.8B decision model for choosing agent services, trained wi
 
 # Singularity-MARC-0.8B: choosing services for agents with a 0.8B model
 
-DRAFT for review. Not published.
-
 Team lead: @ivaavimusic
 
 Built for the White Circle Halo Competition, `ft-hf` track. Model:
@@ -67,11 +65,13 @@ Supervised fine-tuning with Halo's own `scripts/training/sft.py`: a full fine-tu
 
 | Round | Recipe | Data | Steps | Training time | Job cost | Outcome |
 |---|---|---|---:|---:|---:|---|
-| 1 | `sft_qwen35_0.8b.yaml` | MARC-train `default` (9,999 MARC + 3,000 warm-up + 1,773 general) | 542 | 38.5 min | $4.25 | first release (tag `round1`) |
+| 1 | `sft_qwen35_0.8b.yaml` | MARC-train `default` (9,999 MARC + 3,000 warm-up + 1,773 general) | 542 | 38.5 min | $4.42 | first release (tag `round1`) |
 | 2 | `sft_qwen35_0.8b_r2.yaml` | round 1 + workflow and abstain rows twice | 722 | 50 min | $5.21 | worse; not released |
-| 3 | `sft_qwen35_0.8b_r3.yaml` | round 1 + typed-decisions train split (5,860) + 2,788 more warm-up rows | 622 | 43 min | $4.45 | **release** |
+| 3 | `sft_qwen35_0.8b_r3.yaml` | round 1 + typed-decisions train split (5,860) + 2,788 more warm-up rows | 622 | 43 min | $4.50 | **release** |
+| 4 | `sft_qwen35_0.8b_r4.yaml` | from round 3, 1 epoch at 1e-5: reordered-candidate MARC rows + replay (12,131 rows) | 194 | 15 min | $2.42 | worse; not released |
+| blend | `marc/blend.py` | weight average of rounds 3 and 4 (alpha 0.3, 0.5, 0.7), no training | | | | worse; not released |
 
-All rounds: 2 epochs, packed rows of 8,192 tokens, learning rate 2e-5 cosine, Halo's bf16 AdamW. Round 3 adds the
+Rounds 1 to 3: 2 epochs, packed rows of 8,192 tokens, learning rate 2e-5 cosine, Halo's bf16 AdamW. Round 3 adds the
 LocalLLaMA/typed-decisions train split; every added row was checked against that benchmark's test split and against
 MARC-eval-unseen (exact and 8-gram near-duplicates dropped: 140 rows). MARC rows stay about 75% of the tokens.
 
@@ -79,8 +79,12 @@ The branch merges Halo's `competition` tip for the fix that runs Qwen3.5's gated
 where the image's Triton miscompiles it.
 
 **Choosing the release.** Round 2 lowered single picks, exact match and MMLU and was dropped. Round 3 is better than
-round 1 on most metrics and slightly worse on a few (table below); we release it. GRPO and a joint decision head were
-planned and not run.
+round 1 on most metrics and slightly worse on a few (table below); we release it. Round 4 tried to win back single
+picks, held-out accuracy and order consistency; it raised single picks (0.960) and order consistency (0.946) but
+lowered held-out accuracy (0.917), exact match, workflow, abstain and MMLU, so it was dropped. Averaging the round-3 and round-4 weights gave the same trade at every mix and was dropped
+too. Every candidate was judged by `marc/compare_rounds.py` against round 3 with no tolerance; reports are in
+`marc/reports/round4/` and `marc/reports/blend/`. Training then stopped. GRPO and a joint decision head were planned
+and not run.
 
 ## Results
 
@@ -174,8 +178,10 @@ answer key kept only where two labelers from different families (DeepSeek V4.1 F
 | Qwen3.5-0.8B (base) | 0.113 | 0.377 | 0.261 | 22/29 |
 
 On real requests MARC is far below its synthetic score: the "96%" holds for MARC-eval-unseen, not for open-ended real
-asks. Its main miss is picking a service when the poster's limits are not stated by any candidate. The key is itself
-imperfect (some agreed labels are arguable) and 53 rows is small.
+asks. Its main miss is picking a service when the poster's limits are not stated by any candidate. Caveats: the answer
+key comes from two models, not people, and some agreed labels are arguable; the candidates were retrieved from our own
+catalog, so a better service may be missing; abstain is over half the rows; 53 rows is small (one row is about 2 points).
+On 53 rows only differences of several points mean anything.
 
 ### No general regression
 
@@ -184,12 +190,12 @@ imperfect (some agreed labels are arguable) and 53 rows is small.
 | ARC-Challenge (1,172) | 0.620 | 0.667 |
 | MMLU, 1,000-question samples, seeds 0 / 1 / 2 | 0.454 / 0.481 / 0.442 | 0.466 / 0.534 / 0.429 |
 
-### Round 3 vs round 1
+### Round 1 vs final (round 3)
 
-Round 3 is the release. It is better on most metrics and slightly worse on a few; every number is on the same rows and
-seeds.
+Round 3 is the final release. It is better on most metrics and slightly worse on a few; every number is on the same
+rows and seeds.
 
-| | Round 1 | Round 3 |
+| | Round 1 | Final (round 3) |
 |---|---:|---:|
 | Exact match / single / workflow | 0.926 / 0.962 / 0.820 | 0.932 / **0.946** / 0.855 |
 | Abstain / clarify | 0.900 / 0.973 | 0.953 / **0.967** |
@@ -204,6 +210,30 @@ seeds.
 | MARC-realworld (53 real asks) | 0.509 | 0.585 |
 
 Bold marks the drops.
+
+### Speed and memory
+
+Round-3 weights, the same 100 fixed MARC-eval-unseen rows on every machine (first 100 by id), measured 2026-12-04.
+Latency is one request at a time; throughput is all 100 sent at once. GPU memory includes a vLLM KV cache fixed at
+4 GiB on every card. Cost uses the Hugging Face Jobs hourly rate. Exact match on these 100 rows is 0.95 on every GPU.
+
+| Hardware | Runtime | Precision | p50 / p95 per decision | Decisions/s batched | Peak memory | $ per 1k decisions | Run |
+|---|---|---|---:|---:|---:|---:|---|
+| 1x H200 | vLLM 0.32.0 | bf16 | 0.46 s / 0.83 s | 32.8 | 10.1 GB | $0.042 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12e08ddccc34da944e1587) |
+| 1x A100 80GB | vLLM 0.32.0 | bf16 | 0.67 s / 1.18 s | 15.9 | 11.9 GB | $0.044 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d6d0dccc34da944df5b1) |
+| 1x A10G 24GB | vLLM 0.32.0 | bf16 | 1.21 s / 2.22 s | 5.7 | 8.3 GB | $0.049 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12e0a8dccc34da944e15d6) |
+| 1x T4 16GB | vLLM 0.32.0 | fp16 | 3.07 s / 5.62 s | 0.92 | 9.3 GB | $0.121 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d6dcdccc34da944df5c4) |
+| HF CPU, 8 vCPU | transformers, fp32 | fp32 | over 2 min | did not finish 100 rows in 232 min | | | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d84cdccc34da944dfa92) |
+| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | 4-bit | 7.0 s / 15.6 s | 0.16 | 3.1 GB | local | EM 0.92 |
+| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | 8-bit | 6.7 s / 12.3 s | 0.15 | 3.3 GB | local | EM 0.93 |
+| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | bf16 | 12.2 s / 23.7 s | 0.09 | 3.9 GB | local | EM 0.94 |
+
+The Mac runs use `mlx_lm.server` with 8 concurrent requests; memory is the server's peak physical footprint. On the
+Mac the 4-bit and 8-bit models lose 1 to 3 exact-match points on these rows. Not measured: H100 (no Hugging Face
+Jobs flavour), L4 (no capacity on the day), llama.cpp (the converted GGUF stops on a state-shape assertion at load
+time in build b9430).
+
+Training ran on one H200 on Hugging Face Jobs: round 1 38.5 min of training ($4.42 job), round 3 43 min ($4.50 job).
 
 ## Demo
 
@@ -264,14 +294,16 @@ in `marc/runs/registry.jsonl`.
 
 | Platform | What ran there | How much |
 |---|---|---|
-| Hugging Face Jobs | every training run (1x H200), every eval and the open-weight baselines | $28.01 (1x H200 at $5/h; per-job in the run registry) |
+| Hugging Face Jobs | every training run (1x H200), every eval, the open-weight baselines and the GPU speed runs (H200, A100, A10G, T4, CPU) | $HFTOTAL (per job in the run registry) |
 | Hugging Face Hub | the model, both datasets, a private run bucket | |
 | Baseten | scenario authoring and grading (DeepSeek-V4-Flash, gpt-oss-120b) | $28.53 |
-| Nebius Token Factory | scenario authoring and grading (gpt-oss-120b, GLM-5.3-Flash), evidence extraction (Qwen3-30B-A3B), the Qwen3.8-27B baseline | $28.28 data + $2.61 baseline |
-| Mistral | blind grading (Mistral Large 3) | $5.65 |
+| Nebius Token Factory | scenario authoring and grading (gpt-oss-120b, GLM-5.3-Flash), evidence extraction (Qwen3-30B-A3B), the Qwen3.8-27B baseline, MARC-realworld extraction and labeling (Qwen3-30B-A3B, DeepSeek V4.1 Flash) | $28.28 data + $2.61 baseline + $0.65 real-world |
+| Mistral | blind grading and the second MARC-realworld labeler (Mistral Large 3) | $5.65 + $0.33 |
 | Firecrawl | web evidence for 2,028 services (search) | 2,698 credits |
+| Tavily | finding real posted questions on Reddit and GitHub for MARC-realworld | 8 searches |
 | White Circle | policy screen of all 15,772 released rows (harmful request, harmful help, planted-instruction following) | $0 billed |
-| OpenRouter | GPT-6.1-Terra baseline, 120-row sample | $0.58 |
+| OpenRouter | GPT-6.1-Terra baseline (120-row sample and MARC-realworld) | $0.82 |
 | Modal | the demo app's decision API (vLLM on an L4, scales to zero) | to be filled at launch |
 | Lovable | the demo app | to be filled at launch |
 | TypeSafe | the Jev baseline (not a partner track) | $0.18 |
+| Apple MacBook (M4, 16 GB) | the on-device speed rows (MLX) | local |
