@@ -6,8 +6,6 @@
 Both run Halo's own vLLM image. The API scales to zero; a cold start loads the model in about a minute.
 """
 
-from __future__ import annotations
-
 import json
 import math
 import re
@@ -22,7 +20,7 @@ MODEL = "singularity-layer/Singularity-MARC-0.8B"
 HERE = Path(__file__).parent / "demo_space"
 # Browser origins allowed to call the API: the Lovable app (preview and published) and local development.
 CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)|http://localhost(:\d+)?"
-RATE_PER_MINUTE = 20  # per client address, per container
+RATE_PER_MINUTE = 6  # per client address, per container: at least 10 addresses are needed to fill the global window
 GLOBAL_RATE_PER_MINUTE = 60  # every caller together, per container: this is a public GPU endpoint
 MAX_TRACKED_CLIENTS = 10_000
 DECISION_RE = re.compile(r'"decision_type"\s*:\s*"[^"]*"|"selected_services"\s*:\s*\[[^\]]*\]')
@@ -90,8 +88,8 @@ class MarcAPI:
         self.by_client: dict[str, deque] = {}
         self.all_calls: deque = deque()
 
-    def decide(self, request: dict) -> dict:
-        req = _validated(request)
+    def decide(self, req: dict) -> dict:
+        """Inference on a request ``_validated`` already accepted."""
         messages = [
             {"role": "system", "content": self.system},
             {"role": "user", "content": json.dumps(req, ensure_ascii=False)},
@@ -116,18 +114,19 @@ class MarcAPI:
         }
 
     def check_rate(self, client: str) -> str | None:
-        """None when the call may run, else the reason it may not: a per-client and a global window of 60 s."""
+        """None when a valid request may run inference, else why not. The client's window is checked first and the
+        global window is charged only for a call that will run, so refused or malformed requests cost nobody else."""
         now = time.time()
         with self.rate_lock:
-            while self.all_calls and now - self.all_calls[0] > 60:
-                self.all_calls.popleft()
-            if len(self.all_calls) >= GLOBAL_RATE_PER_MINUTE:
-                return f"the demo is busy: {GLOBAL_RATE_PER_MINUTE} decisions a minute in total, try again shortly"
             window = self.by_client.setdefault(client, deque())
             while window and now - window[0] > 60:
                 window.popleft()
             if len(window) >= RATE_PER_MINUTE:
                 return f"rate limit: {RATE_PER_MINUTE} decisions a minute"
+            while self.all_calls and now - self.all_calls[0] > 60:
+                self.all_calls.popleft()
+            if len(self.all_calls) >= GLOBAL_RATE_PER_MINUTE:
+                return f"the demo is busy: {GLOBAL_RATE_PER_MINUTE} decisions a minute in total, try again shortly"
             window.append(now)
             self.all_calls.append(now)
             if len(self.by_client) > MAX_TRACKED_CLIENTS:
@@ -147,12 +146,6 @@ class MarcAPI:
             allow_headers=["Content-Type"],
         )
 
-        def client_address(http: Request) -> str:
-            # The proxy appends the address it saw as the last X-Forwarded-For entry; earlier entries are the
-            # caller's own claims and are never trusted.
-            forwarded = [p.strip() for p in http.headers.get("x-forwarded-for", "").split(",") if p.strip()]
-            return forwarded[-1] if forwarded else (http.client.host if http.client else "unknown")
-
         @api.get("/health")
         def health() -> dict:
             return {"ok": True, "model": MODEL}
@@ -167,15 +160,18 @@ class MarcAPI:
 
         @api.post("/decide")
         def decide(request: dict, http: Request) -> dict:
-            refused = self.check_rate(client_address(http))
-            if refused:
-                raise HTTPException(429, refused)
+            # Order matters: a refused request must not use the global budget that valid callers share.
             if len(json.dumps(request)) > 200_000:
                 raise HTTPException(413, "request too large")
             try:
-                return self.decide(request)
+                req = _validated(request)
             except ValueError as exc:
                 raise HTTPException(400, str(exc)) from exc
+            # Modal documents request.client.host as the caller's address.
+            refused = self.check_rate(http.client.host if http.client else "unknown")
+            if refused:
+                raise HTTPException(429, refused)
+            return self.decide(req)
 
         return api
 
