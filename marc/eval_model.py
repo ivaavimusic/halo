@@ -19,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from datasets import load_dataset
+from huggingface_hub import hf_hub_download, list_repo_files
 from transformers import AutoTokenizer
 
 from marc.model_scoring import permutation_consistency, permuted_row, score, with_schema_hint
@@ -119,10 +119,33 @@ class VLLMBackend:
         return round(right / len(items), 4)
 
 
+def load_split(repo: str, split: str, subset: str = "") -> list[dict]:
+    """Rows of a public Hub dataset split from its JSONL or parquet files, through huggingface_hub alone: Halo's vLLM
+    image has no ``datasets``, and the judges' rerun installs nothing."""
+    files = [
+        f
+        for f in list_repo_files(repo, repo_type="dataset")
+        if f.endswith((".jsonl", ".parquet")) and (not subset or f.startswith(f"{subset}/")) and split in Path(f).name
+    ]
+    if not files:
+        raise FileNotFoundError(f"no {split} files for {repo} {subset}")
+    rows: list[dict] = []
+    for f in sorted(files):
+        path = hf_hub_download(repo, f, repo_type="dataset")
+        if f.endswith(".jsonl"):
+            rows += [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+        else:
+            import pyarrow.parquet as pq  # noqa: PLC0415 - only the general check reads parquet
+
+            rows += pq.read_table(path).to_pylist()
+    return rows
+
+
 def general_items(seed: int, mmlu_rows: int) -> dict[str, list[tuple[str, list[str], int]]]:
-    arc = load_dataset("allenai/ai2_arc", "ARC-Challenge", split="test")
+    arc = load_split("allenai/ai2_arc", "test", "ARC-Challenge")
     arc_items = [(r["question"], r["choices"]["text"], r["choices"]["label"].index(r["answerKey"])) for r in arc]
-    mmlu = load_dataset("cais/mmlu", "all", split="test").shuffle(seed=seed).select(range(mmlu_rows))
+    mmlu = load_split("cais/mmlu", "test", "all")
+    mmlu = random.Random(seed).sample(mmlu, mmlu_rows)
     return {"arc_challenge": arc_items, "mmlu_sample": [(r["question"], r["choices"], r["answer"]) for r in mmlu]}
 
 
@@ -143,7 +166,7 @@ def main() -> None:
 
     started = time.time()
     rng = random.Random(args.seed)
-    rows = list(load_dataset(EVAL_DATASET, split="test"))
+    rows = load_split(EVAL_DATASET, "test")
     if args.limit:
         rows = rows[: args.limit]
     if args.schema_hint:
