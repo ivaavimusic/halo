@@ -1,0 +1,18 @@
+{
+  "model": "kev-latest",
+  "runtime": "systemone",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.4595,
+  "kl_from_gold": 0.3499,
+  "brier": 0.1957,
+  "ece": 0.0405,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.356,
+    "customer_service": 0.55,
+    "invoice_processing": 0.444,
+    "security_incidents": 0.488
+  },
+  "minutes": 0.3
+}

@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "runtime": "vllm",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.415,
+  "kl_from_gold": 0.6972,
+  "brier": 0.3572,
+  "ece": 0.2411,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.356,
+    "customer_service": 0.508,
+    "invoice_processing": 0.364,
+    "security_incidents": 0.432
+  },
+  "minutes": 2.4
+}

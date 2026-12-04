@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $18.98 (HF Jobs $16.22, Nebius Token Factory $2.61, TypeSafe API $0.15).
+Total recorded cost: $20.46 (HF Jobs $17.70, Nebius Token Factory $2.61, TypeSafe API $0.15).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -21,4 +21,5 @@ Total recorded cost: $18.98 (HF Jobs $16.22, Nebius Token Factory $2.61, TypeSaf
 | hf-6b1288ea | baselines: Kev-0.8B (own server) + Laya (install failed) | 2026-12-04T09:33:37Z | 15.8 | HF Jobs | h200 (1x H200) | 2632f414 | None | 1.32 | PARTIAL | Kev typed acc 0.600 (rescored at 2b3f... locally: the first parser read 'answer', Kev returns 'choice'); Laya not run: uv venv/install failed |
 | hf-6b128cf9 | baseline: Laya (pip laya 0.5.12, Router), default and multilingual max_len 8192 | 2026-12-04T09:50:54Z | 8.7 | HF Jobs | h200 (1x H200) | c31db3da | None | 0.72 | COMPLETED | Laya typed acc 0.212 (Router default, 512-token English checkpoint) / 0.204 (multilingual, max_len 8192) |
 | hf-6b128d6e | round 1 calibration: trained model on SFT held-out split (192 MARC rows, Halo's 2% split, seed 42) | 2026-12-04T09:52:54Z | 13.0 | HF Jobs | h200 (1x H200) | daf298cf | 0 | 1.09 | COMPLETED | held-out EM 0.943; stated confidence uninformative (AUROC 0.435); post-hoc calibration not shipped |
-| typesafe-jev-1.14 | baseline: Jev (TypeSafe API, jev-latest = jev-1.14.0), typed payload, 1,000 rows | 2026-12-04T10:30:00Z | 4 | TypeSafe API | hosted API | 88c90a50 | None | 0.15 | COMPLETED | Jev typed acc 0.906 (mode 0.926, single 0.932), 0.39 s p50, $0.00016/call |
+| hf-6b129153 | round 1 calibration fix: decision-token probability as confidence (trained + base on eval, trained on held-out) | 2026-12-04T10:09:31Z | 17.8 | HF Jobs | h200 (1x H200) | 88c90a50 | 0 | 1.48 | COMPLETED | token confidence: eval ECE 0.108 -> 0.023, Brier 0.086 -> 0.053, AUROC 0.435 -> 0.857 (no retrain) |
+| typesafe-jev-1.14 | baseline: Jev (TypeSafe API, jev-latest = jev-1.14.0), typed payload, 1,000 rows | 2026-12-04T10:20:00Z | 4 | TypeSafe API | hosted API | 88c90a50 | None | 0.15 | COMPLETED | Jev typed acc 0.906 (mode 0.926, single 0.932), 0.39 s p50, $0.00016/call |

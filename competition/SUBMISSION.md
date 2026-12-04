@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: Qwen/Qwen3.5-0.8B
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: firecrawl, nebius, white-circle, lovable
+- Best-use tracks: baseten, firecrawl, nebius, white-circle, lovable
 - Team lead: @ivaavimusic
 - Branch of the public fork that holds the final code: work
 
@@ -54,8 +54,9 @@ training.
 ## What it builds on
 
 Halo and its `competition` branch. Base model Qwen/Qwen3.5-0.8B. Third-party data inside MARC-train:
-MaziyarPanahi/AgentToolDecisions-180K (CC BY 4.0) and OpenAssistant/oasst2 (Apache-2.0); see
-`marc/THIRD_PARTY_NOTICES.md`. `builds_on` is left for the team lead to confirm.
+MaziyarPanahi/AgentToolDecisions-180K (3,000 warm-up rows, CC BY 4.0; upstream NVIDIA When2Call and
+Nemotron-SFT-Agentic-v2) and OpenAssistant/oasst2 (1,773 general rows, Apache-2.0); see
+`marc/THIRD_PARTY_NOTICES.md`. The same entries are in `builds_on`.
 
 ## Limits
 

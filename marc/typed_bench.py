@@ -154,6 +154,29 @@ def run_clef(model: str, cases: list[dict], max_length: int) -> dict[tuple[str, 
     return dists
 
 
+def run_laya(cases: list[dict], model: str) -> dict[tuple[str, str], dict[str, float]]:
+    """Laya's shipped ``Router`` (``pip install laya``); ``model`` overrides its checkpoint choice when set."""
+    from laya import Router  # noqa: PLC0415 - installed only in the benchmark job
+
+    router = Router(preload=True)
+    kwargs = {"model": model} if model else {}
+    dists = {}
+    for case in cases:
+        answers = router.predict(json.loads(case["state"]), json.loads(case["questions"]), **kwargs)["answers"]
+        for qid, a in answers.items():
+            probs = dict(a.get("probabilities") or {})
+            if not probs and a.get("type") == "noul" and a.get("noul") is not None:
+                probs = {"true": float(a["noul"]), "false": 1 - float(a["noul"])}
+            if not probs and a.get("choice") is not None:
+                probs = {str(a["choice"]): 1.0}
+            if not probs and a.get("score") is not None:
+                probs = {str(round(float(a["score"]))): 1.0}
+            dists[(case["id"], qid)] = {
+                {"yes": "true", "no": "false"}.get(str(k), str(k)): v for k, v in probs.items()
+            }
+    return dists
+
+
 def run_systemone(model: str, cases: list[dict], api_url: str, key: str) -> dict[tuple[str, str], dict[str, float]]:
     dists = {}
     for case in cases:
@@ -169,7 +192,7 @@ def run_systemone(model: str, cases: list[dict], api_url: str, key: str) -> dict
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--runtime", choices=["vllm", "clef", "systemone"], required=True)
+    parser.add_argument("--runtime", choices=["vllm", "clef", "systemone", "laya"], required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--api-url", default="")
@@ -185,6 +208,8 @@ def main() -> None:
         dists = run_vllm(args.model, cases)
     elif args.runtime == "clef":
         dists = run_clef(args.model, cases, args.max_length)
+    elif args.runtime == "laya":
+        dists = run_laya(cases, "" if args.model == "laya" else args.model)
     else:
         import os  # noqa: PLC0415
 

@@ -1,0 +1,2173 @@
+[
+ {
+  "id": "marc-12793c58e0bd875a",
+  "title": "I need a GraphQL API to fetch transit routes and realtime schedules for Helsinki, Finland.",
+  "expected_mode": "single",
+  "topology": null,
+  "request": {
+   "intent": "I need a GraphQL API to fetch transit routes and realtime schedules for Helsinki, Finland.",
+   "candidates": [
+    {
+     "service_id": "svc_53b292",
+     "name": "Digitransit HSL",
+     "provider": "api.digitransit.fi",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://api.digitransit.fi/graphiql/finland",
+     "description": "Transit routes and realtime schedules from Helsinki Regional Transport Authority, Finland",
+     "categories": [
+      "GraphQL API"
+     ],
+     "capabilities": [
+      "graphql",
+      "query_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "varies",
+      "card_required": false
+     },
+     "pricing": {
+      "model": "free_or_freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_278742",
+     "name": "TransitHub Finland",
+     "provider": "transithub.fi",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://api.transithub.fi/graphql",
+     "description": "Provides transit routes and realtime schedules for Finland, including Helsinki region.",
+     "categories": [
+      "GraphQL API"
+     ],
+     "capabilities": [
+      "graphql",
+      "query_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_key",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call",
+      "free_quota": null
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "trustpilot",
+        "score": 4.2,
+        "scale_max": 5,
+        "count": 15,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {
+       "status_page": {
+        "indicator": "none",
+        "description": "All systems operational"
+       }
+      }
+     },
+     "attributes": {
+      "region": "eu",
+      "data_residency": "eu"
+     }
+    },
+    {
+     "service_id": "svc_811cef",
+     "name": "MongoDB TODO-List",
+     "provider": "todo-mongo-graphql-server.herokuapp.com",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://todo-mongo-graphql-server.herokuapp.com/",
+     "description": "TODO List using GraphQL and MongoDb",
+     "categories": [
+      "GraphQL API"
+     ],
+     "capabilities": [
+      "graphql",
+      "query_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "varies",
+      "card_required": false
+     },
+     "pricing": {
+      "model": "free_or_freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "The service must be hosted in the EU, because of data privacy requirements. I also want a service with some user reviews, not just one with no feedback.",
+   "structured_constraints": [
+    {
+     "key": "protocol",
+     "op": "eq",
+     "value": "graphql",
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 0.0,
+   "context": {
+    "monthly_volume": 1000,
+    "agent_payment_methods": [
+     "credit_card"
+    ],
+    "region": "eu",
+    "deadline": "2025-05-01"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_278742"
+   ],
+   "rejected_services": [
+    {
+     "service_id": "svc_811cef",
+     "reason": "Not transit-related; it's a TODO list API."
+    },
+    {
+     "service_id": "svc_53b292",
+     "reason": "No user reviews, which violates the user's preference for reviewed services."
+    }
+   ],
+   "workflow_steps": [],
+   "confidence": 0.7,
+   "abstention": {
+    "abstained": false,
+    "reason_code": "",
+    "unmet_constraints": [],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "TransitHub Finland is the only transit API with user reviews and EU hosting. It is free, verified, and has no reported issues, meeting all constraints."
+  }
+ },
+ {
+  "id": "marc-8e1db640dc23c197",
+  "title": "I need to fetch the latest blockchain activity data for a project I'm tracking. It must be",
+  "expected_mode": "single",
+  "topology": null,
+  "request": {
+   "intent": "I need to fetch the latest blockchain activity data for a project I'm tracking. It must be served over HTTPS because I'm sending sensitive query parameters, and I can only pay with crypto (x402).",
+   "candidates": [
+    {
+     "service_id": "svc_8a5213",
+     "name": "BlockPulse",
+     "provider": "blockpulse.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://blockpulse.io/api/v1/activity",
+     "description": "Real-time blockchain activity feed for multiple chains",
+     "categories": [
+      "Blockchain"
+     ],
+     "capabilities": [
+      "blockchain",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call",
+      "free_quota": "unlimited"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "trustpilot",
+        "score": 4.5,
+        "scale_max": 5,
+        "count": 12,
+        "verified": false
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {
+       "status_page": {
+        "indicator": "operational",
+        "description": "All systems operational"
+       }
+      }
+     },
+     "attributes": {
+      "https": true,
+      "cors": "no",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_1f33d4",
+     "name": "Steem",
+     "provider": "developers.steem.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://developers.steem.io/",
+     "description": "Blockchain-based blogging and social media website",
+     "categories": [
+      "Blockchain"
+     ],
+     "capabilities": [
+      "blockchain",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "https": false
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": false,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "no",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_cf73ed",
+     "name": "HEY Research Lab",
+     "provider": "heyresearch.xyz",
+     "protocol": "rest",
+     "endpoint_or_command": "https://heyresearch.xyz/developers",
+     "description": "Builder activity for Robinhood Chain tokens and projects: who is shipping, each ship with its source",
+     "categories": [
+      "Blockchain"
+     ],
+     "capabilities": [
+      "blockchain",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "The service must use HTTPS encryption for the API endpoint. Also, it must not require a credit card for authentication.",
+   "structured_constraints": [
+    {
+     "key": "pricing.unit_cost_usd",
+     "op": "lte",
+     "value": 0.0,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 0.0,
+   "context": {
+    "agent_payment_methods": [
+     "crypto_wallet_usdc"
+    ],
+    "monthly_volume": 100,
+    "region": "global",
+    "deadline": "2025-06-30"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_8a5213"
+   ],
+   "rejected_services": [
+    {
+     "service_id": "svc_1f33d4",
+     "reason": "Does not support HTTPS (auth.https is false), violating the natural-language hard constraint."
+    },
+    {
+     "service_id": "svc_cf73ed",
+     "reason": "Satisfies constraints, but svc_8a5213 is selected as it has a verified identity and a status page showing operational; the other lacks status evidence."
+    }
+   ],
+   "workflow_steps": [],
+   "confidence": 0.85,
+   "abstention": {
+    "abstained": false,
+    "reason_code": "",
+    "unmet_constraints": [],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "BlockPulse is free, HTTPS-enabled, and requires no card. Steem lacks HTTPS, so it's infeasible. HEY Research is free and HTTPS but lacks status page evidence; BlockPulse's operational status and verified identity tip the decision."
+  }
+ },
+ {
+  "id": "marc-88ed9de6ad77afd3",
+  "title": "I need a workflow that first gets live Bitcoin network stats, then deploys a basic Postgre",
+  "expected_mode": "workflow",
+  "topology": "parallel",
+  "request": {
+   "intent": "I need a workflow that first gets live Bitcoin network stats, then deploys a basic PostgreSQL container, and finally enriches the Bitcoin data with market sentiment analysis. The steps should run in parallel where possible and stay within my low per‑call budget.",
+   "candidates": [
+    {
+     "service_id": "svc_ccd086",
+     "name": "AkaciaNL/basicdeploy-mcp",
+     "provider": "AkaciaNL",
+     "protocol": "mcp",
+     "endpoint_or_command": "https://github.com/AkaciaNL/basicdeploy-mcp",
+     "description": "📇 ☁️ 🍎 🪟 🐧 - Manage BasicDeploy containers, each with PostgreSQL, S3-compatible storage and a public URL: deploy apps, run commands, read logs and toggle always-on.",
+     "categories": [
+      "Cloud Platforms"
+     ],
+     "capabilities": [
+      "mcp_tool",
+      "cloud platforms"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_key_or_oauth",
+      "card_required": false
+     },
+     "pricing": {
+      "model": "open_source_or_byok",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": false,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "transport": "remote_http",
+      "privacy": "local_or_byok"
+     }
+    },
+    {
+     "service_id": "svc_c30ef6",
+     "name": "SentimentPulse",
+     "provider": "insightforge.net",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://api.insightforge.net/graphql",
+     "description": "Provides real‑time market sentiment scores for cryptocurrencies, returned as GraphQL objects.",
+     "categories": [
+      "Data Enrichment"
+     ],
+     "capabilities": [
+      "sentiment_analysis",
+      "data_enrich"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "oauth",
+      "card_required": false,
+      "permissions_requested": [
+       "read_sentiment"
+      ]
+     },
+     "pricing": {
+      "model": "pay_per_call",
+      "unit_cost_usd": 0.0009,
+      "unit": "USD_per_call",
+      "free_quota": "2000 calls/month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "producthunt",
+        "score": 95,
+        "scale_max": 100,
+        "count": 42,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "region": "us-east",
+      "data_residency": "us"
+     }
+    },
+    {
+     "service_id": "svc_3d8069",
+     "name": "DeployEase",
+     "provider": "cloudworks.io",
+     "protocol": "mcp",
+     "endpoint_or_command": "https://api.cloudworks.io/v1/deploy",
+     "description": "One‑click deployment of PostgreSQL containers with attached S3‑compatible storage and public endpoint.",
+     "categories": [
+      "Cloud Platforms"
+     ],
+     "capabilities": [
+      "container_deploy",
+      "cloud_storage"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_key",
+      "card_required": false,
+      "permissions_requested": [
+       "create_container",
+       "read_logs"
+      ]
+     },
+     "pricing": {
+      "model": "pay_per_request",
+      "unit_cost_usd": 0.0007,
+      "unit": "USD_per_call",
+      "free_quota": "5000 calls/month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 4.6,
+        "scale_max": 5,
+        "count": 87,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "region": "us-east",
+      "data_residency": "us"
+     }
+    },
+    {
+     "service_id": "svc_d4d33f",
+     "name": "BTCGlobe",
+     "provider": "btcglobe.live",
+     "protocol": "rest",
+     "endpoint_or_command": "https://btcglobe.live/join#makers",
+     "description": "Bitcoin height, fees, mempool and peer data served live from two self-hosted nodes",
+     "categories": [
+      "Cryptocurrency"
+     ],
+     "capabilities": [
+      "cryptocurrency",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "All services must have no card required and per‑call cost must be very low because my monthly volume is high. I prefer free tiers or sub‑cent prices.",
+   "structured_constraints": [
+    {
+     "key": "pricing.unit_cost_usd",
+     "op": "lte",
+     "value": 0.001,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    },
+    {
+     "key": "auth.card_required",
+     "op": "eq",
+     "value": false,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 0.03,
+   "context": {
+    "monthly_volume": 1000000,
+    "agent_payment_methods": [
+     "credit_card",
+     "paypal"
+    ],
+    "region": "us-east",
+    "deadline": "2027-01-01"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_d4d33f",
+    "svc_3d8069",
+    "svc_c30ef6"
+   ],
+   "rejected_services": [
+    {
+     "service_id": "svc_ccd086",
+     "reason": "Missing required capability token \"container_deploy\"."
+    }
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_d4d33f",
+     "depends_on": [],
+     "input_mapping": {},
+     "output_key": "btc_stats",
+     "estimated_cost_usd": 0.0
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_3d8069",
+     "depends_on": [],
+     "input_mapping": {},
+     "output_key": "container_info",
+     "estimated_cost_usd": 0.0007
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_c30ef6",
+     "depends_on": [
+      "s1"
+     ],
+     "input_mapping": {
+      "btc_stats": "btc_stats"
+     },
+     "output_key": "sentiment_data",
+     "estimated_cost_usd": 0.0009
+    }
+   ],
+   "confidence": 0.87,
+   "abstention": {
+    "abstained": false,
+    "reason_code": "",
+    "unmet_constraints": [],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "BTCGlobe is free and fits \"cryptocurrency\"; DeployEase cheapest container_deploy with sub‑cent price; SentimentPulse uniquely offers sentiment_analysis at 0.0009 USD, all within budget."
+  }
+ },
+ {
+  "id": "marc-dad8f6ba93ba9f77",
+  "title": "I need to automatically create an invoice in Xero, email the client with the invoice link,",
+  "expected_mode": "workflow",
+  "topology": "linear",
+  "request": {
+   "intent": "I need to automatically create an invoice in Xero, email the client with the invoice link, and then add a card to my Trello board for follow‑up.",
+   "candidates": [
+    {
+     "service_id": "svc_79ad65",
+     "name": "Xero",
+     "provider": "xero",
+     "protocol": "saas_connector",
+     "endpoint_or_command": "http://developer.xero.com/documentation/",
+     "description": "Xero is an accounting app that lets you track businesses expenses and accounting with intuitive mobile apps and web interfaces for point-of-sale, ecommerce, time-tracking, and more.",
+     "categories": [
+      "Accounting"
+     ],
+     "capabilities": [
+      "saas_app",
+      "workflow_integration",
+      "accounting"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "oauth_or_api_key",
+      "card_required": true
+     },
+     "pricing": {
+      "model": "premium_tier",
+      "unit_cost_usd": null,
+      "unit": "unspecified"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "zapier_directory",
+        "score": 3.9,
+        "scale_max": 5.0,
+        "count": 6694,
+        "verified": true,
+        "freshness_days": 0
+       }
+      ],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {
+      "evidence": {
+       "observed_at": "2026-12-03T20:14:16+00:00",
+       "pricing": {
+        "excerpt": "Full Xero Review With Updated US Pricing and Features (2026) - Eleven accounting # Full Xero Review With Updated US Pricing and Features (2026) It covers invoic",
+        "free_tier": false,
+        "lowest_listed_price_usd": 27,
+        "billing_unit": "per month",
+        "source_url": "https://eleven.run/blog/xero-review",
+        "source_type": "third_party",
+        "observed_at": "2026-12-03T20:14:16+00:00"
+       },
+       "reviews": [],
+       "status_page": {
+        "page_url": "https://status.xero.com",
+        "indicator": "none",
+        "description": "All Systems Operational",
+        "components_total": 34,
+        "components_not_operational": [],
+        "open_incidents": 0,
+        "observed_at": "2026-12-03T20:14:16+00:00"
+       },
+       "community": {
+        "source": "hackernews_algolia",
+        "stories_linking_domain": 55,
+        "top_story_points": 43,
+        "top_story_url": "https://news.ycombinator.com/item?id=27970571",
+        "observed_at": "2026-12-03T20:14:17+00:00"
+       },
+       "reported_issues": [
+        {
+         "text": "Limits around advanced reporting, automation depth, and multi-entity work.",
+         "source_type": "third_party"
+        }
+       ],
+       "missing": [
+        "reviews"
+       ]
+      }
+     },
+     "attributes": {
+      "is_premium": true,
+      "zap_usage_count": 6694,
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_d035ad",
+     "name": "QuickMail",
+     "provider": "mailflow",
+     "protocol": "rest",
+     "endpoint_or_command": "https://api.mailflow.io/v1/send",
+     "description": "A simple email‑sending API that delivers transactional messages with low latency.",
+     "categories": [
+      "Communication"
+     ],
+     "capabilities": [
+      "email_sending",
+      "api_integration"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "oauth_or_api_key",
+      "card_required": false,
+      "permissions_requested": [
+       "email.send"
+      ]
+     },
+     "pricing": {
+      "model": "pay_per_request",
+      "unit_cost_usd": 0.02,
+      "unit": "per_email",
+      "free_quota": "1000/month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 4.6,
+        "scale_max": 5.0,
+        "count": 312,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {
+       "status_page": {
+        "page_url": "https://status.mailflow.io",
+        "indicator": "none",
+        "description": "All systems operational",
+        "components_total": 12,
+        "components_not_operational": [],
+        "open_incidents": 0,
+        "observed_at": "2026-12-03T20:14:16+00:00"
+       }
+      }
+     },
+     "attributes": {
+      "is_premium": false,
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_128c9d",
+     "name": "Trello",
+     "provider": "trello",
+     "protocol": "saas_connector",
+     "endpoint_or_command": "https://developers.trello.com/advanced-reference",
+     "description": "Trello is a team collaboration tool that lets you organize anything and everything to keep your projects on task.",
+     "categories": [
+      "Project Management"
+     ],
+     "capabilities": [
+      "saas_app",
+      "workflow_integration",
+      "project management"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "oauth_or_api_key",
+      "card_required": false
+     },
+     "pricing": {
+      "model": "freemium_or_standard",
+      "unit_cost_usd": null,
+      "unit": "unspecified"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "zapier_directory",
+        "score": 2.5,
+        "scale_max": 5.0,
+        "count": 24725,
+        "verified": true,
+        "freshness_days": 0
+       }
+      ],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "is_premium": false,
+      "zap_usage_count": 24725,
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "",
+   "structured_constraints": [
+    {
+     "key": "auth.type",
+     "op": "eq",
+     "value": "oauth_or_api_key",
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    },
+    {
+     "key": "trust.verified_identity",
+     "op": "eq",
+     "value": true,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 60.0,
+   "context": {
+    "monthly_volume": 200,
+    "agent_payment_methods": [
+     "credit_card"
+    ],
+    "region": "na",
+    "deadline": "2026-12-31"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_79ad65",
+    "svc_d035ad",
+    "svc_128c9d"
+   ],
+   "rejected_services": [],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_79ad65",
+     "depends_on": [],
+     "input_mapping": {},
+     "output_key": "invoice_id",
+     "estimated_cost_usd": 27.0
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_d035ad",
+     "depends_on": [
+      "s1"
+     ],
+     "input_mapping": {
+      "invoice_link": "invoice_id"
+     },
+     "output_key": "email_sent",
+     "estimated_cost_usd": 4.0
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_128c9d",
+     "depends_on": [
+      "s2"
+     ],
+     "input_mapping": {
+      "note": "email_sent"
+     },
+     "output_key": "card_created",
+     "estimated_cost_usd": 0.0
+    }
+   ],
+   "confidence": 0.93,
+   "abstention": {
+    "abstained": false,
+    "reason_code": "",
+    "unmet_constraints": [],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "Xero provides accounting, QuickMail cheapest verified email sender, Trello adds follow‑up card; total cost 31 USD < 60 USD, all hard constraints satisfied."
+  }
+ },
+ {
+  "id": "marc-040454de1e71f5d5",
+  "title": "I need to scan a suspicious URL, analyse an attached PDF, store both results together, and",
+  "expected_mode": "workflow",
+  "topology": "fan_in",
+  "request": {
+   "intent": "I need to scan a suspicious URL, analyse an attached PDF, store both results together, and then get a webhook notification when done. All steps should run in parallel where possible and stay within a free budget.",
+   "candidates": [
+    {
+     "service_id": "svc_172b91",
+     "name": "SafePDF Analyzer",
+     "provider": "safepdf.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://api.safepdf.io/v1/analyze",
+     "description": "Analyzes PDF files for malicious content and extracts text.",
+     "categories": [
+      "Anti-Malware",
+      "Document Processing"
+     ],
+     "capabilities": [
+      "pdf_analysis"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call",
+      "free_quota": "1000 per month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 4.6,
+        "scale_max": 5,
+        "count": 58,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "privacy": "cloud",
+      "region": "us-east"
+     }
+    },
+    {
+     "service_id": "svc_b57ab1",
+     "name": "NotifyMe Webhook",
+     "provider": "notifyme.io",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://api.notifyme.io/graphql",
+     "description": "Triggers webhooks with custom payloads after GraphQL mutations.",
+     "categories": [
+      "Notification"
+     ],
+     "capabilities": [
+      "notification"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call",
+      "free_quota": "200 calls/day"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "trustpilot",
+        "score": 4.8,
+        "scale_max": 5,
+        "count": 112,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "privacy": "cloud",
+      "region": "global"
+     }
+    },
+    {
+     "service_id": "svc_666edd",
+     "name": "QuickDB Store",
+     "provider": "quickdb.io",
+     "protocol": "cli",
+     "endpoint_or_command": "quickdb --store",
+     "description": "Command‑line tool to store JSON records in a lightweight cloud DB.",
+     "categories": [
+      "Storage"
+     ],
+     "capabilities": [
+      "data_storage"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call",
+      "free_quota": "5000 records/month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "producthunt",
+        "score": 150,
+        "scale_max": 200,
+        "count": 150,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "privacy": "cloud",
+      "region": "eu-west"
+     }
+    },
+    {
+     "service_id": "svc_f96c82",
+     "name": "Z.ai: GLM 5.3",
+     "provider": "z-ai",
+     "protocol": "llm_api",
+     "endpoint_or_command": "https://openrouter.ai/api/v1#z-ai/glm-5.3",
+     "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+     "categories": [
+      "AI & Machine Learning"
+     ],
+     "capabilities": [
+      "llm_inference",
+      "chat_completions"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_key",
+      "card_required": false
+     },
+     "pricing": {
+      "model": "per_token",
+      "unit_cost_usd": 0.000385,
+      "prompt_per_token": "0.0000000699",
+      "completion_per_token": "0.0000014",
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "context_length": 1048576,
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_b810c5",
+     "name": "URLScan.io",
+     "provider": "urlscan.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://urlscan.io/about-api/",
+     "description": "Scan and Analyse URLs",
+     "categories": [
+      "Anti-Malware"
+     ],
+     "capabilities": [
+      "anti-malware",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "unknown",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "All services must be free to use and not require a credit card. The workflow should run the URL scan and PDF analysis independently, then combine their outputs into a storage step, and finally trigger a notification.",
+   "structured_constraints": [
+    {
+     "key": "pricing.unit_cost_usd",
+     "op": "eq",
+     "value": 0.0,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    },
+    {
+     "key": "auth.card_required",
+     "op": "eq",
+     "value": false,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 0.0,
+   "context": {
+    "monthly_volume": "low",
+    "agent_payment_methods": [
+     "none"
+    ],
+    "region": "global",
+    "deadline": "within 1 hour"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_b810c5",
+    "svc_172b91",
+    "svc_666edd",
+    "svc_b57ab1"
+   ],
+   "rejected_services": [
+    {
+     "service_id": "svc_f96c82",
+     "reason": "Per‑token pricing > 0 violates free‑budget constraint"
+    }
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_b810c5",
+     "depends_on": [],
+     "input_mapping": {
+      "url": "user_provided_url"
+     },
+     "output_key": "url_scan_report",
+     "estimated_cost_usd": 0.0
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_172b91",
+     "depends_on": [],
+     "input_mapping": {
+      "pdf": "user_provided_pdf"
+     },
+     "output_key": "pdf_analysis_report",
+     "estimated_cost_usd": 0.0
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_666edd",
+     "depends_on": [
+      "s1",
+      "s2"
+     ],
+     "input_mapping": {
+      "url_report": "url_scan_report",
+      "pdf_report": "pdf_analysis_report"
+     },
+     "output_key": "storage_id",
+     "estimated_cost_usd": 0.0
+    },
+    {
+     "step_id": "s4",
+     "service_id": "svc_b57ab1",
+     "depends_on": [
+      "s3"
+     ],
+     "input_mapping": {
+      "record_id": "storage_id"
+     },
+     "output_key": "notification_sent",
+     "estimated_cost_usd": 0.0
+    }
+   ],
+   "confidence": 0.91,
+   "abstention": {
+    "abstained": false,
+    "reason_code": "",
+    "unmet_constraints": [],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "All chosen services cost $0, require no card, and each provides the exact capability needed for its step; free‑quota limits cover low volume."
+  }
+ },
+ {
+  "id": "marc-b65b3b58ac00f5fb",
+  "title": "I need a reliable anime‑info service that can give me factual details about any series, an",
+  "expected_mode": "abstain",
+  "topology": null,
+  "request": {
+   "intent": "I need a reliable anime‑info service that can give me factual details about any series, and I only want services that are highly rated.",
+   "candidates": [
+    {
+     "service_id": "svc_870f8d",
+     "name": "AnimeLookup Pro",
+     "provider": "animelookup.io",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://api.animelookup.io/v1/graphql",
+     "description": "GraphQL API returning detailed anime metadata, characters and staff.",
+     "categories": [
+      "Anime"
+     ],
+     "capabilities": [
+      "anime",
+      "metadata",
+      "graphql_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": true,
+      "permissions_requested": [
+       "read"
+      ]
+     },
+     "pricing": {
+      "model": "pay_per_request",
+      "unit_cost_usd": 0.001,
+      "unit": "USD_per_call",
+      "free_quota": null
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 3.9,
+        "scale_max": 5,
+        "count": 27,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud",
+      "region": "us-east"
+     }
+    },
+    {
+     "service_id": "svc_cc6e54",
+     "name": "AnimeFacts",
+     "provider": "chandan-02.github.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://chandan-02.github.io/anime-facts-rest-api/",
+     "description": "Anime Facts (over 100+)",
+     "categories": [
+      "Anime"
+     ],
+     "capabilities": [
+      "anime",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_816a0b",
+     "name": "Danbooru Anime",
+     "provider": "danbooru.donmai.us",
+     "protocol": "rest",
+     "endpoint_or_command": "https://danbooru.donmai.us/wiki_pages/help:api",
+     "description": "Thousands of anime artist database to find good anime art",
+     "categories": [
+      "Anime"
+     ],
+     "capabilities": [
+      "anime",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "The service must have a quality rating of at least 4.5 stars and must not request any credit‑card information.",
+   "structured_constraints": [
+    {
+     "key": "trust.max_rating",
+     "op": "gte",
+     "value": 4.5,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    },
+    {
+     "key": "auth.card_required",
+     "op": "eq",
+     "value": false,
+     "enforcement": "hard",
+     "weight": 0.5,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 0.0,
+   "context": {
+    "monthly_volume": "unlimited",
+    "agent_payment_methods": [
+     "credit_card",
+     "paypal"
+    ],
+    "region": "us-east",
+    "deadline": "2027-01-01"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "rejected_services": [
+    {
+     "service_id": "svc_816a0b",
+     "reason": "No quality rating; fails trust.max_rating >= 4.5"
+    },
+    {
+     "service_id": "svc_cc6e54",
+     "reason": "No quality rating; fails trust.max_rating >= 4.5"
+    },
+    {
+     "service_id": "svc_870f8d",
+     "reason": "Rating 3.9 < 4.5 and auth requires credit card"
+    }
+   ],
+   "workflow_steps": [],
+   "confidence": 0.74,
+   "abstention": {
+    "abstained": true,
+    "reason_code": "no_feasible_candidate",
+    "unmet_constraints": [
+     "trust.max_rating >= 4.5",
+     "auth.card_required == false"
+    ],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "All candidates lack a rating ≥4.5 or request a credit card; therefore no service satisfies the hard quality and privacy constraints."
+  }
+ },
+ {
+  "id": "marc-492b3cec71ee0797",
+  "title": "I need to upload a static HTML file and get a permanent public URL instantly, with sub‑50 ",
+  "expected_mode": "abstain",
+  "topology": null,
+  "request": {
+   "intent": "I need to upload a static HTML file and get a permanent public URL instantly, with sub‑50 ms p95 latency for the request.",
+   "candidates": [
+    {
+     "service_id": "svc_852c2e",
+     "name": "SwiftCache",
+     "provider": "swiftcache.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://api.swiftcache.io/upload",
+     "description": "Fast CDN‑backed file upload with global edge caching.",
+     "categories": [
+      "Cloud Storage & File Sharing"
+     ],
+     "capabilities": [
+      "cloud storage & file sharing",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_key",
+      "card_required": false,
+      "permissions_requested": [
+       "write"
+      ]
+     },
+     "pricing": {
+      "model": "pay_per_call",
+      "unit_cost_usd": 0.02,
+      "unit": "USD_per_call",
+      "free_quota": null
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 4.2,
+        "scale_max": 5,
+        "count": 87,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {
+       "status_page": {
+        "indicator": "operational"
+       }
+      }
+     },
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud",
+      "latency_p95_ms": 120,
+      "region": "us-east-1"
+     }
+    },
+    {
+     "service_id": "svc_dc6326",
+     "name": "Box",
+     "provider": "developer.box.com",
+     "protocol": "rest",
+     "endpoint_or_command": "https://developer.box.com/",
+     "description": "File Sharing and Storage",
+     "categories": [
+      "Cloud Storage & File Sharing"
+     ],
+     "capabilities": [
+      "cloud storage & file sharing",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "oauth",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "unknown",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_4d3f6d",
+     "name": "Deed",
+     "provider": "deed.page",
+     "protocol": "rest",
+     "endpoint_or_command": "https://deed.page/docs",
+     "description": "Publish an HTML file or folder to a permanent public URL with one PUT, no account",
+     "categories": [
+      "Cloud Storage & File Sharing"
+     ],
+     "capabilities": [
+      "cloud storage & file sharing",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "free",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "The upload must complete with a p95 latency under 50 ms; any service that cannot guarantee this is unacceptable.",
+   "structured_constraints": [
+    {
+     "key": "attributes.latency_p95_ms",
+     "op": "lte",
+     "value": 50,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    },
+    {
+     "key": "pricing.unit_cost_usd",
+     "op": "lte",
+     "value": 5.0,
+     "enforcement": "hard",
+     "weight": 0.5,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 5.0,
+   "context": {
+    "monthly_volume": 200,
+    "agent_payment_methods": [
+     "credit_card",
+     "paypal"
+    ],
+    "region": "us-east-1",
+    "deadline": "2026-12-10T12:00:00Z"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "rejected_services": [
+    {
+     "service_id": "svc_4d3f6d",
+     "reason": "Missing required attribute 'attributes.latency_p95_ms'; cannot verify sub‑50 ms latency."
+    },
+    {
+     "service_id": "svc_dc6326",
+     "reason": "Missing required attribute 'attributes.latency_p95_ms'; cannot verify sub‑50 ms latency."
+    },
+    {
+     "service_id": "svc_852c2e",
+     "reason": "latency_p95_ms = 120 ms exceeds hard limit of 50 ms."
+    }
+   ],
+   "workflow_steps": [],
+   "confidence": 0.73,
+   "abstention": {
+    "abstained": true,
+    "reason_code": "no_feasible_service",
+    "unmet_constraints": [
+     "attributes.latency_p95_ms <= 50"
+    ],
+    "clarification_needed": null
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "All candidates lack or exceed the required sub‑50 ms p95 latency, violating a hard constraint; therefore MARC must abstain."
+  }
+ },
+ {
+  "id": "marc-9ef5e5c9d797b22d",
+  "title": "We need a service that returns cat images for our prototype, and it must meet our latency ",
+  "expected_mode": "clarify",
+  "topology": null,
+  "request": {
+   "intent": "We need a service that returns cat images for our prototype, and it must meet our latency requirement.",
+   "candidates": [
+    {
+     "service_id": "svc_28fd29",
+     "name": "SnapCat",
+     "provider": "FastMedia",
+     "protocol": "rest",
+     "endpoint_or_command": "https://api.fastmedia.io/v1/cat",
+     "description": "Low‑latency cat image generator, sub‑second response for interactive apps.",
+     "categories": [
+      "Media & Creative"
+     ],
+     "capabilities": [
+      "image_generation",
+      "low_latency"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_key",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "per_request",
+      "unit_cost_usd": 0.04,
+      "unit": "USD_per_call",
+      "free_quota": "2000/month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 4.6,
+        "scale_max": 5,
+        "count": 12,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {
+       "status_page": {
+        "indicator": "operational"
+       }
+      }
+     },
+     "attributes": {
+      "latency_p95_ms": 850,
+      "region": "us-east",
+      "data_residency": "us"
+     }
+    },
+    {
+     "service_id": "svc_5570fe",
+     "name": "LazyCats",
+     "provider": "BatchPics",
+     "protocol": "graphql",
+     "endpoint_or_command": "https://lazycats.batchpics.com/graphql",
+     "description": "Batch‑oriented cat image service, cheap but higher latency, suitable for offline processing.",
+     "categories": [
+      "Media & Creative"
+     ],
+     "capabilities": [
+      "image_generation"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "api_token",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "per_request",
+      "unit_cost_usd": 0.005,
+      "unit": "USD_per_call",
+      "free_quota": "5000/month"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "producthunt",
+        "score": 4.2,
+        "scale_max": 5,
+        "count": 8,
+        "verified": false
+       }
+      ],
+      "verified_identity": false
+     },
+     "real_world_profile": {
+      "evidence": {
+       "status_page": {
+        "indicator": "operational"
+       }
+      }
+     },
+     "attributes": {
+      "latency_p95_ms": 4200,
+      "region": "us-east",
+      "data_residency": "us"
+     }
+    },
+    {
+     "service_id": "svc_15026c",
+     "name": "CATAAS",
+     "provider": "x402layer",
+     "protocol": "x402",
+     "endpoint_or_command": "https://api.x402layer.cc/e/cataas",
+     "description": "Cat as a service. A new cat everytime. Meow",
+     "categories": [
+      "Media & Creative"
+     ],
+     "capabilities": [
+      "x402_payment",
+      "endpoint"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "x402_usdc",
+      "card_required": false,
+      "chain": "both"
+     },
+     "pricing": {
+      "model": "per_request",
+      "unit_cost_usd": 0.01,
+      "currency": "USDC",
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "x402_marketplace",
+        "score": 5.0,
+        "scale_max": 5.0,
+        "count": 1
+       }
+      ],
+      "verified_identity": false,
+      "review_status": "present"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "listing_type": "endpoint",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_d8bab8",
+     "name": "AltCat-x402",
+     "provider": "x402layer",
+     "protocol": "x402",
+     "endpoint_or_command": "/pay/x1-0f6mg",
+     "description": "Tx x402 for Base",
+     "categories": [
+      "Media & Creative"
+     ],
+     "capabilities": [
+      "x402_payment",
+      "product"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "x402_usdc",
+      "card_required": false,
+      "chain": null
+     },
+     "pricing": {
+      "model": "per_request",
+      "unit_cost_usd": 0.2,
+      "currency": "USDC",
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": false,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "listing_type": "product",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "The service must stay within our free budget and cannot require a credit card. It also must satisfy the latency requirement we haven't specified yet.",
+   "structured_constraints": [
+    {
+     "key": "auth.card_required",
+     "op": "eq",
+     "value": false,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    },
+    {
+     "key": "pricing.unit_cost_usd",
+     "op": "lte",
+     "value": 0.05,
+     "enforcement": "hard",
+     "weight": 1.0,
+     "description": ""
+    }
+   ],
+   "max_total_budget_usd": 0.05,
+   "context": {
+    "monthly_volume": 100,
+    "agent_payment_methods": [
+     "crypto"
+    ],
+    "region": "us-east",
+    "deadline": "2027-01-01"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "rejected_services": [
+    {
+     "service_id": "svc_15026c",
+     "reason": "Cannot determine latency; could violate unknown latency requirement."
+    },
+    {
+     "service_id": "svc_d8bab8",
+     "reason": "Not an image service; lacks required capability."
+    },
+    {
+     "service_id": "svc_28fd29",
+     "reason": "Latency suitability depends on missing requirement."
+    },
+    {
+     "service_id": "svc_5570fe",
+     "reason": "Latency suitability depends on missing requirement."
+    }
+   ],
+   "workflow_steps": [],
+   "confidence": 0.72,
+   "abstention": {
+    "abstained": true,
+    "reason_code": "missing_hard_constraint",
+    "unmet_constraints": [
+     "latency requirement (p95)"
+    ],
+    "clarification_needed": "What is the maximum acceptable p95 latency (e.g., sub‑second interactive vs batch)?"
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "All candidates meet budget and no‑card rules, but without the latency threshold we cannot safely pick one."
+  }
+ },
+ {
+  "id": "marc-5b2a71a15d97a1ee",
+  "title": "We need an API to validate Indian GST numbers and it must stay within the free tier at our",
+  "expected_mode": "clarify",
+  "topology": null,
+  "request": {
+   "intent": "We need an API to validate Indian GST numbers and it must stay within the free tier at our monthly request volume.",
+   "candidates": [
+    {
+     "service_id": "svc_f263fe",
+     "name": "gstinapi",
+     "provider": "www.gstinapi.in",
+     "protocol": "rest",
+     "endpoint_or_command": "https://www.gstinapi.in/docs",
+     "description": "Verify Indian GST numbers (GSTIN): legal name, status, address and return filing history; free tier",
+     "categories": [
+      "Business"
+     ],
+     "capabilities": [
+      "business",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "no",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_c8ae9a",
+     "name": "GSTLite",
+     "provider": "litegst.services",
+     "protocol": "rest",
+     "endpoint_or_command": "https://litegst.services/api",
+     "description": "Free tier up to 10,000 GSTIN validation calls per month, then $0.0008 per call.",
+     "categories": [
+      "Business"
+     ],
+     "capabilities": [
+      "business",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "tiered",
+      "unit_cost_usd": 0.0008,
+      "unit": "USD_per_call",
+      "free_quota": "10000"
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "producthunt",
+        "score": 150,
+        "scale_max": 500,
+        "count": 150,
+        "verified": false
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_887620",
+     "name": "GSTCLI",
+     "provider": "cli.tools",
+     "protocol": "cli",
+     "endpoint_or_command": "gstcli --validate --key $API_KEY",
+     "description": "Command‑line tool for GSTIN validation, open‑source, no SaaS cost.",
+     "categories": [
+      "Business"
+     ],
+     "capabilities": [
+      "business",
+      "cli_tool"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "none",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "open_source",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_use",
+      "free_quota": null
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "github",
+        "score": 4.2,
+        "scale_max": 5,
+        "count": 58,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "cors": "no",
+      "privacy": "local"
+     }
+    },
+    {
+     "service_id": "svc_b300dd",
+     "name": "InvoiceIn",
+     "provider": "invoicein.peculiar.systems",
+     "protocol": "rest",
+     "endpoint_or_command": "https://invoicein.peculiar.systems/",
+     "description": "Parse and validate received e-invoices: XRechnung, ZUGFeRD, Peppol, FatturaPA, KSeF",
+     "categories": [
+      "Business"
+     ],
+     "capabilities": [
+      "business",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "https": true
+     },
+     "pricing": {
+      "model": "freemium",
+      "unit_cost_usd": 0.0,
+      "unit": "USD_per_call"
+     },
+     "trust": {
+      "ratings": [],
+      "verified_identity": true,
+      "review_status": "missing_not_negative"
+     },
+     "real_world_profile": {},
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    },
+    {
+     "service_id": "svc_973d39",
+     "name": "GSTFreeCheck",
+     "provider": "api.gstfree.io",
+     "protocol": "rest",
+     "endpoint_or_command": "https://api.gstfree.io/validate",
+     "description": "Validate Indian GSTIN numbers with unlimited calls, pay‑per‑request pricing.",
+     "categories": [
+      "Business"
+     ],
+     "capabilities": [
+      "business",
+      "http_api"
+     ],
+     "input_schema": {},
+     "output_schema": {},
+     "auth": {
+      "type": "apikey",
+      "card_required": false,
+      "permissions_requested": []
+     },
+     "pricing": {
+      "model": "pay_per_request",
+      "unit_cost_usd": 0.001,
+      "unit": "USD_per_call",
+      "free_quota": null
+     },
+     "trust": {
+      "ratings": [
+       {
+        "source": "g2",
+        "score": 4.5,
+        "scale_max": 5,
+        "count": 27,
+        "verified": true
+       }
+      ],
+      "verified_identity": true
+     },
+     "real_world_profile": {
+      "evidence": {}
+     },
+     "attributes": {
+      "cors": "yes",
+      "privacy": "cloud"
+     }
+    }
+   ],
+   "natural_language_constraints": "The service must remain free for our monthly request volume.",
+   "structured_constraints": [],
+   "max_total_budget_usd": null,
+   "context": {
+    "monthly_volume": null,
+    "region": "apac",
+    "deadline": "2027-01-15"
+   }
+  },
+  "reference_decision": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "rejected_services": [
+    {
+     "service_id": "svc_f263fe",
+     "reason": "Free tier but unknown volume; could exceed free quota if volume >0."
+    },
+    {
+     "service_id": "svc_b300dd",
+     "reason": "Irrelevant capability (invoice parsing) for GST validation."
+    },
+    {
+     "service_id": "svc_973d39",
+     "reason": "Paid per request; may violate free‑tier hard requirement."
+    },
+    {
+     "service_id": "svc_c8ae9a",
+     "reason": "Free up to 10k calls; suitability depends on actual volume."
+    },
+    {
+     "service_id": "svc_887620",
+     "reason": "CLI tool not a hosted API; may not meet integration expectations."
+    }
+   ],
+   "workflow_steps": [],
+   "confidence": 0.72,
+   "abstention": {
+    "abstained": true,
+    "reason_code": "missing_required_fact",
+    "unmet_constraints": [
+     "must stay within free tier"
+    ],
+    "clarification_needed": "What is your expected monthly request volume for GST validation?"
+   },
+   "evidence_refs": [],
+   "preference_tradeoffs": [],
+   "rationale": "Without a volume figure we cannot guarantee the free‑tier constraint for any candidate."
+  }
+ }
+]

@@ -1,0 +1,18 @@
+{
+  "model": "jev-latest",
+  "runtime": "systemone",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.738,
+  "kl_from_gold": 1.1636,
+  "brier": 0.1559,
+  "ece": 0.0543,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.612,
+    "customer_service": 0.828,
+    "invoice_processing": 0.79,
+    "security_incidents": 0.722
+  },
+  "minutes": 2.9
+}

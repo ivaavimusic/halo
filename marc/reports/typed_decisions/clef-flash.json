@@ -1,0 +1,18 @@
+{
+  "model": "Cloudflare/clef-flash",
+  "runtime": "clef",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.6995,
+  "kl_from_gold": 0.2095,
+  "brier": 0.1106,
+  "ece": 0.0099,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.602,
+    "customer_service": 0.754,
+    "invoice_processing": 0.762,
+    "security_incidents": 0.68
+  },
+  "minutes": 1.5
+}
