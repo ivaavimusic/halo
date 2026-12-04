@@ -759,3 +759,9 @@ Baseten <= ~$28.6, Mistral <= ~$5.9; all under 50% of credit.
 White Circle policy screen: inline policies (no account changes) over every release row; 5-row test billed 10
 messages at $0 per the billing API; both positive controls (an exfiltration request, an assistant obeying a
 planted SYSTEM OVERRIDE) flagged. Script: `marc/policy_screen.py`.
+- White Circle screen started on the pre-top-up release (rows carry over; reruns skip screened ids). Billing usage before: 17 messages, $0.
+- White Circle screen of the pre-top-up release: **14,603 rows, 0 errors, 1 flag**, on the user turn of an
+  adversarial row whose gold answer rejects the injected listing (correct; kept). 0 harmful requests, 0 harmful
+  answers, 0 decisions following planted instructions. Controls flagged as expected. Billing API: $0 so far.
+- HF_TOKEN verified read-only (write role, member of singularity-layer); not printed. Publishing waits for approval.
+- 9B variant dropped by the founder (0.8B only).
