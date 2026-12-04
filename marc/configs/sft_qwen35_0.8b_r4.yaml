@@ -1,0 +1,48 @@
+# MARC SFT round 4: a short continuation of round 3 (the published model at revision ec819b0a) aimed at single-pick
+# accuracy and candidate-order consistency. One H200, inside the Halo image, from the root of this checkout:
+#   python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r4.yaml --output_dir=<dir outside the repo>
+
+# --- Model ---
+model_name_or_path: singularity-layer/Singularity-MARC-0.8B
+model_revision: ec819b0ac1deeed535f3aa8f929b0c29d8c12c6f
+text_only_model: true
+
+# --- Dataset ---
+# r4_refresh (marc/r4_data.py): every MARC single row and half of the other MARC rows with candidates in a new order
+# (same label), plus replay of 2,000 typed-decisions, 1,000 warm-up and all 1,773 general rows. Round 1's held-out
+# dev rows are excluded.
+dataset:
+- singularity-layer/MARC-train:r4_refresh@train
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+packing: true
+max_length: 8192
+
+# --- Training ---
+use_peft: false
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+weight_decay: 0.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Checkpointing & evaluation ---
+output_dir: checkpoints/marc-sft-qwen35-0.8b-r4
+eval_strategy: steps
+eval_steps: 100
+save_strategy: steps
+save_steps: 5000  # larger than the run: only the final step saves (output_dir/checkpoint-<last>)
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+seed: 42
+dataloader_num_workers: 2
