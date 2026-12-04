@@ -18,6 +18,7 @@ from typing import Any
 from marc.build_stage import load_rows
 from marc.dataset_report import neutrality, shortcut_rates
 from marc.dedup import find_duplicates
+from marc.scenario_gen import PAYMENT_RE, REGION_RE
 
 MODES = ("single", "workflow", "abstain", "clarify")
 
@@ -26,6 +27,23 @@ def pass_rate(out_dir: Path, split: str) -> tuple[int, int]:
     acc = load_rows(out_dir / f"{split}.accepted.jsonl")
     rej = load_rows(out_dir / f"{split}.rejected.jsonl")
     return len(acc), len(acc) + len(rej)
+
+
+def theme_shares(train: list[dict[str, Any]], eval_rows: list[dict[str, Any]]) -> dict[str, float]:
+    """Share of rows carrying an over-used theme (stage 1 review): region clarify, payment rules."""
+    out = {}
+    for name, rows in (("train", train), ("eval", eval_rows)):
+        for dec in ("clarify", "abstain", "single", "workflow"):
+            sub = [r for r in rows if r["decision_type"] == dec]
+            if not sub:
+                continue
+            if dec == "clarify":
+                hit = sum(bool(REGION_RE.search(str(r["expected_decision"]["abstention"].get("clarification_needed") or ""))) for r in sub)
+                out[f"{name}_clarify_region"] = round(hit / len(sub), 3)
+            else:
+                hit = sum(bool(PAYMENT_RE.search(r["request"]["intent"] + " " + r["request"]["natural_language_constraints"])) for r in sub)
+                out[f"{name}_{dec}_payment"] = round(hit / len(sub), 3)
+    return out
 
 
 def gates(train: list[dict[str, Any]], acc: int, tried: int, n_near: int, n_exact: int) -> dict[str, Any]:
@@ -90,6 +108,7 @@ def main() -> None:
     parser.add_argument("--out-dir", default="data/marc_release/stage1")
     parser.add_argument("--threshold", type=float, default=0.6)
     parser.add_argument("--seed", type=int, default=20261205)
+    parser.add_argument("--rate-dirs", nargs="*", default=None, help="generation dirs whose accepted/rejected rows give the pass rate")
     args = parser.parse_args()
 
     gen = Path(args.gen_dir)
@@ -117,9 +136,10 @@ def main() -> None:
             fh.write(json.dumps({**r, "kind": "marc"}, ensure_ascii=False) + "\n")
 
     acc, tried = 0, 0
-    for split in ("train", "eval_unseen"):
-        a, t = pass_rate(gen, split)
-        acc, tried = acc + a, tried + t
+    for d in args.rate_dirs or [args.gen_dir]:
+        for split in ("train", "eval_unseen"):
+            a, t = pass_rate(Path(d), split)
+            acc, tried = acc + a, tried + t
     report = {
         "train_rows": {"marc": len(marc_train), "warmup": len(warm), "general": len(general), "total": len(train)},
         "eval_rows": len(eval_rows),
@@ -129,6 +149,7 @@ def main() -> None:
                   "removed": {"marc": dropped_marc, "warmup": dropped_warm, "general": dropped_gen},
                   "within_marc_train_near": len(within["near"]), "within_marc_train_exact": len(within["exact"])},
         "neutrality_train": neutrality(marc_train),
+        "theme_shares": theme_shares(marc_train, eval_rows),
         "gates": gates(marc_train, acc, tried, len(raw["near"]), len(raw["exact"])),
     }
     (out / "report.json").write_text(json.dumps(report, indent=2))
