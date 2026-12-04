@@ -19,6 +19,7 @@ from pathlib import Path
 import modal
 
 MODEL = "singularity-layer/Singularity-MARC-0.8B"
+MODEL_REVISION = "5f4da2d039eaf0cf97a992ee8db112c2f4f79d04"  # round-1 weights (uploaded in e56b75c9)
 HERE = Path(__file__).parent / "demo"
 # Browser origins allowed to call the API: the Lovable app (preview and published) and local development.
 CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)|http://localhost(:\d+)?"
@@ -79,8 +80,15 @@ class MarcAPI:
         from transformers import AutoTokenizer  # noqa: PLC0415 - exists only in the container image
         from vllm import LLM, SamplingParams  # noqa: PLC0415 - exists only in the container image
 
-        self.tokenizer = AutoTokenizer.from_pretrained(MODEL)
-        self.llm = LLM(model=MODEL, dtype="bfloat16", max_model_len=12288, gpu_memory_utilization=0.85, seed=0)
+        self.tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION)
+        self.llm = LLM(
+            model=MODEL,
+            revision=MODEL_REVISION,
+            dtype="bfloat16",
+            max_model_len=12288,
+            gpu_memory_utilization=0.85,
+            seed=0,
+        )
         self.params = SamplingParams(temperature=0.0, max_tokens=1024, stop=["<|im_end|>"], logprobs=0)
         self.system = Path("/srv/system_prompt.txt").read_text()
         self.samples = json.loads(Path("/srv/samples.json").read_text())
@@ -89,6 +97,7 @@ class MarcAPI:
         self.rate_lock = threading.Lock()
         self.by_client: dict[str, deque] = {}
         self.all_calls: deque = deque()
+        self.logged_first_caller = False
 
     def decide(self, req: dict) -> dict:
         """Inference on a request ``_validated`` already accepted."""
@@ -169,8 +178,13 @@ class MarcAPI:
                 req = _validated(request)
             except ValueError as exc:
                 raise HTTPException(400, str(exc)) from exc
-            # Modal documents request.client.host as the caller's address.
-            refused = self.check_rate(http.client.host if http.client else "unknown")
+            # Modal documents request.client.host as the caller's address. The first call of a container logs it with the
+            # forwarded headers once, to confirm on a live deploy which address the limit keys on.
+            caller = http.client.host if http.client else "unknown"
+            if not self.logged_first_caller:
+                self.logged_first_caller = True
+                print(f"first caller: client.host={caller} x-forwarded-for={http.headers.get('x-forwarded-for')}")  # noqa: T201
+            refused = self.check_rate(caller)
             if refused:
                 raise HTTPException(429, refused)
             return self.decide(req)

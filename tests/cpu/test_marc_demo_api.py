@@ -21,7 +21,7 @@ def _app():
     cls = demo.MarcAPI._get_user_cls()
     api = object.__new__(cls)
     api.rate_lock, api.by_client, api.all_calls = threading.Lock(), {}, deque()
-    api.samples, api.benchmarks = [], {}
+    api.samples, api.benchmarks, api.logged_first_caller = [], {}, True
     api.decide = lambda req: {"decision": None}
     return api, TestClient(cls.__dict__["web"]._get_raw_f()(api))
 
