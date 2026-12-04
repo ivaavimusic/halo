@@ -11,7 +11,9 @@ from __future__ import annotations
 import json
 import math
 import re
+import threading
 import time
+from collections import deque
 from pathlib import Path
 
 import modal
@@ -20,7 +22,9 @@ MODEL = "singularity-layer/Singularity-MARC-0.8B"
 HERE = Path(__file__).parent / "demo_space"
 # Browser origins allowed to call the API: the Lovable app (preview and published) and local development.
 CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)|http://localhost(:\d+)?"
-RATE_PER_MINUTE = 20  # per client IP, per container
+RATE_PER_MINUTE = 20  # per client address, per container
+GLOBAL_RATE_PER_MINUTE = 60  # every caller together, per container: this is a public GPU endpoint
+MAX_TRACKED_CLIENTS = 10_000
 DECISION_RE = re.compile(r'"decision_type"\s*:\s*"[^"]*"|"selected_services"\s*:\s*\[[^\]]*\]')
 
 image = (
@@ -68,6 +72,8 @@ def _validated(request: dict) -> dict:
 @app.cls(gpu="L4", volumes={"/root/.cache/huggingface": hf_cache}, scaledown_window=300, timeout=120, max_containers=2)
 @modal.concurrent(max_inputs=8)
 class MarcAPI:
+    """One vLLM engine per container; a lock gives each decision the engine alone, so requests never share a batch."""
+
     @modal.enter()
     def load(self) -> None:
         from transformers import AutoTokenizer  # noqa: PLC0415 - exists only in the container image
@@ -79,6 +85,10 @@ class MarcAPI:
         self.system = Path("/srv/system_prompt.txt").read_text()
         self.samples = json.loads(Path("/srv/samples.json").read_text())
         self.benchmarks = json.loads(Path("/srv/benchmarks.json").read_text())
+        self.engine_lock = threading.Lock()
+        self.rate_lock = threading.Lock()
+        self.by_client: dict[str, deque] = {}
+        self.all_calls: deque = deque()
 
     def decide(self, request: dict) -> dict:
         req = _validated(request)
@@ -88,7 +98,8 @@ class MarcAPI:
         ]
         prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         started = time.time()
-        gen = self.llm.generate([prompt], self.params, use_tqdm=False)[0].outputs[0]
+        with self.engine_lock:
+            gen = self.llm.generate([prompt], self.params, use_tqdm=False)[0].outputs[0]
         decision = None
         start = gen.text.find("{")
         if start >= 0:
@@ -104,10 +115,27 @@ class MarcAPI:
             "latency_s": round(time.time() - started, 3),
         }
 
+    def check_rate(self, client: str) -> str | None:
+        """None when the call may run, else the reason it may not: a per-client and a global window of 60 s."""
+        now = time.time()
+        with self.rate_lock:
+            while self.all_calls and now - self.all_calls[0] > 60:
+                self.all_calls.popleft()
+            if len(self.all_calls) >= GLOBAL_RATE_PER_MINUTE:
+                return f"the demo is busy: {GLOBAL_RATE_PER_MINUTE} decisions a minute in total, try again shortly"
+            window = self.by_client.setdefault(client, deque())
+            while window and now - window[0] > 60:
+                window.popleft()
+            if len(window) >= RATE_PER_MINUTE:
+                return f"rate limit: {RATE_PER_MINUTE} decisions a minute"
+            window.append(now)
+            self.all_calls.append(now)
+            if len(self.by_client) > MAX_TRACKED_CLIENTS:
+                self.by_client = {k: v for k, v in self.by_client.items() if v and now - v[-1] <= 60}
+        return None
+
     @modal.asgi_app()
     def web(self):
-        from collections import defaultdict, deque  # noqa: PLC0415 - exists only in the container image
-
         from fastapi import FastAPI, HTTPException, Request  # noqa: PLC0415 - exists only in the container image
         from fastapi.middleware.cors import CORSMiddleware  # noqa: PLC0415 - exists only in the container image
 
@@ -118,15 +146,12 @@ class MarcAPI:
             allow_methods=["GET", "POST"],
             allow_headers=["Content-Type"],
         )
-        recent: dict[str, deque] = defaultdict(deque)
 
-        def check_rate(client: str) -> None:
-            now, window = time.time(), recent[client]
-            while window and now - window[0] > 60:
-                window.popleft()
-            if len(window) >= RATE_PER_MINUTE:
-                raise HTTPException(429, f"rate limit: {RATE_PER_MINUTE} decisions a minute")
-            window.append(now)
+        def client_address(http: Request) -> str:
+            # The proxy appends the address it saw as the last X-Forwarded-For entry; earlier entries are the
+            # caller's own claims and are never trusted.
+            forwarded = [p.strip() for p in http.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+            return forwarded[-1] if forwarded else (http.client.host if http.client else "unknown")
 
         @api.get("/health")
         def health() -> dict:
@@ -142,9 +167,9 @@ class MarcAPI:
 
         @api.post("/decide")
         def decide(request: dict, http: Request) -> dict:
-            check_rate(
-                http.headers.get("x-forwarded-for", http.client.host if http.client else "unknown").split(",")[0]
-            )
+            refused = self.check_rate(client_address(http))
+            if refused:
+                raise HTTPException(429, refused)
             if len(json.dumps(request)) > 200_000:
                 raise HTTPException(413, "request too large")
             try:
