@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $31.38 (HF Jobs $28.01, Nebius Token Factory $2.61, OpenRouter $0.58, TypeSafe API $0.18).
+Total recorded cost: $31.38 (HF Jobs $28.01, Modal $0.00, Nebius Token Factory $2.61, OpenRouter $0.58, TypeSafe API $0.18).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -30,3 +30,4 @@ Total recorded cost: $31.38 (HF Jobs $28.01, Nebius Token Factory $2.61, OpenRou
 | hf-6b129a6c | typed-decisions bench: Laya (pip laya, Router default) | 2026-12-04T10:48:18Z | 8.1 | HF Jobs | h200 (1x H200) | e2b3a1f0 | None | 0.68 | COMPLETED | Laya 0.361 (published 0.362) |
 | openrouter-gpt-6.1-terra-s120 | baseline: openai/gpt-6.1-terra via OpenRouter, 120-row stratified sample (60/24/18/18, seed 0), schema hint, temperature 0 | 2026-12-04T11:05:00Z | 8 | OpenRouter | hosted API | (llm_clients openrouter provider, uncommitted at run time) | 0 | 0.58 | COMPLETED | sample of 120: GPT-6.1-Terra EM 0.767 (over-abstains), MARC r1 0.942, Qwen3.8-27B 0.908 |
 | hf-6b12a444 | round 2 eval: MARC-eval (3 seeds), held-out dev split, typed-decisions | 2026-12-04T11:30:20Z | 21.1 | HF Jobs | h200 (1x H200) | 91acd02d | 0,1,2 | 1.76 | COMPLETED | round 2 REJECTED: EM 0.918 < 0.926, workflow unchanged, MMLU mean 0.450 < 0.468; round 1 stays final |
+| modal-deploy-attempt-1 | demo API deploy on Modal (L4, scale to zero) | 2026-12-04T11:56:00Z | 3 | Modal | image build only (CPU) | 6dd239f4 | None | 0.00 | FAILED: Modal requires a payment method on the account to run L4 GPU functions | blocked: add a payment method in Modal billing; app marc-decision-api is stopped with 0 tasks |
