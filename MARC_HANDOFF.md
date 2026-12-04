@@ -662,3 +662,28 @@ caps; spend since the stage start counts against the new caps.
   singles so its single selection can be balanced too.
 - 2026-12-05 23:10 UTC: caps moved again within $29.5: **Baseten $12.6, Nebius $14.2, Mistral $2.7** (Baseten projected ~$12.5).
 - 2026-12-06 00:10 UTC: caps split by measured per-row cost within $29.5: **Nebius $13.85, Baseten $12.45, Mistral $3.20** (Mistral would otherwise stop the run ~1,100 rows early).
+
+### Stage 1 result (2026-12-06 ~01:45 UTC) — all founder gates pass
+
+| Gate | Result |
+|---|---|
+| single <= 50% | 50.0% |
+| workflow >= 15% | 20.0% |
+| abstain / clarify >= 12% | 14.9% / 15.1% |
+| shortcuts within 0.1 of chance (single picks) | cheapest 0.213, top-rated 0.211, first 0.196, chance 0.196 |
+| pass rate >= 45% | 51.9% (6,199 accepted / 11,950 attempted, incl. ~130 rows lost to Baseten 429s) |
+| train/eval duplicates | 0 exact, 0 near (Jaccard >= 0.6); 0 within train |
+
+- Release files (gitignored, `data/marc_release/stage1/`): `train.jsonl` 8,857 rows = 4,794 MARC + 3,000
+  warm-up + 1,063 general (12%); `eval_unseen.jsonl` 1,000 MARC rows (500/200/150/150), eval shortcuts
+  cheapest/top/first 0.202 vs chance 0.203. Report: `marc/reports/stage1_report.json`.
+- MARC train is **206 rows short of 5,000**: the Baseten cap stopped generation (by design).
+- Eval topologies: fan_in 64, diamond 59, linear 55, fan_out 15, parallel 6. Train: linear 356, diamond 311,
+  fan_in 210, fan_out 55, parallel 19, mixed 8.
+- Neutrality: own-brand services 0.06% of train candidates, 1 pick; eval 2.3% of candidates, 0.7% of picks.
+- **Spend, stage 1: Nebius $13.84 (incl. $0.14 evidence extraction), Baseten $12.48, Mistral $2.87 = $29.19.**
+  Firecrawl: 2,050 credits this stage (8,083 left). GPU: $0.
+- **Quality issue found in review, not caught by the gates**: 93% of train clarify rows (97% eval) ask for the
+  data region; 70% of abstain rows hinge on "no card / USDC only"; 44% of singles mention a card rule. Stage 2
+  fixes this with per-spec missing-fact / blocker assignment, a code check on the clarify question, and
+  theme caps in selection (regional clarify <= 25%, card/USDC abstain <= 40%).

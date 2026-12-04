@@ -1,0 +1,71 @@
+{
+  "train_rows": {
+    "marc": 4794,
+    "warmup": 3000,
+    "general": 1063,
+    "total": 8857
+  },
+  "eval_rows": 1000,
+  "eval_mix": {
+    "single": 500,
+    "clarify": 150,
+    "abstain": 150,
+    "workflow": 200
+  },
+  "eval_shortcuts": {
+    "n": 500,
+    "cheapest": 0.202,
+    "top_rated": 0.202,
+    "first": 0.202,
+    "chance": 0.203
+  },
+  "dedup": {
+    "marc_train_vs_eval_before_removal": {
+      "near": 0,
+      "exact": 0
+    },
+    "removed": {
+      "marc": 0,
+      "warmup": 0,
+      "general": 0
+    },
+    "within_marc_train_near": 0,
+    "within_marc_train_exact": 0
+  },
+  "neutrality_train": {
+    "own_brand_share_of_candidates": 0.0006,
+    "own_brand_share_of_picks": 0.0002,
+    "own_brand_candidates": 17,
+    "own_brand_picks": 1
+  },
+  "gates": {
+    "share": {
+      "single": 0.5,
+      "workflow": 0.2,
+      "abstain": 0.149,
+      "clarify": 0.151
+    },
+    "shortcuts": {
+      "n": 2397,
+      "cheapest": 0.213,
+      "top_rated": 0.211,
+      "first": 0.196,
+      "chance": 0.196
+    },
+    "pass_rate": 0.519,
+    "accepted": 6199,
+    "attempted": 11950,
+    "checks": {
+      "single <= 50%": true,
+      "workflow >= 15%": true,
+      "abstain >= 12%": true,
+      "clarify >= 12%": true,
+      "cheapest within 0.1 of chance": true,
+      "top-rated within 0.1 of chance": true,
+      "first-listed within 0.1 of chance": true,
+      "pass rate >= 45%": true,
+      "zero train/eval duplicates": true
+    },
+    "all_pass": true
+  }
+}
