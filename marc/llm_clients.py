@@ -30,6 +30,8 @@ PRICES_PER_M = {
     ("nebius", "openai/gpt-oss-120b"): (0.15, 0.60),
     ("nebius", "zai-org/GLM-5.3-Flash"): (0.15, 0.50),
     ("nebius", "deepseek-ai/DeepSeek-V4.1-Flash-1017"): (0.30, 1.20),
+    ("nebius", "Qwen/Qwen3.8-27B"): (0.45, 3.00),
+    ("nebius", "moonshotai/Kimi-K3"): (3.00, 15.00),
     ("baseten", "openai/gpt-oss-120b"): (0.10, 0.50),
     ("baseten", "deepseek-ai/DeepSeek-V4-Flash-0731"): (0.13, 0.26),
     ("baseten", "zai-org/GLM-5.3-Flash"): (0.15, 0.50),

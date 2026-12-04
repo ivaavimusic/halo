@@ -22,6 +22,18 @@ from marc.schema import (
 )
 
 MODES = ("single", "workflow", "abstain", "clarify")
+# Appended to the system prompt with --schema-hint so a model that never saw the decision format is scored on its
+# decisions, not on guessing key names. The same text goes to every model in a comparison.
+SCHEMA_HINT = (
+    "\n\nAnswer with this JSON object and nothing else (keys exactly as shown): "
+    '{"decision_type": "single|workflow|abstain|clarify", "selected_services": ["<service_id>", ...], '
+    '"rejected_services": [{"service_id": "<id>", "reason": "<why>"}], '
+    '"workflow_steps": [{"step_id": "s1", "service_id": "<id>", "depends_on": ["<earlier step_id>"]}], '
+    '"confidence": <0..1>, "abstention": {"abstained": <true for abstain or clarify>, "reason_code": "<code>", '
+    '"unmet_constraints": ["..."], "clarification_needed": "<question, for clarify>"}, "rationale": "<short>"}. '
+    "selected_services lists the one pick (single) or every workflow step's service; it is empty for abstain and "
+    "clarify. workflow_steps is empty unless decision_type is workflow."
+)
 
 
 def build_request(request: dict[str, Any], request_id: str) -> DecisionRequest:
@@ -160,6 +172,11 @@ def score(rows: list[dict[str, Any]], outputs: dict[str, str]) -> dict[str, Any]
         out[f"{m}_precision"], out[f"{m}_recall"] = round(p, 4), round(r, 4)
     out["ece"], out["brier"] = ece, brier
     return out
+
+
+def with_schema_hint(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The system and user turns with SCHEMA_HINT appended to the system prompt."""
+    return [{**messages[0], "content": messages[0]["content"] + SCHEMA_HINT}, messages[1]]
 
 
 def permuted_row(row: dict[str, Any], rng: random.Random) -> dict[str, Any]:

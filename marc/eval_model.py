@@ -23,7 +23,8 @@ from transformers import AutoTokenizer
 
 from halo.model_loading.finalization import finalize_loaded_model
 from halo.model_loading.model_preparation import auto_load_model
-from marc.model_scoring import permutation_consistency, permuted_row, score
+from marc.model_scoring import permutation_consistency, permuted_row, score, with_schema_hint
+from marc.typed_decisions import answers_from_generation, score_typed
 
 logger = logging.getLogger(__name__)
 
@@ -103,6 +104,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0, help="score only the first N eval rows (smoke runs)")
     parser.add_argument("--perm-rows", type=int, default=300, help="rows re-asked with candidates reordered")
     parser.add_argument("--mmlu-rows", type=int, default=1000)
+    parser.add_argument("--schema-hint", action="store_true", help="append the output schema to the system prompt")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
     args = parser.parse_args()
@@ -113,10 +115,18 @@ def main() -> None:
     rows = list(load_dataset(EVAL_DATASET, split="test"))
     if args.limit:
         rows = rows[: args.limit]
+    if args.schema_hint:
+        rows = [{**r, "messages": with_schema_hint(r["messages"])} for r in rows]
     tokenizer, model = load_model(args.model)
 
     outputs = generate(tokenizer, model, rows, args.batch_size, args.max_new_tokens)
-    report = {"model": args.model, "seed": args.seed, "marc": score(rows, outputs)}
+    report = {
+        "model": args.model,
+        "seed": args.seed,
+        "schema_hint": args.schema_hint,
+        "marc": score(rows, outputs),
+        "typed": score_typed(rows, {rid: answers_from_generation(t) for rid, t in outputs.items()}),
+    }
 
     perm_rows = rng.sample(rows, min(args.perm_rows, len(rows)))
     permuted = [permuted_row(r, rng) for r in perm_rows]
