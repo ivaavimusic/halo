@@ -69,7 +69,7 @@ def run_vllm(model: str, rows: list[dict], dtype: str) -> dict:
 
     peak = GpuPeak()
     llm = LLM(model=model, dtype=dtype, max_model_len=12288, kv_cache_memory_bytes=4 * 1024**3,
-              enable_prefix_caching=False, seed=0)
+              enable_prefix_caching=False, seed=0, max_num_seqs=128)
     tok = llm.get_tokenizer()
     prompts = [tok.apply_chat_template(r["messages"][:2], tokenize=False, add_generation_prompt=True) for r in rows]
     sp = SamplingParams(temperature=0.0, max_tokens=MAX_NEW)
@@ -100,7 +100,8 @@ def run_cpu(model: str, rows: list[dict]) -> dict:
     m = AutoModelForCausalLM.from_pretrained(model, torch_dtype=torch.bfloat16).eval()
     lat, outs = [], {}
     for r in rows:
-        ids = tok.apply_chat_template(r["messages"][:2], add_generation_prompt=True, return_tensors="pt")
+        text = tok.apply_chat_template(r["messages"][:2], add_generation_prompt=True, tokenize=False)
+        ids = tok(text, return_tensors="pt", add_special_tokens=False)["input_ids"]
         t = time.perf_counter()
         with torch.no_grad():
             g = m.generate(ids, max_new_tokens=MAX_NEW, do_sample=False)

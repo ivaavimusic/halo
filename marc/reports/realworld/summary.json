@@ -1,0 +1,17 @@
+{
+ "requests": 142,
+ "agreed_kept": 53,
+ "disagreed": 89,
+ "dropped_dup_of_train": 0,
+ "modes": {
+  "single": 23,
+  "abstain": 29,
+  "workflow": 1
+ },
+ "sources": {
+  "hacker_news": 28,
+  "softwarerecs_stackexchange": 20,
+  "web_tavily": 5
+ },
+ "x402_or_payments": 14
+}

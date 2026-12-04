@@ -1,0 +1,45 @@
+{
+  "model": "singularity-layer/Singularity-MARC-0.8B",
+  "backend": "vllm",
+  "seed": 0,
+  "schema_hint": true,
+  "marc": {
+    "rows": 53,
+    "exact_match": 0.5094,
+    "valid_json_rate": 0.9811,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.4783,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.5517,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 0.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 1,
+    "abstain_precision": 0.8889,
+    "abstain_recall": 0.5517,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.3204,
+    "brier": 0.3316,
+    "confidence_auroc": 0.7144,
+    "token_ece": 0.1212,
+    "token_brier": 0.1696,
+    "token_confidence_auroc": 0.8205
+  },
+  "typed": {
+    "rows": 53,
+    "typed_accuracy": 0.5094,
+    "decision_mode_accuracy": 0.6604,
+    "single_pick_accuracy": 0.4783,
+    "decision_ece": 0.1694,
+    "decision_brier": 0.2373
+  },
+  "batched_seconds_per_row": 0.0612,
+  "permutation": {
+    "rows": 0,
+    "consistency": 0.0,
+    "consistent_and_correct": 0.0
+  },
+  "minutes": 1.1
+}

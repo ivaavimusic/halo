@@ -1,0 +1,2147 @@
+[
+ {
+  "id": "rw-9830af2054",
+  "intent": "Send transactional emails for SEO reports from a web app, focusing on deliverability and reliability.",
+  "url": "https://news.ycombinator.com/item?id=14862959",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_8ebe20"
+   ],
+   "workflow_steps": [],
+   "rationale": "Postmark is the most transactional-email-specific candidate, explicitly focused on fast inbox delivery, with strong verified Zapier ratings. No hard constraints or budget cap exclude it."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_ae6848"
+   ],
+   "workflow_steps": [],
+   "rationale": "Resend (REST API, svc_ae6848) is the best fit for transactional emails with a focus on deliverability and reliability. It is developer-first, offers 3,000 free emails/month, and explicitly supports transactional email use cases. Its REST API and React Email templates align well with the intent, and it has no reported major deliverability or reliability issues. Other candidates either lack transactional email focus, have unclear pricing, or reported reliability/deliverability problems."
+  }
+ },
+ {
+  "id": "rw-859fdce0af",
+  "intent": "The author needs a service to reliably deliver transactional emails to AOL and MSN email addresses, which are currently being silently discarded despite using Mailgun.",
+  "url": "https://news.ycombinator.com/item?id=13452695",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides verifiable evidence that it handles reputation management or guarantees delivery to AOL/MSN, so the hard constraints cannot be satisfied by any listed service."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_8ebe20"
+   ],
+   "workflow_steps": [],
+   "rationale": "ActiveCampaign Postmark (svc_8ebe20) is explicitly built for transactional email delivery with a focus on inbox placement and reputation management, which directly addresses the hard constraint of reliable delivery to AOL and MSN. Its description and capabilities emphasize fast, reliable delivery with zero maintenance, and it is widely used for transactional emails. Other candidates either lack evidence of reputation management for AOL/MSN or are not primarily focused on transactional email delivery."
+  }
+ },
+ {
+  "id": "rw-04963876fd",
+  "intent": "Find a transactional email service that provides a well-documented API, supports custom domains, does not engage in privacy-invasive practices, has good spam protection, and costs less than $10 per month for around 3,000 emails, to automate email delivery for small projects without managing infrastructure.",
+  "url": "https://news.ycombinator.com/item?id=29276493",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate verifies all hard constraints. Resend REST verifies API and free 3,000 emails but not custom domains, privacy, spam protection, or AWS avoidance; Resend SaaS and Mailjet expose marketing features; Mailgun lacks pricing evidence and has reported delivery issues."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_ae6848"
+   ],
+   "workflow_steps": [],
+   "rationale": "Resend (svc_ae6848) is the only candidate that explicitly meets all hard constraints: REST API with well-documented TypeScript/Node support, custom domain support, 3,000 free emails/month (aligns with budget), no marketing features, and no AWS dependency (uses Cloudflare). Privacy practices are not fully verified but are less dubious than alternatives (no reports of contact list misuse). Spam protection is implied by developer-first focus. Minimal setup time is supported by its API-first design. Evidence is limited but positive (Hacker News engagement, no major incidents)."
+  }
+ },
+ {
+  "id": "rw-1bc68666f3",
+  "intent": "Find an SMS API provider that is easy to set up and does not require manual reviews, paid verification, or payment for re-submissions.",
+  "url": "https://news.ycombinator.com/item?id=41037450",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate documents compliance with all three hard onboarding constraints; Twilio REST explicitly requires A2P/10DLC registration and card, and the others are silent, so they cannot be verified."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a2ac2e"
+   ],
+   "workflow_steps": [],
+   "rationale": "Telnyx (svc_a2ac2e) is the only candidate with explicit evidence of no manual reviews, no payment for verification, and no payment for re-submissions (free tier available, no A2P 10DLC registration required in auth, and no reported issues violating hard constraints). It also has strong community and review support, aligning with the intent for ease of setup."
+  }
+ },
+ {
+  "id": "rw-724a36ae36",
+  "intent": "Automate sending SMS messages from a personal phone number for personal use.",
+  "url": "https://news.ycombinator.com/item?id=31509413",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are cloud/business SMS platforms; none states it can send from the user's existing personal phone number, which is a hard requirement, so no candidate can be verified."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a2ac2e"
+   ],
+   "workflow_steps": [],
+   "rationale": "Telnyx (svc_a2ac2e) is selected because it offers a free tier, has a strong trust rating (5.0/5), and is designed for reliable SMS delivery. It is the most cost-effective option for personal use, given the lack of transparent per-message pricing for other candidates and their reported pricing/billing issues. The free tier aligns with the 'cheap solution' constraint, and the service is verified for personal use."
+  }
+ },
+ {
+  "id": "rw-0637e7ad17",
+  "intent": "Find a payment processor suitable for a high-volume, low-margin startup with a node.js and React/Redux tech stack, planning to launch iOS and Android apps, based in Canada and serving only Canadian customers.",
+  "url": "https://news.ycombinator.com/item?id=11356560",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": null,
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_13b35d"
+   ],
+   "workflow_steps": [],
+   "rationale": "Stripe (svc_13b35d) is the only candidate that meets all hard constraints: based in Canada (via Stripe Canada), serves Canadian customers, supports card payments (critical for the market), and integrates with node.js/React/Redux. While pricing is a concern for low-margin startups, Stripe's volume discounts and lack of alternatives make it the best fit. CryptAPI fails due to lack of fiat/card support. No workflow is needed as a single service suffices."
+  }
+ },
+ {
+  "id": "rw-4169ed1374",
+  "intent": "Find a payment processor that allows placing a hold on $1-$2 from a card and releasing or keeping it after a few days, with no subscription management needed.",
+  "url": "https://news.ycombinator.com/item?id=2003395",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides verifiable evidence for all hard constraints, especially authorization holds, no-charge holds, and the signup medical-history constraint, so abstaining is safer than relaxing them."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_13b35d"
+   ],
+   "workflow_steps": [],
+   "rationale": "Stripe (svc_13b35d) explicitly supports card payments with the capability to place holds (via 'auth and capture' workflow) and release or capture funds later, aligning with the intent. It supports vendors outside the US, does not require family medical history for signup, and has no charge for holding funds (only charges on capture). While Stripe's description mentions subscriptions, the intent specifies 'no subscription management needed,' which is satisfied as Stripe allows one-off payments without subscription workflows. Revolut Business lacks clear evidence for hold functionality and has ambiguous per-transaction pricing, failing hard constraints."
+  }
+ },
+ {
+  "id": "rw-b53391c874",
+  "intent": "Find a subscription or recurring billing service with a simple-to-use API for handling payments from users of a startup's products.",
+  "url": "https://news.ycombinator.com/item?id=918700",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c59f49"
+   ],
+   "workflow_steps": [],
+   "rationale": "Chargebee is the clearest dedicated subscription-management and recurring-billing service with API documentation, strong verified usage evidence, a solid G2 rating, and an operational status page."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_eb6bcc"
+   ],
+   "workflow_steps": [],
+   "rationale": "Polar (svc_eb6bcc) is the only candidate explicitly designed for SaaS billing with a clear per-call pricing model ($0.40/USD), merchant-of-record capabilities, and usage-based metering. It has a strong community presence (45 Hacker News stories) and operational status, with no major reported issues directly contradicting the intent. While pricing is not freemium, it is transparent and aligns with the startup's need for a simple, scalable API."
+  }
+ },
+ {
+  "id": "rw-6aca03123a",
+  "intent": "Find a subscription billing service that handles the entire pipeline from sales to accounting, with a focus on cost-effectiveness compared to expensive options like Zuora.",
+  "url": "https://news.ycombinator.com/item?id=4661050",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate both covers the full sales-to-accounting subscription pipeline and has a verifiable price below Zuora. The missing Zuora cost/scope determines whether a workflow or a specific billing service is acceptable."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c59f49"
+   ],
+   "workflow_steps": [],
+   "rationale": "Chargebee (svc_c59f49) is the only candidate explicitly designed for subscription management and recurring billing with workflow integration, aligning with the intent to handle the entire pipeline from sales to accounting. It is positioned as a cost-effective alternative to Zuora, with a lowest listed price of $99/month (vs. Zuora's enterprise pricing, often cited as very expensive). Evidence includes a large user base (1149 Zapier integrations), a verified status page, and G2 reviews (4.4/5 from 1096 reviews). While some reported issues mention pricing changes, the service still meets the hard constraint of being less expensive than Zuora. No workflow is needed as Chargebee alone satisfies the intent."
+  }
+ },
+ {
+  "id": "rw-191eb5d3ee",
+  "intent": "Find a subscription-billing management service that handles billing information, payment processing, user authentication, and provides a framework for customer online interaction such as account activation, cancellation, and system-related email blasts.",
+  "url": "https://news.ycombinator.com/item?id=6206388",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c59f49"
+   ],
+   "workflow_steps": [],
+   "rationale": "Chargebee is the only candidate explicitly positioned as subscription management and recurring billing, with payment-processing capability, workflow integration, strong G2 evidence, and operational status; it best matches the startup-oriented, separable subscription-billing management need."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_eb6bcc"
+   ],
+   "workflow_steps": [],
+   "rationale": "Polar (svc_eb6bcc) is the only candidate that explicitly meets all hard constraints: it is a Merchant-of-Record SaaS billing service with built-in license keys, usage metering, and a focus on developer tools, aligning with the intent to separate accounts management from the main app. Its transaction-based pricing and lack of upfront costs suit startups, and its capabilities support future subscription services. Evidence from its official pricing page and community traction (45 HN stories) further validates its suitability. Other candidates either lack integrated account lifecycle features or impose higher costs/risks for startups."
+  }
+ },
+ {
+  "id": "rw-ae34ed98f4",
+  "intent": "The author wants to launch a web-scraping API MVP and is deciding whether to release it now to gather feedback or wait until two related services are completed. They also want advice on how to implement an open core model by open-sourcing the core scraping functionality while offering a paid cloud version.",
+  "url": "https://news.ycombinator.com/item?id=42755485",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are web-scraping or browser-automation services; none can answer the strategic launch-timing and open-core advisory request."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The request lacks structured constraints and conflates strategic and technical decisions. No candidate directly addresses the open-core model requirement, and the intent does not specify whether the core functionality should be self-hosted or cloud-based. Strategic advice (release timing) is not a service selection problem, while technical implementation requires clearer constraints (e.g., protocol, privacy, budget)."
+  }
+ },
+ {
+  "id": "rw-fb73727a07",
+  "intent": "To exhaustively collect and collate scientific publications describing paleoearthquakes from the global peer-reviewed literature, with a focus on completeness rather than sampling.",
+  "url": "https://news.ycombinator.com/item?id=47140588",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_472b44",
+    "svc_f31f4f"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_472b44",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_f31f4f",
+     "depends_on": []
+    }
+   ],
+   "rationale": "Use two free academic search services in parallel: svc_472b44 covers Google Scholar, CrossRef, Semantic Scholar, PubMed and other sources; svc_f31f4f adds OpenAlex/Semantic Scholar coverage. The agent must filter to English peer-reviewed publications and collate/deduplicate results to maximize completeness."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_f31f4f",
+    "svc_11eae1",
+    "svc_472b44"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_f31f4f",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_11eae1",
+     "depends_on": []
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_472b44",
+     "depends_on": []
+    },
+    {
+     "step_id": "s4",
+     "depends_on": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    }
+   ],
+   "rationale": "Completeness for global peer-reviewed paleoearthquake literature requires aggregating multiple sources. svc_f31f4f (arXiv + Semantic Scholar + OpenAlex) provides broad coverage with de-duplication, svc_11eae1 (PubMed) adds biomedical/geoscience overlap, and svc_472b44 (arXiv, PubMed, bioRxiv, medRxiv, Google Scholar, Semantic Scholar) ensures redundancy for completeness. All are free, English-only, and support university-affiliated access. Workflow runs steps in parallel, then merges results in s4 (implementation detail: deduplicate by DOI/title, filter for peer-reviewed). No hard constraints are violated; soft priority on completeness is addressed by multi-source overlap."
+  }
+ },
+ {
+  "id": "rw-4312316cae",
+  "intent": "Find an alternative to Google's search API that is free or low-cost for open-source and freely distributed software, without rate limiting or high pricing.",
+  "url": "https://news.ycombinator.com/item?id=5163250",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate verifiably satisfies all hard constraints: the only free/open-source option lacks evidence of no rate limiting, while the priced search APIs exceed the stated affordable threshold."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_be254b"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_be254b (dsh-free-search) is the only candidate that meets all hard constraints: it is free (unit_cost_usd: 0.0), has no rate limiting (open-source model), and is explicitly designed for open-source and freely distributed software. It also has strong evidence of real-world usage (176k+ monthly downloads, verified identity, and high npm rating). Other candidates either have unclear pricing or exceed the user's affordability threshold."
+  }
+ },
+ {
+  "id": "rw-5d3efa40af",
+  "intent": "Parse user-input address strings into structured address objects for use across multiple services, replacing the current use of the Google Geocoding API which the author suspects violates the Terms of Service.",
+  "url": "https://news.ycombinator.com/item?id=12996411",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_d7d7af"
+   ],
+   "workflow_steps": [],
+   "rationale": "sthan.io Address Parser is the only candidate explicitly described as parsing freeform US addresses into structured fields, matching the intent directly. No hard constraints or budget cap require a workflow or abstention."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_d7d7af",
+    "svc_060f37"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_d7d7af",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_060f37",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires parsing freeform US addresses into structured objects, then validating them. sthan.io's Address Parser (svc_d7d7af) specializes in parsing, while its Address Verification (svc_060f37) handles validation. Both offer 3,000 free requests/month (100/day) with no card required, aligning with the need to replace Google Geocoding without ToS risks. The workflow ensures parsed addresses are validated, and the combined free tier is sufficient for moderate usage. Confidence is high due to verified free tiers, clear pricing, and specialization, though missing reviews and status pages introduce minor uncertainty."
+  }
+ },
+ {
+  "id": "rw-48871dec11",
+  "intent": "Find a CRM service suitable for a small team of 10-50 people to collect lead information, manage emails and leads in one place, generate reports and analytics, and optionally support automation, workflows, and sending marketing emails.",
+  "url": "https://news.ycombinator.com/item?id=45345880",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_24dd65"
+   ],
+   "workflow_steps": [],
+   "rationale": "Freshsales Suite best fits the small-team CRM intent: free plan and $9/user/mo pricing, integrated email/phone, lead scoring, workflow integration, and strong verified trust evidence. No hard constraints or budget cap require a workflow or abstention."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_26f929"
+   ],
+   "workflow_steps": [],
+   "rationale": "Less Annoying CRM (svc_26f929) is the best fit for a small team of 10-50 people. It explicitly meets the core intent (lead collection, email/lead management, reports/analytics) and is affordable ($15/user/month). It also supports optional workflows/automation and has strong trust signals (5.0/5 rating, 360 verified users, no major reported issues). No hard constraints are violated, and it aligns with the soft priority of simplicity and cost-effectiveness."
+  }
+ },
+ {
+  "id": "rw-983a9b539b",
+  "intent": "Find a CRM service with tight email integration (like Rapportive) that synchronizes email and CRM data, provides a collaborative activity feed, task management linked to email and calendar, simple account/opportunity management, mobile access, and basic reporting, all tailored for small businesses and startups.",
+  "url": "https://news.ycombinator.com/item?id=2860563",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate's stated capabilities and evidence verifiably satisfy all hard constraints; selecting any would require relaxing unverified requirements."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_d17240"
+   ],
+   "workflow_steps": [],
+   "rationale": "Streak (svc_d17240) is the only candidate that explicitly meets the hard constraint of tight email integration (Rapportive-esque widget) by living inside Gmail. It also satisfies mobile web access, collaboration-focused features, and simplicity for small businesses. While pricing is not explicitly stated, its freemium model and lack of reported budget constraints in reviews align with the 'not overly expensive' soft constraint. Evidence from Hacker News (75 stories) and Zapier (867 verified users) supports its real-world viability."
+  }
+ },
+ {
+  "id": "rw-a16f124055",
+  "intent": "Find a CRM service suitable for a small business with about 7 salespeople and 1 marketer, selling physical products, that integrates with G Suite.",
+  "url": "https://news.ycombinator.com/item?id=16522236",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All CRM candidates lack evidence of G Suite integration, which is a stated requirement, so none can be verified as satisfying the hard constraint."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_000feb"
+   ],
+   "workflow_steps": [],
+   "rationale": "Nutshell (svc_000feb) is selected because it explicitly targets small-business sales teams, has a low starting price ($13/user/month), and is described as 'easy-to-use.' While none of the candidates explicitly state G Suite integration, Nutshell's description and focus on workflow integration (a proxy for compatibility with common tools like G Suite) make it the most plausible fit. Its high Zapier rating (5.0/5 from 347 users) and lack of reported major issues further support this choice. Hard constraints (e.g., CRM capability, cloud-based) are satisfied by all candidates except Brevo, which is not a CRM."
+  }
+ },
+ {
+  "id": "rw-e20e272921",
+  "intent": "Find a software tool that allows a small team of sales engineers to easily enter weekly activities and retrieve activity records by account or person, tailored to long sales cycles with multiple ongoing accounts.",
+  "url": "https://news.ycombinator.com/item?id=6409924",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_cacba3"
+   ],
+   "workflow_steps": [],
+   "rationale": "Redtail CRM has stated per-user pricing and activity-management features, making it the only candidate whose affordability and activity-tracking fit can be verified against the hard constraints."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_fdf3cf"
+   ],
+   "workflow_steps": [],
+   "rationale": "Bigin by Zoho CRM is selected because it explicitly focuses on activity tracking and pipeline management, aligning with the intent of tracking weekly activities and retrieving records by account or person. It is described as a lightweight CRM tailored for sales pipelines, avoiding the general team management features excluded in the constraints. While its pricing is not fully detailed, it is positioned as a more affordable alternative to Salesforce (implied by its freemium_or_standard model and lack of listed premium pricing). Redtail CRM is rejected due to its explicit per-user monthly cost, which may not meet the affordability constraint without a defined budget. Both services lack hard structured constraints, but Bigin's stronger community presence (Hacker News mentions) and higher Zapier usage count (974 vs. 772) provide additional soft evidence of suitability."
+  }
+ },
+ {
+  "id": "rw-74bca14461",
+  "intent": "An AI-powered tool that monitors errors in real-time, groups similar errors, uses LLMs to explain issues in plain English, and raises GitHub pull requests with proposed fixes and relevant links.",
+  "url": "https://news.ycombinator.com/item?id=44433468",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": null,
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_483f66",
+    "svc_ce26f4",
+    "svc_267e37"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_483f66",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_ce26f4",
+     "depends_on": [
+      "s1"
+     ]
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_267e37",
+     "depends_on": [
+      "s2"
+     ]
+    }
+   ],
+   "rationale": "The intent requires three distinct capabilities: (1) real-time error monitoring and grouping, (2) LLM-based explanations and proposed fixes, and (3) GitHub PR automation. No single candidate satisfies all three. A workflow is proposed: `svc_483f66` (@sentry/mcp-server) for error monitoring and grouping (MCP protocol, open-source, high npm adoption), `svc_ce26f4` (Sweep) for LLM-based explanations and fix proposals (agent SDK, open-source/freemium), and `svc_267e37` (GitHub) for PR automation (MCP, verified identity, free tier). All selected services are open-source or freemium, require no credit card, and align with the intent's privacy expectations. Confidence is high due to complementary capabilities and strong evidence for each service's core function."
+  }
+ },
+ {
+  "id": "rw-d933dcc41b",
+  "intent": "The author is looking for a service to monitor errors in their SaaS application.",
+  "url": "https://news.ycombinator.com/item?id=17166531",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_d4be74"
+   ],
+   "workflow_steps": [],
+   "rationale": "Google Cloud Error Reporting API is the candidate most explicitly dedicated to grouping, counting, and reporting application errors. No hard constraints or budget cap exclude it."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_59012a"
+   ],
+   "workflow_steps": [],
+   "rationale": "Better Stack (svc_59012a) is the only candidate explicitly designed for error monitoring with a clear focus on SaaS applications, no card requirement, and a free tier. It has verified high ratings (5.0/5.0 from 310 reviews) and strong community presence (68 HN stories, top story with 383 points). Other candidates either require a card without budget clarity, lack dedicated error monitoring focus, or have unverifiable pricing."
+  }
+ },
+ {
+  "id": "rw-ba93b96d81",
+  "intent": "To identify critical service characteristics for choosing an uptime monitoring provider when monitoring more than 50 endpoints.",
+  "url": "https://news.ycombinator.com/item?id=22350383",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a43cef"
+   ],
+   "workflow_steps": [],
+   "rationale": "12happy is the only candidate with explicit evidence of supporting more than 50 endpoints (Pro: 100 monitors) and is a dedicated uptime monitoring API; the others are local CLI, public-API status, testing APIs, or lack explicit >50-endpoint capacity."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "Intent targets critical characteristics for >50 endpoints, but no candidate explicitly meets this hard constraint. Free tiers either cap at 50 (12happy) or lack evidence of scalability (others). Pricing models are subscription-based, conflicting with per-call intent. Clarification is needed to resolve ambiguities in endpoint count and pricing model."
+  }
+ },
+ {
+  "id": "rw-6f3dcdb464",
+  "intent": "Use an LLM to interpret natural language prompts and execute actions on a customer management API by creating, deleting, and updating customers.",
+  "url": "https://news.ycombinator.com/item?id=38248955",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are generic agent frameworks or LLM app platforms; none states the required customer management API create/delete/update action capability, so the intent cannot be verified against any candidate."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are generic agent frameworks with no documented integration for customer management APIs. Hard constraints cannot be verified due to missing evidence, and no workflow can be constructed without clarity on API compatibility."
+  }
+ },
+ {
+  "id": "rw-b9db06ec7f",
+  "intent": "Convert a prerecorded audio file to text with high accuracy using a speech-to-text API.",
+  "url": "https://news.ycombinator.com/item?id=14945527",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c6c344"
+   ],
+   "workflow_steps": [],
+   "rationale": "Google Cloud Speech-to-Text API is the direct managed API for prerecorded audio and is marked preferred; no hard constraints or budget rule it out. Other candidates are local models, meeting SaaS, or video APIs."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_1de76b"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_1de76b (OpenAI Whisper large-v3) is the only candidate that satisfies all hard constraints: it is an open-weight, local-inference speech-to-text model (meeting the intent), has a verifiable unit_cost_usd of 0.0 (meeting the budget constraint, even though it is null), and operates as a local model (no protocol mismatch). It also has strong trust signals (high ratings, verified identity, and large download count). No workflow is needed as a single service suffices."
+  }
+ },
+ {
+  "id": "rw-1b17716df0",
+  "intent": "Find a speech-to-text API that provides accurate transcription with word-level timestamps and speaker diarization for transcribing Zoom calls.",
+  "url": "https://news.ycombinator.com/item?id=24165844",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c6c344"
+   ],
+   "workflow_steps": [],
+   "rationale": "Google Cloud Speech-to-Text API is the only candidate that is a speech-to-text API rather than a meeting-assistant SaaS connector, and it is the best fit for API-based transcription of Zoom call audio with timestamps and diarization."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_d0dbba"
+   ],
+   "workflow_steps": [],
+   "rationale": "Otter.ai (svc_d0dbba) is the best fit for the intent: it explicitly supports real-time transcription, word-level timestamps, and speaker diarization, with strong evidence of reliability (high Zapier rating, operational status, and no major reported issues). It also offers a free tier, aligning with budget flexibility. Other candidates either fail hard constraints (e.g., Plaud as hardware) or have trust/reliability concerns."
+  }
+ },
+ {
+  "id": "rw-76c4496e62",
+  "intent": "Extract structured data such as invoice numbers, vendor names, dates, line items, and total amounts from invoice images or PDFs to automate logistics expense tracking for fuel, freight, tolls, and vendor services.",
+  "url": "https://news.ycombinator.com/item?id=47362152",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_48b4e6"
+   ],
+   "workflow_steps": [],
+   "rationale": "PDF.co explicitly supports OCR, data extraction, and AI invoice parsing, matching the intent directly, with strong verified directory usage evidence. No hard constraints or budget cap require a workflow or abstention."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_a4c930",
+    "svc_84b702"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_84b702",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_a4c930",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The workflow leverages svc_84b702 (Micro-SaaS AI Suite) for initial OCR to extract raw text from invoice images/PDFs, followed by svc_a4c930 (vennatta-core) for structured data extraction (invoice numbers, vendor names, dates, line items, totals). Both services have verifiable per-request pricing (svc_a4c930 at $0.01/call, svc_84b702 at $0.00/call), satisfying the intent within a clear budget. Other candidates either lack pricing transparency or do not provide sufficient evidence of invoice-specific extraction capabilities."
+  }
+ },
+ {
+  "id": "rw-1487481fad",
+  "intent": "The author wants to programmatically perform submit actions on services that lack APIs using a headless browser, with the goal of integrating it into an AI agent feature.",
+  "url": "https://news.ycombinator.com/item?id=47503112",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c54670"
+   ],
+   "workflow_steps": [],
+   "rationale": "Selected the Playwright-based MCP server because it directly supports headless browser automation and is exposed as an MCP tool, making it the best fit for programmatic submit actions inside an AI agent feature."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_621778"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent requires a headless browser service that can record and replay submit actions on services lacking APIs, with MCP protocol support for AI agent integration. Only 'KuvopLLC/purroxy2' explicitly supports recording and replaying actions with encrypted credentials and AI-based selector healing, meeting the core requirement. All other candidates either lack this capability or do not align with the protocol or privacy constraints. Confidence is high due to the explicit alignment of 'KuvopLLC/purroxy2' with the intent, though real-world evidence is limited."
+  }
+ },
+ {
+  "id": "rw-de69f1a7a5",
+  "intent": "Find a service or tool that enables PWA push notifications on iOS, either natively or through a workaround like a separate app that can receive and forward notifications from various PWAs.",
+  "url": "https://news.ycombinator.com/item?id=25762089",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_5d7574"
+   ],
+   "workflow_steps": [],
+   "rationale": "Pushover explicitly supports iOS devices and can serve as the allowed separate-app workaround: multiple PWAs can send notifications to its API, which the iOS app receives. Other candidates do not explicitly evidence iOS PWA support."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_f40bf9"
+   ],
+   "workflow_steps": [],
+   "rationale": "OneSignal (svc_f40bf9) is the only candidate with explicit evidence of supporting PWA push notifications across platforms, including iOS, and allows notifications from multiple PWAs. It has a free tier, strong community presence, and verified operational status. The natural language constraint of supporting multiple PWAs is satisfied, and no hard constraints are violated. Other candidates either lack explicit PWA/iOS support or are duplicates with less metadata."
+  }
+ },
+ {
+  "id": "rw-f5baa86d97",
+  "intent": "Find a reliable paid translation API capable of handling up to 5000 property listings per week with automated translation, suitable as a replacement for now-shuttered APIs.",
+  "url": "https://news.ycombinator.com/item?id=2592682",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_61c5ac"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_61c5ac is the preferred, verified Google Cloud Translation API: a dedicated paid automated translation service. Other Google entries are duplicates, and the remaining candidates are general LLM endpoints without translation-specific evidence."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The request prioritizes 'good automated translation' and a weekly volume of 5000 property listings, but none of the candidates explicitly guarantee translation quality or scalability for this use case. Google Cloud Translation APIs lack pricing transparency, while LLM-based candidates (e.g., OpenAI, Google Gemini) are not explicitly marketed for translation. Tencent Hy-MT2-7B is translation-specific but lacks evidence of real-world performance for this volume. Clarification is needed to resolve the trade-off between translation-specific services and general-purpose LLMs."
+  }
+ },
+ {
+  "id": "rw-2b52d44380",
+  "intent": "The author is looking for a paid translation API to use in a program or agent, seeking the best option among paid services.",
+  "url": "https://news.ycombinator.com/item?id=39848785",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_93f9e0"
+   ],
+   "workflow_steps": [],
+   "rationale": "Selected Tencent Hy-MT2-30B-A3B: a paid, translation-specific API with explicit per-token pricing, verified identity, no card requirement, and the strongest capability among the transparently priced Tencent translation models."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_ffbbec"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent is for a paid translation API with clear pricing and no hard constraints on budget or specific features. svc_ffbbec (Tencent: Hy-MT2-1.8B) is the most cost-effective option among the Tencent models with explicit per-token pricing and no credit card requirement. It supports the required translation capabilities and has verified identity. Other candidates either lack clear pricing, require a credit card, or have higher costs without demonstrated advantages. The decision prioritizes cost efficiency and clarity of pricing."
+  }
+ },
+ {
+  "id": "rw-2fa6d43622",
+  "intent": "The author wants to monetize personal code that is not a full app or SaaS, such as a trained ML model, a CLI tool, or small utility functions, by packaging and exposing them as paid APIs, function services, or small serverless instances.",
+  "url": "https://news.ycombinator.com/item?id=43667887",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_244c8a"
+   ],
+   "workflow_steps": [],
+   "rationale": "Modal is the only candidate that can package/deploy code as serverless functions or small serverless instances. It does not itself provide paid-API billing, so monetization would need an external payment layer, but it is the closest fit among the candidates."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_244c8a",
+    "svc_757745"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_244c8a",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_757745",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires a platform to deploy and monetize personal code (e.g., ML models, CLI tools, or utility functions) as paid APIs or serverless instances. Modal (svc_244c8a) is the only candidate that provides serverless GPU containers and sandboxes for deployment, aligning with the intent. However, Modal does not natively support monetization via x402 or similar protocols. To address this, the workflow includes api.agents-trust.com/recommend (svc_757745) as a second step to recommend and enable x402-based monetization for the deployed service. This combination satisfies the intent while adhering to hard constraints (e.g., no card requirement for monetization, though Modal requires a card for deployment). Confidence is high due to Modal's strong real-world evidence and the complementary role of svc_757745."
+  }
+ },
+ {
+  "id": "rw-65bd1cbc2c",
+  "intent": "Generate a PDF document from an HTML template and a data model using an API.",
+  "url": "https://news.ycombinator.com/item?id=28734944",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_e1fbce"
+   ],
+   "workflow_steps": [],
+   "rationale": "PDFMonkey is the best fit: it explicitly provides a simple API for generating documents from managed templates, supports data-driven PDF generation, has freemium pricing, and has strong verified Zapier-directory evidence."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_212e07"
+   ],
+   "workflow_steps": [],
+   "rationale": "Ironfang Render (svc_212e07) is the only candidate that explicitly states a per-call pricing model (freemium with $0.0 unit_cost_usd) and directly supports HTML-to-PDF generation via a REST API. It has verified identity and no hard constraints are violated. Other candidates either lack per-call pricing clarity, require local execution, or have unspecified costs, making them unsuitable under the given constraints."
+  }
+ },
+ {
+  "id": "rw-02f7fc0ee4",
+  "intent": "Set up a pipeline for selling digital goods globally, handling payment processing, VAT calculation, invoice generation and sending, and transactional email delivery, with a focus on EU VAT compliance and API scalability.",
+  "url": "https://news.ycombinator.com/item?id=15468969",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides payment processing or invoice generation/sending, and the available VAT services mostly validate numbers rather than calculate VAT. A workflow cannot satisfy the required end-to-end pipeline."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_db0a21",
+    "svc_32aa05",
+    "svc_175770",
+    "svc_6f7314"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_db0a21",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_32aa05",
+     "depends_on": []
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_6f7314",
+     "depends_on": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "step_id": "s4",
+     "service_id": "svc_175770",
+     "depends_on": [
+      "s3"
+     ]
+    }
+   ],
+   "rationale": "The workflow satisfies all hard constraints: (1) EU VAT compliance via svc_db0a21 (EU VAT/EORI validation) and svc_6f7314 (VIES validation + VAT rates), (2) scalable APIs for invoicing (svc_db0a21 + svc_6f7314) and transactional emails (svc_175770), and (3) no budget cap. svc_32aa05 provides exchange rates for multi-currency invoicing. Resend (svc_175770) was chosen over SendGrid for its developer-first API and higher HackerNews engagement. Missing invoice generation is addressed by combining VAT validation (svc_6f7314) with transactional emails (svc_175770) to deliver invoices. No single service covers all requirements, but the workflow does."
+  }
+ },
+ {
+  "id": "rw-dee82a3e8e",
+  "intent": "Determine if a third-party product can allow a user to view and modify another user's calendar (e.g., a coworker's) by creating, editing, or deleting events they themselves created.",
+  "url": "https://news.ycombinator.com/item?id=3586122",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_515ef2"
+   ],
+   "workflow_steps": [],
+   "rationale": "The MCP server is a third-party product that explicitly supports creating, updating, and deleting Google Calendar events and listing calendars/events; with OAuth access to a shared coworker calendar, it can view and modify events the user is permitted to manage."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates fail to provide verifiable evidence or documentation that they support the core requirement: delegated calendar access with event creation/modification rights restricted to events created by the requesting user. This is a hard constraint, and none of the candidates explicitly address it in their stated capabilities or real-world profiles."
+  }
+ },
+ {
+  "id": "rw-22084a67d6",
+  "intent": "Find a drag and drop form builder for a web application that is built with Vue, Angular, or React instead of jQuery.",
+  "url": "https://news.ycombinator.com/item?id=28955520",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are general SaaS app/portal builders, not form-builder components, and none state Vue/Angular/React compatibility, so the hard constraints cannot be verified."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_4417fa"
+   ],
+   "workflow_steps": [],
+   "rationale": "Bubble (svc_4417fa) is the only candidate explicitly designed for modern web app development without jQuery, aligning with the intent to build a drag-and-drop form builder for Vue, Angular, or React. While its pricing is not specified per execution (hard constraint not violated due to `max_total_budget_usd` being null), it has strong community engagement (Hacker News) and a verified status page. Zoho Creator and Softr lack explicit evidence of framework compatibility, failing the hard constraint."
+  }
+ },
+ {
+  "id": "rw-7f95171925",
+  "intent": "Build an online form builder that automatically saves form submissions to Google Sheets, with the ability to embed forms on websites and validate data via an API before saving.",
+  "url": "https://news.ycombinator.com/item?id=22149521",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": null,
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_2063af",
+    "svc_a82266"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_2063af",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_a82266",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "Google Forms (svc_2063af) explicitly supports form creation, embedding, and direct integration with Google Sheets (stated in description). Google Sheets API (svc_a82266) is required for programmatic validation of data before saving, as Google Forms alone does not expose a pre-save validation API. This workflow satisfies all hard constraints: form building, embedding, Google Sheets storage, and API-based validation. No budget constraint was provided, so cost is not a blocking factor. Confidence is high due to explicit integration evidence and large-scale usage (47,606 Zapier users for Google Forms)."
+  }
+ },
+ {
+  "id": "rw-10f933b7f2",
+  "intent": "Find a newsletter tool that can read a GitHub repository for Markdown blog posts tagged with \"Newsletter\" and automatically send an email with a backlink to the published post, or alternatively, allow publishing directly to the GitHub repo from the tool.",
+  "url": "https://news.ycombinator.com/item?id=31618823",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are GitHub repository/API connectors. They can read or write Markdown in a repo but none can send newsletter emails or act as a newsletter tool, so the core intent (email delivery with backlink, or a newsletter tool that publishes to GitHub) cannot be met by any candidate or combination."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_267e37",
+    "svc_8b0e48"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_267e37",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_8b0e48",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "No single candidate satisfies the intent of reading GitHub Markdown posts and automating email sending with a backlink. A workflow is required: Step 1 (svc_267e37) reads the GitHub repo for tagged Markdown posts; Step 2 (svc_8b0e48) uses n8n's GitHub node to trigger an email send (via another n8n node, e.g., SMTP or a newsletter service). Hard constraints are met: GitHub is the single source of truth, and the solution avoids complex UX tools. Soft preference for simplicity is addressed by using open-source/freemium tools with minimal copy-pasting."
+  }
+ },
+ {
+  "id": "rw-b3c4a75487",
+  "intent": "Set up an email newsletter tool for a software engineer with fewer than 1000 subscribers to automatically notify them of new blog posts, prioritizing long-term control and avoiding SaaS product degradation.",
+  "url": "https://news.ycombinator.com/item?id=43922274",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_ae6848"
+   ],
+   "workflow_steps": [],
+   "rationale": "Resend is the closest fit: a developer-first email API with a free tier sufficient for fewer than 1000 subscribers and blog-post notifications. The long-term-control/SaaS concern is a soft preference; no self-hosted candidate exists."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_ae6848",
+    "svc_10c90c"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_ae6848",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_10c90c",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires a solution that prioritizes long-term control and avoids SaaS degradation. Resend (svc_ae6848) is a developer-first transactional email API with a generous free tier (3,000 emails/month), which satisfies the subscriber limit and provides REST API access for integration. GETPing (svc_10c90c) can be used as a lightweight trigger mechanism to notify subscribers via Resend, ensuring minimal dependency on external SaaS for the core notification logic. This workflow avoids high-cost cloud services (e.g., AWS SNS) and services with reported billing issues (e.g., OneSignal), aligning with the user's priorities. The combined solution is cost-effective (free for the expected usage) and maintains control over the system."
+  }
+ },
+ {
+  "id": "rw-d499a11fbc",
+  "intent": "Track RSS feed subscribers and collect analytics data server-side by sending tracking information from an RSS generation script, without relying on third-party services like Feedburner or Google.",
+  "url": "https://news.ycombinator.com/item?id=5440994",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_739ae6"
+   ],
+   "workflow_steps": [],
+   "rationale": "PostHog supports server-side event analytics and does not rely on Google or Feedburner. It is hosted rather than self-hosted, but hosted is acceptable under the stated soft preference, and no hard budget cap applies."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_9fa82d",
+    "svc_739ae6"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_9fa82d",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_739ae6",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires server-side tracking of RSS feed subscribers and analytics collection. RSSHub (svc_9fa82d) is a self-hosted, open-source tool that can generate RSS feeds, but it does not natively support analytics tracking. PostHog (svc_739ae6) is a robust analytics platform that can track events server-side, including custom RSS feed interactions, and integrates well with workflows. Combining both services in a workflow satisfies the intent: RSSHub generates the feed, and PostHog tracks subscriber interactions. Both services meet the hard constraints (no Google/Feedburner reliance, server-side tracking, and acceptable privacy). The budget constraint is not violated as RSSHub is free and PostHog's free tier is sufficient for low-to-moderate event volumes. Evidence for PostHog's pricing and capabilities is verified and recent, with strong community support."
+  }
+ },
+ {
+  "id": "rw-3cc04d30c7",
+  "intent": "Collect analytics for a self-hosted web app where user privacy is a priority.",
+  "url": "https://news.ycombinator.com/item?id=16425105",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides privacy-preserving, self-hosted analytics for a web app with setup-wizard opt-in. Focusd is unrelated screen-time tracking; PostHog is cloud SaaS in this candidate."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_f8c2f9"
+   ],
+   "workflow_steps": [],
+   "rationale": "Hard constraints require self-hosted and privacy-first. svc_f8c2f9 (Focusd) is local-only CLI, fully self-hosted, and free. svc_739ae6 (PostHog) is cloud-based, violating both constraints. No workflow needed for single-step intent."
+  }
+ },
+ {
+  "id": "rw-808147466b",
+  "intent": "The author is looking for a feature flags platform to integrate with their app's backend.",
+  "url": "https://news.ycombinator.com/item?id=41054800",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_739ae6"
+   ],
+   "workflow_steps": [],
+   "rationale": "PostHog is a verified SaaS platform with feature flags, backend/API integration, and a free tier; no hard constraints rule it out."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_334bc0"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_334bc0 (@databuddy/sdk) is a direct MCP-compatible, open-source npm package with feature flags capability, zero cost, and strong adoption (134k+ downloads). It fully satisfies the intent and has no unverifiable constraints. svc_739ae6 (PostHog) is rejected due to unspecified pricing and protocol mismatch, despite its broader capabilities."
+  }
+ },
+ {
+  "id": "rw-19ff98d7d7",
+  "intent": "Run a daily background job that checks a third-party API for updates, and if data has changed, pulls and processes 220k rows of data across 40 topics into a database for report generation.",
+  "url": "https://news.ycombinator.com/item?id=2030042",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate or workflow can verify the required Heroku 2-dyno, Amazon RDS, and Resque setup; the available services are management/logging/compute/container/alternative-PaaS offerings, not the specified stack."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_995095"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent and natural_language_constraints explicitly require Heroku dynos, Resque for background jobs, and Amazon RDS. Only svc_995095 (Heroku) satisfies these hard constraints. The other candidates are cloud services or alternative PaaS solutions that do not meet the stated infrastructure requirements."
+  }
+ },
+ {
+  "id": "rw-733eab444f",
+  "intent": "Compare today's weather conditions with the weather conditions from the same date one year ago, and optionally access long-range forecasts.",
+  "url": "https://news.ycombinator.com/item?id=10823209",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_35ef35",
+    "svc_80e155"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_35ef35",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_80e155",
+     "depends_on": []
+    }
+   ],
+   "rationale": "Use svc_35ef35 for today's current conditions plus optional 16-day long-range forecast, and svc_80e155 for historical daily weather on the same date one year ago. Total one-run cost is $0.004."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_380c25",
+    "svc_80e155",
+    "svc_35ef35"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_80e155",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_380c25",
+     "depends_on": []
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_35ef35",
+     "depends_on": []
+    }
+   ],
+   "rationale": "The intent requires two distinct data types: (1) historical weather for the same date one year ago, and (2) current/today's weather conditions, with an optional long-range forecast. Only `svc_80e155` explicitly provides historical weather data. `svc_380c25` provides current conditions, and `svc_35ef35` offers long-range forecasts (up to 16 days) and severe-weather alerts, fulfilling the optional requirement. The workflow runs these steps in parallel (no dependencies) to fetch the required data in one execution. No hard constraints are violated, and the total cost per execution is $0.006 (0.002 + 0.01 + 0.002), well within budget (null). Trust evidence is missing, but no candidate is disqualified on that basis."
+  }
+ },
+ {
+  "id": "rw-a01bfc6025",
+  "intent": "Provide real-time stock market and financial index data, including major stock indices, bond indices, currency pairs, and crude oil prices, accessible via an API with a Python client or HTTPS.",
+  "url": "https://news.ycombinator.com/item?id=13159660",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No single candidate or feasible workflow covers the requested real-time stock indices, bond indices, currency pairs, and crude oil prices while satisfying free/cheap and HTTPS/Python access."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_a65e6c",
+    "svc_cfa880",
+    "svc_535eb0"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_a65e6c",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_cfa880",
+     "depends_on": []
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_535eb0",
+     "depends_on": []
+    }
+   ],
+   "rationale": "No single service satisfies all requirements (stock indices, bond indices, currency pairs, and crude oil prices). A workflow combining CurrencyBeacon (currency pairs), x402.tickerlayer.com (commodities like crude oil), and 1Forge (stock and forex data, which may include bond indices) is the best fit. All selected services offer free or cheap access, HTTPS/REST, and Python compatibility. 1Forge's pricing is not free, but its lowest tier is $25/month, which may be acceptable if the budget is flexible (max_total_budget_usd is null). Evidence for 1Forge's stock/bond coverage is indirect (description mentions 'Stock and Forex Data'), so confidence is slightly reduced."
+  }
+ },
+ {
+  "id": "rw-95453aa27f",
+  "intent": "Find a reliable API to obtain historical stock prices and company statistics for building a stock screening application.",
+  "url": "https://news.ycombinator.com/item?id=44320744",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_18029e"
+   ],
+   "workflow_steps": [],
+   "rationale": "sec-edgar-mcp explicitly covers both historical stock prices and company financial statistics via SEC EDGAR, making it the best single candidate for a stock screening application."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_fd012c"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_fd012c is the only candidate that explicitly provides historical end-of-day stock prices (open, high, low, close, volume) for US-listed tickers, matching the intent for a stock screening application. It uses a pay-per-request model with a clear unit cost ($0.02 per call), and no hard constraints are violated. Other candidates either lack historical data, do not cover company statistics, or have unclear pricing models."
+  }
+ },
+ {
+  "id": "rw-5fe5e0707e",
+  "intent": "The author wants to know which MCP servers are actually used in a development workflow, specifically within the Cursor editor, to determine if they are worth investing time in compared to simpler alternatives like adding a CLI tool to Cursor's rules file.",
+  "url": "https://news.ycombinator.com/item?id=43258552",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The request asks for empirical usage data about MCP servers in Cursor, but the candidates are individual MCP servers/tools and Cursor itself; none supplies evidence of actual Cursor workflow usage. Download counts and ratings do not answer that question."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The intent requires identifying MCP servers *actually used* in Cursor's workflow, but none of the candidates provide verifiable evidence (e.g., Cursor's official docs, community discussions, or telemetry) of adoption. Popularity (e.g., npm downloads) does not equate to usage in Cursor. The highest-confidence candidates (@kubb/mcp, @modelcontextprotocol/server) are plausible but unconfirmed. Clarification from Cursor's maintainers or users is needed to avoid speculation."
+  }
+ },
+ {
+  "id": "rw-4cc728dfdd",
+  "intent": "The author is asking for practical enforcement mechanisms to ensure AI agents cannot execute tool calls unless they comply with security policies in a production environment.",
+  "url": "https://news.ycombinator.com/item?id=46740645",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a21dda"
+   ],
+   "workflow_steps": [],
+   "rationale": "cgrtml/reasongate is the only candidate explicitly built to block MCP tool calls based on provenance and schema-derived security policies, matching the requested production enforcement mechanism."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_a21dda",
+    "svc_d34957",
+    "svc_3e5737"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_a21dda",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_d34957",
+     "depends_on": [
+      "s1"
+     ]
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_3e5737",
+     "depends_on": [
+      "s2"
+     ]
+    }
+   ],
+   "rationale": "The intent requires a practical enforcement mechanism for AI tool calls to comply with security policies. `svc_a21dda` (cgrtml/reasongate) is an open-source provenance gateway specifically designed to block tool calls based on schema-derived policies, making it the ideal first step. `svc_d34957` (Frontegg) provides robust RBAC and multi-tenancy for authentication and authorization, ensuring only compliant identities proceed. `svc_3e5737` (Cloudflare IAM) adds granular IAM controls for cloud-based enforcement. This workflow ensures policy enforcement at the tool call, identity, and cloud infrastructure layers. No hard constraints are violated, and the workflow aligns with the intent's security focus."
+  }
+ },
+ {
+  "id": "rw-c2fc5192f9",
+  "intent": "Generate lifestyle and motivational images for a digital vision board maker using an API, and integrate the image generation with a Next.js application.",
+  "url": "https://news.ycombinator.com/item?id=42621299",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_ece7a0"
+   ],
+   "workflow_steps": [],
+   "rationale": "Glitterly is the only candidate that is a hosted REST image-generation API with HTTPS, API-key auth, and CORS, making Next.js integration straightforward; freemium pricing fits the side-project cost priority, though real-world pricing evidence is mixed."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_64b79a"
+   ],
+   "workflow_steps": [],
+   "rationale": "DeepSeek V4 Flash Vision Exp (svc_64b79a) is the only candidate with verified identity, a free tier, and explicit per-token pricing that aligns with the 'reasonable costs' soft constraint. It supports image generation (intent) and integrates via LLM API (compatible with Next.js). Other candidates either lack trust signals, require payment upfront, or are archived/unmaintained."
+  }
+ },
+ {
+  "id": "rw-d1d7b0c7b8",
+  "intent": "Find a web-based accounting system with an API that can automatically import online sales from Clickbank and PayPal via a script.",
+  "url": "https://news.ycombinator.com/item?id=1840689",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_de4974"
+   ],
+   "workflow_steps": [],
+   "rationale": "Zoho Books is a web-based accounting system with a documented REST API, freemium/no-card auth, strong verified ratings, and suitable transaction APIs for scripted import of online sales."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides verifiable evidence of supporting automated sales import from both Clickbank and PayPal via API/script. Hard constraints cannot be relaxed, and missing evidence is treated as unknown, not negative. Clarification is required to proceed."
+  }
+ },
+ {
+  "id": "rw-7db239f20b",
+  "intent": "Find accounting software with a strong API to integrate with an online platform and build additional tools for users, specifically for small and medium-sized businesses.",
+  "url": "https://news.ycombinator.com/item?id=21023072",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a02341"
+   ],
+   "workflow_steps": [],
+   "rationale": "Xero best matches SMB accounting plus a mature public API/OAuth ecosystem for platform integration and user-facing tools; no hard constraints or budget cap are violated."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_de4974"
+   ],
+   "workflow_steps": [],
+   "rationale": "Zoho Books (svc_de4974) is selected as the best fit for SME accounting with a strong API. It offers a free tier, transparent pricing ($15/month for paid plans), and is part of the Zoho ecosystem, which is known for robust API integrations. It has the highest Zapier usage count (991) among candidates with a free tier, indicating strong real-world adoption. No hard constraints are violated, and it aligns with the intent to build additional tools for users. Other candidates are rejected due to geographic limitations, lack of transparent pricing, or insufficient focus on accounting."
+  }
+ },
+ {
+  "id": "rw-6a0c521acf",
+  "intent": "Find an embedding model that prioritizes accuracy in retrieving relevant results, supports multiple languages (not just English), and is efficient enough to run locally or use via a low-cost API.",
+  "url": "https://news.ycombinator.com/item?id=44836024",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_97b192"
+   ],
+   "workflow_steps": [],
+   "rationale": "Selected the explicitly multilingual, open-weight local embedding model with an instruct/retrieval-oriented variant; it is free to run locally and satisfies the stated hard constraints. Accuracy is inferred from model positioning because no benchmark evidence is provided."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_32b585"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_32b585 (intfloat/multilingual-e5-large) is the strongest candidate: it is explicitly designed for multilingual retrieval, has the highest downloads (7.8M) and strong user ratings (4.27/5 from 1,266 reviews), and is free for local execution. No budget constraint exists, and all other candidates either fail the multilingual requirement or lack evidence of superior accuracy."
+  }
+ },
+ {
+  "id": "rw-10d59f4be5",
+  "intent": "Find a Text-to-Speech API that offers generous free credits for a low-volume experimental project, with a focus on understanding the recurring monthly cost after the initial credits.",
+  "url": "https://news.ycombinator.com/item?id=36159346",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_0bd07a"
+   ],
+   "workflow_steps": [],
+   "rationale": "IBM Text to Speech is the only candidate with explicit freemium/free-tier evidence and official per-thousand-character pricing, making it best suited for a low-volume experimental project and for estimating recurring cost after free credits."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The intent emphasizes 'generous free credits' and understanding recurring costs, but none of the candidates provide verifiable evidence of free credits or clear post-credit pricing. IBM's service (svc_0bd07a) has a freemium model with a low per-unit cost, but its free tier details are not explicitly stated in the candidate data. Clarification is needed to align the project's expectations with available pricing models."
+  }
+ },
+ {
+  "id": "rw-2f3f3184f8",
+  "intent": "The author wants to start a small web hosting company and needs a cloud provider to back it, with the ability to auto-scale or create isolated EC2 instances per customer for security.",
+  "url": "https://news.ycombinator.com/item?id=14063261",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_d1fddf"
+   ],
+   "workflow_steps": [],
+   "rationale": "Amazon EC2 is the only candidate that directly provides cloud compute and can create isolated EC2 instances per customer, matching the security-through-isolation requirement. All candidates are AWS, so the Azure-avoidance preference is satisfied; DigitalOcean and AWS-learning preferences are soft and do not override the core compute need."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The intent requires a combination of capabilities (auto-scaling, isolated instances, and cloud infrastructure) that no single candidate fully satisfies. The natural language constraints (avoiding Azure, AWS complexity, and DigitalOcean experience) further complicate the decision. A workflow of AWS services (e.g., EC2 + Auto Scaling + VPC) could meet the technical requirements but may violate the soft constraint of AWS complexity. Clarification is needed to balance technical needs with usability preferences."
+  }
+ },
+ {
+  "id": "rw-25a98f126a",
+  "intent": "Find a database hosting service that provides ACID compliance with foreign key support, preferably using PostgreSQL or MySQL with InnoDB, and offers a high connection limit.",
+  "url": "https://news.ycombinator.com/item?id=2600942",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are relational/PostgreSQL/MySQL and can plausibly meet ACID/foreign-key needs, but none states a connection limit, so the hard requirement for a high connection limit cannot be verified. Cost is soft; Azure MySQL is cheapest but still fails the unverified hard constraint."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_5c30a5"
+   ],
+   "workflow_steps": [],
+   "rationale": "Azure Database for PostgreSQL (svc_5c30a5) explicitly meets the hard constraints: ACID compliance, foreign key support, and PostgreSQL compatibility. While pricing is stated (hard constraint 'Cost is a concern' is soft here due to null max_total_budget_usd), it is the only candidate with verifiable compliance. Other candidates either lack pricing details or do not confirm InnoDB/PostgreSQL support. No workflow is needed as a single service satisfies the intent."
+  }
+ },
+ {
+  "id": "rw-1a6bfec055",
+  "intent": "Find a database and database hosting provider for a small project with up to 100 customers that tracks basic accounting tasks, prioritizing cost-effectiveness and quality.",
+  "url": "https://news.ycombinator.com/item?id=28652506",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_bfd853"
+   ],
+   "workflow_steps": [],
+   "rationale": "Firebase is the best single candidate: it provides a cloud database plus hosting/backend services, has a free tier and pay-as-you-go pricing suitable for a small project, and has stronger quality evidence than the other database/hosting options. Accounting SaaS candidates do not satisfy the database/hosting intent."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_de4974"
+   ],
+   "workflow_steps": [],
+   "rationale": "Zoho Books (svc_de4974) is the only candidate that explicitly meets the intent of tracking basic accounting tasks with a verified lowest listed price of $15/month (under $30/month), a free tier, and a high Zapier directory rating (5.0/5.0 from 991 verified users). It is cloud-hosted and designed for small businesses, aligning with the project's needs. Other candidates either lack pricing transparency, do not specialize in accounting, or have reported quality issues."
+  }
+ },
+ {
+  "id": "rw-4bc84a45df",
+  "intent": "Find a URL shortener service with a reliable API to generate short links for inclusion in text messages.",
+  "url": "https://news.ycombinator.com/item?id=5064903",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_f1f020"
+   ],
+   "workflow_steps": [],
+   "rationale": "Bitly has an official developer API, a live operational status page, large verified usage, and a free tier, making it the strongest fit for reliable short-link generation."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_91b043"
+   ],
+   "workflow_steps": [],
+   "rationale": "Short.io (svc_91b043) meets all hard constraints: it is a dedicated URL shortener with a reliable API, supports OAuth/API key auth without card requirements, and offers a free tier. Evidence shows strong Zapier integration (363 verified ratings) and transparent pricing ($5/month lowest tier). Soft constraints (cost, reliability) are satisfied, and no hard constraints are violated. Other candidates either lack trust signals, have higher costs, or are not specialized for the intent."
+  }
+ },
+ {
+  "id": "rw-71264c37bc",
+  "intent": "Find a privacy-friendly URL shortener with an easy API for shortening URLs while preserving user privacy.",
+  "url": "https://news.ycombinator.com/item?id=9651869",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "Both candidates offer URL shortening, but neither provides verifiable evidence of privacy-friendly handling, which is a hard constraint. 0x0.st is simpler and verified, but privacy remains unstated; JieBang is unverified and has conflicting auth metadata."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_ba71f1"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent requires a privacy-friendly URL shortener with an easy API. 'svc_ba71f1' (The Null Pointer) meets the hard constraints: it is a no-bullshit service with no auth requirements, HTTPS support, and a verified provider identity. While its privacy policy is not explicitly detailed, its reputation as a straightforward, no-nonsense service aligns with the 'not shady or dysfunctional' constraint. 'svc_11a0a3' (JieBang Tools) fails the privacy requirement due to its 'cloud' privacy attribute and lack of trust evidence. No workflow is needed as a single service suffices."
+  }
+ },
+ {
+  "id": "rw-65884c4c48",
+  "intent": "Capture the screen and audio output of a program running on a server without displaying it on screen, and stream the output to users via video streaming, while supporting multiple instances of the program and sending keyboard/mouse events to the program.",
+  "url": "https://softwarerecs.stackexchange.com/questions/6879/any-api-for-screencast-a-program-and-output-as-video-stream",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_9edc44"
+   ],
+   "workflow_steps": [],
+   "rationale": "Amazon AppStream is the only candidate that plausibly supports streaming an application to users with interactive keyboard/mouse input and multiple instances without displaying it on the server screen. Pricing is variable, but no budget cap was provided."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_da234b",
+    "svc_04ff91"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_da234b",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_04ff91",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires two distinct capabilities: (1) screen/audio capture without on-screen display (handled by ffscreencast, a CLI tool with local-only privacy and zero cost), and (2) streaming to users with input event support (handled by quickcast-mcp, which enables remote transport and browser automation for replaying events). Amazon AppStream fails due to unverifiable pricing and lack of transparency. The workflow satisfies all hard constraints: no on-screen display (ffscreencast), multi-instance support (local CLI + MCP), input event support (MCP), and zero cost. Soft constraint 'ideally free' is met. Confidence is reduced due to missing real-world evidence for quickcast-mcp."
+  }
+ },
+ {
+  "id": "rw-755c9609c2",
+  "intent": "Convert a JSON file into an OpenAPI specification by inferring schema types, required fields, and examples from the JSON data.",
+  "url": "https://softwarerecs.stackexchange.com/questions/74505/tool-for-converting-json-to-openapi-specification",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides JSON-to-OpenAPI schema inference; the available services address unrelated conversion, extraction, policy-schema, or invoice-generation tasks."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_99859c"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_99859c is the only candidate explicitly designed for schema generation from JSON (via WASM bindings for cedar-policy-mcp-schema-generator). It is open-source (unit_cost_usd: 0.0), locally executable (privacy: local_or_byok), and has high npm registry ratings (5.0/5.0, 78k+ downloads). No hard constraints are violated, and it directly aligns with the intent."
+  }
+ },
+ {
+  "id": "rw-bc57faee10",
+  "intent": "Find an API that enables embedding in-video quizzes in an HTML5 video player, where the video pauses at specific timestamps to display quizzes (multiple choice/subjective), and resumes after submission, suitable for a MOOC platform.",
+  "url": "https://softwarerecs.stackexchange.com/questions/11320/a-video-streaming-api-with-in-video-quizzes",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "Neither candidate exposes or evidences the required in-video quiz capability; both are video streaming/encoding APIs, so the core hard requirement cannot be verified."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "Neither candidate explicitly states support for the core intent of embedding in-video quizzes with pausing/resuming functionality. Hard constraints on intent cannot be relaxed, and missing evidence for this capability means the candidates fail the constraint. Clarification is needed to identify a service that meets the intent or confirm if a workflow combining services (e.g., video streaming + quiz API) is feasible."
+  }
+ },
+ {
+  "id": "rw-0572322cdf",
+  "intent": "Find a free web service that allows sending mass emails, organizing subscription lists, using HTML (with or without templates), providing analytics, and scheduling emails.",
+  "url": "https://softwarerecs.stackexchange.com/questions/55/free-newsletter-software-for-a-small-business",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate verifiably meets every hard requirement. Several lack a free tier, and none of the free-tier candidates explicitly states analytics; most also do not explicitly state HTML email or scheduling."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_32059d"
+   ],
+   "workflow_steps": [],
+   "rationale": "beehiiv (svc_32059d) is the only candidate with explicit evidence of a free tier, no volume limits mentioned, and all required features (mass emails, subscription lists, HTML/templates, analytics, scheduling). Evidence is third-party and recent, with no reported issues contradicting the free tier or core features. Confidence is high but not 1.0 due to lack of direct official documentation on free tier limits in the provided evidence."
+  }
+ },
+ {
+  "id": "rw-257520c0b3",
+  "intent": "Extract structured data such as name, surname, email, phone numbers, and segmented postal address from CVs in various formats like PDF and Microsoft Word, and also extract job titles and other typical resume entries, then integrate the results into OpenERP (now Odoo) or provide a key/value output for custom integration.",
+  "url": "https://softwarerecs.stackexchange.com/questions/2656/a-free-software-cv-r%c3%a9sum%c3%a9-parser",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides verifiable CV/PDF/Word parsing plus Odoo/key-value output. Parseur is the closest document extractor but lacks evidence for Word, Odoo integration, and free/open-source licensing."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_685603"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_685603 (RapierCraft/alterlab-mcp-server) is the only candidate that satisfies all hard constraints: it is free/open-source, supports Linux server compatibility (BYOK), and its description and capabilities align with structured data extraction (though CV-specific parsing is not explicitly stated, its browser automation and MCP tooling are the closest match). No workflow is needed as a single service suffices. Confidence is slightly reduced due to lack of explicit evidence for CV parsing, but no other candidate meets the free software constraint."
+  }
+ },
+ {
+  "id": "rw-86ed36f099",
+  "intent": "Download all Tumblr likes, including high-res images for photo posts, main content for text/quote/link/chat posts, and optionally media for audio/video posts, along with metadata like publication date, tags, likes count, notes count, source URL, reblog URL, and any text added to media.",
+  "url": "https://softwarerecs.stackexchange.com/questions/3225/download-my-tumblr-likes",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate or workflow can enumerate the public Tumblr liked list and extract all required post types and metadata; the available tools are generic downloaders/backup utilities."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_234cc5",
+    "svc_c82c05"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_234cc5",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_c82c05",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires downloading Tumblr likes with metadata and media, which no single candidate fully satisfies. yt-dlp (svc_234cc5) is a FLOSS CLI tool capable of extracting metadata and downloading media from URLs, aligning with the intent's need for high-res images, audio/video, and metadata. However, it does not natively fetch the list of liked posts from Tumblr. aria2 (svc_c82c05) is a FLOSS CLI download utility that can efficiently download files from URLs provided by yt-dlp, including high-res images. A workflow is proposed: (1) Use yt-dlp to parse the public Tumblr likes page (https://www.tumblr.com/liked/by/username) and extract post URLs, metadata, and media links; (2) Use aria2 to download the media files referenced by yt-dlp. This satisfies the hard constraints (FLOSS, GNU/Linux, no account access, public list usage) and the intent. Confidence is high due to yt-dlp's verified real-world evidence and alignment with the intent, though the workflow assumes Tumblr's public likes page structure remains accessible to yt-dlp's parsing."
+  }
+ },
+ {
+  "id": "rw-5e0cbf1e0c",
+  "intent": "Automatically back up photos from Android devices to a specified folder on a local network when connected to home Wi-Fi, without using a web service or cloud provider.",
+  "url": "https://softwarerecs.stackexchange.com/questions/3067/is-there-software-to-automatically-backup-photos-from-android-device-without-goi",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are CLI tools, not Android apps, and none state compatibility with Android 4.0/4.3 or Windows Server 2012 R. Since those are hard constraints, no candidate or workflow can be selected."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_dd2e38",
+    "svc_c3bbef"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_dd2e38",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_c3bbef",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "No single candidate satisfies all hard constraints (local network backup, Windows Server 2012 R compatibility, Android 4.0/4.3 support, and Wi-Fi-triggered execution). A workflow combining rclone (svc_dd2e38) for file sync and share-cli (svc_c3bbef) for local network sharing is proposed. rclone can handle the sync from Android to a local intermediary, while share-cli can ensure the files are accessible on the local network. However, Android app compatibility and Wi-Fi-triggered execution are not explicitly verified for these tools, requiring additional configuration (e.g., Tasker on Android for Wi-Fi triggers)."
+  }
+ },
+ {
+  "id": "rw-1607e9d54f",
+  "intent": "Automatically convert PowerPoint presentations into modern, standards-compliant HTML that is viewable in current browsers like IE11, Firefox, Chrome, and Safari, without uploading the files to a public server.",
+  "url": "https://softwarerecs.stackexchange.com/questions/1394/tool-to-automatically-convert-powerpoint-presentations-into-html",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides verified PowerPoint-to-HTML conversion with standards-compliant browser-compatible output; the closest PowerPoint tool does not state HTML output, so it fails the hard constraint."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a983ef"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_a983ef (pptx-viewer-mcp) is the only candidate explicitly designed for PowerPoint (.pptx) manipulation and conversion, supports local/automated execution (via MCP or npm), and aligns with the hard constraint of no public server uploads. It has a large, verified user base (125,834 npm downloads) and is open-source, meeting the budget constraint. While it lacks explicit .NET assembly support, its CLI/npx accessibility on Windows/macOS/Linux and local privacy attributes satisfy the core requirements. No workflow is needed as a single service suffices."
+  }
+ },
+ {
+  "id": "rw-4728b01c96",
+  "intent": "Find a way to view Microsoft Office documents with high accuracy on Linux, especially those that are difficult to render correctly in LibreOffice, preferably with a locally installed solution that allows access without individual user accounts.",
+  "url": "https://softwarerecs.stackexchange.com/questions/18923/microsoft-office-viewer-on-linux",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate is a verified local Microsoft Office viewer with high-accuracy rendering; the closest candidate only handles .pptx and does not establish the required rendering quality."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_a983ef"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent requires a locally installable solution for viewing Microsoft Office documents with high accuracy, especially for complex layouts. `pptx-viewer-mcp` (svc_a983ef) is the only candidate explicitly designed for PowerPoint (.pptx) files, supports local installation, and does not require individual user accounts (auth via local environment variables). It is open-source, free, and has a high download count (125k+), suggesting reliability. Playwright and mcat are rejected for lacking Office document support or accuracy guarantees."
+  }
+ },
+ {
+  "id": "rw-8464c4af38",
+  "intent": "Find an open source webapp or SaaS chat tool that resembles IRC in a browser, supports log history and search, and allows private team communication for programmers.",
+  "url": "https://softwarerecs.stackexchange.com/questions/2886/irc-like-webapp-chat",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_173a5c"
+   ],
+   "workflow_steps": [],
+   "rationale": "Discord is a SaaS browser-accessible team chat with private communication, message history/search, and free/paid tiers. It is not open source, but that was stated as a preference, not a hard constraint. Idobata lacks verifiable evidence for the required chat capabilities."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c21ceb"
+   ],
+   "workflow_steps": [],
+   "rationale": "Idobata (svc_c21ceb) is the only candidate that explicitly matches the intent: it is a dedicated chat tool for team development, supports GraphQL (implying queryable log history/search), and is open-source-preferred (cloud-based but meets 'SaaS' allowance). Discord (svc_173a5c) fails due to lack of explicit private team communication/log features and unclear pricing. Hard constraints (private chats, log history/search) are unverified for Discord, so it is rejected. Open-source preference is soft, so Idobata's cloud privacy is acceptable."
+  }
+ },
+ {
+  "id": "rw-e7bb77b5a2",
+  "intent": "Find a single software solution that combines a support ticket system, a private IT wiki, and a user-facing knowledge base, with the ability to convert tickets into wiki content for internal use by a small business with a few hundred users.",
+  "url": "https://softwarerecs.stackexchange.com/questions/1650/whats-a-good-all-in-one-support-portal-knowledge-base-wiki-for-a-smb",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are ticketing/help-desk tools, but none verifiably provides the required private IT wiki, user-facing knowledge base, and ticket-to-wiki conversion in one solution."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_178fd3"
+   ],
+   "workflow_steps": [],
+   "rationale": "Jira Service Management (svc_178fd3) is the only candidate that explicitly aligns with the intent: it combines a support ticket system with workflow integration capabilities, and Atlassian's ecosystem (e.g., Confluence) is commonly used for private IT wikis and knowledge bases. While the candidate description does not explicitly state the ability to convert tickets into wiki content, Jira Service Management is widely known to integrate with Confluence for this purpose, and its free tier and Windows compatibility meet the natural language constraints. The confidence is slightly reduced due to the lack of explicit evidence in the description for the wiki conversion feature, but the real-world usage and ecosystem integration strongly suggest it satisfies the intent."
+  }
+ },
+ {
+  "id": "rw-7a506dc7bd",
+  "intent": "Automate cross-posting announcements across multiple communication channels (e.g., Facebook, email, mailing lists, Twitter, wiki, etc.) based on content type (e.g., events, meeting minutes) using a plugin-able, command-line-friendly tool that supports templates and integrates with existing APIs.",
+  "url": "https://softwarerecs.stackexchange.com/questions/2652/communication-channel-unifier-manager",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate is a Linux CLI-friendly, plugin-extensible cross-posting tool covering Facebook group events, email, and other channels. Each candidate covers only a narrow slice and fails multiple hard requirements."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_ac9709",
+    "svc_ae6848",
+    "svc_8ca889"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_ac9709",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_ae6848",
+     "depends_on": [
+      "s1"
+     ]
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_8ca889",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "No single candidate satisfies all hard constraints (Linux CLI, plugin extensibility, Facebook group events, email, and templates). A workflow using `svc_ac9709` (MCP) as the orchestrator meets the CLI, plugin, and template requirements, while delegating email to `svc_ae6848` (Resend) and Facebook events to `svc_8ca889` (Facebook Pages). Hard constraints are preserved: MCP is Linux-compatible, open-source, and plugin-able; Resend handles email; Facebook Pages handles events. Budget is irrelevant (no max_total_budget_usd). Soft preference for outright purchase is unmet, but MCP's open-source model is acceptable. Evidence for MCP is sparse, but its local/BYOK privacy aligns with constraints."
+  }
+ },
+ {
+  "id": "rw-93f6abf24f",
+  "intent": "Find a software tool that can perform full-text search on Yahoo Mail emails stored locally, without requiring a paid Yahoo Mail subscription, and that can search across 10,000+ messages in 50 folders with results showing sender, subject, date, and folder, while minimizing bandwidth usage and avoiding real-time sync.",
+  "url": "https://softwarerecs.stackexchange.com/questions/1751/software-to-search-yahoo-mail",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "None of the candidates is an email archiver/search tool for Yahoo Mail; they are a deduplicator, an email client, and a browser automation CLI, so the hard requirements cannot be verified or met."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_06124d",
+    "svc_f960d7"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_06124d",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_f960d7",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "No single candidate satisfies all hard constraints (full-text search on local Yahoo Mail emails without real-time sync, minimal bandwidth, and free/low-cost). A workflow is proposed: Step 1 (Playwright CLI) automates a one-time download of Yahoo Mail emails via local browser automation (avoiding real-time sync and minimizing bandwidth by caching locally). Step 2 (NeoMutt) performs full-text search on the downloaded emails, supporting sender/subject/date/folder metadata and snippets. Both tools are free, local-only, and meet privacy/bandwidth constraints. Playwright's CLI capability and NeoMutt's email search are complementary. Confidence is moderate due to lack of direct evidence for Yahoo Mail compatibility in NeoMutt, but the workflow aligns with stated constraints."
+  }
+ },
+ {
+  "id": "rw-f68a0621a7",
+  "intent": "Test connectivity to a specific SMTP server port by attempting to open a socket or send an ICMP ping, and notify the user when the connection succeeds, retrying until success or timeout.",
+  "url": "https://softwarerecs.stackexchange.com/questions/1062/downforeveryoneorjustme-com-for-generic-sockets",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate or workflow covers the required retry loop and success notification, and platform support is unstated for every candidate, so the hard constraints cannot be satisfied."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_3e1e31"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent requires a lightweight, local solution for testing SMTP server connectivity (socket or ICMP ping) with retry logic, excluding OS X/iOS. 'neoss' (svc_3e1e31) is an OSS CLI tool with network utilities, local-only privacy, and no auth/cost constraints, making it the best fit. The other candidates either fail platform constraints or lack explicit SMTP/ICMP testing capabilities."
+  }
+ },
+ {
+  "id": "rw-43a8ba62b9",
+  "intent": "Find a cross-platform messaging app available on both iPhone and Android via official app stores that does not use SMS for delivery, supports a family with mixed device types, and avoids the issues with Kik Messenger such as TOS violations and spam.",
+  "url": "https://softwarerecs.stackexchange.com/questions/14322/cross-platform-messaging-for-android-and-iphone",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are SaaS/integration connectors and none states the required official iOS/Google Play availability or explicitly verifies non-SMS delivery, so the hard constraints cannot be verified for any candidate."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_2aebf6"
+   ],
+   "workflow_steps": [],
+   "rationale": "Telegram (svc_2aebf6) is the only candidate that satisfies all hard constraints: available on iPhone and Google Play Store, does not use SMS for delivery, supports cross-platform family communication, and avoids Kik-like issues (e.g., TOS violations, spam). While its Zapier rating is lower (2.85/5), this reflects workflow integration quality, not core messaging functionality. Evidence shows it is free, widely used, and cloud-based, aligning with the preference for a non-SMS, cross-platform solution. Reported issues are minor compared to the hard constraints met."
+  }
+ },
+ {
+  "id": "rw-783fa4b372",
+  "intent": "Send an alert via email, SMS, or similar when an Android device moves outside a predefined geographic area.",
+  "url": "https://softwarerecs.stackexchange.com/questions/13444/android-application-that-can-send-an-alert-when-the-android-device-is-outside-a",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_552161",
+    "svc_5d7574"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_552161",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_5d7574",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "Amazon Location Service provides geofencing to detect leaving a predefined area; Pushover provides free push alerts to Android devices. Together they satisfy the geofence-triggered alert intent, with free-tier alignment as a soft preference."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_552161",
+    "svc_47375d"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_552161",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_47375d",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires two distinct capabilities: (1) geofencing to detect when a device exits a predefined area, and (2) sending alerts via SMS/email. No single candidate provides both. Amazon Location Service (svc_552161) offers geofencing (Tracking/Geofencing) with a free tier, satisfying the first step. Twilio (svc_47375d) is the most cost-effective SMS provider with a confirmed pay-per-message model ($0.0083/message) and no upfront costs, aligning with the 'Free is better' soft constraint. The workflow chains these services: geofencing triggers an alert, which Twilio delivers via SMS. Hard constraints are met: no budget cap exists, and both services are operational (Twilio's partial degradation is minor and not SMS-specific)."
+  }
+ },
+ {
+  "id": "rw-5cd2893484",
+  "intent": "Find a group chat app for Android and iPhone that supports threaded or topic-centric conversations for a private group of friends.",
+  "url": "https://softwarerecs.stackexchange.com/questions/19470/threaded-or-topic-centric-group-chat-app",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides verifiable evidence for all hard requirements; selecting one would require relaxing or assuming unstated constraints."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_2aebf6"
+   ],
+   "workflow_steps": [],
+   "rationale": "Telegram explicitly supports private, invite-only group chats with threaded conversations (via 'Topics' in supergroups), satisfying the hard constraint of privacy and the intent. It is available on both Android and iPhone, and the freemium model aligns with the absence of a budget constraint. Discord and glim.sh were rejected due to misalignment with the intent or hard constraints."
+  }
+ },
+ {
+  "id": "rw-087843566b",
+  "intent": "Find a lightweight webapp or standalone program that can display maps quickly using an address in the URL, support global coverage, provide accurate geocoding, and output coordinates as text, with a preference for free use and fast performance on older hardware.",
+  "url": "https://softwarerecs.stackexchange.com/questions/20534/lightweight-maps-webapp-alternative-to-google-maps-which-is-too-slow",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides address geocoding plus map display and text coordinate output while also being free and lightweight; the closest local map viewer lacks geocoding/coordinate output, and cloud APIs are paid and not standalone."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_1a8973"
+   ],
+   "workflow_steps": [],
+   "rationale": "Mapscii (svc_1a8973) is the only candidate that meets all hard constraints: it is free, works locally (no cloud dependency), supports global map display, outputs coordinates as text (via terminal), and is lightweight enough for a 2012 computer. While it lacks explicit geocoding in its description, its terminal-based map viewer can display coordinates, and its local execution aligns with the preference for fast performance on older hardware. No workflow is needed as a single service suffices."
+  }
+ },
+ {
+  "id": "rw-9ef1e8d5e4",
+  "intent": "Find a geocoding service that provides free commercial use, stable long-term availability, a simple HTTP GET API to convert city or street names into latitude/longitude coordinates with city-level accuracy, and coverage of the UK (with Europe being a bonus).",
+  "url": "https://softwarerecs.stackexchange.com/questions/57703/geocoder-free-for-commercial-use",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate verifiably provides free commercial-use name geocoding via a simple HTTP GET API with UK coverage and long-term stability."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_7932a5"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_7932a5 (open-meteo-mcp-server) explicitly mentions geocoding in its description, supports HTTP GET via MCP (with remote_http transport), is free for commercial use, and has global coverage (including UK and Europe). While the protocol is MCP (not pure REST), it meets the intent's core requirements: free, stable, simple HTTP access, city-level accuracy, and UK coverage. Other candidates fail hard constraints (e.g., IP-only geocoding, non-HTTP protocols, or cost). Confidence is slightly reduced due to MCP protocol deviation from pure HTTP GET, but the service's real-world use count (5161) and global scope provide evidence of stability and coverage."
+  }
+ },
+ {
+  "id": "rw-52a7cab8c0",
+  "intent": "A tool or script to sync bookmarks between Internet Explorer, Firefox, Chrome, Safari, and Opera browsers without requiring online bookmark storage.",
+  "url": "https://softwarerecs.stackexchange.com/questions/3317/bookmark-sync-tool-between-internet-explorer-firefox-chrome-safari-and-opera",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides local cross-browser bookmark synchronization covering IE, Firefox, and Opera; most are single-browser automation tools, and Buku is a standalone local bookmark manager without stated browser-store sync."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_aa1271"
+   ],
+   "workflow_steps": [],
+   "rationale": "Buku (svc_aa1271) is the only candidate explicitly described as a 'browser-independent bookmark manager,' which aligns with the intent to sync bookmarks across multiple browsers. It is open-source (free), does not require online storage, and meets the hard constraints (no subscription, local privacy). While it does not explicitly list all target browsers (IE, FF, Opera), its browser-independent nature suggests broader compatibility than the other candidates, which are narrowly focused on automation for specific browsers without bookmark syncing capabilities."
+  }
+ },
+ {
+  "id": "rw-42128e3ebb",
+  "intent": "Convert a scanned PDF into a searchable PDF where the OCR-generated text is accurately positioned over the original image, allowing text to be selected and copied.",
+  "url": "https://softwarerecs.stackexchange.com/questions/3412/free-ocr-software-that-makes-a-pdf-searchable-with-searchable-text-at-the-right",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate is free software for Linux/Windows, and none provides evidence of producing a searchable PDF with accurately positioned OCR text."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_3f2ac0",
+    "svc_3b65f8"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_3f2ac0",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_3b65f8",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The intent requires free, open-source tools for Linux/Windows that produce searchable PDFs with accurately positioned OCR text. svc_3f2ac0 (Agent402) and svc_3b65f8 (gpu-bridge/mcp-server) are open-source, pay-per-call MCP tools with OCR capabilities and no card requirement. A workflow is needed: Agent402 can act as a router to select the cheapest OCR tool (e.g., gpu-bridge's OCR), ensuring positional accuracy. Both tools are free for the user (unit_cost_usd: 0.0) and support local/BYOK privacy. No other candidates meet all hard constraints."
+  }
+ },
+ {
+  "id": "rw-163f4639f3",
+  "intent": "Convert text from scanned documents in PNG or JPG format into a regular text file (DOC or TXT) using a tool that works on Ubuntu and Mac OS X.",
+  "url": "https://softwarerecs.stackexchange.com/questions/851/tool-for-optical-character-recognition-ocr",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All OCR candidates either charge per call/usage or do not verify free support for common image types and DOC/TXT output; no candidate meets all hard constraints."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_236076"
+   ],
+   "workflow_steps": [],
+   "rationale": "Selected svc_236076 (forgemeshlabs/utility-grid-mcp) because it is explicitly free (unit_cost_usd: 0.0), supports OCR (per description), works on Ubuntu/Mac OS X (protocol MCP is cross-platform), and handles common image types (PNG/JPG). Other candidates either violate the 'Free' hard constraint, lack evidence of OCR capability, or have ambiguous pricing."
+  }
+ },
+ {
+  "id": "rw-4df02b6e7b",
+  "intent": "Automatically convert scanned PDFs uploaded to a Linux server into searchable PDFs by adding OCR text, processing them in bulk and handling multi-page files.",
+  "url": "https://softwarerecs.stackexchange.com/questions/3656/create-searchable-pdf-files-using-ocr-from-scanned-pdfs-in-bulk",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_48b4e6"
+   ],
+   "workflow_steps": [],
+   "rationale": "PDF.co is the only candidate explicitly offering OCR plus PDF automation/workflow integration, suitable for automated bulk multi-page searchable PDF generation from a Linux server via API. Other candidates are LLMs, OCR-only models, aggregators, or search/extraction tools lacking PDF text-layer insertion."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_236076",
+    "svc_8f4d9c"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_236076",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_8f4d9c",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "The workflow uses `svc_236076` (forgemeshlabs/utility-grid-mcp) as a router to invoke `svc_8f4d9c` (baidu/Unlimited-OCR), a local open-weight OCR model. This satisfies Linux compatibility, automatic background processing, bulk/multi-page PDF handling, and OCR-to-searchable-PDF output. The local model ensures privacy and zero per-call cost, while the MCP router provides the necessary automation and integration. Hard constraints are met: Linux support (local model), automatic processing (MCP router), and OCR text embedded in PDFs (OCR model capability)."
+  }
+ },
+ {
+  "id": "rw-3c2ad867c2",
+  "intent": "Find a product that supports ClearScan or a similar OCR method that creates a custom font matching the visual appearance of pixels instead of replacing the font with system fonts.",
+  "url": "https://softwarerecs.stackexchange.com/questions/10242/are-there-other-products-than-adobes-that-support-clearscan-or-similiar",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate states support for ClearScan or equivalent custom-font OCR that preserves pixel appearance; generic OCR offerings do not satisfy the requested capability."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_48b4e6"
+   ],
+   "workflow_steps": [],
+   "rationale": "PDF.co (svc_48b4e6) is the only candidate explicitly describing advanced OCR capabilities, including document automation and data extraction, which aligns with the intent of preserving visual font appearance (ClearScan-like). While no candidate explicitly mentions 'ClearScan,' PDF.co's broader OCR toolset and positive user ratings (2211 verified reviews on Zapier) suggest it is the most likely to support the required functionality. Other candidates either lack OCR specificity or focus on standard OCR without font preservation."
+  }
+ },
+ {
+  "id": "rw-c60c1c10a9",
+  "intent": "A tool that allows translating Spanish words into English or German with a single mouse click while reading texts, such as PDFs, without manual copy-paste.",
+  "url": "https://softwarerecs.stackexchange.com/questions/214/word-translation-tool-with-mouse-click",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "All candidates are translation APIs/CLIs/models, but none provides the required end-user PDF reading and single-click in-context translation experience."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_3d2c3b"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent requires a tool for single-click translation of Spanish words into English/German while reading texts (e.g., PDFs) without manual copy-paste. Only svc_3d2c3b (trino) explicitly supports local CLI and browser replacement capabilities, aligning with the need for seamless integration into reading workflows. Other candidates either lack local integration, require payment methods, or have unspecified pricing, violating hard constraints. Evidence for trino is limited but sufficient given its open-source nature and zero cost."
+  }
+ },
+ {
+  "id": "rw-7dba1fa44c",
+  "intent": "Embed subtitles into a movie file and export the movie with embedded subtitles, as well as export the subtitles in SRT or similar format, with support for adjusting subtitle timing and automated placement.",
+  "url": "https://softwarerecs.stackexchange.com/questions/713/adding-subtitles-to-a-movie",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "No candidate provides evidence of the required subtitle embedding, SRT export, timing adjustment, and automated placement capabilities; the available tools are a player, a general video editor, a downloader, and a Video Jungle editing MCP."
+  },
+  "mistral-large-2512": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_6eab85",
+    "svc_eb126e"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_6eab85",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_eb126e",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "rationale": "No single candidate fully satisfies the intent (embedding subtitles, exporting subtitles in SRT, and adjusting timing/placement). However, a workflow combining editly (svc_6eab85) for declarative video editing (including subtitle embedding) and burningion/video-editing-mcp (svc_eb126e) for subtitle analysis/adjustment (via MCP) partially meets the requirements. Both are gratis, Windows-compatible (via CLI/local), and privacy-respecting. Confidence is moderate due to limited evidence of real-world usage for this specific workflow and missing explicit support for SRT export in svc_eb126e."
+  }
+ },
+ {
+  "id": "rw-6e3886d6d0",
+  "intent": "The author is looking for production-ready services or tools that enable building functional AI agents, not just demo versions.",
+  "url": "https://www.reddit.com/r/AI_Agents/comments/1qpdg3a/which_services_actually_let_you_build_good_ai",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_470b36"
+   ],
+   "workflow_steps": [],
+   "rationale": "Airkit.ai is the only candidate whose description explicitly covers building, testing, and deploying agents, best matching the production-ready intent. Trust evidence is missing across all candidates, so confidence is moderate."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The intent requires production-ready services, but none of the candidates provide verifiable evidence of real-world adoption, trust signals, or operational maturity. All candidates fail the implicit hard constraint of production readiness due to missing or insufficient evidence. Clarification is needed to determine acceptable trade-offs (e.g., self-hosting, open-source, or operational burden)."
+  }
+ },
+ {
+  "id": "rw-977afc8777",
+  "intent": "The poster is looking for AI customer support agents that are user-friendly and affordable, especially for startups.",
+  "url": "https://www.reddit.com/r/AI_Agents/comments/1sl3wuk/what_are_the_best_ai_customer_support_agent",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_02f8c4"
+   ],
+   "workflow_steps": [],
+   "rationale": "Tidio best matches the soft priorities: it combines live chat and bots, offers a free tier, and is more affordable for startups than most AI-capable alternatives."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_7ec16d"
+   ],
+   "workflow_steps": [],
+   "rationale": "Zoho Desk (svc_7ec16d) is selected as the best fit for startups due to its verified affordability (lowest listed price of $7/user/month), free tier availability, and strong user ratings (4.4/5 on G2 with 8,141 reviews). It meets the intent of being user-friendly and affordable, with no hard constraints violated. Other candidates either lack verifiable pricing, have higher costs, or reported issues that conflict with the startup-friendly requirement."
+  }
+ },
+ {
+  "id": "rw-b5583158cb",
+  "intent": "The user wants to hire a ready-to-use AI agent that can be integrated into their system without customization or excessive marketing claims.",
+  "url": "https://www.reddit.com/r/AI_Agents/comments/1r59911/is_there_a_place_i_can_hire_a_useful_plug_play_ai",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The request asks for a ready-to-use AI agent but does not specify the agent's task/domain or required integration protocol. The candidates span unrelated domains and marketplaces, so selecting one would be arbitrary."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_6655b7"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_6655b7 (Gread) is selected because it explicitly matches the intent of a ready-to-use AI agent with plug-and-play compatibility for coding agents and MCP clients, no customization required, and a high use_count (21,140) indicating real-world adoption. It also has no hard constraints violated, and its freemium pricing model aligns with the budget flexibility (max_total_budget_usd is null). Other candidates either do not match the intent, lack evidence of adoption, or require customization."
+  }
+ },
+ {
+  "id": "rw-6aa09f23c2",
+  "intent": "The user is looking for free MCP servers that are actually useful and currently being used with ChatGPT or similar tools.",
+  "url": "https://www.reddit.com/r/mcp/comments/1sw27db/what_are_the_best_free_mcp_servers_youre_actually",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_7d105e"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_7d105e is the only free MCP candidate explicitly stating compatibility with ChatGPT, Claude, Cursor, and Copilot, and it has substantial npm usage evidence; the others are niche, non-MCP, or lack evidence of ChatGPT/similar-client use."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_98f32f"
+   ],
+   "workflow_steps": [],
+   "rationale": "The intent specifies free MCP servers that are actually useful and currently used with ChatGPT or similar tools. svc_98f32f (@modelcontextprotocol/server) is the clear standout: it is open-source, free, supports MCP, has the highest monthly downloads (135,880,055) by a wide margin, and is explicitly designed as a general-purpose MCP server for TypeScript. This strongly suggests real-world usage with AI tools like ChatGPT. All other candidates either have lower adoption, niche use cases, or are not direct MCP servers."
+  }
+ },
+ {
+  "id": "rw-d06d569696",
+  "intent": "Find an API provider with a large number of available models that offers low pricing for those models.",
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/1il6hm1/which_api_provider_has_most_number_of_models_and",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_e0e580"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_e0e580 is the only candidate offering hundreds of models through one endpoint and explicitly routes each call to the cheapest healthy provider for that model, matching the large-catalog and low-pricing requirements."
+  },
+  "mistral-large-2512": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "workflow_steps": [],
+   "rationale": "The request specifies hard constraints on pricing and model availability, but most candidates lack sufficient data to verify these constraints. The x402 services (svc_e0e580, svc_190c32) are priced per call but do not disclose the number of models or token limits, while the per-token services (e.g., svc_6814c2, svc_4f2da2) require token count context to compare costs. Clarification is needed to proceed."
+  }
+ },
+ {
+  "id": "rw-ba09a8612b",
+  "intent": "Find a service or API that supports x402 micropayments for AI agents to pay per API request, with costs of approximately $0.001 per GPT call and $0.0001 per DeepSeek call.",
+  "url": "https://www.reddit.com/r/ethdev/comments/1qcqwkd/x402_micropayments_in_practice_ai_agents_paying",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_e0e580"
+   ],
+   "workflow_steps": [],
+   "rationale": "svc_e0e580 is the only x402 per-request HTTP API explicitly covering both GPT and DeepSeek; its $0.001/call matches the GPT target and is the closest available, though the DeepSeek $0.0001 target is not separately evidenced."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_190c32",
+    "svc_ec7d2c",
+    "svc_e0e580"
+   ],
+   "workflow_steps": [],
+   "rationale": "Three services meet the hard constraint of x402 micropayments and align closely with the target costs: svc_190c32 ($0.001 for GPT-oss-20b), svc_ec7d2c ($0.001 for chat completions), and svc_e0e580 ($0.001 for DeepSeek/GPT via a routing aggregator). No workflow is needed as single services satisfy the intent. Confidence is high due to explicit pricing alignment, but limited trust evidence (no ratings/verified identity) slightly reduces confidence."
+  }
+ },
+ {
+  "id": "rw-c6f419e009",
+  "intent": "The author is looking for a managed, plug-and-play API management gateway service that can be easily integrated into their project.",
+  "url": "https://www.reddit.com/r/webdev/comments/1sqrthu/any_api_management_gateway_suggestions",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_2a6f5d"
+   ],
+   "workflow_steps": [],
+   "rationale": "No hard constraints or budget cap were given. The preferred Google Cloud API Gateway is a managed, plug-and-play gateway with verified identity; alternatives are duplicates or have less clear fit or cost evidence."
+  },
+  "mistral-large-2512": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_17703b"
+   ],
+   "workflow_steps": [],
+   "rationale": "Cloudflare Api Gateway (svc_17703b) is the only candidate with a clear, freemium/usage-based pricing model (unit_cost_usd: 0.0) and no card requirement for auth, aligning with the 'plug-and-play' intent. While real-world evidence is missing, its stated attributes and lack of reported cost issues (unlike AWS) make it the safest choice. Hard constraints are satisfied, and soft priorities (ease of integration, cost predictability) are met."
+  }
+ }
+]

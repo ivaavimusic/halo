@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $31.38 (HF Jobs $28.01, Modal $0.00, Nebius Token Factory $2.61, OpenRouter $0.58, TypeSafe API $0.18).
+Total recorded cost: $39.62 (HF Jobs $35.03, Modal $0.00, Nebius + Mistral + HN/StackExchange/Tavily APIs $0.98, Nebius Token Factory $2.61, OpenRouter $0.82, TypeSafe API $0.18).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -31,3 +31,11 @@ Total recorded cost: $31.38 (HF Jobs $28.01, Modal $0.00, Nebius Token Factory $
 | openrouter-gpt-6.1-terra-s120 | baseline: openai/gpt-6.1-terra via OpenRouter, 120-row stratified sample (60/24/18/18, seed 0), schema hint, temperature 0 | 2026-12-04T11:05:00Z | 8 | OpenRouter | hosted API | (llm_clients openrouter provider, uncommitted at run time) | 0 | 0.58 | COMPLETED | sample of 120: GPT-6.1-Terra EM 0.767 (over-abstains), MARC r1 0.942, Qwen3.8-27B 0.908 |
 | hf-6b12a444 | round 2 eval: MARC-eval (3 seeds), held-out dev split, typed-decisions | 2026-12-04T11:30:20Z | 21.1 | HF Jobs | h200 (1x H200) | 91acd02d | 0,1,2 | 1.76 | COMPLETED | round 2 REJECTED: EM 0.918 < 0.926, workflow unchanged, MMLU mean 0.450 < 0.468; round 1 stays final |
 | modal-deploy-attempt-1 | demo API deploy on Modal (L4, scale to zero) | 2026-12-04T11:56:00Z | 3 | Modal | image build only (CPU) | 6dd239f4 | None | 0.00 | FAILED: Modal requires a payment method on the account to run L4 GPU functions | blocked: add a payment method in Modal billing; app marc-decision-api is stopped with 0 tasks |
+| hf-6b12ce6f | round 3: full SFT, + typed-decisions train split + 2,788 more AgentToolDecisions rows (marc/configs/sft_qwen35_0.8b_r3.yaml) | 2026-12-04T14:30:13Z | 53.4 | HF Jobs | h200 (1x H200) | ccbb828a | 42 | 4.45 | COMPLETED | round 3 trained: 622 steps, 43 min of training |
+| realworld-data | MARC-realworld data: extract (Qwen3-30B-A3B, Nebius), candidate pick, two labelers (DeepSeek V4.1 Flash on Nebius, Mistral Large 3), 142 requests -> 53 agreed | 2026-12-04T14:48:00Z | 40 | Nebius + Mistral + HN/StackExchange/Tavily APIs | API | 588f8b2d | None | 0.98 | COMPLETED | 53 rows kept (23 single, 29 abstain, 1 workflow); 89 disagreements logged |
+| hf-6b12d6d0 | speed bench: A100 80GB, vLLM, 100 fixed MARC-eval rows | 2026-12-04T15:05:52Z | 16.1 | HF Jobs | a100-large (1x A100 80GB) | 588f8b2d | 0 | 0.67 | COMPLETED | p50 0.67 s, 15.9 decisions/s batched, $0.044 per 1k |
+| hf-6b12d6d5 | speed bench: L4 (l4x1) | 2026-12-04T15:05:57Z | 0 | HF Jobs | l4x1 | 588f8b2d | 0 | 0.00 | CANCELED | no L4 capacity |
+| hf-6b12d6dc | speed bench: T4 16GB, vLLM fp16, 100 fixed MARC-eval rows | 2026-12-04T15:06:04Z | 19.3 | HF Jobs | t4-small (1x T4) | 588f8b2d | 0 | 0.13 | COMPLETED | p50 3.07 s, 0.92 decisions/s batched, $0.121 per 1k |
+| hf-6b12d6e5 | speed bench: CPU (cpu-upgrade) attempt 1 | 2026-12-04T15:06:13Z | 4.5 | HF Jobs | cpu-upgrade (8 vCPU) | 588f8b2d | 0 | 0.00 | FAILED: transformers v5 chat-template return type; fixed and relaunched | failed in tokenization, relaunched as hf-6b12d84c |
+| openrouter-gpt-6.1-terra-realworld | MARC-realworld: openai/gpt-6.1-terra via OpenRouter, schema hint, temperature 0 | 2026-12-04T15:20:00Z | 2 | OpenRouter | API | 588f8b2d | None | 0.24 | COMPLETED | EM 0.755 on 53 real-world rows (MARC r1 0.509) |
+| hf-6b12db23 | round 3 eval: MARC-eval (3 seeds), held-out dev, typed-decisions; MARC-realworld (r1, r3, base, xMESH); H200 speed bench (failed: vLLM max_num_seqs) | 2026-12-04T15:24:19Z | 21.2 | HF Jobs | h200 (1x H200) | a4b28261 | 0,1,2 | 1.77 | COMPLETED | round 3 REJECTED by the zero-regression gate (single 0.946<0.962, held-out 0.927<0.943, order consistency 0.936<0.948, abstain precision, clarify, token ECE 0.0234>0.0233) despite typed-decisions 0.760 and EM 0.932; round 1 stays final |

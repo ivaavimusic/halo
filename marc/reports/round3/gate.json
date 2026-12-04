@@ -1,0 +1,145 @@
+{
+ "accept": false,
+ "rows": [
+  {
+   "metric": "exact_match",
+   "round1": 0.926,
+   "new": 0.932,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "single",
+   "round1": 0.962,
+   "new": 0.946,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "workflow",
+   "round1": 0.82,
+   "new": 0.855,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "abstain",
+   "round1": 0.9,
+   "new": 0.9533,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "clarify",
+   "round1": 0.9733,
+   "new": 0.9667,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "hard_violation_rate",
+   "round1": 0.023,
+   "new": 0.015,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "abstain_precision",
+   "round1": 0.9783,
+   "new": 0.9533,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "abstain_recall",
+   "round1": 0.9,
+   "new": 0.9533,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "clarify_precision",
+   "round1": 1.0,
+   "new": 1.0,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "clarify_recall",
+   "round1": 0.9733,
+   "new": 0.9667,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "valid_json_rate",
+   "round1": 0.997,
+   "new": 0.995,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "valid_workflow_rate",
+   "round1": 0.85,
+   "new": 0.89,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "token_ece",
+   "round1": 0.0233,
+   "new": 0.0234,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "token_confidence_auroc",
+   "round1": 0.8567,
+   "new": 0.8793,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "typed_accuracy",
+   "round1": 0.96,
+   "new": 0.961,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "arc_challenge",
+   "round1": 0.6604,
+   "new": 0.6672,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "metric": "permutation_consistency",
+   "round1": 0.9478,
+   "new": 0.9355,
+   "pass": false,
+   "note": "seeds r1 [0.9533, 0.9533, 0.9367], new [0.94, 0.9433, 0.9233], paired diff [-0.0133, -0.01, -0.0134]"
+  },
+  {
+   "metric": "mmlu_mean",
+   "round1": 0.4677,
+   "new": 0.4763,
+   "pass": true,
+   "note": "seeds r1 [0.458, 0.519, 0.426], new [0.466, 0.534, 0.429], paired diff [0.008, 0.015, 0.003]"
+  },
+  {
+   "metric": "heldout_dev_exact_match",
+   "round1": 0.9427,
+   "new": 0.9271,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "metric": "typed_decisions_test_accuracy",
+   "round1": 0.397,
+   "new": 0.7595,
+   "pass": true,
+   "note": "must beat 0.476 (xMESH)"
+  }
+ ]
+}

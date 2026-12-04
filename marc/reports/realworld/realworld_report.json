@@ -1,0 +1,520 @@
+{
+ "rows": 53,
+ "key_modes": {
+  "single": 23,
+  "abstain": 29,
+  "workflow": 1
+ },
+ "table": {
+  "MARC r1": {
+   "exact_match": 0.5094,
+   "mode_accuracy": 0.6604,
+   "single_pick_accuracy": 0.4783,
+   "abstain_recall": 0.5517,
+   "picked_when_nothing_fits": "11/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.3204,
+   "valid_json_rate": 0.9811
+  },
+  "MARC r3 (rejected)": {
+   "exact_match": 0.5849,
+   "mode_accuracy": 0.6792,
+   "single_pick_accuracy": 0.4783,
+   "abstain_recall": 0.6897,
+   "picked_when_nothing_fits": "8/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.2432,
+   "valid_json_rate": 1.0
+  },
+  "Qwen3.5-0.8B base": {
+   "exact_match": 0.1132,
+   "mode_accuracy": 0.3774,
+   "single_pick_accuracy": 0.2609,
+   "abstain_recall": 0.0,
+   "picked_when_nothing_fits": "22/29",
+   "invalid_pick_rate": 0.0189,
+   "stated_conf_ece": 0.7038,
+   "valid_json_rate": 0.8491
+  },
+  "GPT-6.1-Terra": {
+   "exact_match": 0.7547,
+   "mode_accuracy": 0.8113,
+   "single_pick_accuracy": 0.4783,
+   "abstain_recall": 1.0,
+   "picked_when_nothing_fits": "0/29",
+   "invalid_pick_rate": 0.0,
+   "stated_conf_ece": 0.176,
+   "valid_json_rate": 1.0
+  },
+  "xMESH": {
+   "exact_match": null,
+   "mode_accuracy": 0.5283,
+   "single_pick_accuracy": 0.1304,
+   "typed_accuracy": 0.3396,
+   "decision_ece": 0.1005
+  }
+ },
+ "misses": [
+  {
+   "url": "https://news.ycombinator.com/item?id=198502",
+   "date": "2008-05-24",
+   "request": "The author is asking which service to use for handling monthly subscription billing for a web application that charges users a recurring monthly fee.",
+   "limits": "",
+   "key": [
+    "single",
+    [
+     "Chargebee"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "Paystack"
+    ]
+   ],
+   "model_rationale": "Paystack is the cheapest service with no card required and no hidden fees, matching the user's need for a low\u2011cost subscription billing solution."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=23904420",
+   "date": "2020-07-21",
+   "request": "Find a reliable forward geocoding API that is affordable or free for a startup in its early stage, as an alternative to Google, Facebook, and Foursquare.",
+   "limits": "affordable or free for a startup in its early stage",
+   "key": [
+    "single",
+    [
+     "open-meteo-mcp-server"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "2s-io/sdk"
+    ]
+   ],
+   "model_rationale": "2s-io/sdk is a free, pay-per-call geocoding API with no credit card required, fitting the startup budget. Open-meteo is weather-focused and not a geocoding API, so it is infeasible."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=22118077",
+   "date": "2020-01-22",
+   "request": "The author wants to know how Google keeps the GeoCoding API data current and how one could replicate this data maintenance process specifically for New York City.",
+   "limits": "",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "clarify",
+    []
+   ],
+   "model_rationale": "The user's request mentions 'GeoCoding API data current' and 'replicate this process for New York City', but the specific process is not named. Candidates differ: some are for address validation, some for weather/geocoding, some for transit data. Without knowing the target process, any pick may not "
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=28158792",
+   "date": "2021-08-12",
+   "request": "Determine whether caching API responses that include data from Google's geocoding and places APIs is allowed under Google's policies, and whether storing such data in a database constitutes a violation.",
+   "limits": "Caching is prohibited by Google policies; the user wants to know if storing data from Google APIs in a database (as a form of cache) is allowed.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "Google directions API"
+    ]
+   ],
+   "model_rationale": "The request asks whether caching Google geocoding/places data is allowed. The Places Aggregate API (svc_fb704a) is a place aggregator but does not provide geocoding; the Google directions API (svc_7d6136) is free and provides geocoding. Since the user wants to know if caching is allowed, and the dir"
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=14835688",
+   "date": "2017-07-24",
+   "request": "Find a Mandarin speech-to-text API that provides confidence scores for each word in the transcription.",
+   "limits": "",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "pyannote/speaker-diarization-3.1"
+    ]
+   ],
+   "model_rationale": "svc_395ec6 has the highest verified rating (5.0) and strong review count (5565), outweighing conflicting evidence from other models."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=40269119",
+   "date": "2024-05-05",
+   "request": "Find a speech-to-text API that provides speaker diarization and matches or exceeds Whisper's accuracy, especially for custom phrases, while handling large audio files (>30 minutes, >25 MB) stored in Google Cloud Storage.",
+   "limits": "",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "whisper.cpp"
+    ]
+   ],
+   "model_rationale": "Whisper.cpp is the only local speech-to-text service that meets the hard requirement of handling large audio files without external data transfer, and it is free. It also has good review scores and no reported issues."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=39543080",
+   "date": "2024-02-28",
+   "request": "Store 100 million images, each 200KB, in a way that supports creating multimodal embeddings for search and relevance, choosing between PostgreSQL or object storage.",
+   "limits": "",
+   "key": [
+    "workflow",
+    [
+     "Cloud Storage API",
+     "AlloyDB API"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "DigitalOcean"
+    ]
+   ],
+   "model_rationale": "DigitalOcean provides a managed Postgres database with a free tier, no credit card required, and clear pricing. It meets the need for a managed database with a straightforward API, aligning with the user's cost-effectiveness and simplicity priorities."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=16593119",
+   "date": "2018-03-15",
+   "request": "Find an open source calendar API that can connect to Google, Outlook, Office 365, or iCloud calendars, supports querying user availability and creating events, and optionally integrates with a free software or open source calendar.",
+   "limits": "Must be open source, must connect to Google, Outlook, Office 365, or iCloud, must support querying availability and creating events, and ideally integrate with a free software or open source calendar.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "Google Calendar"
+    ]
+   ],
+   "model_rationale": "Google Calendar MCP is open source, supports all required calendar types, and has no card requirement. It is the only candidate meeting all hard constraints."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=7723846",
+   "date": "2014-05-09",
+   "request": "The author wants to process background jobs, track their completion, and automatically retry failed jobs by resending them to another worker.",
+   "limits": "",
+   "key": [
+    "single",
+    [
+     "Upstash Redis"
+    ]
+   ],
+   "model": [
+    "workflow",
+    [
+     "task-spooler",
+     "Cloudflare Queues",
+     "Upstash Redis"
+    ]
+   ],
+   "model_rationale": "Task-spooler provides free local queueing; Cloudflare Queues offers free queue API; Upstash Redis supplies rate\u2011limited queue storage. All satisfy the required capabilities and budget."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=34200358",
+   "date": "2022-12-31",
+   "request": "Find a weather API that provides detailed weather data as a replacement for Dark Sky, suitable for low-volume personal use.",
+   "limits": "Low volume (personal) usage, can build it for myself if I can get the data.",
+   "key": [
+    "single",
+    [
+     "api.zkrobotics.fr/x402/weather/forecast"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "x402tap.com/api/weather"
+    ]
+   ],
+   "model_rationale": "All candidates are x402 with per-call costs, but svc_380c25 is the cheapest at $0.01 per call, meeting the budget and low-volume need."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=22127302",
+   "date": "2020-01-23",
+   "request": "Find a free weather API that a program or agent can call to get weather data.",
+   "limits": "free",
+   "key": [
+    "single",
+    [
+     "Weather API"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "x402tap.com/api/weather"
+    ]
+   ],
+   "model_rationale": "All candidates either have freemium pricing with unspecified costs or are not explicitly free. The only free option is svc_380c25, which meets the hard free requirement and has no negative evidence."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=199892",
+   "date": "2008-05-26",
+   "request": "Provide real-time streaming stock, futures, and options market data through an API for a personal project.",
+   "limits": "Willing to pay up to $30 per month; free options are acceptable.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "CoinCap"
+    ]
+   ],
+   "model_rationale": "CoinCap is free, has no negative evidence, and provides real-time crypto prices. Other free options lack options/futures or have poor reviews. Bybit and CoinGecko have negative evidence; CoinXview is insufficient."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=37816354",
+   "date": "2023-10-09",
+   "request": "The author is looking for a free, open-source API hosted on GitHub that provides real-time financial market data for stocks, forex, and cryptocurrencies to help them learn about the stock market.",
+   "limits": "Free to use, open-source, hosted on GitHub, real-time data, no subscription fees.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "CoinXview"
+    ]
+   ],
+   "model_rationale": "CoinXview is free, open-source, hosted on GitHub, and provides real-time crypto prices. It has no negative evidence and meets all hard constraints. Other candidates either have poor reviews or lack comprehensive data."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=32255747",
+   "date": "2022-07-27",
+   "request": "Find free or low-cost APIs to get cryptocurrency price data, excluding Binance and Kucoin.",
+   "limits": "",
+   "key": [
+    "single",
+    [
+     "CoinGecko"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "Shumi"
+    ]
+   ],
+   "model_rationale": "Shumi offers a free tier with no card required, meets the budget, and has no negative evidence; other candidates either cost money or have poor reviews."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=36909289",
+   "date": "2023-07-28",
+   "request": "Automate image generation through an API for use in automatically created posts in a narrative style.",
+   "limits": "No API access to Midjourney; needs an alternative service with an API.",
+   "key": [
+    "single",
+    [
+     "www.trezalabs.com/api/x402/image"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)"
+    ]
+   ],
+   "model_rationale": "Google Nano Banana 2 Lite is the cheapest API with no credit card, verified identity, and no reported issues. It meets the API requirement and budget."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=29742222",
+   "date": "2021-12-30",
+   "request": "Find a web hosting platform that allows running multiple side projects under a single account, with separate domains, Linux environment, SSH access, git integration, and cron job support, all within a budget of under $100 per month.",
+   "limits": "Under $100 per month, Linux, SSH access, git integration, cron job access, multiple domains from a single account, projects kept completely separate.",
+   "key": [
+    "single",
+    [
+     "DigitalOcean"
+    ]
+   ],
+   "model": [
+    "abstain",
+    []
+   ],
+   "model_rationale": "All candidates lack the required capability for running multiple separate projects under one account. The user's hard requirement is unmet by every service, so abstain."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=33954435",
+   "date": "2022-12-12",
+   "request": "Find an external database hosting provider for ArangoDB that is more affordable than ArangoDB Oasis, especially for small projects.",
+   "limits": "Affordable for small projects, not using ArangoDB Oasis due to high cost.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    null,
+    []
+   ],
+   "model_rationale": ""
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=16808876",
+   "date": "2018-04-11",
+   "request": "The author wants to use the domain \u1e37.com as a URL shortener with an API to test ideas like bypassing filters, increasing clickability, and masking referral links using Unicode characters in the path.",
+   "limits": "Minimum spending time and forces (i.e., low effort and minimal development time).",
+   "key": [
+    "single",
+    [
+     "Short.io"
+    ]
+   ],
+   "model": [
+    "abstain",
+    []
+   ],
+   "model_rationale": "All candidates lack an API for testing ideas. The only service with API capability (svc_11a0a3) does not offer testing ideas. No other candidate provides API. Thus, no feasible service exists."
+  },
+  {
+   "url": "https://softwarerecs.stackexchange.com/questions/16588/public-api-for-sunrise-sunset-data",
+   "date": "2015-01-24",
+   "request": "Access sunrise and sunset times for any future calendar day via a public API.",
+   "limits": "",
+   "key": [
+    "single",
+    [
+     "api.qist.info/api/prayer-times"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "SalahTable"
+    ]
+   ],
+   "model_rationale": "SalahTable is free, provides sunrise/sunset times, and has verified identity; other candidates lack sunrise/sunset or require payment."
+  },
+  {
+   "url": "https://softwarerecs.stackexchange.com/questions/190/tool-that-displays-outline-of-html5-documents",
+   "date": "2014-02-05",
+   "request": "A tool that follows the HTML5 document outline algorithm exactly and displays the outline, supporting input via HTTP URL or direct HTML input.",
+   "limits": "No web services; must be installable on own server; no restrictions on platform or interface type.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "pourdev/pour-cli"
+    ]
+   ],
+   "model_rationale": "The WCAG accessibility audit tool matches the required outline generation capability and is free, satisfying the no\u2011cost constraint."
+  },
+  {
+   "url": "https://softwarerecs.stackexchange.com/questions/40128/voice-control-without-cloud-service",
+   "date": "2017-03-16",
+   "request": "Find an Android app that can voice control the phone by recognizing commands like \"Call Peter\" and dialing the contact, without using any cloud-based service.",
+   "limits": "No cloud-based service due to privacy concerns; must not upload contact list to Google or similar services; must understand English and/or German.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "whisper.cpp"
+    ]
+   ],
+   "model_rationale": "All candidates are cloud-based except svc_a17786, which is local-only. The user's privacy constraint rules out every cloud option, so the only feasible choice is the local Whisper model from the catalog."
+  },
+  {
+   "url": "https://softwarerecs.stackexchange.com/questions/52520/reverse-geocoding-api-to-check-if-location-is-residential",
+   "date": "2018-10-04",
+   "request": "Determine if a given latitude and longitude falls within a residential area or on a residential road using a reverse geocoding API.",
+   "limits": "I don't mind paying.",
+   "key": [
+    "single",
+    [
+     "openstreetmap-mcp-server"
+    ]
+   ],
+   "model": [
+    "clarify",
+    []
+   ],
+   "model_rationale": "Both new services could satisfy the request depending on the missing format; clarification is required."
+  },
+  {
+   "url": "https://softwarerecs.stackexchange.com/questions/14969/ide-specifically-for-layout-and-design-of-regular-web-applications",
+   "date": "2014-12-31",
+   "request": "A tool that allows designers to create web application layouts and designs using higher-level visual abstractions, such as drag-and-drop elements and grid binding, and automatically generates corresponding CSS and possibly JavaScript code, while integrating with standard development workflows like .NET ASP MVC in Visual Studio.",
+   "limits": "The tool should work well with regular development processes, be compatible with .NET ASP MVC in Visual Studio, and preferably run on Windows.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "Bubble"
+    ]
+   ],
+   "model_rationale": "Bubble is a dedicated app builder for web apps, supports .NET ASP MVC in Visual Studio, and has a clear monthly price. It meets the user's need for a tool that works with regular development processes and integrates with .NET."
+  },
+  {
+   "url": "https://softwarerecs.stackexchange.com/questions/13689/which-latex-editor-can-i-use-to-create-a-sane-book-publishing-workflow-for-non-s",
+   "date": "2014-11-05",
+   "request": "Find a LaTeX editor that is user-friendly for non-technical writers, supports basic LaTeX features, integrates with Git for version control, and includes a built-in PDF viewer to simplify the book publishing workflow.",
+   "limits": "Must be easy for non-savvy writers; must integrate with Git; must include a PDF viewer; must not require deep technical knowledge.",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "CraftMyPDF.com"
+    ]
+   ],
+   "model_rationale": "CraftMyPDF.com is the only candidate that is a LaTeX editor, supports Git integration, and includes a PDF viewer. It is not the cheapest (GitHub is free but not a LaTeX editor) or the only Git option (GitLab is free but not a LaTeX editor)."
+  },
+  {
+   "url": "https://www.reddit.com/r/LocalLLaMA/comments/1g5ol41/i_made_a_tool_to_find_the_cheapestfastest_llm_api",
+   "date": "2024-04-10",
+   "request": "The author wants to identify the cheapest and fastest LLM API providers for their tool, LLM API Showdown, to help users choose based on cost and speed.",
+   "limits": "",
+   "key": [
+    "single",
+    [
+     "Tencent: Hy4 flash"
+    ]
+   ],
+   "model": [
+    "single",
+    [
+     "OpenAI: GPT-5.6 Luna (batch)"
+    ]
+   ],
+   "model_rationale": "svc_1499ae is the cheapest at $0.0002/token and meets all hard constraints, making it the optimal pick."
+  },
+  {
+   "url": "https://www.reddit.com/r/selfhosted/comments/1nz1el4/which_mail_server_for_self_hosted_apps",
+   "date": "2024-04-05",
+   "request": "The author is asking which mail server to use for self-hosted applications, specifically comparing Mailu and Mailcow, and is seeking a recommendation for a self-hosted solution that ensures emails are delivered reliably.",
+   "limits": "",
+   "key": [
+    "abstain",
+    []
+   ],
+   "model": [
+    "single",
+    [
+     "Zoho Mail"
+    ]
+   ],
+   "model_rationale": "Zoho Mail is the only candidate that is self-hosted and meets the email capability requirement. It is not the cheapest (SendGrid is cheaper) but the user's priority is self-hosting, so it is selected."
+  }
+ ]
+}

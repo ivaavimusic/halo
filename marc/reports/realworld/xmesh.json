@@ -1,0 +1,16 @@
+{
+  "model": "singularity-layer/Singularity-xMESH-0.8B",
+  "max_length": 8192,
+  "rows_truncated": 0,
+  "typed": {
+    "rows": 53,
+    "typed_accuracy": 0.3396,
+    "decision_mode_accuracy": 0.5283,
+    "single_pick_accuracy": 0.1304,
+    "decision_ece": 0.1005,
+    "decision_brier": 0.256
+  },
+  "latency_p50_s": 0.2196,
+  "latency_p95_s": 0.2998,
+  "gpu": "NVIDIA H200"
+}

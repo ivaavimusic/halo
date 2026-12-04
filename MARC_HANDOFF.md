@@ -840,6 +840,31 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
 - GRPO not started: workflow headroom remains (0.82 exact, 0.85 valid), but online GRPO needs a rollout server job,
   a reward and a White Circle environment that do not exist yet; not worth the risk before the cutoff.
 
+### Round 3: typed-decisions train split + more AgentToolDecisions (rejected)
+
+- Data (`marc/r3_data.py`, MARC-train ffe034cf): config `typed_decisions` (5,860 rows, LocalLLaMA/typed-decisions
+  train split, Apache-2.0) and `warmup_tool_decision_extra` (2,788 more AgentToolDecisions rows, CC BY 4.0). Every row
+  checked against the typed-decisions TEST split and MARC-eval-unseen (exact + 8-gram near-dup >= 0.6): 140 typed rows
+  dropped. MARC rows stay ~75% of tokens. Recipe `marc/configs/sft_qwen35_0.8b_r3.yaml`: 622 steps, 53 min job, $4.45;
+  eval job $1.77.
+- Gate (`marc/compare_rounds.py`, every round-1 metric on the same rows and seeds, no tolerance; report
+  `marc/reports/round3/gate.json`): typed-decisions test 0.760 (r1 0.397, xMESH 0.476 zero-shot, Laya typed-decisions
+  0.766 trained), EM 0.932, workflow 0.855, abstain 0.953, valid workflow 0.89, violations 0.015, MMLU 0.476, ARC 0.667
+  all up; but single 0.946 < 0.962, held-out dev 0.927 < 0.943, order consistency 0.936 < 0.948, abstain precision
+  0.953 < 0.978, clarify 0.967 < 0.973, valid JSON 0.995 < 0.997, token ECE 0.0234 > 0.0233. REJECTED; round 1 stays.
+- Note: round 3's typed-decisions number would be "trained on the benchmark's train split", comparable to Laya's own
+  model (0.766), not to xMESH (zero-shot).
+
+### MARC-realworld check (2026-12-04, not published)
+
+- `marc/realworld.py`: 302 real posts (Ask HN via Algolia, Software Recommendations SE API, Reddit/GitHub via Tavily)
+  -> 159 genuine "which service" asks -> 142 with 2-10 real catalog candidates -> two labelers (DeepSeek V4.1 Flash,
+  Mistral Large 3) agreed on 53 (23 single, 29 abstain, 1 workflow; no clarify). 0 overlap with MARC-train. Cost $1.23.
+- Exact match (`marc/reports/realworld/realworld_report.json`): GPT-6.1-Terra 0.755, MARC r3 0.585, MARC r1 0.509,
+  xMESH 0.340 (mode + pick only), base 0.113. MARC r1's main miss: picks a service when the key says none meets the
+  poster's limits (11/29). Single-pick accuracy is 0.478 for MARC and GPT alike. The key itself is imperfect (some
+  agreed labels are arguable), and 53 rows is small.
+
 ### Calibration and extra benchmarks (no retrain)
 
 - Stated confidence does not rank errors (AUROC 0.435). The decision-token probability does: eval ECE 0.108 -> 0.023,
