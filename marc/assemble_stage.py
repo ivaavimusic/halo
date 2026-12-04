@@ -108,12 +108,14 @@ def main() -> None:
     parser.add_argument("--out-dir", default="data/marc_release/stage1")
     parser.add_argument("--threshold", type=float, default=0.6)
     parser.add_argument("--seed", type=int, default=20261205)
+    parser.add_argument("--exclude", default="marc/reports/excluded_rows.json", help="JSON {row_id: reason} removed from every split")
     parser.add_argument("--rate-dirs", nargs="*", default=None, help="generation dirs whose accepted/rejected rows give the pass rate")
     args = parser.parse_args()
 
     gen = Path(args.gen_dir)
-    marc_train = load_rows(gen / "train.final.jsonl")
-    eval_rows = load_rows(gen / "eval_unseen.final.jsonl")
+    excluded = json.loads(Path(args.exclude).read_text()) if args.exclude and Path(args.exclude).exists() else {}
+    marc_train = [r for r in load_rows(gen / "train.final.jsonl") if r["id"] not in excluded]
+    eval_rows = [r for r in load_rows(gen / "eval_unseen.final.jsonl") if r["id"] not in excluded]
     warm = load_rows(Path(args.warmup))
     general_pool = load_rows(Path(args.general))
 
@@ -143,6 +145,7 @@ def main() -> None:
     report = {
         "train_rows": {"marc": len(marc_train), "warmup": len(warm), "general": len(general), "total": len(train)},
         "eval_rows": len(eval_rows),
+        "excluded_rows": len(excluded),
         "eval_mix": dict(collections.Counter(r["decision_type"] for r in eval_rows)),
         "eval_shortcuts": shortcut_rates(eval_rows),
         "dedup": {"marc_train_vs_eval_before_removal": {"near": len(raw["near"]), "exact": len(raw["exact"])},

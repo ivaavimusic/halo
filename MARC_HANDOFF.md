@@ -715,3 +715,30 @@ Plan (written before spend):
   eval_unseen.final.jsonl`, 1,000 rows, 500/200/150/150): region clarify 5.3% (was 97%), payment abstain 33%
   (was 66%), shortcuts 0.202 vs chance 0.203, 0 duplicates. v7 current round passes 56% (workflow 47%,
   single 54%, clarify 59%, abstain 80%).
+
+### Stage 2 result (2026-12-06 ~05:20 UTC) — all gates pass; STOPPED for review
+
+| Gate | Result |
+|---|---|
+| single <= 50% | 50.0% |
+| workflow >= 15% | 20.1% |
+| abstain / clarify >= 12% | 15.0% / 14.9% |
+| shortcuts within 0.1 of chance (single picks) | cheapest 0.209, top-rated 0.238, first 0.199, chance 0.197 |
+| pass rate >= 45% (stage 1 + 2 + eval refresh) | 52.1% (11,069 / 21,235) |
+| train/eval duplicates | 0 exact, 0 near; 0 within train |
+
+- **Release (gitignored, `data/marc_release/final/`)**: `train.jsonl` 13,603 rows = **8,971 MARC** + 3,000
+  warm-up + 1,632 general (12%); `eval_unseen.jsonl` **1,000 MARC** (500/200/150/150). MARC total 9,971.
+  Report: `marc/reports/final_report.json`. Exclusions: `marc/reports/excluded_rows.json` (1 harmful-intent row).
+- Train topologies: linear 666, diamond 562, fan_in 422, fan_out 102, parallel 33, mixed 15.
+- Theme shares after the fix: clarify region 25% train / 5% eval (was 93% / 97%); abstain payment 40% / 33%
+  (was ~70%); single payment 34% train (was 44%). **Not fixed**: eval singles still carry payment wording 46%
+  (they are stage 1 rows); workflows 71% train / 79% eval (exempt from the check, by design).
+- Authors (train rows): DeepSeek-V4-Flash 4,081, gpt-oss-120b 4,576 (Nebius 2,912 + Baseten 1,664), GLM-5.3-Flash
+  315. Graders: GLM 7,867, Mistral Large 3 1,095. Author diversity is uneven (GLM authors only 3.5%).
+- Prompt versions in train: v7 4,421, v5 3,008, v4 1,416, v6 127.
+- **Spend, stage 2: Nebius $11.16, Baseten $12.11, Mistral $2.02 = $25.29.** All-time ledger (pilot + both
+  stages): Nebius $25.42, Baseten $25.04, Mistral $5.11 = **$55.57**. Firecrawl: 2,698 credits used, 8,083 left.
+  GPU $0.
+- Safety: keyword scan found 73 security-related intents; 72 are defensive (malware scanning, DDoS protection,
+  phishing checks). Recommended next: a White Circle policy screen over all rows before publishing.
