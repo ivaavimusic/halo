@@ -170,6 +170,9 @@ def main() -> None:
     parser.add_argument("--model", required=True, help="Hub id or local path")
     parser.add_argument("--output", required=True, help="JSON report path (keep it outside the repository)")
     parser.add_argument("--backend", choices=["hf", "vllm"], default="hf")
+    parser.add_argument(
+        "--eval-file", default="", help="a local JSONL in the MARC-eval-unseen format instead of the Hub set"
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--limit", type=int, default=0, help="score only the first N eval rows (smoke runs)")
     parser.add_argument("--perm-rows", type=int, default=300, help="rows re-asked with candidates reordered")
@@ -182,7 +185,11 @@ def main() -> None:
 
     started = time.time()
     rng = random.Random(args.seed)
-    rows = load_split(EVAL_DATASET, "test")
+    rows = (
+        [json.loads(line) for line in Path(args.eval_file).read_text(encoding="utf-8").splitlines() if line.strip()]
+        if args.eval_file
+        else load_split(EVAL_DATASET, "test")
+    )
     if args.limit:
         rows = rows[: args.limit]
     if args.schema_hint:
