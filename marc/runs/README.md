@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $50.62 (HF Jobs $46.03, Modal $0.00, Nebius + Mistral + HN/StackExchange/Tavily APIs $0.98, Nebius Token Factory $2.61, OpenRouter $0.82, TypeSafe API $0.18).
+Total recorded cost: $51.54 (HF Jobs $46.94, Modal $0.00, Nebius + Mistral + HN/StackExchange/Tavily APIs $0.98, Nebius Token Factory $2.61, OpenRouter $0.82, TypeSafe API $0.18).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -46,3 +46,4 @@ Total recorded cost: $50.62 (HF Jobs $46.03, Modal $0.00, Nebius + Mistral + HN/
 | hf-6b12efd2 | round 4 eval: MARC-eval 3 seeds, held-out, typed, realworld, Laya, ARC/MMLU | 2026-12-04T16:52:00Z | 23 | HF Jobs | h200 (1x H200) | 8423b808 | 0 | 1.92 | COMPLETED | round 4 REJECTED vs r3: single 0.960 and order 0.946 up; held-out 0.917, EM 0.931, workflow, abstain, MMLU down; r3 stays |
 | hf-6b12f55a | reproduce: manifest eval command, Hub main revision | 2026-12-04T17:16:00Z | 11 | HF Jobs | h200 (1x H200) | 9c988bab | 0 | 0.92 | COMPLETED | reproduce of the manifest eval command against Hub main (r3): matches r3 exactly (EM 0.932) |
 | hf-6b130e62 | blend eval: linear weight average r3/r4, 3 alphas, MARC-eval 3 seeds, held-out, typed, realworld | 2026-12-04T19:03:00Z | 34 | HF Jobs | h200 (1x H200) | 95f921ff | 0 | 2.83 | COMPLETED | blends of r3/r4 at alpha 0.5/0.7/0.3 all REJECTED vs r3 (EM, workflow, abstain, violations, ECE, MMLU down); r3 final |
+| hf-6b13196b | clean-clone reproduce: manifest run.command from a fresh clone of work | 2026-12-04T19:50:03Z | 10.4 | HF Jobs | h200 (1x H200) | 3973c282 | 0 | 0.92 | COMPLETED | fresh clone of work, manifest run.command exactly as written: identical to round 3 on all 36 metrics (EM 0.932, violations 0.015) |

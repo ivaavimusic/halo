@@ -294,7 +294,7 @@ in `marc/runs/registry.jsonl`.
 
 | Platform | What ran there | How much |
 |---|---|---|
-| Hugging Face Jobs | every training run (1x H200), every eval, the open-weight baselines and the GPU speed runs (H200, A100, A10G, T4, CPU) | $HFTOTAL (per job in the run registry) |
+| Hugging Face Jobs | every training run (1x H200), every eval, the open-weight baselines and the GPU speed runs (H200, A100, A10G, T4, CPU) | $46.94 (per job in the run registry, matching the Hugging Face billing API) |
 | Hugging Face Hub | the model, both datasets, a private run bucket | |
 | Baseten | scenario authoring and grading (DeepSeek-V4-Flash, gpt-oss-120b) | $28.53 |
 | Nebius Token Factory | scenario authoring and grading (gpt-oss-120b, GLM-5.3-Flash), evidence extraction (Qwen3-30B-A3B), the Qwen3.8-27B baseline, MARC-realworld extraction and labeling (Qwen3-30B-A3B, DeepSeek V4.1 Flash) | $28.28 data + $2.61 baseline + $0.65 real-world |

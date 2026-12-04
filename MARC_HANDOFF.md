@@ -1,5 +1,62 @@
 # MARC (Multi-protocol Agentic Reasoning & Commerce) — Engineering & Research Handoff
 
+## Morning report (2026-12-05, overnight run)
+
+1. **Blend rejected, round 3 is final.** All three mixes (alpha 0.3/0.5/0.7) raised single picks, held-out and order consistency but lowered exact match, workflow, abstain, violations, ECE and MMLU (`marc/reports/blend/`). Training has stopped.
+2. **Final numbers (round 3, Hub main, weights `ec819b0a`):** exact match 0.932 (base 0.261), violations 1.5%, typed 0.961, typed-decisions test 0.760 (trained on its train split, test untouched), real posted questions 0.585 (GPT-6.1-Terra 0.755), ARC 0.667, MMLU mean 0.476.
+3. **Speed:** 0.46 s per decision on an H200 ($0.04 per 1,000), 0.67 s A100, 1.2 s A10G, 3.1 s T4, over 2 min on CPU; Mac M4 16 GB with MLX: 7 s at 4-bit in 3.1 GB (EM 0.92 on the 100 rows vs 0.95 on GPU).
+4. **Clean-clone check passed:** fresh clone of `work`, the manifest's run.command exactly as written on one H200: identical to round 3 on all 36 metrics ($0.92). Manifest matches the template keys and types. Secrets scan of repo and history: only false positives (test fixtures, catalog ids); no file over 10 MB.
+5. **Docs consistent:** manifest (all points, plus a real-world point), SUBMISSION.md, model card (re-uploaded), writeup (speed table, real-world caveats, r1 vs final, Platforms used), demo pin `ec819b0a`.
+6. **Trajectories:** 3 redacted worker sessions at `singularity-layer/MARC-trajectories` (private; never the lead session). Slip: `hf upload` created the repo public; I set it private about a minute later (0 downloads).
+7. **Spend.** Tonight $0.92 (the clean reproduce). Since 14:00 UTC 12-04, HF Jobs $17.36: round 3 train 4.50 + eval 1.83, speed runs 2.03, round 4 train 2.42 + eval 1.92, reproduce 0.92, blend 2.83, clean reproduce 0.92. Plus $1.23 of API calls for the real-world set. HF Jobs for the whole month: $46.94, equal to the billing API.
+8. **$141 to $111:** Jobs explain only about $9-10 of that window. The rest is not Jobs (the API shows every job): check the billing page for storage (the run bucket), Inference or Spaces, or a reading taken at a different time.
+9. **Your to-do:** (a) Modal: add a card and I deploy `marc/demo_modal.py`, or say no and I drop `modal` from partner_tracks and run `marc/demo_hf/` as an HF Space (L4, about $0.80 per awake hour). (b) Paste the Lovable prompt (obsidian `Projects/Halo/Lovable prompt.md`) once the API URL exists. (c) Approve the X post below. (d) Go-ahead for the public fork push + final_review, the writeup Space, making trajectories public, and publishing MARC-realworld.
+
+## Launch kit (prepared, NOT executed)
+
+**(a) Public fork push** (after the go-ahead, the writeup URL and the X post URL exist):
+```bash
+cd /Users/avigaba/Documents/Development/Halo/halo-private
+git fetch origin && git status --short --untracked-files=no      # must be empty
+test "$(git rev-parse HEAD)" = "$(git rev-parse origin/work)"      # nothing unpushed
+# edit competition/submission.yaml: final_review: true, writeup: "<space url>", finetune.post: "<x url>",
+#   partner.url: "<demo url>"; drop "modal" from partner_tracks + SUBMISSION.md if no Modal; keep SUBMISSION.md in step
+git add competition/submission.yaml competition/SUBMISSION.md marc/docs/WRITEUP.md
+git diff --cached --name-only                                       # only those files
+git commit -m "competition: final submission" && git push origin work
+git push public work:work && git ls-remote public refs/heads/work   # must equal HEAD
+```
+Base commit `f08583f6` is in upstream `competition` and an ancestor of `work` (81 commits on top). The branch history includes `MARC_HANDOFF.md` (local paths, no secrets).
+
+**(b) Writeup Space + releases:**
+```bash
+hf repos create singularity-layer/MARC-writeup --repo-type space --space-sdk static --private
+python3 -m markdown -x tables -x fenced_code marc/docs/WRITEUP.md > /tmp/index.html   # body; wrap in a minimal HTML page
+hf upload singularity-layer/MARC-writeup marc/docs/WRITEUP.md README.md --repo-type space
+hf upload singularity-layer/MARC-writeup <index.html> index.html --repo-type space
+# check it logged out, then make public: Space settings, or PUT /api/spaces/<id>/settings {"private": false}
+# at submission: PUT /api/datasets/singularity-layer/MARC-trajectories/settings {"private": false}
+# MARC-realworld (only after approval): hf repos create singularity-layer/MARC-realworld --repo-type dataset --private,
+#   upload ~/wt/marc-rw/realworld.jsonl + disagreements.jsonl + a card, then make public
+```
+Note: always `hf repos create --private` first; `hf upload` to a missing repo creates it PUBLIC.
+
+**(c) X post draft** (no em dashes; fill the handle and links):
+> We trained Singularity-MARC-0.8B with Halo from [White Circle handle]: a 0.8B model that picks which API, MCP server or x402 endpoint an agent should use, builds a workflow from several, or says nothing fits.
+> On 1,000 requests with unseen brands: 93.2% exact decisions (base Qwen3.5-0.8B: 26.1%), hard-constraint violations down from 42.3% to 1.5%.
+> On 53 real posted questions it gets 58.5% (GPT-6.1-Terra: 75.5%), so there is work left.
+> 0.46 s per decision on one H200, and it runs in 3 GB on a 16 GB Mac.
+> Writeup: <url> Model: https://huggingface.co/singularity-layer/Singularity-MARC-0.8B
+
+**(d) Modal decision:**
+- With a card: `modal token new` (founder's login), then `modal deploy marc/demo_modal.py`; open `<url>/health` (about a minute cold); one `/decide` call and check the logged `client.host` is the caller, not a proxy; record the job in the registry; fill `partner.url`, the Lovable prompt and the Platforms used row ($ at launch).
+- Without a card: remove `modal` from `partner_tracks` and from SUBMISSION.md and the writeup (Demo, Platforms used); `hf repos create singularity-layer/marc-api --repo-type space --space-sdk docker --private`; upload `marc/demo_hf/{Dockerfile,app.py,README.md}` plus `marc/demo/{system_prompt.txt,samples.json,benchmarks.json}`; set hardware to L4 with sleep after 15 min; make it public; URL `https://singularity-layer-marc-api.hf.space`. `marc/demo_hf/app.py` is the same API as the Modal file, untested.
+
+**(e) Lovable:** prompt at obsidian `Projects/Halo/Lovable prompt.md`; replace `MODAL_API_URL` with the API URL from (d).
+
+
+---
+
 **Last Updated:** 2026-12-02  
 **Target Handoff Path:** `/Users/avigaba/Documents/Development/Halo/halo-private/MARC_HANDOFF.md`  
 **Repository:** `/Users/avigaba/Documents/Development/Halo/halo-private` (Branch: `work`, Remote: `https://github.com/ivaavimusic/halo-private`, Commit: `fd9d9c0d`)  
