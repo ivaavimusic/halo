@@ -17,6 +17,9 @@ import math
 import random
 import sys
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from huggingface_hub import hf_hub_download, list_repo_files
@@ -29,6 +32,7 @@ logger = logging.getLogger(__name__)
 
 EVAL_DATASET = "singularity-layer/MARC-eval-unseen"
 LETTERS = "ABCDEFGHIJ"
+ROWS_API = "https://datasets-server.huggingface.co/rows"
 
 
 def _choice_prompt(question: str, choices: list[str]) -> str:
@@ -119,33 +123,45 @@ class VLLMBackend:
         return round(right / len(items), 4)
 
 
-def load_split(repo: str, split: str, subset: str = "") -> list[dict]:
-    """Rows of a public Hub dataset split from its JSONL or parquet files, through huggingface_hub alone: Halo's vLLM
-    image has no ``datasets``, and the judges' rerun installs nothing."""
-    files = [
-        f
-        for f in list_repo_files(repo, repo_type="dataset")
-        if f.endswith((".jsonl", ".parquet")) and (not subset or f.startswith(f"{subset}/")) and split in Path(f).name
-    ]
+def load_split(repo: str, split: str) -> list[dict]:
+    """Rows of a public Hub dataset's JSONL split through huggingface_hub alone: Halo's vLLM image has neither
+    ``datasets`` nor ``pyarrow``, and the judges' rerun installs nothing."""
+    files = sorted(
+        f for f in list_repo_files(repo, repo_type="dataset") if f.endswith(".jsonl") and split in Path(f).name
+    )
     if not files:
-        raise FileNotFoundError(f"no {split} files for {repo} {subset}")
+        raise FileNotFoundError(f"no {split} JSONL files in {repo}")
     rows: list[dict] = []
-    for f in sorted(files):
-        path = hf_hub_download(repo, f, repo_type="dataset")
-        if f.endswith(".jsonl"):
-            rows += [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
-        else:
-            import pyarrow.parquet as pq  # noqa: PLC0415 - only the general check reads parquet
-
-            rows += pq.read_table(path).to_pylist()
+    for f in files:
+        text = Path(hf_hub_download(repo, f, repo_type="dataset")).read_text(encoding="utf-8")
+        rows += [json.loads(line) for line in text.splitlines() if line.strip()]
     return rows
 
 
+def _server_rows(dataset: str, config: str, split: str, offset: int, length: int) -> list[dict]:
+    """One page of rows from the Hub's dataset viewer API (JSON; at most 100 rows a call)."""
+    query = urllib.parse.urlencode(
+        {"dataset": dataset, "config": config, "split": split, "offset": offset, "length": length}
+    )
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(f"{ROWS_API}?{query}", timeout=60) as resp:
+                return [r["row"] for r in json.loads(resp.read())["rows"]]
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
+    return []
+
+
 def general_items(seed: int, mmlu_rows: int) -> dict[str, list[tuple[str, list[str], int]]]:
-    arc = load_split("allenai/ai2_arc", "test", "ARC-Challenge")
+    """ARC-Challenge test (all 1,172) and a seeded sample of MMLU test pages (100 rows each)."""
+    arc = [
+        r for off in range(0, 1172, 100) for r in _server_rows("allenai/ai2_arc", "ARC-Challenge", "test", off, 100)
+    ]
     arc_items = [(r["question"], r["choices"]["text"], r["choices"]["label"].index(r["answerKey"])) for r in arc]
-    mmlu = load_split("cais/mmlu", "test", "all")
-    mmlu = random.Random(seed).sample(mmlu, mmlu_rows)
+    pages = random.Random(seed).sample(range(0, 14000, 100), max(1, mmlu_rows // 100))
+    mmlu = [r for off in sorted(pages) for r in _server_rows("cais/mmlu", "all", "test", off, 100)]
     return {"arc_challenge": arc_items, "mmlu_sample": [(r["question"], r["choices"], r["answer"]) for r in mmlu]}
 
 
@@ -198,17 +214,18 @@ def main() -> None:
         perm_rows, outputs, backend.generate(prompts(permuted), args.max_new_tokens)
     )
 
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix(".outputs.jsonl").write_text(
+        "".join(json.dumps({"id": r, "text": t}) + "\n" for r, t in outputs.items())
+    )
+    out.write_text(json.dumps(report, indent=2))  # the MARC part survives a failure of the general check
+
     report["general"] = {
         name: backend.choice_accuracy(items) for name, items in general_items(args.seed, args.mmlu_rows).items()
     }
     report["minutes"] = round((time.time() - started) / 60, 1)
-
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2))
-    out.with_suffix(".outputs.jsonl").write_text(
-        "".join(json.dumps({"id": r, "text": t}) + "\n" for r, t in outputs.items())
-    )
     sys.stdout.write(json.dumps(report, indent=2) + "\n")
 
 
