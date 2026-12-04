@@ -10,6 +10,7 @@ from marc.scenario_gen import (
     CLARIFY_FACTS,
     Spec,
     assemble,
+    evidence_richness_error,
     grader_agrees,
     normalize_protocol,
     payment_theme_error,
@@ -120,3 +121,23 @@ def test_payment_rule_regex_ignores_crypto_task_domains():
     assert PAYMENT_RE.search("Payments must be in USDC")
     assert not PAYMENT_RE.search("Monitor a crypto wallet's balance and alert on drops")
     assert not PAYMENT_RE.search("Fetch the USDC price from a DEX")
+
+
+def test_evidence_richness_requires_dated_reviews_status_pros_cons_and_a_missing_review():
+    def c(sid, reviews, status=None, pros=None, cons=None):
+        ev = {"reviews": reviews}
+        if status:
+            ev["status_page"] = {"indicator": status}
+        if pros:
+            ev["pros"], ev["cons"] = pros, cons
+        return ServiceCandidate(service_id=sid, name=sid, provider=sid, protocol="rest", endpoint_or_command="u",
+                                description="d", real_world_profile={"evidence": ev})
+    rv = lambda s: {"platform": "g2", "score": s, "scale_max": 5, "count": 40, "observed_at": "2026-11-01"}  # noqa: E731
+    spec = Spec(0, "train", "tradeoff_single", "single", "u", None, "hard", 1, [], ("a", "b"), ("c", "d"),
+                evidence_focus=True, conflict=True)
+    good = DecisionRequest(request_id="r", intent="x", candidates=[
+        c("a", [rv(4.6), rv(2.4)], status="none", pros=["fast"], cons=["pricey"]), c("b", [rv(4.0)]), c("c", [])])
+    assert evidence_richness_error(good, spec) == ""
+    thin = DecisionRequest(request_id="r", intent="x", candidates=[c("a", [rv(4.6)]), c("b", [rv(4.0)])])
+    err = evidence_richness_error(thin, spec)
+    assert "status_page" in err and "pros" in err and "no reviews" in err and "conflict" in err

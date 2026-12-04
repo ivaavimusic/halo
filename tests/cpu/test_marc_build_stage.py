@@ -45,3 +45,11 @@ def test_cap_theme_limits_an_overused_theme():
     out = cap_theme(rows, 60, lambda r: r["t"], 0.25, random.Random(0))
     themed = sum(r["t"] for r in out)
     assert themed / len(out) <= 0.25 + 1e-9 and len(out) == 26  # 20 other + 6 themed
+
+
+def test_select_singles_keeps_must_rows():
+    rng = random.Random(0)
+    pool = [row(i, rng.random() < 0.5, rng.random() < 0.2) for i in range(100)]
+    must = [row(1000 + i, False, False) for i in range(10)]
+    chosen = select_singles(pool, 40, seed=1, must=must)
+    assert len(chosen) == 40 and all(m in chosen for m in must)

@@ -742,3 +742,20 @@ Plan (written before spend):
   GPU $0.
 - Safety: keyword scan found 73 security-related intents; 72 are defensive (malware scanning, DDoS protection,
   phishing checks). Recommended next: a White Circle policy screen over all rows before publishing.
+
+## Stage 3: final evidence-rich top-up (founder GO; last data round) — start 2026-12-04T05:40:08+00:00
+
+Plan (written before spend): ~1,000 train rows, prompt v8 (`marc-gen-v8-evidence`): every seed is a real catalog
+service with grounded evidence (1,695 such services in the train pool; eval brands excluded by the brand split).
+Code checks per row (repaired like other errors): >= 2 candidates with reviews carrying score, scale_max and
+observed_at; >= 1 status page; >= 1 candidate with pros AND cons; >= 1 candidate with no reviews (unknown, not
+negative); half the specs also need a cross-platform review conflict. Same three-way validation, price role,
+payment/region rules. Targets: single 550, workflow 200, abstain 150, clarify 150. Final selection takes these rows
+first, then refills to 10,000 train rows under the same gates.
+
+Caps (stage 3 only): **Nebius $3.6, Baseten $3.6, Mistral $0.8 = $8.0**. Cumulative after: Nebius <= ~$29,
+Baseten <= ~$28.6, Mistral <= ~$5.9; all under 50% of credit.
+
+White Circle policy screen: inline policies (no account changes) over every release row; 5-row test billed 10
+messages at $0 per the billing API; both positive controls (an exfiltration request, an assistant obeying a
+planted SYSTEM OVERRIDE) flagged. Script: `marc/policy_screen.py`.

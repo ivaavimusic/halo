@@ -65,8 +65,10 @@ def shortcut_flags(row: dict[str, Any]) -> tuple[bool, bool, float]:
     return cheap, top, 1.0 / len(cands)
 
 
-def select_singles(rows: list[dict[str, Any]], k: int, seed: int) -> list[dict[str, Any]]:
-    """Greedily pick ``k`` single rows keeping cheapest- and top-rated-pick rates close to chance."""
+def select_singles(rows: list[dict[str, Any]], k: int, seed: int, must: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    """Greedily pick ``k`` single rows keeping cheapest- and top-rated-pick rates close to chance.
+
+    ``must`` rows are taken first (up to ``k``) and the greedy fill continues from their shortcut rates."""
     rng = random.Random(seed)
     cells: dict[tuple[bool, bool], list[tuple[float, dict[str, Any]]]] = collections.defaultdict(list)
     for r in rows:
@@ -74,9 +76,11 @@ def select_singles(rows: list[dict[str, Any]], k: int, seed: int) -> list[dict[s
         cells[(cheap, top)].append((chance, r))
     for v in cells.values():
         rng.shuffle(v)
-    chosen: list[dict[str, Any]] = []
-    n_cheap = n_top = 0
-    chance_sum = 0.0
+    chosen: list[dict[str, Any]] = list((must or [])[:k])
+    flags = [shortcut_flags(r) for r in chosen]
+    n_cheap = sum(f[0] for f in flags)
+    n_top = sum(f[1] for f in flags)
+    chance_sum = sum(f[2] for f in flags)
     while len(chosen) < k and any(cells.values()):
         best, best_score = None, math.inf
         for key, items in cells.items():
@@ -105,12 +109,19 @@ THEME_CAPS = {
 }
 
 
-def cap_theme(rows: list[dict[str, Any]], k: int, is_theme, max_share: float, rng: random.Random) -> list[dict[str, Any]]:
-    """Pick up to ``k`` rows with at most ``max_share`` of them matching ``is_theme`` (other rows first)."""
+def cap_theme(
+    rows: list[dict[str, Any]], k: int, is_theme, max_share: float, rng: random.Random, priority: set[str] | None = None
+) -> list[dict[str, Any]]:
+    """Pick up to ``k`` rows with at most ``max_share`` of them matching ``is_theme`` (other rows first).
+
+    Rows whose id is in ``priority`` come first within each group."""
     themed = [r for r in rows if is_theme(r)]
     other = [r for r in rows if not is_theme(r)]
     rng.shuffle(themed)
     rng.shuffle(other)
+    if priority:
+        themed.sort(key=lambda r: r["id"] not in priority)
+        other.sort(key=lambda r: r["id"] not in priority)
     n_other = min(len(other), k)
     n_themed = min(len(themed), k - n_other, math.floor(max_share * n_other / (1 - max_share)) if max_share < 1 else k)
     return other[:n_other] + themed[:n_themed]
@@ -180,7 +191,7 @@ def generate(args: argparse.Namespace) -> None:
             types += rng.choices(names, w, k=max(1, round(k * scale)))
         rng.shuffle(types)
         specs = plan_specs(pools, len(types), args.split, args.seed * 1000 + state["round"], types=types,
-                           pair_weights=PAIR_WEIGHTS, idx_base=state["next_idx"])
+                           pair_weights=PAIR_WEIGHTS, idx_base=state["next_idx"], evidence_only=args.evidence_rich)
         state["next_idx"] += len(types)
         state["round"] += 1
         state_path.write_text(json.dumps(state))
@@ -197,6 +208,9 @@ def select(args: argparse.Namespace) -> None:
     acc = []
     for d in args.pool_dirs or [args.out_dir]:
         acc += load_rows(Path(d) / f"{args.split}.accepted.jsonl")
+    priority: set[str] = set()
+    for d in args.priority_dirs or []:
+        priority |= {r["id"] for r in load_rows(Path(d) / f"{args.split}.accepted.jsonl")}
     by = collections.defaultdict(list)
     for r in acc:
         by[r["decision_type"]].append(r)
@@ -206,16 +220,19 @@ def select(args: argparse.Namespace) -> None:
         k = round(args.n * share)
         if dec in THEME_CAPS:
             is_theme, cap = THEME_CAPS[dec]
-            final += cap_theme(by[dec], k, is_theme, cap, rng)
+            final += cap_theme(by[dec], k, is_theme, cap, rng, priority)
         else:
             rows = by[dec][:]
             rng.shuffle(rows)
+            rows.sort(key=lambda r: r["id"] not in priority)
             final += rows[:k]
     # Singles fill the rest, never above their share, and are chosen against the shortcut audit.
     # Never above the single share of the ACTUAL final set, even when another mode fell short of its quota.
     cap_by_share = math.floor(len(final) * args.mix[0] / (1 - args.mix[0]))
     n_single = min(round(args.n * args.mix[0]), len(by["single"]), max(0, args.n - len(final)), cap_by_share)
-    final += select_singles(by["single"], n_single, args.seed)
+    must = [r for r in by["single"] if r["id"] in priority]
+    rest = [r for r in by["single"] if r["id"] not in priority]
+    final += select_singles(rest, n_single, args.seed, must=must)
     rng.shuffle(final)
     path = Path(args.out_dir) / f"{args.split}.final.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -248,6 +265,8 @@ def main() -> None:
     parser.add_argument("--idx-start", type=int, default=0)
     parser.add_argument("--seed", type=int, default=20261205)
     parser.add_argument("--targets", default="", help="absolute accepted-row targets, e.g. single=2100,workflow=840")
+    parser.add_argument("--evidence-rich", action="store_true", help="v8: evidence-only seeds and feedback-rich rows")
+    parser.add_argument("--priority-dirs", nargs="*", default=None, help="select: rows from these pools are taken first")
     parser.add_argument("--pool-dirs", nargs="*", default=None, help="select: accepted pools to combine (default --out-dir)")
     parser.add_argument("--concurrency", default="", help="per-provider limits for this process, e.g. baseten=3,nebius=8")
     args = parser.parse_args()

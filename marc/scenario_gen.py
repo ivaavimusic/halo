@@ -33,6 +33,7 @@ from marc.scenario_validator import JUDGMENT_REASONS, parse_predicates, validate
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
 PROMPT_VERSION = "marc-gen-v7"
+EVIDENCE_PROMPT_VERSION = "marc-gen-v8-evidence"
 
 # The system prompt of every row (and of the grader), so the trained model and the grader read the same contract.
 SYSTEM_PROMPT = (
@@ -239,6 +240,8 @@ class Spec:
     # so "pick the cheapest" is not a shortcut (stage 1 authors made the answer the cheapest 46% of the time).
     pick_cheapest: bool | None = None
     theme: str | None = None  # clarify: the missing fact; abstain: the blocking requirement
+    evidence_focus: bool = False  # v8: the decision must turn on real-world user feedback
+    conflict: bool = False  # v8: at least one candidate has reviews that disagree across platforms
 
 
 CHEAPEST_PICK_RATE = 0.2
@@ -319,6 +322,42 @@ def price_role_error(request: DecisionRequest, decision: MARCDecisionOutput, pic
     return ""
 
 
+def _ev(c: ServiceCandidate) -> dict[str, Any]:
+    ev = (c.real_world_profile or {}).get("evidence") if isinstance(c.real_world_profile, dict) else None
+    return ev if isinstance(ev, dict) else {}
+
+
+def _reviews(c: ServiceCandidate) -> list[dict[str, Any]]:
+    return [r for r in _ev(c).get("reviews") or [] if isinstance(r, dict)]
+
+
+def evidence_richness_error(request: DecisionRequest, spec: Spec) -> str:
+    """v8 rows must carry real user feedback: dated scaled reviews, status, pros and cons, a no-review candidate."""
+    if not spec.evidence_focus:
+        return ""
+    cands = request.candidates
+    dated = [c for c in cands if any(isinstance(r.get("score"), (int, float)) and r.get("scale_max") and r.get("observed_at") for r in _reviews(c))]
+    status = [c for c in cands if isinstance(_ev(c).get("status_page"), dict) and _ev(c)["status_page"].get("indicator")]
+    pros_cons = [c for c in cands if _ev(c).get("pros") and _ev(c).get("cons")]
+    unreviewed = [c for c in cands if not _reviews(c)]
+    problems = []
+    if len(dated) < 2:
+        problems.append("at least two candidates need reviews with score, scale_max and observed_at")
+    if not status:
+        problems.append("at least one candidate needs a status_page with an indicator")
+    if not pros_cons:
+        problems.append("at least one candidate needs both evidence.pros and evidence.cons")
+    if not unreviewed:
+        problems.append("at least one candidate must have no reviews (missing, treated as unknown)")
+    if spec.conflict:
+        def spread(c: ServiceCandidate) -> float:
+            vals = [float(r["score"]) / float(r.get("scale_max") or 5) for r in _reviews(c) if isinstance(r.get("score"), (int, float))]
+            return max(vals) - min(vals) if len(vals) >= 2 else 0.0
+        if not any(spread(c) >= 0.2 for c in cands):
+            problems.append("one candidate needs reviews that conflict across platforms (normalised gap >= 0.2)")
+    return ("evidence: " + "; ".join(problems)) if problems else ""
+
+
 def plan_specs(
     pools: dict[str, list[dict[str, Any]]],
     n: int,
@@ -327,6 +366,7 @@ def plan_specs(
     types: list[str] | None = None,
     pair_weights: list[float] | None = None,
     idx_base: int = 0,
+    evidence_only: bool = False,
 ) -> list[Spec]:
     """Plan ``n`` specs. ``types`` fixes the scenario type of each spec (quota-driven runs); otherwise types
     are drawn by their default weights. ``idx_base`` keeps spec ids unique across rounds."""
@@ -335,8 +375,12 @@ def plan_specs(
     by_cat: dict[str, list[dict[str, Any]]] = {}
     for r in pool:
         by_cat.setdefault(((r.get("categories") or ["General"])[0] or "General").strip(), []).append(r)
-    cats = [c for c, rows in by_cat.items() if len(rows) >= 2]
     ev_by_cat = {c: [r for r in rows if (r.get("real_world_profile") or {}).get("evidence")] for c, rows in by_cat.items()}
+    if evidence_only:
+        # v8: every seed is a real service with grounded evidence (reviews, status, reported issues).
+        by_cat = {c: rows for c, rows in ev_by_cat.items() if rows}
+        ev_by_cat = by_cat
+    cats = [c for c, rows in by_cat.items() if len(rows) >= 2]
     ev_any = [r for rows in ev_by_cat.values() for r in rows]
     all_types = list(SCENARIO_TYPES)
     weights = [SCENARIO_TYPES[t][1] for t in all_types]
@@ -378,6 +422,8 @@ def plan_specs(
                 author=author,
                 grader=grader,
                 pick_cheapest=(rng.random() < CHEAPEST_PICK_RATE) if target == "single" else None,
+                evidence_focus=evidence_only,
+                conflict=evidence_only and rng.random() < 0.5,
                 theme=rng.choice(CLARIFY_FACTS) if target == "clarify" else rng.choice(ABSTAIN_BLOCKERS) if target == "abstain" else None,
             )
         )
@@ -399,7 +445,7 @@ SCENARIO TYPE: {scenario_type}
 {guidance}
 TARGET DECISION: {target}
 USER PRIORITIES (utility profile): {utility}
-{topology_line}{price_line}{theme_line}DIFFICULTY: {difficulty} (hard = a plausible wrong answer exists that a careless model would pick)
+{topology_line}{price_line}{theme_line}{evidence_line}DIFFICULTY: {difficulty} (hard = a plausible wrong answer exists that a careless model would pick)
 
 REAL SEED SERVICES (from a live catalog). Use their ids as given. Do NOT restate, edit or contradict their
 fields; evidence fields that are absent are UNKNOWN, not bad:
@@ -657,6 +703,17 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         target=spec.target,
         utility=spec.utility,
         topology_line=f"WORKFLOW TOPOLOGY: {spec.topology}\n" if spec.topology else "",
+        evidence_line=(
+            "EVIDENCE FOCUS: the decision must turn on real user feedback. Give your new candidates evidence like the "
+            "seeds: real_world_profile.evidence.reviews entries with platform, score, scale_max, count and observed_at; "
+            "a status_page with indicator and observed_at; explicit pros AND cons lists (evidence.pros, evidence.cons) "
+            "on at least one candidate; and at least one candidate with NO reviews (evidence.reviews = [], 'reviews' "
+            "in evidence.missing), which must be treated as unknown, never as bad. Cite the deciding evidence (source, "
+            "scale, count, date) in the rationale.\n"
+            + ("CONFLICT: one candidate's reviews disagree across platforms (e.g. 4.6/5 on one, 2.4/5 on another, with "
+               "different counts and dates); the decision must weigh sample size, source and recency.\n" if spec.conflict else "")
+            if spec.evidence_focus else ""
+        ),
         theme_line=(
             f"MISSING FACT (the one fact the request signals but leaves out): {spec.theme}\n" if spec.target == "clarify"
             else f"BLOCKING REQUIREMENT (why nothing is feasible): {spec.theme}\n" if spec.target == "abstain"
@@ -674,9 +731,9 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         reasons=sorted(JUDGMENT_REASONS),
     )
     base = {
-        "spec": {k: getattr(spec, k) for k in ("idx", "split", "scenario_type", "target", "utility", "topology", "difficulty", "n_new", "pick_cheapest", "theme")},
+        "spec": {k: getattr(spec, k) for k in ("idx", "split", "scenario_type", "target", "utility", "topology", "difficulty", "n_new", "pick_cheapest", "theme", "evidence_focus", "conflict")},
         "seed_service_ids": [s["service_id"] for s in spec.seeds],
-        "author": {"provider": spec.author[0], "model": spec.author[1], "revision": MODEL_REVISIONS[spec.author[1]], "prompt_template_id": AUTHOR_TEMPLATE_ID},
+        "author": {"provider": spec.author[0], "model": spec.author[1], "revision": MODEL_REVISIONS[spec.author[1]], "prompt_template_id": f"{EVIDENCE_PROMPT_VERSION}/author" if spec.evidence_focus else AUTHOR_TEMPLATE_ID},
         "grader": {"provider": spec.grader[0], "model": spec.grader[1], "revision": MODEL_REVISIONS[spec.grader[1]], "prompt_template_id": GRADER_TEMPLATE_ID},
     }
     t0 = time.time()
@@ -697,6 +754,9 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         role = price_role_error(req, dec, spec.pick_cheapest)
         if role:
             errs.append(role)
+        rich = evidence_richness_error(req, spec)
+        if rich:
+            errs.append(rich)
         pay = payment_theme_error(req, spec)
         if pay:
             errs.append(pay)
