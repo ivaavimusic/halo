@@ -1,0 +1,32 @@
+{
+ "typed_decisions": {
+  "built": 6000,
+  "kept": 5860,
+  "dropped": {
+   "near:typed": 140
+  },
+  "by_type": {
+   "agent_trace_observability": 1360,
+   "customer_service": 1500,
+   "invoice_processing": 1500,
+   "security_incidents": 1500
+  }
+ },
+ "warmup_tool_decision_extra": {
+  "built": 2788,
+  "kept": 2788,
+  "dropped": {},
+  "by_type": {
+   "tool_response_preference": 442,
+   "tool_or_text_action": 593,
+   "tool_selection": 815,
+   "tool_argument_completeness": 249,
+   "agent_next_action_type": 689
+  }
+ },
+ "checked_against": {
+  "typed_decisions_test_cases": 400,
+  "marc_eval_unseen_rows": 1000,
+  "near_dup_threshold": 0.6
+ }
+}

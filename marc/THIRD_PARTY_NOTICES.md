@@ -1,6 +1,6 @@
 # Third-party notices for the MARC datasets
 
-The MARC training data mixes MARC's own generated rows with two third-party datasets. Every row records its
+The MARC training data mixes MARC's own generated rows with three third-party datasets. Every row records its
 source in a `provenance` block (dataset, revision, row id, license). Data built by `marc/aux_data.py`.
 
 ## MaziyarPanahi/AgentToolDecisions-180K (tool-decision warm-up)
@@ -17,6 +17,17 @@ source in a `provenance` block (dataset, revision, row id, license). Data built 
   tool descriptions to 200, last 8 messages kept; tool names, required parameters and tool calls untouched);
   rewritten as chat rows with a JSON answer.
 - License of our derived rows: CC BY 4.0, with this attribution.
+
+## LocalLLaMA/typed-decisions (round-3 typed-decision rows)
+
+- Source: https://huggingface.co/datasets/LocalLLaMA/typed-decisions , revision
+  `93e940ed20f3671d74b4bdc15e49050355fa397a`, config `all`, **train split only**. Its test split is used only to
+  score models (`marc/typed_bench.py`), never as training data.
+- License: **Apache-2.0** (dataset card). Thanks to its authors for releasing the data and the benchmark openly.
+- Changes we made: one chat row per question (agent state, question, allowed answers -> the gold label in JSON);
+  dropped every row whose state is an exact or near duplicate (word 8-gram containment >= 0.6) of a test case or
+  a MARC-eval-unseen row (140 rows, 28 cases). Built by `marc/r3_data.py`.
+- The extra AgentToolDecisions rows of round 3 (`warmup_tool_decision_extra`) follow the section above.
 
 ## OpenAssistant/oasst2 (general-instruction regression guard)
 
