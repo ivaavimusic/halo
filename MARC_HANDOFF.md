@@ -661,3 +661,4 @@ caps; spend since the stage start counts against the new caps.
   code (`price_role_error`) and fed to the repair round. Train continues on v5; eval gets ~165 extra v5
   singles so its single selection can be balanced too.
 - 2026-12-05 23:10 UTC: caps moved again within $29.5: **Baseten $12.6, Nebius $14.2, Mistral $2.7** (Baseten projected ~$12.5).
+- 2026-12-06 00:10 UTC: caps split by measured per-row cost within $29.5: **Nebius $13.85, Baseten $12.45, Mistral $3.20** (Mistral would otherwise stop the run ~1,100 rows early).
