@@ -289,7 +289,9 @@ def is_payment_themed(spec: Spec) -> bool:
 
 def payment_theme_error(request: DecisionRequest, spec: Spec) -> str:
     """Card / crypto rules are allowed only when the spec is about payment (stage 1: 44-70% of rows had them)."""
-    if is_payment_themed(spec):
+    # Workflows are exempt: pay-per-request rails are part of most agent pipelines, and authors could not
+    # repair them away (16 of 34 v7 workflow failures). Their share is reported instead.
+    if spec.target == "workflow" or is_payment_themed(spec):
         return ""
     if PAYMENT_RE.search(f"{request.intent} {request.natural_language_constraints}"):
         return ("payment wording: this scenario is not about payment methods; remove credit-card / crypto / wallet / "

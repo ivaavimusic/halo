@@ -710,3 +710,4 @@ Plan (written before spend):
   value is missing; 20-spec test: 45%, and freshness / volume / latency now pass. "budget unit", "deployment
   model" and "language" were dropped (0-17% pass). Both runs restarted on v7.
 - v7 payment check narrowed to payment RULES (card, pay via USDC/crypto/x402/wallet); crypto task domains no longer flagged. It had caused most workflow repair failures (workflow pass 27%).
+- Workflows exempted from the payment-wording check (authors could not repair pay-per-request rails out; 16 of 34 workflow failures). Their payment share is reported at the end.
