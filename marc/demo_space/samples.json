@@ -3,6 +3,53 @@
   "id": "demo-9563205b",
   "title": "Pick a CRM for a three-person sales team",
   "scenario": "single",
+  "sources": {
+   "svc_fc4847": {
+    "docs": "http://developer.close.io/",
+    "pricing": "https://www.lemlist.com/blog/close-io-review",
+    "reviews": [
+     "https://www.g2.com/products/close/reviews"
+    ],
+    "status_page": "https://close.statuspage.io",
+    "observed_at": "2026-12-03T20:19:13+00:00"
+   },
+   "svc_3ad9dc": {
+    "docs": "http://www.odoo.com/documentation/9.0/reference/orm.html#reference-orm-model",
+    "pricing": "https://www.g2.com/products/odoo-crm/reviews",
+    "reviews": [
+     "https://www.g2.com/products/odoo-crm/reviews"
+    ],
+    "status_page": "https://odoo.statuspage.io",
+    "observed_at": "2026-12-03T21:01:48+00:00"
+   },
+   "svc_9dfbae": {
+    "docs": "https://www.dubsado.com",
+    "pricing": "https://www.capterra.com/p/206389/Dubsado/",
+    "reviews": [
+     "https://www.g2.com/products/dubsado/reviews"
+    ],
+    "status_page": "https://dubsado.statuspage.io",
+    "observed_at": "2026-12-03T20:22:17+00:00"
+   },
+   "svc_423db5": {
+    "docs": "https://www.17hats.com/",
+    "pricing": "https://www.softwareadvice.com/bpm/17hats-profile/",
+    "reviews": [
+     "https://www.g2.com/products/17hats/reviews"
+    ],
+    "status_page": "https://17hats.statuspage.io",
+    "observed_at": "2026-12-03T20:14:43+00:00"
+   },
+   "svc_0682b1": {
+    "docs": "https://nationbuilder.com/api_documentation",
+    "pricing": "https://www.pcmag.com/reviews/nationbuilder",
+    "reviews": [
+     "https://www.g2.com/products/nationbuilder/reviews"
+    ],
+    "status_page": "https://status.nationbuilder.com",
+    "observed_at": "2026-12-03T21:00:54+00:00"
+   }
+  },
   "request": {
    "intent": "Push leads captured on our website form into a CRM that a three-person sales team will use.",
    "natural_language_constraints": "Keep the CRM at or under $20 per user per month. It must connect with OAuth or an API key.",
@@ -19,7 +66,7 @@
      "provider": "close",
      "protocol": "saas_connector",
      "endpoint_or_command": "http://developer.close.io/",
-     "description": "Close is a sales productivity platform built to help you close more deals. With built-in calling, SMS, and email—your team can communicate with prospects and customers all in one place. It’s an \"all-in-one\" platform which you can use standalone without needing any other sales emails tools or calling products.",
+     "description": "Close is a sales productivity platform built to help you close more deals. With built-in calling, SMS, and email—your team can communicate with prospects and customers all in one place. It’s an \"all-in-one\" platform which you can use standalone without needing any other sales emails tools or calling",
      "categories": [
       "CRM (Customer Relationship Management)"
      ],
@@ -28,8 +75,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -51,50 +96,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4203,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4203,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4203,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4203,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Close",
        "observed_at": "2026-12-03T20:19:13+00:00",
        "pricing": {
-        "excerpt": "Close.io review (2026): pricing from $9 to $139, honest pros and cons, and ... # Close.io review (2026): pricing from $9 to $139, honest pros and cons, and when to pick lemlist ## Who is Close for - • ## Pricing Close prices per user, per month, and charges less on annual billing",
+        "excerpt": "Close.io review (2026): pricing from $9 to $139, honest pros and cons, and ... # Close.io review (2026): pricing from $9 to $139, honest pros and cons, and when",
         "free_tier": false,
         "lowest_listed_price_usd": 9,
         "billing_unit": "per user, per month",
@@ -112,27 +120,6 @@
          "observed_at": "2026-12-03T20:19:13+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Close is unreliable as a service company. They closed...",
-         "source_url": "https://www.reddit.com/r/CRM/comments/1t849d0/has_anyone_here_actually_used_close_crm_longterm/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T20:19:13+00:00"
-        },
-        {
-         "text": "paid $150 for leads, only to find out the next day that the company had canceled my purchase because they decided I couldn’t handle the volume of leads.",
-         "source_url": "https://www.trustpilot.com/review/close.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:19:13+00:00"
-        },
-        {
-         "text": "Close is great if you're doing outbound cold email, but as a robust CRM it's not great.",
-         "source_url": "https://www.reddit.com/r/CRM/comments/1t849d0/has_anyone_here_actually_used_close_crm_longterm/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T20:19:13+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://close.statuspage.io",
         "indicator": "none",
@@ -149,26 +136,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=6369013",
         "observed_at": "2026-12-03T20:19:15+00:00"
        },
-       "search_urls": [
-        "https://efficient.app/apps/close",
-        "https://www.trustpilot.com/review/close.com",
-        "https://www.reddit.com/r/CRM/comments/1t849d0/has_anyone_here_actually_used_close_crm_longterm/",
-        "https://www.lemlist.com/blog/close-io-review",
-        "https://www.g2.com/products/close/reviews"
+       "reported_issues": [
+        {
+         "text": "Close is unreliable as a service company. They closed...",
+         "source_type": "forum"
+        },
+        {
+         "text": "paid $150 for leads, only to find out the next day that the company had canceled my purchase because they decided I couldn’t handle the volume of leads.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 4203,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -177,7 +161,7 @@
      "provider": "odoo",
      "protocol": "saas_connector",
      "endpoint_or_command": "http://www.odoo.com/documentation/9.0/reference/orm.html#reference-orm-model",
-     "description": "Odoo is a powerful open source platform with dozens of apps to help you grow your business. Available apps range from CRM to eCommerce, and from accounting to manufacturing and project management. This Odoo CRM integration allows users to connect Odoo's CRM product to other apps. This integration works with instances that are cloud hosted at \"odoo.com.\"",
+     "description": "Odoo is a powerful open source platform with dozens of apps to help you grow your business. Available apps range from CRM to eCommerce, and from accounting to manufacturing and project management. This Odoo CRM integration allows users to connect Odoo's CRM product to other apps. This integration wo",
      "categories": [
       "CRM (Customer Relationship Management)"
      ],
@@ -186,8 +170,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -209,50 +191,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 920,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 920,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 920,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 920,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Odoo CRM",
        "observed_at": "2026-12-03T21:01:48+00:00",
        "pricing": {
-        "excerpt": "Odoo CRM Reviews November 2026: Details, Pricing, & Features # Odoo CRM Reviews & Product Details ## Pricing Pricing provided by Odoo CRM. ### Odoo CRM $24 per app/ per user/ per month [View More Pricing Information](https://www.g2.com/products/odoo-crm/pricing) ## User Insights ",
+        "excerpt": "Odoo CRM Reviews November 2026: Details, Pricing, & Features # Odoo CRM Reviews & Product Details ## Pricing Pricing provided by Odoo CRM. ### Odoo CRM $24 per ",
         "free_tier": false,
         "lowest_listed_price_usd": 24,
         "billing_unit": "per user per month",
@@ -270,33 +215,6 @@
          "observed_at": "2026-12-03T21:01:48+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Legacy version maintenance: Customers running a version older than those covered by standard support are subject to an additional annual fee of 25% of their annualized subscription price, calculated o",
-         "source_url": "https://www.trustpilot.com/review/odoo.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:01:48+00:00"
-        },
-        {
-         "text": "Custom code maintenance: Calculated per 100 lines of code, this fee covers support, bug fixes and upgra",
-         "source_url": "https://www.trustpilot.com/review/odoo.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:01:48+00:00"
-        },
-        {
-         "text": "2500 USD was paid for setup fees and on top subscription fees which are not refunded!",
-         "source_url": "https://www.trustpilot.com/review/odoo.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:01:48+00:00"
-        },
-        {
-         "text": "$50/month turns into $5000/month real quick if you aren't careful. It is fairly expensive (more than ...",
-         "source_url": "https://www.reddit.com/r/CRM/comments/1runph9/odoo_good_the_allinone_crm_erp_accounting_platform/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T21:01:48+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://odoo.statuspage.io",
         "indicator": "none",
@@ -313,26 +231,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=7750020",
         "observed_at": "2026-12-03T21:01:54+00:00"
        },
-       "search_urls": [
-        "https://www.g2.com/products/odoo-crm/reviews",
-        "https://theledgerlabs.com/odoo-review-pros-cons-features-and-more/",
-        "https://www.reddit.com/r/CRM/comments/1runph9/odoo_good_the_allinone_crm_erp_accounting_platform/",
-        "https://www.trustpilot.com/review/odoo.com",
-        "https://knowlix.ai/blog/is-odoo-good-for-small-business"
+       "reported_issues": [
+        {
+         "text": "Legacy version maintenance: Customers running a version older than those covered by standard support are subject to an additional annual fee of 25% of their annualized subscription price, calculated o",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Custom code maintenance: Calculated per 100 lines of code, this fee covers support, bug fixes and upgra",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 920,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -350,8 +265,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -373,50 +286,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4351,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4351,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4351,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4351,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Dubsado",
        "observed_at": "2026-12-03T20:22:17+00:00",
        "pricing": {
-        "excerpt": "Dubsado Software Pricing, Alternatives & More 2026 # ![Dubsado Logo](https://www.capterra.com/assets-bx-capterra/_next/image?url=https%3A%2F%2Fgdm-catalog-fmapi-prod.imgix.net%2FProductLogo%2F09207abc-6135-4326-ade9-59f24e5d2fe5.png&w=96&q=75)Dubsado Software Review 2026: Feature",
+        "excerpt": "Dubsado Software Pricing, Alternatives & More 2026 # ![Dubsado Logo](https://www.capterra.com/assets-bx-capterra/_next/image?url=https%3A%2F%2Fgdm-catalog-fmapi",
         "free_tier": false,
         "lowest_listed_price_usd": 20,
         "billing_unit": "month",
@@ -434,15 +310,6 @@
          "observed_at": "2026-12-03T20:22:17+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Dubsado tried to charge my client 100 more than what I issued invoice",
-         "source_url": "https://www.g2.com/products/dubsado/reviews",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:22:17+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://dubsado.statuspage.io",
         "indicator": "none",
@@ -459,26 +326,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:22:19+00:00"
        },
-       "search_urls": [
-        "https://www.capterra.com/p/206389/Dubsado/",
-        "https://tomba.io/blog/dubsado-pricing-reviews-pros-and-cons",
-        "https://www.raoura.com/blog/is-dubsado-worth-it",
-        "https://www.g2.com/products/dubsado/reviews",
-        "https://www.trustpilot.com/review/dubsado.com"
+       "reported_issues": [
+        {
+         "text": "Dubsado tried to charge my client 100 more than what I issued invoice",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 4351,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -496,8 +356,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -519,50 +377,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 935,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 935,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 935,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 935,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "17hats",
        "observed_at": "2026-12-03T20:14:43+00:00",
        "pricing": {
-        "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three is $60.00/mo billed monthly.",
+        "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three",
         "free_tier": false,
         "lowest_listed_price_usd": 15,
         "billing_unit": "month",
@@ -580,15 +401,6 @@
          "observed_at": "2026-12-03T20:14:43+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "17 Hats is the WORST CRM system.",
-         "source_url": "https://www.trustpilot.com/review/www.17hats.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:14:43+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://17hats.statuspage.io",
         "indicator": "none",
@@ -605,26 +417,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:14:45+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/www.17hats.com",
-        "https://www.reddit.com/r/smallbusiness/comments/16upt71/honest_review_of_17hats/",
-        "https://www.softwareadvice.com/bpm/17hats-profile/",
-        "https://www.capterra.com/p/144328/17hats/reviews/",
-        "https://www.g2.com/products/17hats/reviews"
+       "reported_issues": [
+        {
+         "text": "17 Hats is the WORST CRM system.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 935,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -642,8 +447,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -665,50 +468,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 267,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 267,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 267,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 267,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "NationBuilder",
        "observed_at": "2026-12-03T21:00:54+00:00",
        "pricing": {
-        "excerpt": "NationBuilder Review NationBuilder starts at $29 per month ($19 when billed annually) For $30 per month, you can up that to 10,000 people and 2,000 emailable ...",
+        "excerpt": "NationBuilder Review NationBuilder starts at $29 per month ($19 when billed annually) For $30 per month, you can up that to 10,000 people and 2,000 emailable ..",
         "free_tier": false,
         "lowest_listed_price_usd": 19,
         "billing_unit": "month",
@@ -726,21 +492,6 @@
          "observed_at": "2026-12-03T21:00:54+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "The customer service has been appalling regarding resolving an issue we have had trouble shooting.",
-         "source_url": "https://www.softwareadvice.com/nonprofit/nationbuilder-profile/reviews/",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:00:54+00:00"
-        },
-        {
-         "text": "Not user friendly and feels pretty raw when using it. I think they will make improvements but current data is a little confusing to get to and all lumped together in a strange way.",
-         "source_url": "https://www.capterra.com/p/130934/NationBuilder/reviews/",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:00:54+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.nationbuilder.com",
         "indicator": "none",
@@ -757,26 +508,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=2417194",
         "observed_at": "2026-12-03T21:00:58+00:00"
        },
-       "search_urls": [
-        "https://www.g2.com/products/nationbuilder/reviews",
-        "https://www.capterra.com/p/130934/NationBuilder/reviews/",
-        "https://www.pcmag.com/reviews/nationbuilder",
-        "https://www.softwareadvice.com/nonprofit/nationbuilder-profile/reviews/",
-        "https://checkthat.ai/brands/nationbuilder/pricing"
+       "reported_issues": [
+        {
+         "text": "The customer service has been appalling regarding resolving an issue we have had trouble shooting.",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Not user friendly and feels pretty raw when using it. I think they will make improvements but current data is a little confusing to get to and all lumped together in a strange way.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 267,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     }
    ]
@@ -786,6 +534,35 @@
   "id": "demo-b781d25e",
   "title": "Send login codes by SMS, pay per message",
   "scenario": "single",
+  "sources": {
+   "svc_e3c240": {
+    "docs": "https://www.twilio.com/docs/usage/api",
+    "pricing": "https://www.happyrobot.ai/hub/twilio-reviews-and-pricing",
+    "reviews": [
+     "https://www.g2.com/products/twilio/reviews"
+    ],
+    "status_page": "https://status.twilio.com",
+    "observed_at": "2026-12-03T19:47:35+00:00"
+   },
+   "svc_04164d": {
+    "docs": "https://www.eztexting.com/developers/sms-api-documentation/rest",
+    "pricing": "https://www.eztexting.com/pricing",
+    "reviews": [
+     "https://www.trustpilot.com/review/eztexting.com"
+    ],
+    "status_page": "https://status.eztexting.com",
+    "observed_at": "2026-12-03T20:23:46+00:00"
+   },
+   "svc_47375d": {
+    "docs": "https://www.twilio.com/docs/api",
+    "pricing": "https://www.happyrobot.ai/hub/twilio-reviews-and-pricing",
+    "reviews": [
+     "https://www.g2.com/products/twilio/reviews"
+    ],
+    "status_page": "https://status.twilio.com",
+    "observed_at": "2026-12-03T19:47:35+00:00"
+   }
+  },
   "request": {
    "intent": "Send one-time login codes to our users by SMS.",
    "natural_language_constraints": "We pay per message sent and do not want a monthly plan.",
@@ -811,8 +588,6 @@
       "voice",
       "2fa_verify"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "basic_auth_sid_token",
       "card_required": true,
@@ -851,150 +626,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [],
-      "adoption_signals": [],
-      "reliability_signals": [],
-      "reputation_signals": [
-       {
-        "source": "dev_reviews_firecrawl",
-        "score": 4.2,
-        "scale_max": 5.0,
-        "review_count": 3,
-        "verified": false,
-        "freshness_days": 30,
-        "observed_at": "2026-12-03T19:43:57Z"
-       },
-       {
-        "source": "producthunt_g2_reviews",
-        "score": 4.0,
-        "scale_max": 5.0,
-        "review_count": 3,
-        "verified": true,
-        "freshness_days": 30,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "developer_friction_signals": [
-       {
-        "source": "stackoverflow_support",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "issue_count": 3,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
       "review_status": "present"
      },
      "real_world_profile": {
-      "best_for": [
-       "SMS and voice communication",
-       "API-driven messaging",
-       "Integration with AI phone agents",
-       "Customer engagement platforms"
-      ],
-      "known_limitations": [
-       "Trial accounts have limited functionality for sending SMS",
-       "Group SMS facilitation requires custom implementation",
-       "No direct support for sending texts from personal Android phones via Twilio code without additional tools"
-      ],
-      "pricing_cliffs": [
-       "Pricing increases significantly with high-volume messaging",
-       "Additional costs for advanced features like traffic shaping and optimization"
-      ],
-      "rate_limits": [
-       "Rate limits apply based on account type and region",
-       "Traffic shaping and optimization engine may impose dynamic limits during high throughput"
-      ],
-      "auth_geo_gotchas": [
-       "Authentication and access may vary by geographic region due to compliance and routing policies",
-       "Geographic restrictions may affect API access and message delivery"
-      ],
-      "user_reviews": [
-       {
-        "source": "g2",
-        "sentiment": "positive",
-        "summary": "Great product Twilio, satisfied with their service, thanks."
-       },
-       {
-        "source": "g2",
-        "sentiment": "positive",
-        "summary": "Great quality price."
-       },
-       {
-        "source": "g2",
-        "sentiment": "mixed",
-        "summary": "Review collected by and hosted on G2.com."
-       },
-       {
-        "source": "stackoverflow",
-        "sentiment": "mixed",
-        "summary": "Trial Twilio accounts have limitations when sending SMS; requires verification and has usage caps."
-       },
-       {
-        "source": "stackoverflow",
-        "sentiment": "mixed",
-        "summary": "Group SMS functionality requires custom coding and is not natively supported."
-       },
-       {
-        "source": "devto",
-        "sentiment": "positive",
-        "summary": "Integration with Bland.ai for production AI phone agents is feasible and well-documented."
-       },
-       {
-        "source": "devto",
-        "sentiment": "positive",
-        "summary": "Twilio code can be used to send texts from a personal Android phone using third-party tools like smstunnel."
-       }
-      ],
-      "source_urls": [
-       "https://www.twilio.com/docs/messaging/guides/market-throughput-overview",
-       "https://www.twilio.com/docs/messaging/features/traffic-shaping",
-       "https://www.twilio.com/docs/messaging/features/traffic-optimization-engine",
-       "https://www.g2.com/products/twilio/reviews",
-       "https://www.g2.com/products/twilio-segment/reviews",
-       "https://www.g2.com/products/twilio-twilio-flex/reviews",
-       "https://stackoverflow.com/questions/28008938/send-sms-with-trial-twilio-account",
-       "https://stackoverflow.com/questions/26690403/twilio-sms-facilitating-a-group-sms",
-       "https://stackoverflow.com/questions/7507612/asp-net-equivalent-to-this-curl-command",
-       "https://dev.to/v12labs/blandai-twilio-integration-how-we-built-production-ai-phone-agents-2gjl",
-       "https://dev.to/smstunnel/keep-your-twilio-code-send-the-texts-from-your-own-android-phone-4d1a"
-      ],
-      "stackoverflow_issues": [
-       {
-        "title": "Send SMS with trial twilio account",
-        "url": "https://stackoverflow.com/questions/28008938/send-sms-with-trial-twilio-account",
-        "score": 37,
-        "answered": true
-       },
-       {
-        "title": "Twilio SMS: Facilitating a group SMS",
-        "url": "https://stackoverflow.com/questions/26690403/twilio-sms-facilitating-a-group-sms",
-        "score": 11,
-        "answered": true
-       },
-       {
-        "title": "ASP.NET Equivalent to this cURL command",
-        "url": "https://stackoverflow.com/questions/7507612/asp-net-equivalent-to-this-curl-command",
-        "score": 7,
-        "answered": true
-       }
-      ],
-      "devto_articles": [
-       {
-        "title": "Bland.ai + Twilio Integration: How We Built Production AI Phone Agents",
-        "url": "https://dev.to/v12labs/blandai-twilio-integration-how-we-built-production-ai-phone-agents-2gjl"
-       },
-       {
-        "title": "Keep your Twilio code, send the texts from your own Android phone",
-        "url": "https://dev.to/smstunnel/keep-your-twilio-code-send-the-texts-from-your-own-android-phone-4d1a"
-       }
-      ],
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Twilio",
        "observed_at": "2026-12-03T19:47:35+00:00",
        "pricing": {
-        "excerpt": "Twilio Reviews and Pricing (2026): Is It Worth the Cost? Price from SMS starts at about $0.0083/message, Voice at about $0.014/min, ConversationRelay at about $0.07/min, and phone numbers at about $1.15/month.",
+        "excerpt": "Twilio Reviews and Pricing (2026): Is It Worth the Cost? Price from SMS starts at about $0.0083/message, Voice at about $0.014/min, ConversationRelay at about $",
         "free_tier": false,
         "lowest_listed_price_usd": 0.0083,
         "billing_unit": "message",
@@ -1012,27 +650,6 @@
          "observed_at": "2026-12-03T19:47:35+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Twilio is rejecting A2P because they get paid for each",
-         "source_url": "https://www.trustpilot.com/review/www.twilio.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        },
-        {
-         "text": "Cannot provide any basic support. Their response and solution for any problem is: 'Get a higher plan, pay us more, but we will not provide you with any service.'",
-         "source_url": "https://www.trustpilot.com/review/www.twilio.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        },
-        {
-         "text": "Twillio is a scam they will charge your account and suspend it if your a small business",
-         "source_url": "https://www.reddit.com/r/VOIP/comments/1jzqqv0/twillio_is_a_scam_they_will_charge_your_account/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.twilio.com",
         "indicator": "minor",
@@ -1054,23 +671,21 @@
         "top_story_url": "https://news.ycombinator.com/item?id=19856419",
         "observed_at": "2026-12-03T20:00:48+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/www.twilio.com",
-        "https://www.reddit.com/r/VOIP/comments/1jzqqv0/twillio_is_a_scam_they_will_charge_your_account/",
-        "https://www.quora.com/Is-the-cost-of-Twilio-Flex-worth-it-versus-investing-in-custom-development",
-        "https://www.happyrobot.ai/hub/twilio-reviews-and-pricing",
-        "https://www.g2.com/products/twilio/reviews"
+       "reported_issues": [
+        {
+         "text": "Twilio is rejecting A2P because they get paid for each",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Cannot provide any basic support. Their response and solution for any problem is: 'Get a higher plan, pay us more, but we will not provide you with any service.'",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -1088,8 +703,6 @@
       "workflow_integration",
       "phone & sms"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -1111,50 +724,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 451,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 451,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 451,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 451,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "EZ Texting",
        "observed_at": "2026-12-03T20:23:46+00:00",
        "pricing": {
-        "excerpt": "SMS Marketing Pricing | Text Marketing Rates # EZ Texting Pricing Industry-leading setup time & no hidden fees. Annual Plans SAVE UP TO 20% Monthly Plans ### Launch Recommended for: up to 500 contacts $25/ Month $20/ Month Billed Annually [Trial](https://www.eztexting.com/start?p",
+        "excerpt": "SMS Marketing Pricing | Text Marketing Rates # EZ Texting Pricing Industry-leading setup time & no hidden fees. Annual Plans SAVE UP TO 20% Monthly Plans ### La",
         "free_tier": true,
         "lowest_listed_price_usd": 20,
         "billing_unit": "month",
@@ -1172,21 +748,6 @@
          "observed_at": "2026-12-03T20:23:46+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Additional credits and texting numbers can increase your monthly bill.",
-         "source_url": "https://www.business.com/reviews/ez-texting/",
-         "source_type": "third_party",
-         "observed_at": "2026-12-03T20:23:46+00:00"
-        },
-        {
-         "text": "There may be hidden fees despite transparent price points.",
-         "source_url": "https://www.reddit.com/r/smallbusiness/comments/51sej2/sms_marketing_with_ez_texting_input_requested/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T20:23:46+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.eztexting.com",
         "indicator": "none",
@@ -1203,26 +764,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=922429",
         "observed_at": "2026-12-03T20:23:48+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/eztexting.com",
-        "https://www.eztexting.com/pricing",
-        "https://www.eztexting.com/",
-        "https://www.business.com/reviews/ez-texting/",
-        "https://www.reddit.com/r/smallbusiness/comments/51sej2/sms_marketing_with_ez_texting_input_requested/"
+       "reported_issues": [
+        {
+         "text": "Additional credits and texting numbers can increase your monthly bill.",
+         "source_type": "third_party"
+        },
+        {
+         "text": "There may be hidden fees despite transparent price points.",
+         "source_type": "forum"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 451,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -1240,8 +798,6 @@
       "workflow_integration",
       "phone & sms"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -1263,50 +819,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 3.5,
-        "scale_max": 5.0,
-        "usage_count": 7657,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 3.5,
-        "scale_max": 5.0,
-        "usage_count": 7657,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 7657,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 7657,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Twilio",
        "observed_at": "2026-12-03T19:47:35+00:00",
        "pricing": {
-        "excerpt": "Twilio Reviews and Pricing (2026): Is It Worth the Cost? Price from SMS starts at about $0.0083/message, Voice at about $0.014/min, ConversationRelay at about $0.07/min, and phone numbers at about $1.15/month.",
+        "excerpt": "Twilio Reviews and Pricing (2026): Is It Worth the Cost? Price from SMS starts at about $0.0083/message, Voice at about $0.014/min, ConversationRelay at about $",
         "free_tier": false,
         "lowest_listed_price_usd": 0.0083,
         "billing_unit": "message",
@@ -1324,27 +843,6 @@
          "observed_at": "2026-12-03T19:47:35+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Twilio is rejecting A2P because they get paid for each",
-         "source_url": "https://www.trustpilot.com/review/www.twilio.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        },
-        {
-         "text": "Cannot provide any basic support. Their response and solution for any problem is: 'Get a higher plan, pay us more, but we will not provide you with any service.'",
-         "source_url": "https://www.trustpilot.com/review/www.twilio.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        },
-        {
-         "text": "Twillio is a scam they will charge your account and suspend it if your a small business",
-         "source_url": "https://www.reddit.com/r/VOIP/comments/1jzqqv0/twillio_is_a_scam_they_will_charge_your_account/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.twilio.com",
         "indicator": "minor",
@@ -1366,26 +864,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=19856419",
         "observed_at": "2026-12-03T20:00:48+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/www.twilio.com",
-        "https://www.reddit.com/r/VOIP/comments/1jzqqv0/twillio_is_a_scam_they_will_charge_your_account/",
-        "https://www.quora.com/Is-the-cost-of-Twilio-Flex-worth-it-versus-investing-in-custom-development",
-        "https://www.happyrobot.ai/hub/twilio-reviews-and-pricing",
-        "https://www.g2.com/products/twilio/reviews"
+       "reported_issues": [
+        {
+         "text": "Twilio is rejecting A2P because they get paid for each",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Cannot provide any basic support. Their response and solution for any problem is: 'Get a higher plan, pay us more, but we will not provide you with any service.'",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 7657,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     }
    ]
@@ -1395,6 +890,35 @@
   "id": "demo-3e39578a",
   "title": "Live web search for an AI agent",
   "scenario": "single",
+  "sources": {
+   "svc_714ee0": {
+    "docs": "https://docs.tavily.com",
+    "pricing": "https://gologin.com/blog/tavily-review/",
+    "reviews": [
+     "https://www.g2.com/products/tavily/reviews"
+    ],
+    "status_page": "https://status.tavily.com",
+    "observed_at": "2026-12-03T19:59:04+00:00"
+   },
+   "svc_82c770": {
+    "docs": "https://www.apify.com/docs",
+    "pricing": "https://www.g2.com/products/apify/reviews",
+    "reviews": [
+     "https://www.g2.com/products/apify/reviews"
+    ],
+    "status_page": "https://status.apify.com",
+    "observed_at": "2026-12-03T20:04:48+00:00"
+   },
+   "svc_e2bbce": {
+    "docs": "https://upstash.com/docs",
+    "pricing": "https://www.linkedin.com/posts/stefanmai_how-we-dropped-our-upstash-redis-bill-from-activity-7422085818980360192-4aUr",
+    "reviews": [
+     "https://www.trustpilot.com/review/upstash.com"
+    ],
+    "status_page": "https://status.upstash.com",
+    "observed_at": "2026-12-03T19:52:17+00:00"
+   }
+  },
   "request": {
    "intent": "Give our AI agent real-time web search results it can cite, called once per user question.",
    "natural_language_constraints": "Priced per call or per credit, with a free tier we can start on.",
@@ -1419,8 +943,6 @@
       "search",
       "rag_snippets"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "api_key",
       "card_required": false
@@ -1450,106 +972,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [],
-      "adoption_signals": [],
-      "reliability_signals": [],
-      "reputation_signals": [
-       {
-        "source": "dev_reviews_firecrawl",
-        "score": 4.33,
-        "scale_max": 5.0,
-        "review_count": 3,
-        "verified": false,
-        "freshness_days": 30,
-        "observed_at": "2026-12-03T19:43:57Z"
-       },
-       {
-        "source": "producthunt_g2_reviews",
-        "score": 4.5,
-        "scale_max": 5.0,
-        "review_count": 3,
-        "verified": true,
-        "freshness_days": 30,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "developer_friction_signals": [],
       "review_status": "present"
      },
      "real_world_profile": {
-      "best_for": [
-       "AI agents",
-       "Retrieval-Augmented Generation (RAG)",
-       "Real-time search for LLMs",
-       "Structured data retrieval",
-       "Multi-step workflows with session tracking"
-      ],
-      "known_limitations": [
-       "Advanced search depth doubles credit cost",
-       "Exact match only for verbatim phrase matching",
-       "Limited control over source ranking compared to raw-result APIs",
-       "Rate limits may block bursty traffic",
-       "No fixed monthly cost; usage-based pricing"
-      ],
-      "pricing_cliffs": [
-       "Advanced search depth costs 2 credits vs 1 for basic",
-       "Credit cost varies between $0.005 and $0.008 depending on plan",
-       "High-volume usage can lead to significant cost increases"
-      ],
-      "rate_limits": [
-       "Per-key rate limit applies to all requests, not just busy ones",
-       "Concurrency should be capped to stay under rate limit",
-       "Recommended concurrency ≈ (RPM / 60) × avg_latency_s",
-       "Failure to manage concurrency may result in 429 errors"
-      ],
-      "auth_geo_gotchas": [
-       "No mention of geo-specific authentication restrictions",
-       "API key access appears globally available"
-      ],
-      "user_reviews": [
-       {
-        "source": "g2",
-        "sentiment": "positive",
-        "summary": "Excellent product with great features and roadmap. Easy API integration. Real-time results suitable for AI workflows."
-       },
-       {
-        "source": "g2",
-        "sentiment": "mixed",
-        "summary": "Accuracy was OK but capped. Limited control over ranking compared to raw-result APIs."
-       },
-       {
-        "source": "g2",
-        "sentiment": "positive",
-        "summary": "Concise and relevant in the same response. Built for AI with customizable search and structured output."
-       }
-      ],
-      "source_urls": [
-       "https://docs.tavily.com/documentation/best-practices/best-practices-search",
-       "https://www.activepieces.com/blog/tavily-api-pricing-credits-and-rate-limits-2026",
-       "https://docs.tavily.com/faq/faq",
-       "https://www.g2.com/products/tavily/reviews",
-       "https://www.g2.com/products/tinyfish/reviews",
-       "https://www.g2.com/categories/ai-search-and-discovery-platforms",
-       "https://dev.to/jangwook_kim_e31e7291ad98/exa-vs-tavily-in-2026-our-agent-web-search-benchmark-3mib",
-       "https://dev.to/_76130e67067eab4c8510/let-ai-prep-your-singapore-trip-streaming-bedrocks-extended-thinking-over-sse-on-top-of-tavily-2pne"
-      ],
-      "stackoverflow_issues": [],
-      "devto_articles": [
-       {
-        "title": "Exa vs Tavily in 2026: Our Agent Web Search Benchmark",
-        "url": "https://dev.to/jangwook_kim_e31e7291ad98/exa-vs-tavily-in-2026-our-agent-web-search-benchmark-3mib"
-       },
-       {
-        "title": "Let AI prep your Singapore trip — streaming Bedrock's Extended Thinking over SSE on top of Tavily Search",
-        "url": "https://dev.to/_76130e67067eab4c8510/let-ai-prep-your-singapore-trip-streaming-bedrocks-extended-thinking-over-sse-on-top-of-tavily-2pne"
-       }
-      ],
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Tavily Search API",
        "observed_at": "2026-12-03T19:59:04+00:00",
        "pricing": {
-        "excerpt": "Tavily Review 2026: Search Quality, Formats and Pricing for AI Agents ## TL;DR and Fact Sheet | | Tavily (October 2026) | |-|-| | Search depths | ultra-fast, fast, basic (1 credit), advanced (2 credits) | | Free tier | 1,000 credits/month, no card | | Paid plans | From $30/month ",
+        "excerpt": "Tavily Review 2026: Search Quality, Formats and Pricing for AI Agents ## TL;DR and Fact Sheet | | Tavily (October 2026) | |-|-| | Search depths | ultra-fast, fa",
         "free_tier": true,
         "lowest_listed_price_usd": 30,
         "billing_unit": "credit",
@@ -1567,21 +996,6 @@
          "observed_at": "2026-12-03T19:59:04+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Failed extractions are free.",
-         "source_url": "https://gologin.com/blog/tavily-review/",
-         "source_type": "third_party",
-         "observed_at": "2026-12-03T19:59:04+00:00"
-        },
-        {
-         "text": "Search depths: ultra-fast, fast, basic (1 credit), advanced (2 credits).",
-         "source_url": "https://gologin.com/blog/tavily-review/",
-         "source_type": "third_party",
-         "observed_at": "2026-12-03T19:59:04+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.tavily.com",
         "indicator": "none",
@@ -1598,23 +1012,21 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:03:02+00:00"
        },
-       "search_urls": [
-        "https://www.g2.com/products/tavily/reviews",
-        "https://gologin.com/blog/tavily-review/",
-        "https://www.tinyfish.ai/blog/tavily-pricing",
-        "https://jantegze.com/tools/tavily/",
-        "https://reachkit.ai/directory/tools/tavily"
+       "reported_issues": [
+        {
+         "text": "Failed extractions are free.",
+         "source_type": "third_party"
+        },
+        {
+         "text": "Search depths: ultra-fast, fast, basic (1 credit), advanced (2 credits).",
+         "source_type": "third_party"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -1632,8 +1044,6 @@
       "workflow_integration",
       "ai web scraping"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -1655,50 +1065,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 867,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 867,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 867,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 867,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Apify",
        "observed_at": "2026-12-03T20:04:48+00:00",
        "pricing": {
-        "excerpt": "Apify Reviews November 2026: Details, Pricing, & Features # Apify Reviews & Product Details Start free with $5 in prepaid monthly platform usage; paid plans scale with compute, storage, and proxy usage (see [https://apify.com/pricing](https://apify.com/pricing)). ##### Save 20% o",
+        "excerpt": "Apify Reviews November 2026: Details, Pricing, & Features # Apify Reviews & Product Details Start free with $5 in prepaid monthly platform usage; paid plans sca",
         "free_tier": true,
         "lowest_listed_price_usd": 5,
         "billing_unit": "monthly",
@@ -1716,21 +1089,6 @@
          "observed_at": "2026-12-03T20:04:48+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Customers consistently note ambiguous experiences with price, often praising the affordable pay-per-event...",
-         "source_url": "https://www.trustpilot.com/review/apify.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:04:48+00:00"
-        },
-        {
-         "text": "pricing feels high",
-         "source_url": "https://www.g2.com/discussions/using-apify-to-scrape-tiktok-posts-and-comments-faster-but-pricing-feels-high",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:04:48+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.apify.com",
         "indicator": "none",
@@ -1747,26 +1105,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=17203903",
         "observed_at": "2026-12-03T20:04:49+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/apify.com",
-        "https://www.g2.com/products/apify/reviews",
-        "https://www.reddit.com/r/apify/comments/1sxx2qu/confusion_on_apify_pricing/",
-        "https://www.g2.com/discussions/using-apify-to-scrape-tiktok-posts-and-comments-faster-but-pricing-feels-high",
-        "https://www.reddit.com/r/SaaS/comments/1nhiuxt/ai_doesnt_recommend_apify_so_anyone_out_there/"
+       "reported_issues": [
+        {
+         "text": "Customers consistently note ambiguous experiences with price, often praising the affordable pay-per-event...",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "pricing feels high",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 867,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -1784,8 +1139,6 @@
       "rate_limiting",
       "queue"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "api_key",
       "card_required": false
@@ -1798,20 +1151,13 @@
      "trust": {
       "ratings": [],
       "verified_identity": true,
-      "popularity_signals": [],
-      "adoption_signals": [],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Upstash Redis",
        "observed_at": "2026-12-03T19:52:17+00:00",
        "pricing": {
-        "excerpt": "How we dropped our Upstash Redis bill from $600/mo to $25/mo with the exact same usage. | Stefan Mai This leads to the paradox in Upstash's pricing: - Upstash's Pay As You Go pricing charges $0.2/million commands and $0.25/gb/mo of storage.",
+        "excerpt": "How we dropped our Upstash Redis bill from $600/mo to $25/mo with the exact same usage. | Stefan Mai This leads to the paradox in Upstash's pricing: - Upstash's",
         "free_tier": true,
         "lowest_listed_price_usd": 0.2,
         "billing_unit": "per million commands",
@@ -1829,15 +1175,6 @@
          "observed_at": "2026-12-03T19:52:17+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "The $10 tier holds 250 MB, not a full gigabyte.",
-         "source_url": "https://upstash.com/blog/redis-pricing-comparison-every-major-provider-in-2026-with-numbers",
-         "source_type": "official",
-         "observed_at": "2026-12-03T19:52:17+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.upstash.com",
         "indicator": "none",
@@ -1854,23 +1191,17 @@
         "top_story_url": "https://news.ycombinator.com/item?id=38035936",
         "observed_at": "2026-12-03T20:03:14+00:00"
        },
-       "search_urls": [
-        "https://www.producthunt.com/products/upstash/reviews",
-        "https://www.linkedin.com/posts/stefanmai_how-we-dropped-our-upstash-redis-bill-from-activity-7422085818980360192-4aUr",
-        "https://www.trustpilot.com/review/upstash.com",
-        "https://upstash.com/blog/redis-pricing-comparison-every-major-provider-in-2026-with-numbers",
-        "https://www.reddit.com/r/nextjs/comments/1iwkriv/is_upstash_redis_free_tier_enough_for_rate/"
+       "reported_issues": [
+        {
+         "text": "The $10 tier holds 250 MB, not a full gigabyte.",
+         "source_type": "official"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "privacy": "cloud",
-      "observed_at": "2026-12-03T19:43:57Z"
+      "privacy": "cloud"
      }
     }
    ]
@@ -1880,6 +1211,35 @@
   "id": "demo-7bb451fb",
   "title": "Subscription billing for a SaaS product",
   "scenario": "single",
+  "sources": {
+   "svc_c59f49": {
+    "docs": "https://apidocs.chargebee.com/docs/api",
+    "pricing": "https://whop.com/blog/chargebee-ultimate-review/",
+    "reviews": [
+     "https://www.g2.com/sellers/chargebee"
+    ],
+    "status_page": "https://status.chargebee.com",
+    "observed_at": "2026-12-03T20:04:00+00:00"
+   },
+   "svc_0e932b": {
+    "docs": "https://fundraiseup.com/docs/zapier/",
+    "pricing": "https://www.selecthub.com/fundraising-software/fundraise-up-vs-gofundmepro/",
+    "reviews": [
+     "https://www.g2.com/compare/donorbox-vs-fundraise-up"
+    ],
+    "status_page": "https://status.fundraiseup.com",
+    "observed_at": "2026-12-03T20:26:49+00:00"
+   },
+   "svc_fdacb6": {
+    "docs": "https://help.wetravel.com/en/collections/176932-reviews",
+    "pricing": "https://www.capterra.ca/software/163474/wetravel",
+    "reviews": [
+     "https://www.g2.com/sellers/wetravel"
+    ],
+    "status_page": "https://status.wetravel.com",
+    "observed_at": "2026-12-03T21:20:27+00:00"
+   }
+  },
   "request": {
    "intent": "Run recurring subscription billing for our SaaS plans: monthly and annual plans, upgrades and dunning.",
    "natural_language_constraints": "",
@@ -1904,8 +1264,6 @@
       "workflow_integration",
       "payment processing"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -1927,50 +1285,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 1149,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 1149,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 1149,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 1149,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Chargebee",
        "observed_at": "2026-12-03T20:04:00+00:00",
        "pricing": {
-        "excerpt": "Chargebee review: pricing, features, and the best Chargebee alternatives # Chargebee review: pricing, features, and the best Chargebee alternatives ## How much does Chargebee cost? - **No commitment:** $0 platform fee + 0.80% of monthly billing volume - **Monthly commitment:** $9",
+        "excerpt": "Chargebee review: pricing, features, and the best Chargebee alternatives # Chargebee review: pricing, features, and the best Chargebee alternatives ## How much ",
         "free_tier": false,
         "lowest_listed_price_usd": 99,
         "billing_unit": "monthly",
@@ -1988,27 +1309,6 @@
          "observed_at": "2026-12-03T20:04:00+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "They refuse to change the old tier I am on, costing £2500 more than what I could be using if I were a new client.",
-         "source_url": "https://www.trustpilot.com/review/chargebee.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:04:00+00:00"
-        },
-        {
-         "text": "They get you in cheap and once fully built into workflow they raise pricing and gouge you.",
-         "source_url": "https://www.trustpilot.com/review/chargebee.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:04:00+00:00"
-        },
-        {
-         "text": "Clunky and nothing but trouble.",
-         "source_url": "https://www.trustpilot.com/review/chargebee.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:04:00+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.chargebee.com",
         "indicator": "none",
@@ -2025,26 +1325,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=3852049",
         "observed_at": "2026-12-03T20:04:02+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/chargebee.com",
-        "https://www.gartner.com/reviews/product/chargebee",
-        "https://www.g2.com/sellers/chargebee",
-        "https://www.capterra.com/p/131433/Chargebee/reviews/",
-        "https://whop.com/blog/chargebee-ultimate-review/"
+       "reported_issues": [
+        {
+         "text": "They refuse to change the old tier I am on, costing £2500 more than what I could be using if I were a new client.",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "They get you in cheap and once fully built into workflow they raise pricing and gouge you.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 1149,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -2062,8 +1359,6 @@
       "workflow_integration",
       "payment processing"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -2085,50 +1380,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 410,
-        "freshness_days": 1,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 410,
-        "freshness_days": 1,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 410,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 410,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Fundraise Up",
        "observed_at": "2026-12-03T20:26:49+00:00",
        "pricing": {
-        "excerpt": "Fundraise Up vs GoFundMePro | Which Fundraising Software Wins In 2026? On pricing, Fundraise Up starts at $0 per transaction plus a 4% flat rate with no monthly fee. GoFundMePro starts at $299 per month. 97% of ...",
+        "excerpt": "Fundraise Up vs GoFundMePro | Which Fundraising Software Wins In 2026? On pricing, Fundraise Up starts at $0 per transaction plus a 4% flat rate with no monthly",
         "free_tier": true,
         "lowest_listed_price_usd": 0,
         "billing_unit": "transaction",
@@ -2146,15 +1404,6 @@
          "observed_at": "2026-12-03T20:26:49+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Standard platform fee is around 4% plus Stripe processing, often with donor-covered fees checked on by default",
-         "source_url": "https://www.facebook.com/fb-answers/what-are-the-most-common-complaints-about-fundraise-up/",
-         "source_type": "third_party",
-         "observed_at": "2026-12-03T20:26:49+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.fundraiseup.com",
         "indicator": "minor",
@@ -2173,26 +1422,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:26:50+00:00"
        },
-       "search_urls": [
-        "https://www.capterra.co.za/software/174380/fundraise-up-online-giving-widget",
-        "https://www.g2.com/compare/donorbox-vs-fundraise-up",
-        "https://www.selecthub.com/fundraising-software/fundraise-up-vs-gofundmepro/",
-        "https://www.facebook.com/fb-answers/what-are-the-most-common-complaints-about-fundraise-up/",
-        "https://www.selecthub.com/fundraising-software/fundraise-up-vs-funraise/"
+       "reported_issues": [
+        {
+         "text": "Standard platform fee is around 4% plus Stripe processing, often with donor-covered fees checked on by default",
+         "source_type": "third_party"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 410,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -2210,8 +1452,6 @@
       "workflow_integration",
       "payment processing"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -2233,50 +1473,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 309,
-        "freshness_days": 8,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 309,
-        "freshness_days": 8,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 309,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 309,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "WeTravel",
        "observed_at": "2026-12-03T21:20:27+00:00",
        "pricing": {
-        "excerpt": "WeTravel Pricing, Reviews & Features # WeTravel ## WeTravel Overview: ### What Is WeTravel? Rated 4.8 on Capterra from 500+ verified reviews. ## WeTravel is recognized as a best ease of use tool in 2 Capterra rankings ### Reviews sentiment Positive #### Starting Price US$79.00 mo",
+        "excerpt": "WeTravel Pricing, Reviews & Features # WeTravel ## WeTravel Overview: ### What Is WeTravel? Rated 4.8 on Capterra from 500+ verified reviews. ## WeTravel is rec",
         "free_tier": true,
         "lowest_listed_price_usd": 79,
         "billing_unit": "month",
@@ -2294,21 +1497,6 @@
          "observed_at": "2026-12-03T21:20:27+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Two-tier pricing option (one of which is FREE!) which makes it easier for a Micro Business like ours to use this booking platform.",
-         "source_url": "https://uk.trustpilot.com/review/wetravel.com?page=2",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:20:27+00:00"
-        },
-        {
-         "text": "Two-tier pricing option (one of which is FREE!) which makes it easier for a Micro Business like ours to use this booking platform.",
-         "source_url": "https://au.trustpilot.com/review/wetravel.com?page=6",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:20:27+00:00"
-        }
-       ],
-       "docs_url": "https://help.wetravel.com/en/collections/176932-reviews",
        "status_page": {
         "page_url": "https://status.wetravel.com",
         "indicator": "none",
@@ -2325,26 +1513,23 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T21:20:28+00:00"
        },
-       "search_urls": [
-        "https://www.capterra.ca/software/163474/wetravel",
-        "https://uk.trustpilot.com/review/wetravel.com?page=2",
-        "https://help.wetravel.com/en/collections/176932-reviews",
-        "https://www.g2.com/sellers/wetravel",
-        "https://au.trustpilot.com/review/wetravel.com?page=6"
+       "reported_issues": [
+        {
+         "text": "Two-tier pricing option (one of which is FREE!) which makes it easier for a Micro Business like ours to use this booking platform.",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Two-tier pricing option (one of which is FREE!) which makes it easier for a Micro Business like ours to use this booking platform.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 309,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     }
    ]
@@ -2354,6 +1539,53 @@
   "id": "demo-0f1d2642",
   "title": "After a sales call: log the lead, then text the caller",
   "scenario": "workflow",
+  "sources": {
+   "svc_21dc98": {
+    "docs": "http://apidocs.callrail.com/",
+    "pricing": "https://www.g2.com/products/callrail/reviews",
+    "reviews": [
+     "https://www.g2.com/products/callrail/reviews"
+    ],
+    "status_page": "https://status.callrail.com",
+    "observed_at": "2026-12-03T20:07:19+00:00"
+   },
+   "svc_fc4847": {
+    "docs": "http://developer.close.io/",
+    "pricing": "https://www.lemlist.com/blog/close-io-review",
+    "reviews": [
+     "https://www.g2.com/products/close/reviews"
+    ],
+    "status_page": "https://close.statuspage.io",
+    "observed_at": "2026-12-03T20:19:13+00:00"
+   },
+   "svc_e3c240": {
+    "docs": "https://www.twilio.com/docs/usage/api",
+    "pricing": "https://www.happyrobot.ai/hub/twilio-reviews-and-pricing",
+    "reviews": [
+     "https://www.g2.com/products/twilio/reviews"
+    ],
+    "status_page": "https://status.twilio.com",
+    "observed_at": "2026-12-03T19:47:35+00:00"
+   },
+   "svc_3dbcd0": {
+    "docs": "http://developer.helpscout.net/",
+    "pricing": "https://www.getmacha.com/blog/help-scout-review",
+    "reviews": [
+     "https://www.capterra.com/p/136909/Help-Scout/reviews/"
+    ],
+    "status_page": "https://helpscout.statuspage.io",
+    "observed_at": "2026-12-03T20:09:25+00:00"
+   },
+   "svc_423db5": {
+    "docs": "https://www.17hats.com/",
+    "pricing": "https://www.softwareadvice.com/bpm/17hats-profile/",
+    "reviews": [
+     "https://www.g2.com/products/17hats/reviews"
+    ],
+    "status_page": "https://17hats.statuspage.io",
+    "observed_at": "2026-12-03T20:14:43+00:00"
+   }
+  },
   "request": {
    "intent": "When a tracked inbound sales call ends, take the caller's details from the call tracker, create the lead in our CRM, then send the caller a follow-up SMS.",
    "natural_language_constraints": "Every tool must connect with OAuth or an API key.",
@@ -2378,8 +1610,6 @@
       "workflow_integration",
       "call tracking"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -2401,50 +1631,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 3362,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 3362,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 3362,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 3362,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "CallRail",
        "observed_at": "2026-12-03T20:07:19+00:00",
        "pricing": {
-        "excerpt": "CallRail Reviews December 2026: Details, Pricing, & Features ###### 4.5 out of 5 stars Try CallRail for free # CallRail Reviews & Product Details ## Pricing Options Pricing provided by CallRail. ### Lead Tracking $55.00 Usage Based Per Month ### Lead Tracking Complete $105.00 Usa",
+        "excerpt": "CallRail Reviews December 2026: Details, Pricing, & Features ###### 4.5 out of 5 stars Try CallRail for free # CallRail Reviews & Product Details ## Pricing Opt",
         "free_tier": false,
         "lowest_listed_price_usd": 55,
         "billing_unit": "per month",
@@ -2462,15 +1655,6 @@
          "observed_at": "2026-12-03T20:07:19+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "The cancellation terms for the annual plan are not aligned with expectations, and users have reported difficulty obtaining pro-rated refunds.",
-         "source_url": "https://www.trustpilot.com/review/callrail.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:07:19+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.callrail.com",
         "indicator": "none",
@@ -2487,26 +1671,19 @@
         "top_story_url": "https://news.ycombinator.com/item?id=20346630",
         "observed_at": "2026-12-03T20:07:20+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/callrail.com",
-        "https://www.capterra.com/p/141829/CallRail/reviews/",
-        "https://www.reddit.com/r/PPC/comments/ucncw6/be_aware_issues_with_callrail_conversion_tracking/",
-        "https://www.reddit.com/r/PPC/comments/17ev7zt/call_rail_questions/",
-        "https://www.g2.com/products/callrail/reviews"
+       "reported_issues": [
+        {
+         "text": "The cancellation terms for the annual plan are not aligned with expectations, and users have reported difficulty obtaining pro-rated refunds.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 3362,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -2515,7 +1692,7 @@
      "provider": "close",
      "protocol": "saas_connector",
      "endpoint_or_command": "http://developer.close.io/",
-     "description": "Close is a sales productivity platform built to help you close more deals. With built-in calling, SMS, and email—your team can communicate with prospects and customers all in one place. It’s an \"all-in-one\" platform which you can use standalone without needing any other sales emails tools or calling products.",
+     "description": "Close is a sales productivity platform built to help you close more deals. With built-in calling, SMS, and email—your team can communicate with prospects and customers all in one place. It’s an \"all-in-one\" platform which you can use standalone without needing any other sales emails tools or calling",
      "categories": [
       "CRM (Customer Relationship Management)"
      ],
@@ -2524,8 +1701,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -2547,50 +1722,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4203,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4203,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4203,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4203,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Close",
        "observed_at": "2026-12-03T20:19:13+00:00",
        "pricing": {
-        "excerpt": "Close.io review (2026): pricing from $9 to $139, honest pros and cons, and ... # Close.io review (2026): pricing from $9 to $139, honest pros and cons, and when to pick lemlist ## Who is Close for - • ## Pricing Close prices per user, per month, and charges less on annual billing",
+        "excerpt": "Close.io review (2026): pricing from $9 to $139, honest pros and cons, and ... # Close.io review (2026): pricing from $9 to $139, honest pros and cons, and when",
         "free_tier": false,
         "lowest_listed_price_usd": 9,
         "billing_unit": "per user, per month",
@@ -2608,27 +1746,6 @@
          "observed_at": "2026-12-03T20:19:13+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Close is unreliable as a service company. They closed...",
-         "source_url": "https://www.reddit.com/r/CRM/comments/1t849d0/has_anyone_here_actually_used_close_crm_longterm/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T20:19:13+00:00"
-        },
-        {
-         "text": "paid $150 for leads, only to find out the next day that the company had canceled my purchase because they decided I couldn’t handle the volume of leads.",
-         "source_url": "https://www.trustpilot.com/review/close.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:19:13+00:00"
-        },
-        {
-         "text": "Close is great if you're doing outbound cold email, but as a robust CRM it's not great.",
-         "source_url": "https://www.reddit.com/r/CRM/comments/1t849d0/has_anyone_here_actually_used_close_crm_longterm/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T20:19:13+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://close.statuspage.io",
         "indicator": "none",
@@ -2645,26 +1762,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=6369013",
         "observed_at": "2026-12-03T20:19:15+00:00"
        },
-       "search_urls": [
-        "https://efficient.app/apps/close",
-        "https://www.trustpilot.com/review/close.com",
-        "https://www.reddit.com/r/CRM/comments/1t849d0/has_anyone_here_actually_used_close_crm_longterm/",
-        "https://www.lemlist.com/blog/close-io-review",
-        "https://www.g2.com/products/close/reviews"
+       "reported_issues": [
+        {
+         "text": "Close is unreliable as a service company. They closed...",
+         "source_type": "forum"
+        },
+        {
+         "text": "paid $150 for leads, only to find out the next day that the company had canceled my purchase because they decided I couldn’t handle the volume of leads.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 4203,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -2682,8 +1796,6 @@
       "voice",
       "2fa_verify"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "basic_auth_sid_token",
       "card_required": true,
@@ -2722,150 +1834,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [],
-      "adoption_signals": [],
-      "reliability_signals": [],
-      "reputation_signals": [
-       {
-        "source": "dev_reviews_firecrawl",
-        "score": 4.2,
-        "scale_max": 5.0,
-        "review_count": 3,
-        "verified": false,
-        "freshness_days": 30,
-        "observed_at": "2026-12-03T19:43:57Z"
-       },
-       {
-        "source": "producthunt_g2_reviews",
-        "score": 4.0,
-        "scale_max": 5.0,
-        "review_count": 3,
-        "verified": true,
-        "freshness_days": 30,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "developer_friction_signals": [
-       {
-        "source": "stackoverflow_support",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "issue_count": 3,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
       "review_status": "present"
      },
      "real_world_profile": {
-      "best_for": [
-       "SMS and voice communication",
-       "API-driven messaging",
-       "Integration with AI phone agents",
-       "Customer engagement platforms"
-      ],
-      "known_limitations": [
-       "Trial accounts have limited functionality for sending SMS",
-       "Group SMS facilitation requires custom implementation",
-       "No direct support for sending texts from personal Android phones via Twilio code without additional tools"
-      ],
-      "pricing_cliffs": [
-       "Pricing increases significantly with high-volume messaging",
-       "Additional costs for advanced features like traffic shaping and optimization"
-      ],
-      "rate_limits": [
-       "Rate limits apply based on account type and region",
-       "Traffic shaping and optimization engine may impose dynamic limits during high throughput"
-      ],
-      "auth_geo_gotchas": [
-       "Authentication and access may vary by geographic region due to compliance and routing policies",
-       "Geographic restrictions may affect API access and message delivery"
-      ],
-      "user_reviews": [
-       {
-        "source": "g2",
-        "sentiment": "positive",
-        "summary": "Great product Twilio, satisfied with their service, thanks."
-       },
-       {
-        "source": "g2",
-        "sentiment": "positive",
-        "summary": "Great quality price."
-       },
-       {
-        "source": "g2",
-        "sentiment": "mixed",
-        "summary": "Review collected by and hosted on G2.com."
-       },
-       {
-        "source": "stackoverflow",
-        "sentiment": "mixed",
-        "summary": "Trial Twilio accounts have limitations when sending SMS; requires verification and has usage caps."
-       },
-       {
-        "source": "stackoverflow",
-        "sentiment": "mixed",
-        "summary": "Group SMS functionality requires custom coding and is not natively supported."
-       },
-       {
-        "source": "devto",
-        "sentiment": "positive",
-        "summary": "Integration with Bland.ai for production AI phone agents is feasible and well-documented."
-       },
-       {
-        "source": "devto",
-        "sentiment": "positive",
-        "summary": "Twilio code can be used to send texts from a personal Android phone using third-party tools like smstunnel."
-       }
-      ],
-      "source_urls": [
-       "https://www.twilio.com/docs/messaging/guides/market-throughput-overview",
-       "https://www.twilio.com/docs/messaging/features/traffic-shaping",
-       "https://www.twilio.com/docs/messaging/features/traffic-optimization-engine",
-       "https://www.g2.com/products/twilio/reviews",
-       "https://www.g2.com/products/twilio-segment/reviews",
-       "https://www.g2.com/products/twilio-twilio-flex/reviews",
-       "https://stackoverflow.com/questions/28008938/send-sms-with-trial-twilio-account",
-       "https://stackoverflow.com/questions/26690403/twilio-sms-facilitating-a-group-sms",
-       "https://stackoverflow.com/questions/7507612/asp-net-equivalent-to-this-curl-command",
-       "https://dev.to/v12labs/blandai-twilio-integration-how-we-built-production-ai-phone-agents-2gjl",
-       "https://dev.to/smstunnel/keep-your-twilio-code-send-the-texts-from-your-own-android-phone-4d1a"
-      ],
-      "stackoverflow_issues": [
-       {
-        "title": "Send SMS with trial twilio account",
-        "url": "https://stackoverflow.com/questions/28008938/send-sms-with-trial-twilio-account",
-        "score": 37,
-        "answered": true
-       },
-       {
-        "title": "Twilio SMS: Facilitating a group SMS",
-        "url": "https://stackoverflow.com/questions/26690403/twilio-sms-facilitating-a-group-sms",
-        "score": 11,
-        "answered": true
-       },
-       {
-        "title": "ASP.NET Equivalent to this cURL command",
-        "url": "https://stackoverflow.com/questions/7507612/asp-net-equivalent-to-this-curl-command",
-        "score": 7,
-        "answered": true
-       }
-      ],
-      "devto_articles": [
-       {
-        "title": "Bland.ai + Twilio Integration: How We Built Production AI Phone Agents",
-        "url": "https://dev.to/v12labs/blandai-twilio-integration-how-we-built-production-ai-phone-agents-2gjl"
-       },
-       {
-        "title": "Keep your Twilio code, send the texts from your own Android phone",
-        "url": "https://dev.to/smstunnel/keep-your-twilio-code-send-the-texts-from-your-own-android-phone-4d1a"
-       }
-      ],
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Twilio",
        "observed_at": "2026-12-03T19:47:35+00:00",
        "pricing": {
-        "excerpt": "Twilio Reviews and Pricing (2026): Is It Worth the Cost? Price from SMS starts at about $0.0083/message, Voice at about $0.014/min, ConversationRelay at about $0.07/min, and phone numbers at about $1.15/month.",
+        "excerpt": "Twilio Reviews and Pricing (2026): Is It Worth the Cost? Price from SMS starts at about $0.0083/message, Voice at about $0.014/min, ConversationRelay at about $",
         "free_tier": false,
         "lowest_listed_price_usd": 0.0083,
         "billing_unit": "message",
@@ -2883,27 +1858,6 @@
          "observed_at": "2026-12-03T19:47:35+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Twilio is rejecting A2P because they get paid for each",
-         "source_url": "https://www.trustpilot.com/review/www.twilio.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        },
-        {
-         "text": "Cannot provide any basic support. Their response and solution for any problem is: 'Get a higher plan, pay us more, but we will not provide you with any service.'",
-         "source_url": "https://www.trustpilot.com/review/www.twilio.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        },
-        {
-         "text": "Twillio is a scam they will charge your account and suspend it if your a small business",
-         "source_url": "https://www.reddit.com/r/VOIP/comments/1jzqqv0/twillio_is_a_scam_they_will_charge_your_account/",
-         "source_type": "forum",
-         "observed_at": "2026-12-03T19:47:35+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.twilio.com",
         "indicator": "minor",
@@ -2925,23 +1879,21 @@
         "top_story_url": "https://news.ycombinator.com/item?id=19856419",
         "observed_at": "2026-12-03T20:00:48+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/www.twilio.com",
-        "https://www.reddit.com/r/VOIP/comments/1jzqqv0/twillio_is_a_scam_they_will_charge_your_account/",
-        "https://www.quora.com/Is-the-cost-of-Twilio-Flex-worth-it-versus-investing-in-custom-development",
-        "https://www.happyrobot.ai/hub/twilio-reviews-and-pricing",
-        "https://www.g2.com/products/twilio/reviews"
+       "reported_issues": [
+        {
+         "text": "Twilio is rejecting A2P because they get paid for each",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Cannot provide any basic support. Their response and solution for any problem is: 'Get a higher plan, pay us more, but we will not provide you with any service.'",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -2959,8 +1911,6 @@
       "workflow_integration",
       "customer support"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -2982,50 +1932,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 790,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 790,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 790,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 790,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Help Scout",
        "observed_at": "2026-12-03T20:09:25+00:00",
        "pricing": {
-        "excerpt": "Help Scout Review (2026): Is It Worth $25 to $75 per User? - Macha # Is Help Scout Good in 2026? Review of Pricing, Pros, Cons and Who It's For Reviewed by Help Scout suits small and mid-market teams that want a simple, email-like shared inbox, and it charges $25 to $75 per user ",
+        "excerpt": "Help Scout Review (2026): Is It Worth $25 to $75 per User? - Macha # Is Help Scout Good in 2026? Review of Pricing, Pros, Cons and Who It's For Reviewed by Help",
         "free_tier": true,
         "lowest_listed_price_usd": 25,
         "billing_unit": "per user per month",
@@ -3043,21 +1956,6 @@
          "observed_at": "2026-12-03T20:09:25+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Pricing can be a bit high for smaller teams.",
-         "source_url": "https://www.g2.com/products/help-scout/reviews",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:09:25+00:00"
-        },
-        {
-         "text": "Tickets are difficult to download or print.",
-         "source_url": "https://www.capterra.com/p/136909/Help-Scout/reviews/",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:09:25+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://helpscout.statuspage.io",
         "indicator": "none",
@@ -3074,26 +1972,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=6057701",
         "observed_at": "2026-12-03T20:09:28+00:00"
        },
-       "search_urls": [
-        "https://www.g2.com/products/help-scout/reviews",
-        "https://www.trustpilot.com/review/helpscout.com",
-        "https://kayako.com/tools/help-scout-review/",
-        "https://www.getmacha.com/blog/help-scout-review",
-        "https://www.capterra.com/p/136909/Help-Scout/reviews/"
+       "reported_issues": [
+        {
+         "text": "Pricing can be a bit high for smaller teams.",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Tickets are difficult to download or print.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 790,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -3111,8 +2006,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -3134,50 +2027,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 935,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 935,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 935,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 935,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "17hats",
        "observed_at": "2026-12-03T20:14:43+00:00",
        "pricing": {
-        "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three is $60.00/mo billed monthly.",
+        "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three",
         "free_tier": false,
         "lowest_listed_price_usd": 15,
         "billing_unit": "month",
@@ -3195,15 +2051,6 @@
          "observed_at": "2026-12-03T20:14:43+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "17 Hats is the WORST CRM system.",
-         "source_url": "https://www.trustpilot.com/review/www.17hats.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:14:43+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://17hats.statuspage.io",
         "indicator": "none",
@@ -3220,26 +2067,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:14:45+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/www.17hats.com",
-        "https://www.reddit.com/r/smallbusiness/comments/16upt71/honest_review_of_17hats/",
-        "https://www.softwareadvice.com/bpm/17hats-profile/",
-        "https://www.capterra.com/p/144328/17hats/reviews/",
-        "https://www.g2.com/products/17hats/reviews"
+       "reported_issues": [
+        {
+         "text": "17 Hats is the WORST CRM system.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 935,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     }
    ]
@@ -3249,6 +2089,35 @@
   "id": "demo-0bb5b5a2",
   "title": "Patient intake forms with a HIPAA BAA",
   "scenario": "abstain",
+  "sources": {
+   "svc_9dfbae": {
+    "docs": "https://www.dubsado.com",
+    "pricing": "https://www.capterra.com/p/206389/Dubsado/",
+    "reviews": [
+     "https://www.g2.com/products/dubsado/reviews"
+    ],
+    "status_page": "https://dubsado.statuspage.io",
+    "observed_at": "2026-12-03T20:22:17+00:00"
+   },
+   "svc_423db5": {
+    "docs": "https://www.17hats.com/",
+    "pricing": "https://www.softwareadvice.com/bpm/17hats-profile/",
+    "reviews": [
+     "https://www.g2.com/products/17hats/reviews"
+    ],
+    "status_page": "https://17hats.statuspage.io",
+    "observed_at": "2026-12-03T20:14:43+00:00"
+   },
+   "svc_3dbcd0": {
+    "docs": "http://developer.helpscout.net/",
+    "pricing": "https://www.getmacha.com/blog/help-scout-review",
+    "reviews": [
+     "https://www.capterra.com/p/136909/Help-Scout/reviews/"
+    ],
+    "status_page": "https://helpscout.statuspage.io",
+    "observed_at": "2026-12-03T20:09:25+00:00"
+   }
+  },
   "request": {
    "intent": "Collect and store patient intake forms for a small clinic.",
    "natural_language_constraints": "The vendor must sign a HIPAA Business Associate Agreement.",
@@ -3282,8 +2151,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -3305,50 +2172,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4351,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 4351,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4351,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 4351,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Dubsado",
        "observed_at": "2026-12-03T20:22:17+00:00",
        "pricing": {
-        "excerpt": "Dubsado Software Pricing, Alternatives & More 2026 # ![Dubsado Logo](https://www.capterra.com/assets-bx-capterra/_next/image?url=https%3A%2F%2Fgdm-catalog-fmapi-prod.imgix.net%2FProductLogo%2F09207abc-6135-4326-ade9-59f24e5d2fe5.png&w=96&q=75)Dubsado Software Review 2026: Feature",
+        "excerpt": "Dubsado Software Pricing, Alternatives & More 2026 # ![Dubsado Logo](https://www.capterra.com/assets-bx-capterra/_next/image?url=https%3A%2F%2Fgdm-catalog-fmapi",
         "free_tier": false,
         "lowest_listed_price_usd": 20,
         "billing_unit": "month",
@@ -3366,15 +2196,6 @@
          "observed_at": "2026-12-03T20:22:17+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Dubsado tried to charge my client 100 more than what I issued invoice",
-         "source_url": "https://www.g2.com/products/dubsado/reviews",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:22:17+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://dubsado.statuspage.io",
         "indicator": "none",
@@ -3391,26 +2212,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:22:19+00:00"
        },
-       "search_urls": [
-        "https://www.capterra.com/p/206389/Dubsado/",
-        "https://tomba.io/blog/dubsado-pricing-reviews-pros-and-cons",
-        "https://www.raoura.com/blog/is-dubsado-worth-it",
-        "https://www.g2.com/products/dubsado/reviews",
-        "https://www.trustpilot.com/review/dubsado.com"
+       "reported_issues": [
+        {
+         "text": "Dubsado tried to charge my client 100 more than what I issued invoice",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 4351,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -3428,8 +2242,6 @@
       "workflow_integration",
       "crm (customer relationship management)"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -3451,50 +2263,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 935,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 935,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 935,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 935,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "17hats",
        "observed_at": "2026-12-03T20:14:43+00:00",
        "pricing": {
-        "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three is $60.00/mo billed monthly.",
+        "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three",
         "free_tier": false,
         "lowest_listed_price_usd": 15,
         "billing_unit": "month",
@@ -3512,15 +2287,6 @@
          "observed_at": "2026-12-03T20:14:43+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "17 Hats is the WORST CRM system.",
-         "source_url": "https://www.trustpilot.com/review/www.17hats.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:14:43+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://17hats.statuspage.io",
         "indicator": "none",
@@ -3537,26 +2303,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:14:45+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/www.17hats.com",
-        "https://www.reddit.com/r/smallbusiness/comments/16upt71/honest_review_of_17hats/",
-        "https://www.softwareadvice.com/bpm/17hats-profile/",
-        "https://www.capterra.com/p/144328/17hats/reviews/",
-        "https://www.g2.com/products/17hats/reviews"
+       "reported_issues": [
+        {
+         "text": "17 Hats is the WORST CRM system.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 935,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -3574,8 +2333,6 @@
       "workflow_integration",
       "customer support"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -3597,50 +2354,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 790,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 790,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 790,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 790,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Help Scout",
        "observed_at": "2026-12-03T20:09:25+00:00",
        "pricing": {
-        "excerpt": "Help Scout Review (2026): Is It Worth $25 to $75 per User? - Macha # Is Help Scout Good in 2026? Review of Pricing, Pros, Cons and Who It's For Reviewed by Help Scout suits small and mid-market teams that want a simple, email-like shared inbox, and it charges $25 to $75 per user ",
+        "excerpt": "Help Scout Review (2026): Is It Worth $25 to $75 per User? - Macha # Is Help Scout Good in 2026? Review of Pricing, Pros, Cons and Who It's For Reviewed by Help",
         "free_tier": true,
         "lowest_listed_price_usd": 25,
         "billing_unit": "per user per month",
@@ -3658,21 +2378,6 @@
          "observed_at": "2026-12-03T20:09:25+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Pricing can be a bit high for smaller teams.",
-         "source_url": "https://www.g2.com/products/help-scout/reviews",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:09:25+00:00"
-        },
-        {
-         "text": "Tickets are difficult to download or print.",
-         "source_url": "https://www.capterra.com/p/136909/Help-Scout/reviews/",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:09:25+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://helpscout.statuspage.io",
         "indicator": "none",
@@ -3689,26 +2394,23 @@
         "top_story_url": "https://news.ycombinator.com/item?id=6057701",
         "observed_at": "2026-12-03T20:09:28+00:00"
        },
-       "search_urls": [
-        "https://www.g2.com/products/help-scout/reviews",
-        "https://www.trustpilot.com/review/helpscout.com",
-        "https://kayako.com/tools/help-scout-review/",
-        "https://www.getmacha.com/blog/help-scout-review",
-        "https://www.capterra.com/p/136909/Help-Scout/reviews/"
+       "reported_issues": [
+        {
+         "text": "Pricing can be a bit high for smaller teams.",
+         "source_type": "review_platform"
+        },
+        {
+         "text": "Tickets are difficult to download or print.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 790,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     }
    ]
@@ -3718,6 +2420,26 @@
   "id": "demo-a53adb17",
   "title": "Add online booking to our business",
   "scenario": "clarify",
+  "sources": {
+   "svc_0aba96": {
+    "docs": "https://fareharbor.com/help/platform-partnerships-and-integrations/zapier/",
+    "pricing": "https://www.bokun.io/fareharbor-pricing",
+    "reviews": [
+     "https://www.trustpilot.com/review/fareharbor.com"
+    ],
+    "status_page": "https://status.fareharbor.com",
+    "observed_at": "2026-12-03T20:24:22+00:00"
+   },
+   "svc_2a6de1": {
+    "docs": "https://www.skedda.com",
+    "pricing": "https://peoplemanagingpeople.com/tools/skedda-review/",
+    "reviews": [
+     "https://www.capterra.com/p/132372/Skedda-Bookings/reviews/"
+    ],
+    "status_page": "https://status.skedda.com",
+    "observed_at": "2026-12-03T21:11:58+00:00"
+   }
+  },
   "request": {
    "intent": "Add online booking to our website so customers can reserve with us.",
    "natural_language_constraints": "",
@@ -3742,8 +2464,6 @@
       "workflow_integration",
       "scheduling & booking"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -3765,50 +2485,13 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 655,
-        "freshness_days": 0,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 655,
-        "freshness_days": 0,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 655,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 655,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "FareHarbor",
        "observed_at": "2026-12-03T20:24:22+00:00",
        "pricing": {
-        "excerpt": "FareHarbor Pricing Guide: What to Know Before You Buy (2026) # FareHarbor Pricing Guide: What to Know Before You Buy (2026) FareHarbor appeals to tour operators with its subscription-free pricing model — no monthly fees or upfront costs sounds like a dream. - **FareHarbor charges",
+        "excerpt": "FareHarbor Pricing Guide: What to Know Before You Buy (2026) # FareHarbor Pricing Guide: What to Know Before You Buy (2026) FareHarbor appeals to tour operators",
         "free_tier": null,
         "lowest_listed_price_usd": 0,
         "billing_unit": "per booking",
@@ -3826,27 +2509,6 @@
          "observed_at": "2026-12-03T20:24:22+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "FareHarbor charges some of the highest booking fees in the market — 2% on all API bookings and up to 6% on all direct bookings — which negatively impacts booking conversions.",
-         "source_url": "https://www.bokun.io/fareharbor-pricing",
-         "source_type": "third_party",
-         "observed_at": "2026-12-03T20:24:22+00:00"
-        },
-        {
-         "text": "The booking fees can accumulate over time and can get a bit pricey.",
-         "source_url": "https://www.capterra.com/p/135106/FareHarbor/reviews/",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:24:22+00:00"
-        },
-        {
-         "text": "They never integrate your site but destroy, change everything without permission and hand all your business.",
-         "source_url": "https://www.trustpilot.com/review/fareharbor.com",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T20:24:22+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.fareharbor.com",
         "indicator": "none",
@@ -3863,26 +2525,23 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T20:24:23+00:00"
        },
-       "search_urls": [
-        "https://www.trustpilot.com/review/fareharbor.com",
-        "https://www.reddit.com/r/smallbusiness/comments/1h4vohw/honestuser_thoughts_on_fareharbor/",
-        "https://www.capterra.com/p/135106/FareHarbor/reviews/",
-        "https://www.bokun.io/fareharbor-pricing",
-        "https://www.roverd.com/fareharbor-review-alternatives/"
+       "reported_issues": [
+        {
+         "text": "FareHarbor charges some of the highest booking fees in the market — 2% on all API bookings and up to 6% on all direct bookings — which negatively impacts booking conversions.",
+         "source_type": "third_party"
+        },
+        {
+         "text": "The booking fees can accumulate over time and can get a bit pricey.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 655,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     },
     {
@@ -3900,8 +2559,6 @@
       "workflow_integration",
       "scheduling & booking"
      ],
-     "input_schema": {},
-     "output_schema": {},
      "auth": {
       "type": "oauth_or_api_key",
       "card_required": false
@@ -3923,47 +2580,10 @@
        }
       ],
       "verified_identity": true,
-      "popularity_signals": [
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 338,
-        "freshness_days": 2,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "score": 5.0,
-        "scale_max": 5.0,
-        "usage_count": 338,
-        "freshness_days": 2,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "adoption_signals": [
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 338,
-        "observed_at": "2026-12-02T14:32:40Z"
-       },
-       {
-        "source": "zapier_directory",
-        "verified": true,
-        "count": 338,
-        "observed_at": "2026-12-03T19:43:57Z"
-       }
-      ],
-      "reputation_signals": [],
-      "reliability_signals": [],
-      "developer_friction_signals": [],
       "review_status": "missing_not_negative"
      },
      "real_world_profile": {
       "evidence": {
-       "version": "evidence-v1",
-       "brand": "Skedda",
        "observed_at": "2026-12-03T21:11:58+00:00",
        "pricing": {
         "excerpt": "Skedda Review 2026: Pros, Cons, Features, and Pricing ## Skedda Evaluation Summary Pricing - From $99/month (billed annually)",
@@ -3984,15 +2604,6 @@
          "observed_at": "2026-12-03T21:11:58+00:00"
         }
        ],
-       "reported_issues": [
-        {
-         "text": "Users find Skedda to be expensive, suggesting it could benefit from a more affordable pricing model.",
-         "source_url": "https://www.g2.com/products/skedda/reviews?qs=pros-and-cons",
-         "source_type": "review_platform",
-         "observed_at": "2026-12-03T21:11:58+00:00"
-        }
-       ],
-       "docs_url": null,
        "status_page": {
         "page_url": "https://status.skedda.com",
         "indicator": "none",
@@ -4009,26 +2620,19 @@
         "top_story_url": null,
         "observed_at": "2026-12-03T21:11:59+00:00"
        },
-       "search_urls": [
-        "https://peoplemanagingpeople.com/tools/skedda-review/",
-        "https://www.capterra.com/p/132372/Skedda-Bookings/reviews/",
-        "https://hybridhero.com/software-comparison/skedda-review",
-        "https://www.g2.com/products/skedda/reviews?qs=pros-and-cons",
-        "https://www.softwareadvice.com/calendar-app/skedda-profile/"
+       "reported_issues": [
+        {
+         "text": "Users find Skedda to be expensive, suggesting it could benefit from a more affordable pricing model.",
+         "source_type": "review_platform"
+        }
        ],
-       "extractor": {
-        "provider": "nebius",
-        "model": "Qwen/Qwen3-30B-A3B-Instruct-2507"
-       },
        "missing": []
       }
      },
      "attributes": {
-      "source_registry": "zapier",
       "is_premium": false,
       "zap_usage_count": 338,
-      "privacy": "cloud",
-      "observed_at": "2026-12-02T14:32:40Z"
+      "privacy": "cloud"
      }
     }
    ]

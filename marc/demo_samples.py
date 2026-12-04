@@ -2,9 +2,10 @@
 
     python3 -m marc.demo_samples --catalog data/catalog/enriched_catalog.jsonl --out marc/demo_space/samples.json
 
-Every candidate is a real catalog entry, unchanged: its name, provider, protocol, capabilities, auth, and the grounded
-evidence gathered for it (listed prices, review scores with platform and date, source URLs). Only the service id is
-replaced by an opaque id, as in MARC's training rows. The requests and constraints are written here and refer only to
+Every candidate is a real catalog entry, trimmed by the same ``compact_candidate`` the training scenarios used: its
+name, provider, protocol, capabilities, auth, and the grounded evidence gathered for it (listed prices, review scores
+with platform and date). Only the service id is replaced by an opaque id, as in MARC's training rows. Each sample also
+carries the evidence's source links (docs, pricing page, review pages, status page) for the app to show. The requests and constraints are written here and refer only to
 fields the candidates carry. There is no reference answer: the app shows the model's live decision.
 """
 
@@ -14,6 +15,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+
+from marc.scenario_gen import compact_candidate
 
 SCENARIOS = [
     {
@@ -92,6 +95,19 @@ def opaque_id(service_id: str) -> str:
     return "svc_" + hashlib.sha256(service_id.encode()).hexdigest()[:6]
 
 
+def _sources(row: dict) -> dict:
+    """The public links behind a service's evidence, each as found in the catalog."""
+    ev = (row.get("real_world_profile") or {}).get("evidence") or {}
+    status = ev.get("status_page")
+    return {
+        "docs": ev.get("docs_url") or row.get("endpoint_or_command"),
+        "pricing": (ev.get("pricing") or {}).get("source_url"),
+        "reviews": [r.get("url") for r in ev.get("reviews") or [] if r.get("url")],
+        "status_page": status.get("page_url") if isinstance(status, dict) else status,
+        "observed_at": ev.get("observed_at"),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--catalog", required=True)
@@ -103,16 +119,18 @@ def main() -> None:
         catalog[row["service_id"]] = row
     samples = []
     for sc in SCENARIOS:
-        candidates = []
+        candidates, sources = [], {}
         for sid in sc["services"]:
-            entry = dict(catalog[sid])
+            entry = compact_candidate(catalog[sid])
             entry["service_id"] = opaque_id(sid)
             candidates.append(entry)
+            sources[entry["service_id"]] = _sources(catalog[sid])
         samples.append(
             {
                 "id": "demo-" + hashlib.sha256(sc["title"].encode()).hexdigest()[:8],
                 "title": sc["title"],
                 "scenario": sc["scenario"],
+                "sources": sources,
                 "request": {
                     "intent": sc["intent"],
                     "natural_language_constraints": sc["natural_language_constraints"],
