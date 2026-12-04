@@ -174,8 +174,8 @@ Reproduce (Halo image, from the root of the code repository):
 
 ```bash
 python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r3.yaml --output_dir=/tmp/marc-sft
-python -m marc.eval_model --backend vllm --model <checkpoint> --schema-hint --output /tmp/marc-eval/marc.json
-python -m marc.typed_bench --runtime vllm --model <checkpoint> --out-dir /tmp/typed-bench
+python3 -m marc.eval_model --backend vllm --model <checkpoint> --schema-hint --output /tmp/marc-eval/marc.json
+python3 -m marc.typed_bench --runtime vllm --model <checkpoint> --out-dir /tmp/typed-bench
 ```
 
 `--backend vllm` runs in Halo's vLLM image (`halo:vllm-0.32.0-1.3.0`); `--backend hf` runs in the training image.

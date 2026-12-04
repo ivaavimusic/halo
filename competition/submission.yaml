@@ -61,7 +61,7 @@ base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"       # ONE command that reproduces your result
+  command: "python3 -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"       # ONE command that reproduces your result
   config: "marc/configs/sft_qwen35_0.8b_r3.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -145,7 +145,7 @@ finetune:
     - "nebius: zai-org/GLM-5.3-Flash"
     - "mistral: mistral-large-2512"
     - "nebius: Qwen/Qwen3-30B-A3B-Instruct-2507"
-  eval_command: "python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python3 -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "singularity-layer/MARC-eval-unseen"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup

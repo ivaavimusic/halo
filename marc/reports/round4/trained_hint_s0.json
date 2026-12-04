@@ -1,0 +1,49 @@
+{
+  "model": "/outputs/round4/sft/checkpoint-194",
+  "backend": "vllm",
+  "seed": 0,
+  "schema_hint": true,
+  "marc": {
+    "rows": 1000,
+    "exact_match": 0.931,
+    "valid_json_rate": 0.992,
+    "hard_violation_rate": 0.015,
+    "hard_violation_rate_of_picks": 0.0212,
+    "exact_match_single": 0.96,
+    "exact_match_workflow": 0.845,
+    "exact_match_abstain": 0.9133,
+    "exact_match_clarify": 0.9667,
+    "valid_workflow_rate": 0.88,
+    "workflow_misses_valid_but_different": 7,
+    "workflow_misses": 31,
+    "abstain_precision": 0.9786,
+    "abstain_recall": 0.9133,
+    "clarify_precision": 0.9932,
+    "clarify_recall": 0.9667,
+    "ece": 0.1145,
+    "brier": 0.0805,
+    "confidence_auroc": 0.4597,
+    "token_ece": 0.0308,
+    "token_brier": 0.0464,
+    "token_confidence_auroc": 0.8772
+  },
+  "typed": {
+    "rows": 1000,
+    "typed_accuracy": 0.962,
+    "decision_mode_accuracy": 0.976,
+    "single_pick_accuracy": 0.96,
+    "decision_ece": 0.1567,
+    "decision_brier": 0.0476
+  },
+  "batched_seconds_per_row": 0.0254,
+  "permutation": {
+    "rows": 300,
+    "consistency": 0.9567,
+    "consistent_and_correct": 0.9133
+  },
+  "general": {
+    "arc_challenge": 0.6689,
+    "mmlu_sample": 0.454
+  },
+  "minutes": 2.1
+}

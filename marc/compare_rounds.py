@@ -102,7 +102,7 @@ def main() -> None:
     result = {"accept": ok, "rows": rows}
     for r in rows:
         print(f"{'PASS' if r['pass'] else 'FAIL'}  {r['metric']:<32} r1={r['round1']}  new={r['new']}  {r['note']}")
-    print("ACCEPT" if ok else "REJECT: keep round 1")
+    print("ACCEPT" if ok else "REJECT: keep the base round")
     if a.out:
         a.out.write_text(json.dumps(result, indent=1))
 

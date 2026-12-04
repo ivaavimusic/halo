@@ -53,7 +53,7 @@ Token-probability ECE is unchanged (0.0233 / 0.0234). Full table: `marc/reports/
 ## How to reproduce
 
 ```bash
-python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json
+python3 -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json
 ```
 
 Run it in Halo's vLLM image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`) from the root of this checkout, with
