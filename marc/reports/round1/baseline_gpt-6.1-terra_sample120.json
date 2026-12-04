@@ -1,0 +1,40 @@
+{
+  "model": "openrouter:openai/gpt-6.1-terra",
+  "schema_hint": true,
+  "marc": {
+    "rows": 120,
+    "exact_match": 0.7667,
+    "valid_json_rate": 0.9917,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.75,
+    "exact_match_workflow": 0.5417,
+    "exact_match_abstain": 1.0,
+    "exact_match_clarify": 0.8889,
+    "abstain_precision": 0.439,
+    "abstain_recall": 1.0,
+    "clarify_precision": 0.9412,
+    "clarify_recall": 0.8889,
+    "ece": 0.1772,
+    "brier": 0.2009,
+    "confidence_auroc": 0.6636
+  },
+  "typed": {
+    "rows": 120,
+    "typed_accuracy": 0.7833,
+    "decision_mode_accuracy": 0.7917,
+    "single_pick_accuracy": 0.75,
+    "decision_ece": 0.1567,
+    "decision_brier": 0.1826
+  },
+  "errors": 0,
+  "latency_p50_s": 7.009,
+  "latency_p95_s": 14.445,
+  "spend": {
+    "openrouter": {
+      "calls": 120,
+      "usd": 0.5765
+    }
+  },
+  "usd_per_call": 0.004805
+}

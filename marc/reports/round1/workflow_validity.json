@@ -1,0 +1,14 @@
+{
+  "metric": "valid_workflow_rate: gold workflow rows where the predicted DAG has 2+ steps, no cycle, only feasible services (hard constraints, judged exclusions, budget), covers every required capability and keeps every ordering the reference imposes; rescored from saved outputs, no new runs",
+  "full_eval_1000_rows": {
+    "MARC r1": {"workflow_exact_match": 0.82, "valid_workflow_rate": 0.85, "workflow_misses": 36, "valid_but_different": 7, "genuinely_wrong": {"feasible services, missing a capability or wrong dependency order": 24, "infeasible service": 3, "answered abstain": 2}},
+    "Qwen3.8-27B": {"workflow_exact_match": 0.72, "valid_workflow_rate": 0.735, "workflow_misses": 56, "valid_but_different": 3},
+    "Qwen3.5-0.8B base": {"workflow_exact_match": 0.005, "valid_workflow_rate": 0.01, "workflow_misses": 199, "valid_but_different": 1}
+  },
+  "sample_120_rows": {
+    "GPT-6.1-Terra": {"workflow_exact_match": 0.5417, "valid_workflow_rate": 0.625},
+    "MARC r1": {"workflow_exact_match": 0.75, "valid_workflow_rate": 0.7917},
+    "Qwen3.8-27B": {"workflow_exact_match": 0.875, "valid_workflow_rate": 0.875}
+  },
+  "note": "Typed-decision models (Jev, CLEF-flash, Kev, xMESH, Laya) cannot output a workflow."
+}

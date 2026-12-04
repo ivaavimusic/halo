@@ -19,6 +19,7 @@ from marc.schema import (
     MARCDecisionOutput,
     ServiceCandidate,
     WorkflowStep,
+    _has_cycle,
     verify_decision_output,
 )
 
@@ -128,6 +129,46 @@ def hard_violation(row: dict[str, Any], decision: MARCDecisionOutput) -> bool:
     return not ok
 
 
+def valid_workflow(row: dict[str, Any], decision: MARCDecisionOutput) -> bool:
+    """A workflow that does the job even if it differs from the reference: 2+ steps, acyclic, only feasible services
+    (hard constraints, judged exclusions, budget), every required capability covered, and every ordering the
+    reference imposes kept (if capability A feeds B there, a step providing A reaches a step providing B)."""
+    steps = decision.workflow_steps
+    if decision.decision_type != "workflow" or len(steps) < 2 or _has_cycle(steps) or hard_violation(row, decision):
+        return False
+    request = json.loads(row["request_json"])
+    caps = {c["service_id"]: set(c.get("capabilities") or []) for c in request["candidates"]}
+    required = [str(x) for x in json.loads(row.get("label_meta_json") or "{}").get("required_capabilities") or []]
+    providers = {cap: [s.step_id for s in steps if cap in caps.get(s.service_id, set())] for cap in required}
+    if any(not v for v in providers.values()):
+        return False
+    children: dict[str, set[str]] = {s.step_id: set() for s in steps}
+    for s in steps:
+        for d in s.depends_on:
+            children.setdefault(d, set()).add(s.step_id)
+
+    def reaches(a: str, b: str) -> bool:
+        seen, stack = set(), [a]
+        while stack:
+            node = stack.pop()
+            if node == b:
+                return True
+            if node not in seen:
+                seen.add(node)
+                stack.extend(children.get(node, ()))
+        return False
+
+    gold = _to_decision(json.loads(row["expected_decision_json"]))
+    if len(required) == len(gold.workflow_steps):
+        cap_of = {s.step_id: required[i] for i, s in enumerate(gold.workflow_steps)}
+        for s in gold.workflow_steps:
+            for d in s.depends_on:
+                a, b = cap_of.get(d), cap_of[s.step_id]
+                if a and a != b and not any(reaches(x, y) for x in providers[a] for y in providers[b] if x != y):
+                    return False
+    return True
+
+
 def _precision_recall(pred: list[str], gold: list[str], mode: str) -> tuple[float, float]:
     tp = sum(p == mode and g == mode for p, g in zip(pred, gold, strict=True))
     return tp / max(1, sum(p == mode for p in pred)), tp / max(1, sum(g == mode for g in gold))
@@ -166,6 +207,7 @@ def score(
     """Metrics over ``rows`` given each row id's raw model text. ``token_confidence`` (the probability the model gave
     its own decision fields) is scored for calibration beside the stated ``confidence``."""
     gold_modes, pred_modes, correct, confidences, token_conf = [], [], [], [], []
+    wf_valid = wf_valid_not_exact = 0
     per_mode: dict[str, list[int]] = {m: [] for m in MODES}
     violations = picks = valid = 0
     for row in rows:
@@ -182,6 +224,9 @@ def score(
             if hard_violation(row, pred):
                 violations += 1
                 ok = False
+        if gold.decision_type == "workflow" and pred is not None and valid_workflow(row, pred):
+            wf_valid += 1
+            wf_valid_not_exact += int(not ok)
         gold_modes.append(gold.decision_type)
         pred_modes.append(mode)
         correct.append(int(ok))
@@ -199,6 +244,10 @@ def score(
     }
     for m in MODES:
         out[f"exact_match_{m}"] = round(sum(per_mode[m]) / max(1, len(per_mode[m])), 4)
+    n_wf = max(1, len(per_mode["workflow"]))
+    out["valid_workflow_rate"] = round(wf_valid / n_wf, 4)
+    out["workflow_misses_valid_but_different"] = wf_valid_not_exact
+    out["workflow_misses"] = len(per_mode["workflow"]) - sum(per_mode["workflow"])
     for m in ("abstain", "clarify"):
         p, r = _precision_recall(pred_modes, gold_modes, m)
         out[f"{m}_precision"], out[f"{m}_recall"] = round(p, 4), round(r, 4)

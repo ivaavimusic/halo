@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $20.46 (HF Jobs $17.70, Nebius Token Factory $2.61, TypeSafe API $0.15).
+Total recorded cost: $24.41 (HF Jobs $21.04, Nebius Token Factory $2.61, OpenRouter $0.58, TypeSafe API $0.18).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -23,3 +23,8 @@ Total recorded cost: $20.46 (HF Jobs $17.70, Nebius Token Factory $2.61, TypeSaf
 | hf-6b128d6e | round 1 calibration: trained model on SFT held-out split (192 MARC rows, Halo's 2% split, seed 42) | 2026-12-04T09:52:54Z | 13.0 | HF Jobs | h200 (1x H200) | daf298cf | 0 | 1.09 | COMPLETED | held-out EM 0.943; stated confidence uninformative (AUROC 0.435); post-hoc calibration not shipped |
 | hf-6b129153 | round 1 calibration fix: decision-token probability as confidence (trained + base on eval, trained on held-out) | 2026-12-04T10:09:31Z | 17.8 | HF Jobs | h200 (1x H200) | 88c90a50 | 0 | 1.48 | COMPLETED | token confidence: eval ECE 0.108 -> 0.023, Brier 0.086 -> 0.053, AUROC 0.435 -> 0.857 (no retrain) |
 | typesafe-jev-1.14 | baseline: Jev (TypeSafe API, jev-latest = jev-1.14.0), typed payload, 1,000 rows | 2026-12-04T10:20:00Z | 4 | TypeSafe API | hosted API | 88c90a50 | None | 0.15 | COMPLETED | Jev typed acc 0.906 (mode 0.926, single 0.932), 0.39 s p50, $0.00016/call |
+| typesafe-jev-typed-decisions | typed-decisions bench: Jev (TypeSafe API, jev-1.14.0) | 2026-12-04T10:28:00Z | 2.9 | TypeSafe API | hosted API | c3a1eac3 | None | 0.03 | COMPLETED | Jev 0.738 (published 0.727 for 1.13) |
+| hf-6b1295d8 | typed-decisions bench: xMESH, CLEF-flash (own runtimes), Kev (own server) | 2026-12-04T10:28:47Z | 16.0 | HF Jobs | h200 (1x H200) | c3a1eac3 | None | 1.33 | COMPLETED | xmesh 0.476, clef-flash 0.6995, kev 0.4595 |
+| hf-6b1295dc | typed-decisions bench: MARC r1 + base (vLLM, option scoring) | 2026-12-04T10:28:52Z | 15.9 | HF Jobs | h200 (1x H200) | c3a1eac3 | None | 1.33 | COMPLETED | marc-r1 0.397, base 0.415 |
+| hf-6b129a6c | typed-decisions bench: Laya (pip laya, Router default) | 2026-12-04T10:48:18Z | 8.1 | HF Jobs | h200 (1x H200) | e2b3a1f0 | None | 0.68 | COMPLETED | Laya 0.361 (published 0.362) |
+| openrouter-gpt-6.1-terra-s120 | baseline: openai/gpt-6.1-terra via OpenRouter, 120-row stratified sample (60/24/18/18, seed 0), schema hint, temperature 0 | 2026-12-04T11:05:00Z | 8 | OpenRouter | hosted API | (llm_clients openrouter provider, uncommitted at run time) | 0 | 0.58 | COMPLETED | sample of 120: GPT-6.1-Terra EM 0.767 (over-abstains), MARC r1 0.942, Qwen3.8-27B 0.908 |

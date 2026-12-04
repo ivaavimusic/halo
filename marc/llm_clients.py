@@ -22,6 +22,7 @@ PROVIDER_URLS = {
     "nebius": ("https://api.tokenfactory.nebius.com/v1/chat/completions", "NEBIUS_API_KEY"),
     "baseten": ("https://inference.baseten.co/v1/chat/completions", "BASETEN_API_KEY"),
     "mistral": ("https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
 }
 
 # (input, output) USD per 1M tokens.
@@ -38,11 +39,13 @@ PRICES_PER_M = {
     ("baseten", "deepseek-ai/DeepSeek-V4.1-Flash-1017"): (0.30, 1.20),
     ("mistral", "mistral-large-2512"): (0.50, 1.50),
     ("mistral", "ministral-14b-2512"): (0.20, 0.20),
+    ("openrouter", "openai/gpt-6.1-terra:batch"): (0.50, 2.50),
+    ("openrouter", "openai/gpt-6.1-terra"): (1.00, 5.00),
 }
 
 
 # Concurrent requests allowed per provider; Baseten's model APIs returned 429 at 12 parallel calls.
-MAX_CONCURRENCY = {"baseten": 5, "nebius": 6, "mistral": 6}
+MAX_CONCURRENCY = {"baseten": 5, "nebius": 6, "mistral": 6, "openrouter": 6}
 _SEMAPHORES = {p: threading.BoundedSemaphore(n) for p, n in MAX_CONCURRENCY.items()}
 
 
