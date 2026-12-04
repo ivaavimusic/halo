@@ -11,6 +11,7 @@ from marc.scenario_gen import (
     assemble,
     grader_agrees,
     normalize_protocol,
+    payment_theme_error,
     plan_specs,
     price_role_error,
     split_pools,
@@ -99,3 +100,14 @@ def test_clarify_and_abstain_specs_get_a_theme_and_singles_do_not():
     assert all(s.theme in CLARIFY_FACTS for s in specs if s.target == "clarify")
     assert all(s.theme in ABSTAIN_BLOCKERS for s in specs if s.target == "abstain")
     assert all(s.theme is None and s.pick_cheapest is not None for s in specs if s.target == "single")
+
+
+def test_payment_wording_only_in_payment_themed_specs():
+    cands = [ServiceCandidate(service_id="a", name="a", provider="a", protocol="rest", endpoint_or_command="u", description="d")]
+    req = DecisionRequest(request_id="r", intent="Store logs", candidates=cands, natural_language_constraints="No credit card.")
+    plain = Spec(0, "train", "infeasible_abstain", "abstain", "latency-critical", None, "hard", 1, [], ("a", "b"), ("c", "d"),
+                 theme="a latency SLA no candidate meets")
+    pay = Spec(0, "train", "infeasible_abstain", "abstain", "latency-critical", None, "hard", 1, [], ("a", "b"), ("c", "d"),
+               theme="a payment method (no card / crypto only) no candidate accepts")
+    assert payment_theme_error(req, plain)
+    assert payment_theme_error(req, pay) == ""

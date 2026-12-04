@@ -704,3 +704,4 @@ Plan (written before spend):
 - Caps (stage 2 only): **Nebius $13.5, Baseten $12.5, Mistral $3.5 = $29.5**. Cumulative after stage 2 at
   most: Nebius ~$28 (of ~$100), Baseten ~$25.5 (of ~$200), Mistral ~$6.6 (of ~$100): all under 50%.
   Expected ~$27-29 at ~$0.0058 per accepted row; if a cap stops the run the shortfall is reported.
+- Prompt v6 also rejects card / crypto / wallet / x402 wording in the intent or NL constraints unless the utility profile or theme is about payment (`payment_theme_error`), repaired like other validator errors.

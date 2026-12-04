@@ -271,6 +271,24 @@ ABSTAIN_BLOCKERS = [
     "data residency in a region no candidate serves",
     "a payment method (no card / crypto only) no candidate accepts",
 ]
+PAYMENT_RE = re.compile(r"credit[- ]?card|\bcard\b|usdc|crypto|x402|wallet", re.IGNORECASE)
+
+
+def is_payment_themed(spec: Spec) -> bool:
+    text = f"{spec.utility} {spec.theme or ''}".lower()
+    return any(k in text for k in ("card", "crypto", "wallet", "payment method", "x402"))
+
+
+def payment_theme_error(request: DecisionRequest, spec: Spec) -> str:
+    """Card / crypto rules are allowed only when the spec is about payment (stage 1: 44-70% of rows had them)."""
+    if is_payment_themed(spec):
+        return ""
+    if PAYMENT_RE.search(f"{request.intent} {request.natural_language_constraints}"):
+        return ("payment wording: this scenario is not about payment methods; remove credit-card / crypto / wallet / "
+                "x402 rules from the intent and natural-language constraints")
+    return ""
+
+
 REGION_RE = re.compile(r"\bregion|residen|jurisdiction|\bcountry\b|\b(?:eu|us|apac)\b", re.IGNORECASE)
 
 
@@ -669,6 +687,9 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         role = price_role_error(req, dec, spec.pick_cheapest)
         if role:
             errs.append(role)
+        pay = payment_theme_error(req, spec)
+        if pay:
+            errs.append(pay)
         question = str(dec.abstention.get("clarification_needed") or "")
         if spec.target == "clarify" and spec.theme and not spec.theme.startswith("data residency") and REGION_RE.search(question):
             errs.append(f"clarification must ask for the assigned missing fact ({spec.theme}), not a region")

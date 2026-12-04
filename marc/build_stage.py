@@ -15,14 +15,13 @@ import collections
 import json
 import math
 import random
-import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
 from marc.dataset_report import shortcut_rates
 from marc.llm_clients import SpendCapReached, SpendLedger, set_concurrency
-from marc.scenario_gen import REGION_RE, plan_specs, run_spec, split_pools
+from marc.scenario_gen import PAYMENT_RE, REGION_RE, plan_specs, run_spec, split_pools
 
 # Scenario types that produce each decision, with their sampling weights inside the decision.
 TYPES_BY_DECISION = {
@@ -99,7 +98,6 @@ def select_singles(rows: list[dict[str, Any]], k: int, seed: int) -> list[dict[s
     return chosen
 
 
-PAYMENT_RE = re.compile(r"credit[- ]?card|\bcard\b|usdc|crypto|x402|wallet", re.IGNORECASE)
 # Theme caps applied at selection: share of a mode's rows that may carry one over-used theme.
 THEME_CAPS = {
     "clarify": (lambda r: bool(REGION_RE.search(str(r["expected_decision"]["abstention"].get("clarification_needed") or ""))), 0.25),
