@@ -79,12 +79,13 @@ def card_values(release: Path, catalog: Path, screen: Path) -> dict[str, Any]:
     marc_rows = [json.loads(line) for line in (release / "train.jsonl").open(encoding="utf-8") if '"kind": "marc"' in line]
     topo = collections.Counter(r.get("topology") for r in marc_rows if r.get("decision_type") == "workflow")
     cat = [json.loads(line) for line in catalog.open(encoding="utf-8") if line.strip()]
+    release_ids = {json.loads(line)["id"] for name in ("train", "eval_unseen") for line in (release / f"{name}.jsonl").open(encoding="utf-8")}
     screened = flagged = 0
     if screen.exists():
         seen: dict[str, bool] = {}
         for line in screen.open(encoding="utf-8"):
             rec = json.loads(line)
-            if "error" not in rec:
+            if "error" not in rec and rec["id"] in release_ids:
                 seen[rec["id"]] = rec["flagged"]
         screened, flagged = len(seen), sum(seen.values())
     pct = lambda v: f"{v:.1%}"  # noqa: E731
@@ -102,7 +103,10 @@ def card_values(release: Path, catalog: Path, screen: Path) -> dict[str, Any]:
         "pass_rate": pct(g["pass_rate"]),
         "dup_exact": rep["dedup"]["marc_train_vs_eval_before_removal"]["exact"],
         "dup_near": rep["dedup"]["marc_train_vs_eval_before_removal"]["near"],
-        "screen_line": f"{screened:,} rows screened, {flagged} flagged and removed" if screened else "not run",
+        "screen_line": (
+            f"{screened:,} of {len(release_ids):,} rows screened (train + eval); {flagged} flagged, reviewed by hand"
+            " (see `marc/reports/screen_review.json`); 1 harmful-intent row removed earlier by manual review"
+        ) if screened else "not run",
         "wf_payment": pct(rep.get("theme_shares", {}).get("train_workflow_payment", 0.0)),
         "eval_mix": ", ".join(f"{k} {v}" for k, v in rep["eval_mix"].items()),
         "eval_sc": f"cheapest {ev['cheapest']}, top-rated {ev['top_rated']}, first {ev['first']} vs chance {ev['chance']}",

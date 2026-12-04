@@ -1,9 +1,9 @@
 {
   "train_rows": {
-    "marc": 8971,
+    "marc": 9999,
     "warmup": 3000,
-    "general": 1632,
-    "total": 13603
+    "general": 1773,
+    "total": 14772
   },
   "eval_rows": 1000,
   "excluded_rows": 1,
@@ -36,14 +36,14 @@
   "neutrality_train": {
     "own_brand_share_of_candidates": 0.0005,
     "own_brand_share_of_picks": 0.0001,
-    "own_brand_candidates": 28,
+    "own_brand_candidates": 31,
     "own_brand_picks": 1
   },
   "theme_shares": {
-    "train_clarify_region": 0.25,
-    "train_abstain_payment": 0.399,
-    "train_single_payment": 0.344,
-    "train_workflow_payment": 0.713,
+    "train_clarify_region": 0.247,
+    "train_abstain_payment": 0.387,
+    "train_single_payment": 0.328,
+    "train_workflow_payment": 0.714,
     "eval_clarify_region": 0.053,
     "eval_abstain_payment": 0.333,
     "eval_single_payment": 0.464,
@@ -52,20 +52,20 @@
   "gates": {
     "share": {
       "single": 0.5,
-      "workflow": 0.201,
+      "workflow": 0.2,
       "abstain": 0.15,
-      "clarify": 0.149
+      "clarify": 0.15
     },
     "shortcuts": {
-      "n": 4485,
-      "cheapest": 0.209,
+      "n": 4999,
+      "cheapest": 0.202,
       "top_rated": 0.238,
-      "first": 0.199,
-      "chance": 0.197
+      "first": 0.196,
+      "chance": 0.196
     },
-    "pass_rate": 0.521,
-    "accepted": 11069,
-    "attempted": 21235,
+    "pass_rate": 0.518,
+    "accepted": 12057,
+    "attempted": 23283,
     "checks": {
       "single <= 50%": true,
       "workflow >= 15%": true,

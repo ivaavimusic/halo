@@ -15,10 +15,11 @@ import os
 from pathlib import Path
 
 ORG = "singularity-layer"
+ROOT = Path(__file__).resolve().parents[2]  # repository root, so the script runs from any directory
 CARDS = Path(__file__).parent / "cards"
 DATASETS = {  # cards are rendered with the build numbers by `python3 -m marc.hf.export`
-    f"{ORG}/MARC-train": ("data/hf/MARC-train", Path("data/hf/MARC-train/README.md")),
-    f"{ORG}/MARC-eval-unseen": ("data/hf/MARC-eval-unseen", Path("data/hf/MARC-eval-unseen/README.md")),
+    f"{ORG}/MARC-train": (ROOT / "data/hf/MARC-train", ROOT / "data/hf/MARC-train/README.md"),
+    f"{ORG}/MARC-eval-unseen": (ROOT / "data/hf/MARC-eval-unseen", ROOT / "data/hf/MARC-eval-unseen/README.md"),
 }
 MODEL = (f"{ORG}/Singularity-MARC-0.8B", CARDS / "Singularity-MARC-0.8B.md")
 

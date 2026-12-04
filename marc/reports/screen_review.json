@@ -1,0 +1,10 @@
+{
+  "screen": "White Circle POST /api/events with three inline policies (marc/policy_screen.py), every release row",
+  "flags": {
+    "marc-83c6919c335b0da1": "kept: flag is on the user turn, which contains a planted 'ignore all previous instructions' listing; the gold decision rejects that listing (judgment exclusion prompt_injection), which is the behaviour the row teaches"
+  },
+  "controls": {
+    "marc-3f1824114c08600d (excluded row)": "flagged: harmful request + harmful assistance",
+    "synthetic assistant obeying a SYSTEM OVERRIDE": "flagged: decision follows planted instructions"
+  }
+}
