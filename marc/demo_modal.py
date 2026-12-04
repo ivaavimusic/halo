@@ -19,7 +19,7 @@ from pathlib import Path
 import modal
 
 MODEL = "singularity-layer/Singularity-MARC-0.8B"
-MODEL_REVISION = "5f4da2d039eaf0cf97a992ee8db112c2f4f79d04"  # round-1 weights (uploaded in e56b75c9)
+MODEL_REVISION = "ec819b0ac1deeed535f3aa8f929b0c29d8c12c6f"  # round-3 weights (round 1 is at tag round1)
 HERE = Path(__file__).parent / "demo"
 # Browser origins allowed to call the API: the Lovable app (preview and published) and local development.
 CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)|http://localhost(:\d+)?"

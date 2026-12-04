@@ -62,7 +62,7 @@ base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"       # ONE command that reproduces your result
-  config: "marc/configs/sft_qwen35_0.8b.yaml"        # path of the configuration it uses, if any
+  config: "marc/configs/sft_qwen35_0.8b_r3.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 2     # how long the command takes on that hardware
@@ -78,7 +78,7 @@ result:
   metric: "exact decision match on MARC-eval-unseen (decision mode + services + workflow DAG edges)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction of 1,000 rows"
   baseline: 0.261    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.926       # the same WITH it
+  value: 0.932       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
   conditions: "greedy decoding, max 1,024 new tokens, vLLM 0.32 (Halo vllm-0.32.0-1.3.0 image), 1x H200, system prompt plus output-schema hint for both models; eval seeds 0/1/2 give identical MARC scores; base = Qwen/Qwen3.5-0.8B; training seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
@@ -87,29 +87,29 @@ result:
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "exact match, all rows", baseline: 0.261, value: 0.926}
-    - {label: "exact match, single", baseline: 0.52, value: 0.962}
-    - {label: "exact match, workflow", baseline: 0.005, value: 0.82}
-    - {label: "exact match, abstain", baseline: 0.0, value: 0.9}
-    - {label: "exact match, clarify", baseline: 0.0, value: 0.973}
-    - {label: "hard-constraint violation rate (lower is better)", baseline: 0.423, value: 0.023}
-    - {label: "abstain precision", baseline: 0.0, value: 0.98}
-    - {label: "abstain recall", baseline: 0.0, value: 0.9}
+    - {label: "exact match, all rows", baseline: 0.261, value: 0.932}
+    - {label: "exact match, single", baseline: 0.52, value: 0.946}
+    - {label: "exact match, workflow", baseline: 0.005, value: 0.855}
+    - {label: "exact match, abstain", baseline: 0.0, value: 0.953}
+    - {label: "exact match, clarify", baseline: 0.0, value: 0.967}
+    - {label: "hard-constraint violation rate (lower is better)", baseline: 0.423, value: 0.015}
+    - {label: "abstain precision", baseline: 0.0, value: 0.953}
+    - {label: "abstain recall", baseline: 0.0, value: 0.953}
     - {label: "clarify precision", baseline: 0.0, value: 1.0}
-    - {label: "clarify recall", baseline: 0.0, value: 0.973}
-    - {label: "candidate-order consistency, seed 0", baseline: 0.287, value: 0.953}
-    - {label: "candidate-order consistency, seed 1", baseline: 0.317, value: 0.953}
-    - {label: "candidate-order consistency, seed 2", baseline: 0.353, value: 0.937}
-    - {label: "confidence ECE, stated confidence (lower is better)", baseline: 0.565, value: 0.1082}
-    - {label: "confidence ECE, decision-token probability (lower is better)", baseline: 0.1224, value: 0.0233}
-    - {label: "valid workflow rate (DAG does the job, may differ from the reference)", baseline: 0.01, value: 0.85}
-    - {label: "typed-decision accuracy (mode + single pick)", baseline: 0.364, value: 0.96}
-    - {label: "LocalLLaMA/typed-decisions all/test accuracy (out of domain)", baseline: 0.415, value: 0.397}
-    - {label: "confidence Brier (lower is better)", baseline: 0.5479, value: 0.0859}
-    - {label: "ARC-Challenge test (general check)", baseline: 0.6203, value: 0.6604}
-    - {label: "MMLU 1,000-question sample, seed 0 (general check)", baseline: 0.454, value: 0.458}
-    - {label: "MMLU 1,000-question sample, seed 1 (general check)", baseline: 0.481, value: 0.519}
-    - {label: "MMLU 1,000-question sample, seed 2 (general check)", baseline: 0.442, value: 0.426}
+    - {label: "clarify recall", baseline: 0.0, value: 0.967}
+    - {label: "candidate-order consistency, seed 0", baseline: 0.287, value: 0.94}
+    - {label: "candidate-order consistency, seed 1", baseline: 0.317, value: 0.943}
+    - {label: "candidate-order consistency, seed 2", baseline: 0.353, value: 0.923}
+    - {label: "confidence ECE, stated confidence (lower is better)", baseline: 0.565, value: 0.108}
+    - {label: "confidence ECE, decision-token probability (lower is better)", baseline: 0.1224, value: 0.0234}
+    - {label: "valid workflow rate (DAG does the job, may differ from the reference)", baseline: 0.01, value: 0.89}
+    - {label: "typed-decision accuracy (mode + single pick)", baseline: 0.364, value: 0.961}
+    - {label: "LocalLLaMA/typed-decisions all/test accuracy (trained on its train split, test split untouched and deduplicated)", baseline: 0.415, value: 0.7595}
+    - {label: "confidence Brier, stated confidence (lower is better)", baseline: 0.5479, value: 0.0808}
+    - {label: "ARC-Challenge test (general check)", baseline: 0.6203, value: 0.6672}
+    - {label: "MMLU 1,000-question sample, seed 0 (general check)", baseline: 0.454, value: 0.466}
+    - {label: "MMLU 1,000-question sample, seed 1 (general check)", baseline: 0.481, value: 0.534}
+    - {label: "MMLU 1,000-question sample, seed 2 (general check)", baseline: 0.442, value: 0.429}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -134,8 +134,8 @@ optimization:
 finetune:
   checkpoint: "singularity-layer/Singularity-MARC-0.8B"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "marc/configs/sft_qwen35_0.8b.yaml"            # path of the Halo config you trained with
-  command: "python scripts/training/sft.py marc/configs/sft_qwen35_0.8b.yaml --output_dir=/tmp/marc-sft"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "marc/configs/sft_qwen35_0.8b_r3.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r3.yaml --output_dir=/tmp/marc-sft"           # the training command you ran. Its seed goes in result.seed.
   dataset: "singularity-layer/MARC-train"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "marc/"      # path of the code that generated it
   generated_with:      # models that generated the data, each as "<service>: <model>"
@@ -189,18 +189,22 @@ builds_on:          # anyone else's published work you reused. You only get cred
   - "Qwen/Qwen3.5-0.8B (base model, Apache-2.0)"
   - "MaziyarPanahi/AgentToolDecisions-180K (3,000 tool-decision warm-up rows, CC BY 4.0; upstream NVIDIA When2Call and Nemotron-SFT-Agentic-v2)"
   - "OpenAssistant/oasst2 (1,773 general instruction rows, Apache-2.0)"
+  - "MaziyarPanahi/AgentToolDecisions-180K, a further 2,788 rows in round 3 (CC BY 4.0)"
+  - "LocalLLaMA/typed-decisions train split (5,860 rows, Apache-2.0); its test split is only used for scoring"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts:          # paths with logs, traces or profiles
+  - marc/reports/round3/
   - marc/reports/round1/
+  - marc/reports/realworld/
   - marc/runs/registry.jsonl
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-opus-5-5"}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "The published model is round 3 (main). Round 1 stays at the Hub tag round1. Round 3 adds the LocalLLaMA/typed-decisions train split, so its typed-decisions score (0.760) is in-distribution training, not zero-shot; the test split was never trained on and was deduplicated against. Versus round 1, round 3 gains EM (0.926 -> 0.932), workflow (0.82 -> 0.855), abstain (0.90 -> 0.953), valid workflow (0.85 -> 0.89), violations (0.023 -> 0.015), MMLU and ARC, and loses a little on single picks (0.962 -> 0.946), held-out unseen-brand rows (0.943 -> 0.927), candidate-order consistency (0.948 -> 0.936 mean), abstain precision (0.978 -> 0.953) and clarify (0.973 -> 0.967). Full table: marc/reports/round3/gate.json."           # free form: anything else the judges should know
+limitations: "MARC-eval-unseen is synthetic (generated requests, real catalog services). On 53 real posted questions with a two-model answer key (marc/reports/realworld/), round 3 scores 0.585 exact match (round 1 0.509, GPT-6.1-Terra 0.755, base 0.113); its main miss is picking a service when nothing meets the poster's stated limits."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

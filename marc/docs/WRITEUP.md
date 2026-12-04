@@ -62,19 +62,25 @@ MARC-eval-unseen has 1,000 rows. Both are public.
 
 ## Training
 
-One stage of supervised fine-tuning with Halo's own `scripts/training/sft.py`: a full fine-tune of the text tower of
-`Qwen/Qwen3.5-0.8B` (`text_only_model: true`). Recipe `marc/configs/sft_qwen35_0.8b.yaml`: 2 epochs, 542 steps, packed
-rows of 8,192 tokens, 131k tokens per step, learning rate 2e-5 cosine, seed 42. One H200 on Hugging Face Jobs, 38.5
-minutes of training.
+Supervised fine-tuning with Halo's own `scripts/training/sft.py`: a full fine-tune of the text tower of
+`Qwen/Qwen3.5-0.8B` (`text_only_model: true`), seed 42, one NVIDIA H200 on Hugging Face Jobs.
+
+| Round | Recipe | Data | Steps | Training time | Job cost | Outcome |
+|---|---|---|---:|---:|---:|---|
+| 1 | `sft_qwen35_0.8b.yaml` | MARC-train `default` (9,999 MARC + 3,000 warm-up + 1,773 general) | 542 | 38.5 min | $4.25 | first release (tag `round1`) |
+| 2 | `sft_qwen35_0.8b_r2.yaml` | round 1 + workflow and abstain rows twice | 722 | 50 min | $5.21 | worse; not released |
+| 3 | `sft_qwen35_0.8b_r3.yaml` | round 1 + typed-decisions train split (5,860) + 2,788 more warm-up rows | 622 | 43 min | $4.45 | **release** |
+
+All rounds: 2 epochs, packed rows of 8,192 tokens, learning rate 2e-5 cosine, Halo's bf16 AdamW. Round 3 adds the
+LocalLLaMA/typed-decisions train split; every added row was checked against that benchmark's test split and against
+MARC-eval-unseen (exact and 8-gram near-duplicates dropped: 140 rows). MARC rows stay about 75% of the tokens.
 
 The branch merges Halo's `competition` tip for the fix that runs Qwen3.5's gated-delta backward in PyTorch on Hopper,
 where the image's Triton miscompiles it.
 
-**What we tried and kept out.** An error analysis on the 192 MARC rows Halo held out of training showed workflows and
-abstain as the weakest modes. Round 2 trained those rows twice (same data, no new generation). It raised abstain
-(0.90 to 0.94) but lowered single picks (0.962 to 0.936), left workflows unchanged (0.82), lowered exact match (0.926 to
-0.918) and MMLU (0.468 to 0.450). We kept round 1. GRPO and a joint decision head were planned and not run: SFT alone
-beat every baseline.
+**Choosing the release.** Round 2 lowered single picks, exact match and MMLU and was dropped. Round 3 is better than
+round 1 on most metrics and slightly worse on a few (table below); we release it. GRPO and a joint decision head were
+planned and not run.
 
 ## Results
 
@@ -85,14 +91,14 @@ MARC scores. Same prompt and scorer for every model.
 
 | | Qwen3.5-0.8B (base) | Qwen3.8-27B (hosted) | **MARC-0.8B** |
 |---|---:|---:|---:|
-| Exact decision match | 0.261 | 0.871 | **0.926** |
-| single / workflow | 0.520 / 0.005 | 0.924 / 0.720 | **0.962 / 0.820** |
-| abstain / clarify | 0.000 / 0.000 | 0.793 / 0.973 | **0.900 / 0.973** |
-| Valid workflow (does the job, may differ from the reference) | 0.010 | 0.735 | **0.850** |
-| Hard-constraint violations | 42.3% | 3.7% | **2.3%** |
-| Abstain precision / recall | 0.00 / 0.00 | 0.83 / 0.79 | **0.98 / 0.90** |
+| Exact decision match | 0.261 | 0.871 | **0.932** |
+| single / workflow | 0.520 / 0.005 | 0.924 / 0.720 | **0.946 / 0.855** |
+| abstain / clarify | 0.000 / 0.000 | 0.793 / 0.973 | **0.953 / 0.967** |
+| Valid workflow (does the job, may differ from the reference) | 0.010 | 0.735 | **0.890** |
+| Hard-constraint violations | 42.3% | 3.7% | **1.5%** |
+| Abstain precision / recall | 0.00 / 0.00 | 0.83 / 0.79 | **0.95 / 0.95** |
 | Clarify precision / recall | 0.00 / 0.00 | 0.93 / 0.97 | **1.00 / 0.97** |
-| Same decision when candidates are reordered | 0.29-0.35 | not run | **0.94-0.95** |
+| Same decision when candidates are reordered | 0.29-0.35 | not run | **0.92-0.94** |
 | Calibration ECE (confidence vs correctness) | 0.122 | 0.050 | **0.023** |
 
 ECE uses each model's best available confidence: the decision-token probability for MARC and its base, the stated
@@ -100,16 +106,15 @@ confidence for the hosted model.
 
 A frontier model on a 120-row stratified sample (60 single, 24 workflow, 18 abstain, 18 clarify), same prompt:
 GPT-6.1-Terra via OpenRouter scores 0.767 exact match with no violations but abstains too often (abstain precision
-0.44); MARC scores 0.942 and Qwen3.8-27B 0.908 on the same rows.
+0.44); MARC scores 0.958 (round 1: 0.942) and Qwen3.8-27B 0.908 on the same rows.
 
 **Workflow misses, split.** A workflow is "valid" when its DAG has no cycle, uses only feasible services, covers every
-required capability and keeps every ordering the reference imposes. Of MARC's 36 workflow misses, 7 are valid
-alternatives to the reference answer and 29 are real mistakes: 24 miss a capability or put a step in the wrong order,
-3 use a service the hard constraints rule out, 2 abstain.
+required capability and keeps every ordering the reference imposes. Of MARC's 29 workflow misses, 7 are valid
+alternatives to the reference answer and 22 are real mistakes (round 1: 36 misses, 29 real).
 
 **Calibration.** MARC's stated `confidence` copies the confidence style of the data's authors and does not rank its
-errors (AUROC 0.435). The probability the model gives its own decision fields does: ECE 0.023, Brier 0.053, AUROC
-0.857, with no retraining. The eval command reports both; the demo API returns the second.
+errors (AUROC 0.436). The probability the model gives its own decision fields does: ECE 0.023, Brier 0.044, AUROC
+0.879, with no retraining. The eval command reports both; the demo API returns the second.
 
 ### Typed decisions, every model on the same payload
 
@@ -118,7 +123,7 @@ row: the decision mode, and for a single pick, which candidate. Generative answe
 
 | Model | Size | Typed accuracy | Mode | Single pick | Per call |
 |---|---:|---:|---:|---:|---|
-| **MARC-0.8B** | 0.8B | **0.960** | **0.977** | **0.962** | ~0.02 s batched (vLLM, H200) |
+| **MARC-0.8B** | 0.8B | **0.961** | **0.979** | **0.946** | 0.03 s batched, 0.46 s alone (vLLM, H200) |
 | Jev 1.14 (TypeSafe API) | hosted | 0.906 | 0.926 | 0.932 | 0.39 s, $0.00016 |
 | Qwen3.8-27B (Nebius) | 27B | 0.881 | 0.903 | 0.924 | 1.5 s, $0.0026 |
 | Cloudflare clef-flash | 9B | 0.767 | 0.829 | 0.862 | 0.16 s, H200 |
@@ -130,33 +135,75 @@ row: the decision mode, and for a single pick, which candidate. Generative answe
 Latency is context, not a like-for-like race: typed models ran one request at a time, MARC ran batched in vLLM, hosted
 models include the network.
 
-### Laya's own benchmark (out of domain)
+### Laya's own benchmark
 
 `LocalLLaMA/typed-decisions` all/test: 400 cases and 2,000 typed decisions about agent traces, customer service,
-invoices and security incidents, scored with the benchmark's own metrics. No model here trained on it, and its states
-share no text with MARC-train (0 exact string matches; at most 1.1% of any test state's 8-grams). Our harness
-reproduces the published Jev (0.738 vs 0.727) and Laya (0.361 vs 0.362) numbers.
+invoices and security incidents, scored with the benchmark's own metrics. Our harness reproduces the published Jev
+(0.738 vs 0.727) and Laya (0.361 vs 0.362) numbers.
 
-| Model | Accuracy | KL from gold | Brier | ECE |
+**Round 3 trained on this benchmark's train split** (5,860 rows, Apache-2.0); the test split was never trained on, and
+every training row was checked against it (exact and 8-gram near-duplicates removed: 140 rows). So MARC's 0.760 is an
+in-distribution number, comparable to Laya's typed-decisions variant that also trained on the train split (published
+0.766), not to the zero-shot models below it. Round 1, which did not train on it, scored 0.397.
+
+| Model | Trained on its train split | Accuracy | KL from gold | Brier | ECE |
+|---|---|---:|---:|---:|---:|
+| Laya typed-decisions (published) | yes | 0.766 | | | |
+| **MARC-0.8B (round 3)** | yes | **0.760** | 0.496 | 0.142 | 0.055 |
+| Jev 1.14 | no | 0.738 | 1.164 | 0.156 | 0.054 |
+| Cloudflare clef-flash | no | 0.700 | 0.210 | 0.111 | 0.010 |
+| Singularity-xMESH-0.8B | no | 0.476 | 1.055 | 0.405 | 0.293 |
+| Kev-0.8B | no | 0.460 | 0.350 | 0.196 | 0.041 |
+| Qwen3.5-0.8B (base) | no | 0.415 | 0.697 | 0.357 | 0.241 |
+| MARC-0.8B (round 1) | no | 0.397 | 1.332 | 0.510 | 0.371 |
+| Laya (Router) | no | 0.361 | 0.573 | 0.316 | 0.175 |
+
+### Real posted questions (MARC-realworld, 53 rows)
+
+To check MARC beyond synthetic rows: 302 real posts asking which service to use (Ask HN, Software Recommendations
+Stack Exchange, Reddit and GitHub), 142 of them turned into requests with 2 to 10 real catalog candidates, and an
+answer key kept only where two labelers from different families (DeepSeek V4.1 Flash, Mistral Large 3) agreed: 53 rows
+(23 single, 29 abstain, 1 workflow). No overlap with MARC-train. Not published yet.
+
+| | Exact match | Mode | Single pick | Picked when nothing fits |
 |---|---:|---:|---:|---:|
-| Jev 1.14 | 0.738 | 1.164 | 0.156 | 0.054 |
-| Cloudflare clef-flash | 0.700 | 0.210 | 0.111 | 0.010 |
-| Singularity-xMESH-0.8B | 0.476 | 1.055 | 0.405 | 0.293 |
-| Kev-0.8B | 0.460 | 0.350 | 0.196 | 0.041 |
-| Qwen3.5-0.8B (base) | 0.415 | 0.697 | 0.357 | 0.241 |
-| **MARC-0.8B** | 0.397 | 1.332 | 0.510 | 0.371 |
-| Laya (Router) | 0.361 | 0.573 | 0.316 | 0.175 |
+| GPT-6.1-Terra (OpenRouter) | 0.755 | 0.811 | 0.478 | 0/29 |
+| **MARC-0.8B (round 3)** | **0.585** | 0.679 | 0.478 | 8/29 |
+| MARC-0.8B (round 1) | 0.509 | 0.660 | 0.478 | 11/29 |
+| Singularity-xMESH-0.8B (mode + pick only) | | 0.528 | 0.130 | |
+| Qwen3.5-0.8B (base) | 0.113 | 0.377 | 0.261 | 22/29 |
 
-MARC beats Laya on Laya's benchmark by accuracy, but not the general decision models: it is a specialist for service
-selection and loses a little to its own base on generic triage. Laya's typed-decisions variant, trained on this
-benchmark's train split, publishes 0.766; we did not train on it.
+On real requests MARC is far below its synthetic score: the "96%" holds for MARC-eval-unseen, not for open-ended real
+asks. Its main miss is picking a service when the poster's limits are not stated by any candidate. The key is itself
+imperfect (some agreed labels are arguable) and 53 rows is small.
 
 ### No general regression
 
 | | Qwen3.5-0.8B | MARC-0.8B |
 |---|---:|---:|
-| ARC-Challenge (1,172) | 0.620 | 0.660 |
-| MMLU, 1,000-question samples, seeds 0 / 1 / 2 | 0.454 / 0.481 / 0.442 | 0.458 / 0.519 / 0.426 |
+| ARC-Challenge (1,172) | 0.620 | 0.667 |
+| MMLU, 1,000-question samples, seeds 0 / 1 / 2 | 0.454 / 0.481 / 0.442 | 0.466 / 0.534 / 0.429 |
+
+### Round 3 vs round 1
+
+Round 3 is the release. It is better on most metrics and slightly worse on a few; every number is on the same rows and
+seeds.
+
+| | Round 1 | Round 3 |
+|---|---:|---:|
+| Exact match / single / workflow | 0.926 / 0.962 / 0.820 | 0.932 / **0.946** / 0.855 |
+| Abstain / clarify | 0.900 / 0.973 | 0.953 / **0.967** |
+| Abstain precision / recall | 0.978 / 0.900 | **0.953** / 0.953 |
+| Valid workflow / violations | 0.850 / 2.3% | 0.890 / 1.5% |
+| Held-out dev split (192 rows) | 0.943 | **0.927** |
+| Candidate-order consistency (3-seed mean) | 0.948 | **0.936** |
+| Token-probability ECE / AUROC | 0.0233 / 0.857 | 0.0234 / 0.879 |
+| Typed accuracy | 0.960 | 0.961 |
+| ARC / MMLU 3-seed mean | 0.660 / 0.468 | 0.667 / 0.476 |
+| typed-decisions test | 0.397 | 0.760 (trained on its train split) |
+| MARC-realworld (53 real asks) | 0.509 | 0.585 |
+
+Bold marks the drops.
 
 ## Demo
 
@@ -169,7 +216,8 @@ candidates with reasons, and the benchmark tables above.
 
 - The eval comes from the same pipeline as the training data. Brands differ and nothing is duplicated, but a row was kept
   only when a blind grader agreed, which favours clear-cut cases.
-- Out of domain (Laya's benchmark) MARC is not better than its base model.
+- On real posted questions (MARC-realworld) it scores 0.585 exact match, below GPT-6.1-Terra (0.755); it picks a
+  service too often when nothing meets the poster's limits.
 - Some extracted evidence is wrong (a few prices read from the wrong page); the demo shows the source so a reader can
   check.
 - Advisory only: it never pays, signs or calls anything. English only; requests up to about 7k tokens.
@@ -178,7 +226,7 @@ candidates with reasons, and the benchmark tables above.
 
 ```bash
 # train (Halo training image, public.ecr.aws/whitecircle/halo:hopper-1.3.0), one H200, ~40 min
-python scripts/training/sft.py marc/configs/sft_qwen35_0.8b.yaml --output_dir=/tmp/marc-sft
+python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r3.yaml --output_dir=/tmp/marc-sft
 # score base and trained (Halo vLLM image, public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0), ~2 min each
 python -m marc.eval_model --backend vllm --model Qwen/Qwen3.5-0.8B --schema-hint --output /tmp/marc-eval/base.json
 python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --output /tmp/marc-eval/marc.json
@@ -207,7 +255,8 @@ in `marc/runs/registry.jsonl`.
 | Cloudflare/clef-flash | `22b75507` | baseline |
 | jaredpalmer/kev-0.8b | `bf75a6a8`, server `0588f85f` | baseline |
 | convaiinnovations/laya | pip `laya` 0.5.12 | baseline |
-| LocalLLaMA/typed-decisions | `93e940ed` | out-of-domain benchmark |
+| LocalLLaMA/typed-decisions | `93e940ed` | train split: round-3 training rows (Apache-2.0); test split: benchmark |
+| deepseek-ai/DeepSeek-V4.1-Flash-1017, mistral-large-2512 | provider-served | MARC-realworld answer key |
 | allenai/ai2_arc, cais/mmlu | Hub, current | regression check |
 | Halo | `competition` branch, base `f08583f6` | training framework |
 

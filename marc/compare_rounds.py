@@ -57,11 +57,14 @@ def main() -> None:
     ap.add_argument("--new", type=Path, required=True)
     ap.add_argument("--typed-new", type=Path, required=True)
     ap.add_argument("--typed-bar", type=float, default=0.476)
+    ap.add_argument("--typed-base", type=float, default=0.397, help="the base round's typed-decisions accuracy")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     seeds = [0, 1, 2]
     # Round 1's token metrics and valid-workflow rate were added after its eval: read them from the rescored reports.
-    r1 = load(a.r1 / "token_confidence" / "trained_hint_s0.json")
+    tc = a.r1 / "token_confidence"
+    plain = not tc.exists()  # a later round's report dir already holds token metrics and valid-workflow rate
+    r1 = load((a.r1 if plain else tc) / "trained_hint_s0.json")
     r1["marc"].setdefault("valid_workflow_rate", None)
     if r1["marc"]["valid_workflow_rate"] is None:
         r1["marc"]["valid_workflow_rate"] = load(a.r1 / "workflow_validity.json")["full_eval_1000_rows"]["MARC r1"]["valid_workflow_rate"]
@@ -88,14 +91,14 @@ def main() -> None:
         diffs = [round(y - x, 4) for x, y in zip(o, n, strict=True)]
         add(name, round(statistics.mean(o), 4), round(statistics.mean(n), 4), hib,
             note=f"seeds r1 {o}, new {n}, paired diff {diffs}")
-    h1 = load(a.r1 / "token_confidence" / "heldout_trained.json")
+    h1 = load((a.r1 if plain else tc) / "heldout_trained.json")
     hn = load(a.new / "heldout_trained.json")
     add("heldout_dev_exact_match", get(h1, ("marc", "exact_match")), get(hn, ("marc", "exact_match")), True)
     t = load(a.typed_new)
     passed = t["accuracy"] > a.typed_bar
     ok &= passed
-    rows.append({"metric": "typed_decisions_test_accuracy", "round1": 0.397, "new": t["accuracy"], "pass": passed,
-                 "note": f"must beat {a.typed_bar} (xMESH)"})
+    rows.append({"metric": "typed_decisions_test_accuracy", "round1": a.typed_base, "new": t["accuracy"], "pass": passed,
+                 "note": f"must beat {a.typed_bar}"})
     result = {"accept": ok, "rows": rows}
     for r in rows:
         print(f"{'PASS' if r['pass'] else 'FAIL'}  {r['metric']:<32} r1={r['round1']}  new={r['new']}  {r['note']}")
