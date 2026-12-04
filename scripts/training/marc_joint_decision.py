@@ -16,8 +16,10 @@ from typing import Any
 
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoTokenizer
 
+from halo.model_loading.finalization import finalize_loaded_model
+from halo.model_loading.model_preparation import auto_load_model
 from marc.joint_decision import MARCJointHead, MARCJointHeadConfig, compute_joint_loss
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep, verify_decision_output
 
@@ -157,7 +159,10 @@ def main() -> None:
         tokenizer.pad_token = tokenizer.eos_token
 
     dtype = torch.bfloat16 if device.type == "cuda" else torch.float32
-    backbone = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype).to(device)
+    # Qwen3.5 ships as a multimodal checkpoint: Halo's loader builds its text tower only.
+    backbone = auto_load_model(args.model, text_only=True, dtype=dtype)
+    finalize_loaded_model(backbone)
+    backbone = backbone.to(device)
     backbone.eval()
     for p in backbone.parameters():
         p.requires_grad_(False)
