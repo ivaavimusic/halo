@@ -709,3 +709,4 @@ Plan (written before spend):
   clarify passed only 23% (grader found a safe default). **v7** frames every clarify as a HARD requirement whose
   value is missing; 20-spec test: 45%, and freshness / volume / latency now pass. "budget unit", "deployment
   model" and "language" were dropped (0-17% pass). Both runs restarted on v7.
+- v7 payment check narrowed to payment RULES (card, pay via USDC/crypto/x402/wallet); crypto task domains no longer flagged. It had caused most workflow repair failures (workflow pass 27%).

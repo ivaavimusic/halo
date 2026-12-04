@@ -6,6 +6,7 @@ import pytest
 
 from marc.scenario_gen import (
     ABSTAIN_BLOCKERS,
+    PAYMENT_RE,
     CLARIFY_FACTS,
     Spec,
     assemble,
@@ -111,3 +112,10 @@ def test_payment_wording_only_in_payment_themed_specs():
                theme="a payment method (no card / crypto only) no candidate accepts")
     assert payment_theme_error(req, plain)
     assert payment_theme_error(req, pay) == ""
+
+
+def test_payment_rule_regex_ignores_crypto_task_domains():
+    assert PAYMENT_RE.search("The agent can only pay per request in USDC")
+    assert PAYMENT_RE.search("No credit card on file.")
+    assert not PAYMENT_RE.search("Monitor a crypto wallet's balance and alert on drops")
+    assert not PAYMENT_RE.search("Fetch the USDC price from a DEX")

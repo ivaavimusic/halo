@@ -272,7 +272,14 @@ ABSTAIN_BLOCKERS = [
     "data residency in a region no candidate serves",
     "a payment method (no card / crypto only) no candidate accepts",
 ]
-PAYMENT_RE = re.compile(r"credit[- ]?card|\bcard\b|usdc|crypto|x402|wallet", re.IGNORECASE)
+# A payment RULE (how the agent may pay), not a crypto task domain ("track a wallet's balance" is fine).
+PAYMENT_RE = re.compile(
+    r"credit[- ]?card|\bcard\b"
+    r"|\bpa(?:y|ys|ying|id|yment)\b[^.;]{0,40}\b(?:usdc|crypto|x402|wallet|stablecoin)"
+    r"|\b(?:usdc|crypto|x402|wallet|stablecoin)\b[^.;]{0,30}\bpa(?:y|ys|ying|id|yment)\b"
+    r"|\bx402\b",
+    re.IGNORECASE,
+)
 
 
 def is_payment_themed(spec: Spec) -> bool:
