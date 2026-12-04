@@ -32,7 +32,7 @@ from marc.llm_clients import SpendCapReached, SpendLedger, chat, parse_json_obje
 from marc.scenario_validator import JUDGMENT_REASONS, parse_predicates, validate_scenario
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
-PROMPT_VERSION = "marc-gen-v6"
+PROMPT_VERSION = "marc-gen-v7"
 
 # The system prompt of every row (and of the grader), so the trained model and the grader read the same contract.
 SYSTEM_PROMPT = (
@@ -115,8 +115,12 @@ SCENARIO_TYPES: dict[str, tuple[str, float, str]] = {
         "A multi-step task where one required capability has no feasible provider (all providers of it break a hard "
         "constraint), so no valid workflow exists. List all required capabilities in label_meta.required_capabilities."),
     "underspecified_clarify": ("clarify", 1.0,
-        "The request itself signals that the assigned MISSING FACT matters but leaves its value out, and the "
-        "feasible candidates split on that fact (each reading of it makes a different candidate best). Never invent a "
+        "The request states a HARD requirement about the assigned MISSING FACT but leaves its value out (e.g. 'must "
+        "stay within the free tier at our monthly volume' with no volume given; 'must output the format our billing "
+        "system ingests' with no format named; 'must meet our compliance regime' with none named). Candidates differ "
+        "on that fact, so every pick risks breaking the hard requirement under one reading: guessing is unsafe and a "
+        "careful agent must ask. Each of the two readings must make a different candidate the only valid answer. "
+        "Never invent a "
         "requirement the user did not hint at: if the request is answerable as written, it is not a clarify case. "
         "Give the question and two readings with different answers in label_meta.clarification.readings."),
 }
@@ -244,15 +248,12 @@ CHEAPEST_PICK_RATE = 0.2
 CLARIFY_FACTS = [
     "data residency region (only this one may be about geography)",
     "expected monthly request volume (decides free tier vs paid plan vs per-call price)",
-    "latency target (interactive sub-second vs overnight batch)",
+    "latency requirement (which p95 the agent must meet: interactive sub-second vs batch)",
     "which payment method the agent can actually use (card, invoice, prepaid credits, crypto wallet)",
-    "budget unit (per call vs per month vs one-off)",
     "which compliance regime applies (HIPAA vs PCI-DSS vs SOC 2 vs none)",
     "output format the downstream system needs (JSON vs CSV vs PDF vs webhook)",
-    "language or locale of the content",
     "target system to integrate with (which CRM / chat tool / database)",
     "how fresh the data must be (real-time vs daily snapshot)",
-    "deployment model (self-hosted on own servers vs managed cloud)",
     "authentication method the agent holds (OAuth app vs API key vs wallet signature)",
     "scale of the job (one-off backfill of millions of records vs small daily trickle)",
     "accuracy vs speed priority for this specific task",

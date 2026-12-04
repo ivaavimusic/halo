@@ -705,3 +705,7 @@ Plan (written before spend):
   most: Nebius ~$28 (of ~$100), Baseten ~$25.5 (of ~$200), Mistral ~$6.6 (of ~$100): all under 50%.
   Expected ~$27-29 at ~$0.0058 per accepted row; if a cap stops the run the shortfall is reported.
 - Prompt v6 also rejects card / crypto / wallet / x402 wording in the intent or NL constraints unless the utility profile or theme is about payment (`payment_theme_error`), repaired like other validator errors.
+- v6 first 400 specs: diversity fixed (region clarify 6-17%, payment abstain ~15%, payment singles 20%) but
+  clarify passed only 23% (grader found a safe default). **v7** frames every clarify as a HARD requirement whose
+  value is missing; 20-spec test: 45%, and freshness / volume / latency now pass. "budget unit", "deployment
+  model" and "language" were dropped (0-17% pass). Both runs restarted on v7.
