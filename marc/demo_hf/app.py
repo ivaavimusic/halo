@@ -9,11 +9,12 @@ import math
 import re
 import threading
 import time
-from collections import deque
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+
+from ratelimit import RateLimiter, caller_address
 
 MODEL = "singularity-layer/Singularity-MARC-0.8B"
 MODEL_REVISION = "ec819b0ac1deeed535f3aa8f929b0c29d8c12c6f"  # round-3 weights, same pin as demo_modal.py
@@ -28,9 +29,8 @@ SYSTEM = (HERE / "system_prompt.txt").read_text()
 SAMPLES = json.loads((HERE / "samples.json").read_text())
 BENCHMARKS = json.loads((HERE / "benchmarks.json").read_text())
 state: dict = {}
-engine_lock, rate_lock = threading.Lock(), threading.Lock()
-by_client: dict[str, deque] = {}
-all_calls: deque = deque()
+engine_lock = threading.Lock()
+limiter = RateLimiter(RATE_PER_MINUTE, GLOBAL_RATE_PER_MINUTE, MAX_TRACKED_CLIENTS)
 
 
 def _load() -> None:
@@ -77,26 +77,6 @@ def _validated(request: dict) -> dict:
     }
 
 
-def _check_rate(client: str) -> str | None:
-    global by_client
-    now = time.time()
-    with rate_lock:
-        window = by_client.setdefault(client, deque())
-        while window and now - window[0] > 60:
-            window.popleft()
-        if len(window) >= RATE_PER_MINUTE:
-            return f"rate limit: {RATE_PER_MINUTE} decisions a minute"
-        while all_calls and now - all_calls[0] > 60:
-            all_calls.popleft()
-        if len(all_calls) >= GLOBAL_RATE_PER_MINUTE:
-            return f"the demo is busy: {GLOBAL_RATE_PER_MINUTE} decisions a minute in total, try again shortly"
-        window.append(now)
-        all_calls.append(now)
-        if len(by_client) > MAX_TRACKED_CLIENTS:
-            by_client = {k: v for k, v in by_client.items() if v and now - v[-1] <= 60}
-    return None
-
-
 api = FastAPI(title="MARC decision API")
 api.add_middleware(CORSMiddleware, allow_origin_regex=CORS_ORIGINS, allow_methods=["GET", "POST"],
                    allow_headers=["Content-Type"])
@@ -127,9 +107,10 @@ def decide(request: dict, http: Request) -> dict:
         req = _validated(request)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
-    # Spaces sit behind a proxy: the first X-Forwarded-For entry is the caller.
-    caller = (http.headers.get("x-forwarded-for") or "").split(",")[0].strip() or (http.client.host if http.client else "unknown")
-    refused = _check_rate(caller)
+    # Spaces sit behind a proxy that appends the caller to X-Forwarded-For: use the rightmost entry, never a
+    # client-supplied one.
+    caller = caller_address(http.headers.get("x-forwarded-for"), http.client.host if http.client else None)
+    refused = limiter.check(caller)
     if refused:
         raise HTTPException(429, refused)
     tok = state["tok"]

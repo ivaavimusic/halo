@@ -129,19 +129,23 @@ class MarcAPI:
         global window is charged only for a call that will run, so refused or malformed requests cost nobody else."""
         now = time.time()
         with self.rate_lock:
-            window = self.by_client.setdefault(client, deque())
-            while window and now - window[0] > 60:
-                window.popleft()
-            if len(window) >= RATE_PER_MINUTE:
-                return f"rate limit: {RATE_PER_MINUTE} decisions a minute"
             while self.all_calls and now - self.all_calls[0] > 60:
                 self.all_calls.popleft()
+            # Read the caller's window without inserting: a refused caller stores nothing.
+            window = self.by_client.get(client)
+            if window is not None:
+                while window and now - window[0] > 60:
+                    window.popleft()
+                if len(window) >= RATE_PER_MINUTE:
+                    return f"rate limit: {RATE_PER_MINUTE} decisions a minute"
             if len(self.all_calls) >= GLOBAL_RATE_PER_MINUTE:
                 return f"the demo is busy: {GLOBAL_RATE_PER_MINUTE} decisions a minute in total, try again shortly"
+            if window is None:
+                if len(self.by_client) >= MAX_TRACKED_CLIENTS:
+                    self.by_client = {k: v for k, v in self.by_client.items() if v and now - v[-1] <= 60}
+                window = self.by_client[client] = deque()
             window.append(now)
             self.all_calls.append(now)
-            if len(self.by_client) > MAX_TRACKED_CLIENTS:
-                self.by_client = {k: v for k, v in self.by_client.items() if v and now - v[-1] <= 60}
         return None
 
     @modal.asgi_app()

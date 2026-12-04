@@ -3,7 +3,7 @@
 FROM public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0
 ENTRYPOINT []
 WORKDIR /srv
-COPY app.py system_prompt.txt samples.json benchmarks.json /srv/
+COPY app.py ratelimit.py system_prompt.txt samples.json benchmarks.json /srv/
 ENV HF_HOME=/tmp/hf
 EXPOSE 7860
 CMD ["python3", "-m", "uvicorn", "app:api", "--host", "0.0.0.0", "--port", "7860"]
