@@ -19,7 +19,7 @@ from pathlib import Path
 import modal
 
 MODEL = "singularity-layer/Singularity-MARC-0.8B"
-HERE = Path(__file__).parent / "demo_space"
+HERE = Path(__file__).parent / "demo"
 # Browser origins allowed to call the API: the Lovable app (preview and published) and local development.
 CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)|http://localhost(:\d+)?"
 RATE_PER_MINUTE = 6  # per client address, per container: at least 10 addresses are needed to fill the global window

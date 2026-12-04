@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: Qwen/Qwen3.5-0.8B
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: baseten, firecrawl, nebius, white-circle, lovable
+- Best-use tracks: baseten, firecrawl, nebius, white-circle, lovable, modal, openrouter
 - Team lead: @ivaavimusic
 - Branch of the public fork that holds the final code: work
 
@@ -35,7 +35,9 @@ MARC scores), training seed 42. Every point, base then trained:
 - hard-constraint violation rate: 0.423 / 0.023
 - abstain precision 0.0 / 0.98, recall 0.0 / 0.9; clarify precision 0.0 / 1.0, recall 0.0 / 0.973
 - candidate-order consistency, seeds 0/1/2: 0.287, 0.317, 0.353 / 0.953, 0.953, 0.937
-- confidence ECE 0.565 / 0.1082, Brier 0.5479 / 0.0859
+- confidence ECE, stated confidence 0.565 / 0.1082 (Brier 0.5479 / 0.0859); decision-token probability 0.1224 / 0.0233
+- valid workflow rate 0.01 / 0.85; typed-decision accuracy 0.364 / 0.96
+- out of domain, LocalLLaMA/typed-decisions all/test accuracy: 0.415 / 0.397 (lower than the base)
 - general check: ARC-Challenge 0.6203 / 0.6604; MMLU 1,000-question samples, seeds 0/1/2: 0.454, 0.481, 0.442 /
   0.458, 0.519, 0.426
 
@@ -62,7 +64,9 @@ Nemotron-SFT-Agentic-v2) and OpenAssistant/oasst2 (1,773 general rows, Apache-2.
 
 The eval comes from the same generation pipeline as the training data (different brands, no exact or near
 duplicates), and rows were kept only when a blind grader agreed, which favours clear-cut cases. Stated confidence is
-less calibrated than its accuracy. Only SFT was run: no GRPO and no joint decision head. English only.
+less calibrated than its accuracy; the decision-token probability is the calibrated signal. Out of domain (Laya's
+typed-decisions benchmark) it scores below its base model. Only SFT was run: a second round that trained workflow and
+abstain rows twice scored lower and was not kept; no GRPO and no joint decision head. English only.
 
 ## Acknowledgment
 

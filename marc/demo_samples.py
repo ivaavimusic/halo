@@ -1,6 +1,6 @@
 """Demo scenarios built only from real catalog services, for the MARC demo app.
 
-    python3 -m marc.demo_samples --catalog data/catalog/enriched_catalog.jsonl --out marc/demo_space/samples.json
+    python3 -m marc.demo_samples --catalog data/catalog/enriched_catalog.jsonl --out marc/demo/samples.json
 
 Every candidate is a real catalog entry, trimmed by the same ``compact_candidate`` the training scenarios used: its
 name, provider, protocol, capabilities, auth, and the grounded evidence gathered for it (listed prices, review scores

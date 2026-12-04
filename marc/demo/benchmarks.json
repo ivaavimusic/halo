@@ -1,0 +1,192 @@
+{
+ "marc_eval": [
+  {
+   "model": "Singularity-MARC-0.8B",
+   "params": "0.8B",
+   "exact_match": 0.926,
+   "workflow_exact": 0.82,
+   "valid_workflow": 0.85,
+   "abstain_recall": 0.9,
+   "clarify_recall": 0.9733,
+   "hard_violation_rate": 0.023,
+   "confidence_ece": 0.0233,
+   "rows": 1000
+  },
+  {
+   "model": "Qwen3.8-27B (Nebius)",
+   "params": "27B",
+   "exact_match": 0.871,
+   "workflow_exact": 0.72,
+   "valid_workflow": 0.735,
+   "abstain_recall": 0.7933,
+   "clarify_recall": 0.9733,
+   "hard_violation_rate": 0.037,
+   "confidence_ece": 0.0503,
+   "rows": 1000,
+   "usd_per_call": 0.002568,
+   "latency_p50_s": 1.502
+  },
+  {
+   "model": "GPT-6.1-Terra (OpenRouter, 120-row sample)",
+   "params": "hosted",
+   "exact_match": 0.7667,
+   "workflow_exact": 0.5417,
+   "valid_workflow": 0.625,
+   "abstain_recall": 1.0,
+   "clarify_recall": 0.8889,
+   "hard_violation_rate": 0.0,
+   "confidence_ece": 0.1772,
+   "rows": 120,
+   "usd_per_call": 0.004805,
+   "latency_p50_s": 7.009,
+   "note": "MARC scores 0.942 exact match on the same 120 rows"
+  },
+  {
+   "model": "Qwen3.5-0.8B (base)",
+   "params": "0.8B",
+   "exact_match": 0.261,
+   "workflow_exact": 0.005,
+   "valid_workflow": 0.01,
+   "abstain_recall": 0.0,
+   "clarify_recall": 0.0,
+   "hard_violation_rate": 0.423,
+   "confidence_ece": 0.1224,
+   "rows": 1000
+  }
+ ],
+ "typed_eval": [
+  {
+   "model": "Singularity-MARC-0.8B",
+   "params": "0.8B",
+   "typed_accuracy": 0.96,
+   "mode_accuracy": 0.977,
+   "single_pick_accuracy": 0.962,
+   "latency_p50_s": null
+  },
+  {
+   "model": "Jev 1.14 (TypeSafe)",
+   "params": "hosted",
+   "typed_accuracy": 0.906,
+   "mode_accuracy": 0.926,
+   "single_pick_accuracy": 0.932,
+   "latency_p50_s": 0.388
+  },
+  {
+   "model": "Qwen3.8-27B (Nebius)",
+   "params": "27B",
+   "typed_accuracy": 0.881,
+   "mode_accuracy": 0.903,
+   "single_pick_accuracy": 0.924,
+   "latency_p50_s": 1.502
+  },
+  {
+   "model": "Cloudflare clef-flash",
+   "params": "9B",
+   "typed_accuracy": 0.767,
+   "mode_accuracy": 0.829,
+   "single_pick_accuracy": 0.862,
+   "latency_p50_s": 0.1646
+  },
+  {
+   "model": "Kev-0.8B",
+   "params": "0.8B",
+   "typed_accuracy": 0.6,
+   "mode_accuracy": 0.686,
+   "single_pick_accuracy": 0.698,
+   "latency_p50_s": 0.163
+  },
+  {
+   "model": "Qwen3.5-0.8B (base)",
+   "params": "0.8B",
+   "typed_accuracy": 0.364,
+   "mode_accuracy": 0.531,
+   "single_pick_accuracy": 0.52,
+   "latency_p50_s": null
+  },
+  {
+   "model": "Singularity-xMESH-0.8B",
+   "params": "0.9B",
+   "typed_accuracy": 0.333,
+   "mode_accuracy": 0.492,
+   "single_pick_accuracy": 0.582,
+   "latency_p50_s": 0.1187
+  },
+  {
+   "model": "Laya (Router)",
+   "params": "0.4B",
+   "typed_accuracy": 0.212,
+   "mode_accuracy": 0.399,
+   "single_pick_accuracy": 0.088,
+   "latency_p50_s": 0.0213
+  }
+ ],
+ "typed_decisions_bench": [
+  {
+   "model": "Jev 1.14 (TypeSafe)",
+   "accuracy": 0.738,
+   "kl_from_gold": 1.1636,
+   "brier": 0.1559,
+   "ece": 0.0543
+  },
+  {
+   "model": "Cloudflare clef-flash",
+   "accuracy": 0.6995,
+   "kl_from_gold": 0.2095,
+   "brier": 0.1106,
+   "ece": 0.0099
+  },
+  {
+   "model": "Singularity-xMESH-0.8B",
+   "accuracy": 0.476,
+   "kl_from_gold": 1.0553,
+   "brier": 0.4053,
+   "ece": 0.2929
+  },
+  {
+   "model": "Kev-0.8B",
+   "accuracy": 0.4595,
+   "kl_from_gold": 0.3499,
+   "brier": 0.1957,
+   "ece": 0.0405
+  },
+  {
+   "model": "Qwen3.5-0.8B (base)",
+   "accuracy": 0.415,
+   "kl_from_gold": 0.6972,
+   "brier": 0.3572,
+   "ece": 0.2411
+  },
+  {
+   "model": "Singularity-MARC-0.8B",
+   "accuracy": 0.397,
+   "kl_from_gold": 1.3324,
+   "brier": 0.5104,
+   "ece": 0.3713
+  },
+  {
+   "model": "Laya (Router)",
+   "accuracy": 0.361,
+   "kl_from_gold": 0.5725,
+   "brier": 0.3155,
+   "ece": 0.1753
+  }
+ ],
+ "general": [
+  {
+   "model": "Qwen3.5-0.8B (base)",
+   "arc_challenge": 0.6203,
+   "mmlu_3_samples_mean": 0.459
+  },
+  {
+   "model": "Singularity-MARC-0.8B",
+   "arc_challenge": 0.6604,
+   "mmlu_3_samples_mean": 0.4677
+  }
+ ],
+ "notes": {
+  "marc_eval": "MARC-eval-unseen: 1,000 requests, every candidate brand unseen in training. Confidence ECE uses each model's best available confidence: decision-token probability for MARC and the base model, stated confidence for hosted models.",
+  "typed_eval": "Same two typed questions per row for every model (decision mode; which candidate for a single pick).",
+  "typed_decisions_bench": "Laya's public benchmark LocalLLaMA/typed-decisions all/test (400 cases, 2,000 decisions), its own scorer. Out of MARC's domain; nobody here trained on it.",
+  "general": "Regression check: ARC-Challenge test and three 1,000-question MMLU samples."
+ }
+}
