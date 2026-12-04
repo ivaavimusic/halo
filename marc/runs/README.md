@@ -3,7 +3,7 @@
 Every job of the project, one row each, rendered from `registry.jsonl` by `python3 -m marc.runs.registry render`.
 The JSON line holds the full record: image, config, dataset revisions, hyperparameters, metrics, artifacts, notes.
 
-Total recorded cost: $15.70 (HF Jobs $13.09, Nebius Token Factory $2.61, TypeSafe API $0.00).
+Total recorded cost: $18.83 (HF Jobs $16.22, Nebius Token Factory $2.61, TypeSafe API $0.00).
 
 | run_id | kind | start_utc | minutes | platform | hardware | commit | seed | cost_usd | status | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -18,3 +18,6 @@ Total recorded cost: $15.70 (HF Jobs $13.09, Nebius Token Factory $2.61, TypeSaf
 | hf-6b12705e | baselines: xMESH (max 8192) + CLEF-flash (max 16384), typed payload | 2026-12-04T07:48:51Z | 13.8 | HF Jobs | h200 (1x H200) | 21e69ab3 | None | 1.15 | COMPLETED | typed acc: xMESH 0.333, CLEF-flash 0.767 (batch 1, H200) |
 | jev-test | baseline probe: Jev (TypeSafe API), 3 rows | 2026-12-04T08:00:00Z | 0.1 | TypeSafe API | hosted API | 21e69ab3 | None | 0.00 | BLOCKED | HTTP 401 with TYPESAFE_API_KEY from x402Studio .env.local; the working key is in the macOS Keychain, which agents must not read. Needs a valid key in .env |
 | hf-6b1282a4 | round 1 eval (retry): base + trained, vLLM, 3 seeds + trained native prompt | 2026-12-04T09:06:49Z | 17.7 | HF Jobs | h200 (1x H200) | 9d66ff2e | 0,1,2 | 1.47 | COMPLETED | trained EM 0.926 vs base 0.261; typed 0.960 vs 0.364; hard viol 0.023 vs 0.423; ARC 0.660 vs 0.620; MMLU 3-seed mean 0.468 vs 0.459 |
+| hf-6b1288ea | baselines: Kev-0.8B (own server) + Laya (install failed) | 2026-12-04T09:33:37Z | 15.8 | HF Jobs | h200 (1x H200) | 2632f414 | None | 1.32 | PARTIAL | Kev typed acc 0.600 (rescored at 2b3f... locally: the first parser read 'answer', Kev returns 'choice'); Laya not run: uv venv/install failed |
+| hf-6b128cf9 | baseline: Laya (pip laya 0.5.12, Router), default and multilingual max_len 8192 | 2026-12-04T09:50:54Z | 8.7 | HF Jobs | h200 (1x H200) | c31db3da | None | 0.72 | COMPLETED | Laya typed acc 0.212 (Router default, 512-token English checkpoint) / 0.204 (multilingual, max_len 8192) |
+| hf-6b128d6e | round 1 calibration: trained model on SFT held-out split (192 MARC rows, Halo's 2% split, seed 42) | 2026-12-04T09:52:54Z | 13.0 | HF Jobs | h200 (1x H200) | daf298cf | 0 | 1.09 | COMPLETED | held-out EM 0.943; stated confidence uninformative (AUROC 0.435); post-hoc calibration not shipped |

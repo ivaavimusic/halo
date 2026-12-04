@@ -67,14 +67,18 @@ row: the decision mode and, for a single pick, which candidate. Generative model
 
 | Model | Params | Typed accuracy | Mode accuracy | Single-pick accuracy | Latency per call (H200, batch 1 unless noted) |
 |---|---:|---:|---:|---:|---|
+| [convaiinnovations/laya](https://huggingface.co/convaiinnovations/laya), Router default (pip 0.5.12) | 0.4B | 0.212 | 0.399 | 0.088 | 0.02 s |
+| Laya multilingual, max_len 8192 | 0.3B | 0.204 | 0.531 | 0.184 | 0.08 s |
 | [Singularity-xMESH-0.8B](https://huggingface.co/singularity-layer/Singularity-xMESH-0.8B) | 0.9B | 0.333 | 0.492 | 0.582 | 0.12 s |
+| [jaredpalmer/kev-0.8b](https://huggingface.co/jaredpalmer/kev-0.8b) (its own server) | 0.8B | 0.600 | 0.686 | 0.698 | 0.16 s |
 | [Cloudflare/clef-flash](https://huggingface.co/Cloudflare/clef-flash) | 9B | 0.767 | 0.829 | 0.862 | 0.16 s |
 | Qwen3.8-27B (Nebius Token Factory) | 27B | 0.881 | 0.903 | 0.924 | 1.5 s p50 hosted, $0.0026 per call |
 | Qwen3.5-0.8B (base) | 0.8B | 0.364 | 0.531 | 0.520 | 0.02 s batched (vLLM) |
 | **Singularity-MARC-0.8B** | 0.8B | **0.960** | **0.977** | **0.962** | 0.02 s batched (vLLM) |
 
-xMESH was given up to 8,192 tokens (its validated contract is 2,048; no state was cut). Jev, Kev and Laya are not in
-this table yet.
+xMESH was given up to 8,192 tokens (its validated contract is 2,048; no state was cut). Laya's default English
+checkpoint reads 512 tokens, so most requests are cut for it; its documented long-document setting is the second Laya
+row. Jev is not in this table yet.
 
 ### General regression check (base vs trained, same prompts)
 
@@ -116,7 +120,8 @@ model = AutoModelForCausalLM.from_pretrained("singularity-layer/Singularity-MARC
 - Advisory router: it never executes, pays or signs anything. Enforce budgets, approvals and allowlists in code.
 - The eval set comes from the same generation pipeline as the training data (different brands, no duplicates); rows were
   kept only when a blind grader from another model family agreed with the label, which favours clear-cut cases.
-- Stated confidence is less calibrated than a large general model's (ECE 0.108).
+- Stated confidence is less calibrated than a large general model's (ECE 0.108) and does not rank errors (AUROC
+  0.435 on the eval). Post-hoc scaling on the held-out split only flattens it, so none is shipped.
 - English only; requests up to about 7k tokens were trained.
 
 ## Attribution

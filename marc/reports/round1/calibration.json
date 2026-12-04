@@ -1,0 +1,26 @@
+{
+  "method": "Platt scaling on logit(stated confidence), fitted on the SFT held-out split",
+  "a": -1.2188,
+  "b": 4.9969,
+  "fit_rows": 192,
+  "fit_accuracy": 0.9427,
+  "fit_ece_brier_raw": [
+    0.1149,
+    0.0784
+  ],
+  "fit_ece_brier_calibrated": [
+    0.0064,
+    0.0534
+  ],
+  "eval_rows": 1000,
+  "eval_ece_brier_raw": [
+    0.1082,
+    0.0859
+  ],
+  "eval_ece_brier_calibrated": [
+    0.0304,
+    0.0695
+  ],
+  "finding": "Stated confidence does not rank errors: AUROC 0.435 on eval (0.5 = chance). Per gold mode, mean stated confidence vs accuracy: clarify 0.725/0.973, workflow 0.895/0.820, single 0.842/0.962, abstain 0.782/0.900. The fitted slope is negative, so Platt scaling lowers ECE by flattening confidence; a constant (held-out accuracy 0.943) gives eval ECE 0.0167 / Brier 0.0688. Not shipped. Next: use the decision token's probability as confidence.",
+  "eval_auroc_raw": 0.435
+}
