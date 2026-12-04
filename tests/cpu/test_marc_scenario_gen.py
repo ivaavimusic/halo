@@ -117,5 +117,6 @@ def test_payment_wording_only_in_payment_themed_specs():
 def test_payment_rule_regex_ignores_crypto_task_domains():
     assert PAYMENT_RE.search("The agent can only pay per request in USDC")
     assert PAYMENT_RE.search("No credit card on file.")
+    assert PAYMENT_RE.search("Payments must be in USDC")
     assert not PAYMENT_RE.search("Monitor a crypto wallet's balance and alert on drops")
     assert not PAYMENT_RE.search("Fetch the USDC price from a DEX")

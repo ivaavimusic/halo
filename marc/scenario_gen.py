@@ -275,8 +275,8 @@ ABSTAIN_BLOCKERS = [
 # A payment RULE (how the agent may pay), not a crypto task domain ("track a wallet's balance" is fine).
 PAYMENT_RE = re.compile(
     r"credit[- ]?card|\bcard\b"
-    r"|\bpa(?:y|ys|ying|id|yment)\b[^.;]{0,40}\b(?:usdc|crypto|x402|wallet|stablecoin)"
-    r"|\b(?:usdc|crypto|x402|wallet|stablecoin)\b[^.;]{0,30}\bpa(?:y|ys|ying|id|yment)\b"
+    r"|\bpa(?:y|ys|ying|id|yments?)\b[^.;]{0,40}\b(?:usdc|crypto|x402|wallet|stablecoin)"
+    r"|\b(?:usdc|crypto|x402|wallet|stablecoin)\b[^.;]{0,30}\bpa(?:y|ys|ying|id|yments?)\b"
     r"|\bx402\b",
     re.IGNORECASE,
 )
