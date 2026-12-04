@@ -4,6 +4,8 @@
     modal run marc/demo_modal.py::latency --gpu-rows 200   # batch-1 latency on an H100, writes a JSON report
 
 Both run Halo's own vLLM image. The API scales to zero; a cold start loads the model in about a minute.
+The rate limit keys on ``request.client.host``, the caller address Modal's web-endpoint guide documents; at the first
+deploy, confirm with one request that it is the caller's address and not the proxy's.
 """
 
 import json
