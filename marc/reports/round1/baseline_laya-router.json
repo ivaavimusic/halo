@@ -1,0 +1,13 @@
+{
+  "model": "laya Router default",
+  "typed": {
+    "rows": 1000,
+    "typed_accuracy": 0.212,
+    "decision_mode_accuracy": 0.399,
+    "single_pick_accuracy": 0.088,
+    "decision_ece": 0.2783,
+    "decision_brier": 0.3053
+  },
+  "latency_p50_s": 0.0213,
+  "latency_p95_s": 0.025
+}

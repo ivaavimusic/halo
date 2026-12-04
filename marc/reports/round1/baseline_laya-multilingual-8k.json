@@ -1,0 +1,13 @@
+{
+  "model": "laya Router multilingual max_len=8192",
+  "typed": {
+    "rows": 1000,
+    "typed_accuracy": 0.204,
+    "decision_mode_accuracy": 0.531,
+    "single_pick_accuracy": 0.184,
+    "decision_ece": 0.261,
+    "decision_brier": 0.3148
+  },
+  "latency_p50_s": 0.0755,
+  "latency_p95_s": 0.0893
+}

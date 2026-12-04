@@ -1,0 +1,50 @@
+# MARC SFT round 2: round 1 (sft_qwen35_0.8b.yaml) with the workflow and abstain rows trained twice.
+# One H200, inside the Halo image, from the root of this checkout:
+#   python scripts/training/sft.py marc/configs/sft_qwen35_0.8b.yaml --output_dir=<dir outside the repo>
+# Score it: python -m marc.eval_model --model <output_dir> --output <report.json>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-0.8B
+text_only_model: true
+
+# --- Dataset ---
+# default config: 9,999 MARC decisions + 3,000 tool-decision warm-up + 1,773 general instruction rows, shuffled.
+# Rows are at most ~6.7k tokens under the model's own chat template, so 8,192 truncates none.
+# marc_workflow_abstain repeats the MARC workflow and abstain rows (round 1's weakest modes on the held-out split),
+# minus the rows Halo holds out of default, so the round-1 dev split stays unseen.
+dataset:
+- singularity-layer/MARC-train@train
+- singularity-layer/MARC-train:marc_workflow_abstain@train
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+packing: true
+max_length: 8192
+
+# --- Training ---
+use_peft: false
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 2.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Checkpointing & evaluation ---
+output_dir: checkpoints/marc-sft-qwen35-0.8b-r2
+eval_strategy: steps
+eval_steps: 100
+save_strategy: steps
+save_steps: 5000  # larger than the run: only the final step saves (output_dir/checkpoint-<last>)
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+seed: 42
+dataloader_num_workers: 2
