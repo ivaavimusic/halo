@@ -25,15 +25,18 @@ API = "https://api.typesafe.ai/v1/systemone"
 
 
 def answers_from_systemone(response: dict) -> dict:
-    """``decision``/``service`` answers and the decision answer's confidence from a SystemOne response."""
-    answers = response.get("answers") or response
-    decision = answers.get("decision") or {}
-    service = answers.get("service") or {}
-    return {
-        "decision": decision.get("answer"),
-        "service": service.get("answer"),
-        "confidence": float(decision.get("confidence") or 0.0),
-    }
+    """``decision``/``service`` answers and the decision's probability from a SystemOne response (``choice`` with
+    ``probabilities``; older clients wrote ``answer``)."""
+    answers = response.get("answers") or {}
+
+    def pick(question: dict) -> str | None:
+        return question.get("choice", question.get("answer"))
+
+    decision, service = answers.get("decision") or {}, answers.get("service") or {}
+    choice = pick(decision)
+    probs = decision.get("probabilities") or {}
+    confidence = probs.get(choice) if choice in probs else decision.get("confidence")
+    return {"decision": choice, "service": pick(service), "confidence": float(confidence or 0.0)}
 
 
 def main() -> None:
@@ -45,6 +48,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--api-url", default=API)
     parser.add_argument("--timeout", type=int, default=60)
+    parser.add_argument("--rescore", default="", help="score a saved outputs.jsonl instead of calling the API")
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in Path(args.eval_file).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -80,8 +84,14 @@ def main() -> None:
                 return {"id": row["id"], "response": {}, "latency_s": None, "error": str(exc)[:200]}
         return {"id": row["id"], "response": {}, "latency_s": None, "error": "retries exhausted"}
 
-    with ThreadPoolExecutor(args.workers) as pool:
-        results = list(pool.map(run, rows))
+    if args.rescore:
+        saved = [
+            json.loads(line) for line in Path(args.rescore).read_text(encoding="utf-8").splitlines() if line.strip()
+        ]
+        results = [r for r in saved if r["id"] in {row["id"] for row in rows}]
+    else:
+        with ThreadPoolExecutor(args.workers) as pool:
+            results = list(pool.map(run, rows))
     (out / "outputs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in results))
     latencies = sorted(r["latency_s"] for r in results if r["latency_s"] is not None)
     report = {
