@@ -5,7 +5,7 @@ import random
 
 import pytest
 
-from marc.build_stage import select_singles, shortcut_flags
+from marc.build_stage import cap_theme, select_singles, shortcut_flags
 from marc.llm_clients import SpendCapReached, SpendLedger
 
 pytestmark = pytest.mark.cpu
@@ -38,3 +38,10 @@ def test_ledger_caps_count_spend_written_by_other_processes(tmp_path):
     ledger = SpendLedger(path, caps_usd={"nebius": 1.0}, since="2026-12-04T00:00:00+00:00")
     with pytest.raises(SpendCapReached):
         ledger.check("nebius")
+
+
+def test_cap_theme_limits_an_overused_theme():
+    rows = [{"id": i, "t": i < 80} for i in range(100)]  # 80% themed
+    out = cap_theme(rows, 60, lambda r: r["t"], 0.25, random.Random(0))
+    themed = sum(r["t"] for r in out)
+    assert themed / len(out) <= 0.25 + 1e-9 and len(out) == 26  # 20 other + 6 themed

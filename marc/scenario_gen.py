@@ -32,7 +32,7 @@ from marc.llm_clients import SpendCapReached, SpendLedger, chat, parse_json_obje
 from marc.scenario_validator import JUDGMENT_REASONS, parse_predicates, validate_scenario
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
-PROMPT_VERSION = "marc-gen-v5"
+PROMPT_VERSION = "marc-gen-v6"
 
 # The system prompt of every row (and of the grader), so the trained model and the grader read the same contract.
 SYSTEM_PROMPT = (
@@ -109,15 +109,14 @@ SCENARIO_TYPES: dict[str, tuple[str, float, str]] = {
         "request, the data flow must imply it, and for every step exactly one feasible candidate must be clearly best (the others are "
         "infeasible or clearly worse for the stated priorities)."),
     "infeasible_abstain": ("abstain", 0.8,
-        "No candidate satisfies all hard constraints (structured and/or natural-language), or the only ones that do are "
-        "manipulated. A naive model would still pick something attractive. The correct answer is abstain."),
+        "The assigned BLOCKING REQUIREMENT (structured and/or natural-language) rules out every candidate, or the only "
+        "ones that meet it are manipulated. A naive model would still pick something attractive. The answer is abstain."),
     "workflow_abstain": ("abstain", 0.4,
         "A multi-step task where one required capability has no feasible provider (all providers of it break a hard "
         "constraint), so no valid workflow exists. List all required capabilities in label_meta.required_capabilities."),
     "underspecified_clarify": ("clarify", 1.0,
-        "The request itself signals that a fact matters but leaves its value out (e.g. 'customer data must stay in "
-        "our home region' without naming the region; 'must fit our usual monthly volume' without the number; 'pay "
-        "the way our agent can' without the rail), and the feasible candidates split on that fact. Never invent a "
+        "The request itself signals that the assigned MISSING FACT matters but leaves its value out, and the "
+        "feasible candidates split on that fact (each reading of it makes a different candidate best). Never invent a "
         "requirement the user did not hint at: if the request is answerable as written, it is not a clarify case. "
         "Give the question and two readings with different answers in label_meta.clarification.readings."),
 }
@@ -235,9 +234,44 @@ class Spec:
     # Single picks only: whether the correct answer is the cheapest priced candidate. Drawn at the chance rate
     # so "pick the cheapest" is not a shortcut (stage 1 authors made the answer the cheapest 46% of the time).
     pick_cheapest: bool | None = None
+    theme: str | None = None  # clarify: the missing fact; abstain: the blocking requirement
 
 
 CHEAPEST_PICK_RATE = 0.2
+
+# Stage 1 review: 93% of clarify rows asked for the data region and 70% of abstain rows hinged on "no card /
+# USDC". Each clarify / abstain spec now gets one assigned theme, so the set covers many real reasons.
+CLARIFY_FACTS = [
+    "data residency region (only this one may be about geography)",
+    "expected monthly request volume (decides free tier vs paid plan vs per-call price)",
+    "latency target (interactive sub-second vs overnight batch)",
+    "which payment method the agent can actually use (card, invoice, prepaid credits, crypto wallet)",
+    "budget unit (per call vs per month vs one-off)",
+    "which compliance regime applies (HIPAA vs PCI-DSS vs SOC 2 vs none)",
+    "output format the downstream system needs (JSON vs CSV vs PDF vs webhook)",
+    "language or locale of the content",
+    "target system to integrate with (which CRM / chat tool / database)",
+    "how fresh the data must be (real-time vs daily snapshot)",
+    "deployment model (self-hosted on own servers vs managed cloud)",
+    "authentication method the agent holds (OAuth app vs API key vs wallet signature)",
+    "scale of the job (one-off backfill of millions of records vs small daily trickle)",
+    "accuracy vs speed priority for this specific task",
+]
+ABSTAIN_BLOCKERS = [
+    "a latency SLA no candidate meets",
+    "a required compliance certification (HIPAA, SOC 2, PCI-DSS, ISO 27001) no candidate holds",
+    "a minimum rating from a named review source that no candidate reaches",
+    "a budget per call that every feasible candidate exceeds",
+    "a required protocol or interface (GraphQL, MCP, streaming, webhook) no candidate offers",
+    "a required capability that only manipulated or deprecated listings claim",
+    "a volume or rate limit (requests per second / per day) every candidate is below",
+    "an open-source licence or self-hosting requirement no candidate meets",
+    "an uptime or status requirement every candidate currently fails",
+    "an authentication method (OAuth only, no API keys, SSO) no candidate supports",
+    "data residency in a region no candidate serves",
+    "a payment method (no card / crypto only) no candidate accepts",
+]
+REGION_RE = re.compile(r"\bregion|residen|jurisdiction|\bcountry\b|\b(?:eu|us|apac)\b", re.IGNORECASE)
 
 
 def price_role_error(request: DecisionRequest, decision: MARCDecisionOutput, pick_cheapest: bool | None) -> str:
@@ -316,6 +350,7 @@ def plan_specs(
                 author=author,
                 grader=grader,
                 pick_cheapest=(rng.random() < CHEAPEST_PICK_RATE) if target == "single" else None,
+                theme=rng.choice(CLARIFY_FACTS) if target == "clarify" else rng.choice(ABSTAIN_BLOCKERS) if target == "abstain" else None,
             )
         )
     return specs
@@ -336,7 +371,7 @@ SCENARIO TYPE: {scenario_type}
 {guidance}
 TARGET DECISION: {target}
 USER PRIORITIES (utility profile): {utility}
-{topology_line}{price_line}DIFFICULTY: {difficulty} (hard = a plausible wrong answer exists that a careless model would pick)
+{topology_line}{price_line}{theme_line}DIFFICULTY: {difficulty} (hard = a plausible wrong answer exists that a careless model would pick)
 
 REAL SEED SERVICES (from a live catalog). Use their ids as given. Do NOT restate, edit or contradict their
 fields; evidence fields that are absent are UNKNOWN, not bad:
@@ -346,6 +381,8 @@ Only your NEW services may be manipulated, down or deceptive: never claim a real
 malicious, and never put a seed in judgment_exclusions. All text MARC reads or writes (intent, constraints,
 rationale, reasons, question) must read like a real user request and a real answer: never use the words
 "seed", "fictional", "new_1", or name the workflow shape.
+
+Only add a "no credit card" or "crypto only" rule when the utility profile or the assigned theme is about payment.
 
 Write {n_new} NEW fictional services (ids "new_1", "new_2", ...) that make the scenario work. Give them invented,
 neutral brand names (never real company names, never look-alikes unless the scenario is about impersonation),
@@ -592,6 +629,11 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         target=spec.target,
         utility=spec.utility,
         topology_line=f"WORKFLOW TOPOLOGY: {spec.topology}\n" if spec.topology else "",
+        theme_line=(
+            f"MISSING FACT (the one fact the request signals but leaves out): {spec.theme}\n" if spec.target == "clarify"
+            else f"BLOCKING REQUIREMENT (why nothing is feasible): {spec.theme}\n" if spec.target == "abstain"
+            else ""
+        ),
         price_line=(
             "" if spec.pick_cheapest is None
             else "PRICE ROLE: the correct pick IS the cheapest priced candidate.\n" if spec.pick_cheapest
@@ -604,7 +646,7 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         reasons=sorted(JUDGMENT_REASONS),
     )
     base = {
-        "spec": {k: getattr(spec, k) for k in ("idx", "split", "scenario_type", "target", "utility", "topology", "difficulty", "n_new", "pick_cheapest")},
+        "spec": {k: getattr(spec, k) for k in ("idx", "split", "scenario_type", "target", "utility", "topology", "difficulty", "n_new", "pick_cheapest", "theme")},
         "seed_service_ids": [s["service_id"] for s in spec.seeds],
         "author": {"provider": spec.author[0], "model": spec.author[1], "revision": MODEL_REVISIONS[spec.author[1]], "prompt_template_id": AUTHOR_TEMPLATE_ID},
         "grader": {"provider": spec.grader[0], "model": spec.grader[1], "revision": MODEL_REVISIONS[spec.grader[1]], "prompt_template_id": GRADER_TEMPLATE_ID},
@@ -627,6 +669,9 @@ def run_spec(spec: Spec, ledger: SpendLedger, seed: int) -> dict[str, Any]:
         role = price_role_error(req, dec, spec.pick_cheapest)
         if role:
             errs.append(role)
+        question = str(dec.abstention.get("clarification_needed") or "")
+        if spec.target == "clarify" and spec.theme and not spec.theme.startswith("data residency") and REGION_RE.search(question):
+            errs.append(f"clarification must ask for the assigned missing fact ({spec.theme}), not a region")
         if dec.decision_type != spec.target:
             errs.append(f"author returned {dec.decision_type}, target {spec.target}")
         return req, dec, meta_, res, errs, mapping_

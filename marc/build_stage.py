@@ -15,13 +15,14 @@ import collections
 import json
 import math
 import random
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
 from marc.dataset_report import shortcut_rates
 from marc.llm_clients import SpendCapReached, SpendLedger, set_concurrency
-from marc.scenario_gen import run_spec, plan_specs, split_pools
+from marc.scenario_gen import REGION_RE, plan_specs, run_spec, split_pools
 
 # Scenario types that produce each decision, with their sampling weights inside the decision.
 TYPES_BY_DECISION = {
@@ -98,6 +99,25 @@ def select_singles(rows: list[dict[str, Any]], k: int, seed: int) -> list[dict[s
     return chosen
 
 
+PAYMENT_RE = re.compile(r"credit[- ]?card|\bcard\b|usdc|crypto|x402|wallet", re.IGNORECASE)
+# Theme caps applied at selection: share of a mode's rows that may carry one over-used theme.
+THEME_CAPS = {
+    "clarify": (lambda r: bool(REGION_RE.search(str(r["expected_decision"]["abstention"].get("clarification_needed") or ""))), 0.25),
+    "abstain": (lambda r: bool(PAYMENT_RE.search(r["request"]["intent"] + " " + r["request"]["natural_language_constraints"])), 0.40),
+}
+
+
+def cap_theme(rows: list[dict[str, Any]], k: int, is_theme, max_share: float, rng: random.Random) -> list[dict[str, Any]]:
+    """Pick up to ``k`` rows with at most ``max_share`` of them matching ``is_theme`` (other rows first)."""
+    themed = [r for r in rows if is_theme(r)]
+    other = [r for r in rows if not is_theme(r)]
+    rng.shuffle(themed)
+    rng.shuffle(other)
+    n_other = min(len(other), k)
+    n_themed = min(len(themed), k - n_other, math.floor(max_share * n_other / (1 - max_share)) if max_share < 1 else k)
+    return other[:n_other] + themed[:n_themed]
+
+
 def run_round(specs, ledger, seed, workers, acc_path, rej_path) -> tuple[int, int, str]:
     acc_n = rej_n = 0
     stopped = ""
@@ -133,6 +153,8 @@ def generate(args: argparse.Namespace) -> None:
     state = json.loads(state_path.read_text()) if state_path.exists() else {"next_idx": args.idx_start, "round": 0}
     targets = {"single": round(args.n * args.mix[0] * SINGLE_OVERSAMPLE), "workflow": round(args.n * args.mix[1]),
                "abstain": round(args.n * args.mix[2]), "clarify": round(args.n * args.mix[3])}
+    if args.targets:
+        targets = {k: int(v) for k, v in (kv.split("=") for kv in args.targets.split(","))}
     caps = {"nebius": args.cap_nebius, "baseten": args.cap_baseten, "mistral": args.cap_mistral}
     ledger = SpendLedger(Path(args.ledger), caps_usd=caps, spent_usd=spent_since(Path(args.ledger), args.since), since=args.since)
     print(json.dumps({"targets": targets, "caps": caps, "spent_at_start": ledger.summary()}))
@@ -174,16 +196,23 @@ def generate(args: argparse.Namespace) -> None:
 
 
 def select(args: argparse.Namespace) -> None:
-    acc = load_rows(Path(args.out_dir) / f"{args.split}.accepted.jsonl")
+    acc = []
+    for d in args.pool_dirs or [args.out_dir]:
+        acc += load_rows(Path(d) / f"{args.split}.accepted.jsonl")
     by = collections.defaultdict(list)
     for r in acc:
         by[r["decision_type"]].append(r)
     rng = random.Random(args.seed)
     final = []
     for dec, share in zip(("workflow", "abstain", "clarify"), args.mix[1:], strict=True):
-        rows = by[dec][:]
-        rng.shuffle(rows)
-        final += rows[: round(args.n * share)]
+        k = round(args.n * share)
+        if dec in THEME_CAPS:
+            is_theme, cap = THEME_CAPS[dec]
+            final += cap_theme(by[dec], k, is_theme, cap, rng)
+        else:
+            rows = by[dec][:]
+            rng.shuffle(rows)
+            final += rows[:k]
     # Singles fill the rest, never above their share, and are chosen against the shortcut audit.
     # Never above the single share of the ACTUAL final set, even when another mode fell short of its quota.
     cap_by_share = math.floor(len(final) * args.mix[0] / (1 - args.mix[0]))
@@ -191,11 +220,14 @@ def select(args: argparse.Namespace) -> None:
     final += select_singles(by["single"], n_single, args.seed)
     rng.shuffle(final)
     path = Path(args.out_dir) / f"{args.split}.final.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as fh:
         for r in final:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     mix = collections.Counter(r["decision_type"] for r in final)
+    themes = {dec: round(sum(fn(r) for r in final if r["decision_type"] == dec) / max(1, mix.get(dec, 0)), 3) for dec, (fn, _) in THEME_CAPS.items()}
     print(json.dumps({"rows": len(final), "mix": {k: f"{v} ({v / max(1, len(final)):.1%})" for k, v in mix.items()},
+                      "theme_shares": {"clarify_region": themes["clarify"], "abstain_payment": themes["abstain"]},
                       "shortcuts_single": shortcut_rates(final), "path": str(path)}, indent=2))
 
 
@@ -217,6 +249,8 @@ def main() -> None:
     parser.add_argument("--max-rounds", type=int, default=12)
     parser.add_argument("--idx-start", type=int, default=0)
     parser.add_argument("--seed", type=int, default=20261205)
+    parser.add_argument("--targets", default="", help="absolute accepted-row targets, e.g. single=2100,workflow=840")
+    parser.add_argument("--pool-dirs", nargs="*", default=None, help="select: accepted pools to combine (default --out-dir)")
     parser.add_argument("--concurrency", default="", help="per-provider limits for this process, e.g. baseten=3,nebius=8")
     args = parser.parse_args()
     if args.concurrency:

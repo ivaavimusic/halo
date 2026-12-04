@@ -4,7 +4,17 @@ import random
 
 import pytest
 
-from marc.scenario_gen import Spec, assemble, grader_agrees, normalize_protocol, price_role_error, split_pools
+from marc.scenario_gen import (
+    ABSTAIN_BLOCKERS,
+    CLARIFY_FACTS,
+    Spec,
+    assemble,
+    grader_agrees,
+    normalize_protocol,
+    plan_specs,
+    price_role_error,
+    split_pools,
+)
 from marc.schema import DecisionRequest, MARCDecisionOutput, ServiceCandidate, WorkflowStep
 
 pytestmark = pytest.mark.cpu
@@ -80,3 +90,12 @@ def test_price_role_is_enforced_for_single_picks():
     assert price_role_error(req, cheap, True) == "" and price_role_error(req, pricey, False) == ""
     assert price_role_error(req, cheap, False) and price_role_error(req, pricey, True)
     assert price_role_error(req, cheap, None) == ""
+
+
+def test_clarify_and_abstain_specs_get_a_theme_and_singles_do_not():
+    cat = [seed(f"s{i}", 0.01) | {"name": f"B{i}", "provider": f"p{i}", "categories": ["C" if i % 2 else "D"]} for i in range(60)]
+    pools = {"train": cat, "eval_unseen": cat}
+    specs = plan_specs(pools, 12, "train", 3, types=["underspecified_clarify"] * 4 + ["infeasible_abstain"] * 4 + ["tradeoff_single"] * 4)
+    assert all(s.theme in CLARIFY_FACTS for s in specs if s.target == "clarify")
+    assert all(s.theme in ABSTAIN_BLOCKERS for s in specs if s.target == "abstain")
+    assert all(s.theme is None and s.pick_cheapest is not None for s in specs if s.target == "single")

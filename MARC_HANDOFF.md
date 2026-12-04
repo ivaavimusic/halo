@@ -687,3 +687,20 @@ caps; spend since the stage start counts against the new caps.
   data region; 70% of abstain rows hinge on "no card / USDC only"; 44% of singles mention a card rule. Stage 2
   fixes this with per-spec missing-fact / blocker assignment, a code check on the clarify question, and
   theme caps in selection (regional clarify <= 25%, card/USDC abstain <= 40%).
+
+## Stage 2 (auto-approved: every stage 1 gate passed) — start 2026-12-04T01:46:10+00:00
+
+Goal: ~10,000 MARC rows total (9,000 train + the 1,000 eval), budget <= $30 more, same 50% rule.
+
+Plan (written before spend):
+- Prompt v6: each clarify spec gets one of 14 missing facts, each abstain spec one of 12 blocking requirements;
+  code rejects a region question unless region was assigned; card/crypto rules only when the theme is payment.
+- Selection caps: region clarify <= 25% of clarify, payment-themed abstain <= 40% of abstain; singles keep the
+  shortcut balance; single <= 50%.
+- Catalog snapshot refreshed (`stage2_snapshot`, 2,028 services with grounded evidence vs ~440 in stage 1);
+  the brand split is unchanged (eval pool identical, checked).
+- New train targets (accepted): single 2,000, workflow 850, abstain 750, clarify 1,050 (~4,650 rows).
+  Eval refresh: 120 clarify + 60 abstain v6 rows so the eval obeys the same caps (eval stays 1,000 rows).
+- Caps (stage 2 only): **Nebius $13.5, Baseten $12.5, Mistral $3.5 = $29.5**. Cumulative after stage 2 at
+  most: Nebius ~$28 (of ~$100), Baseten ~$25.5 (of ~$200), Mistral ~$6.6 (of ~$100): all under 50%.
+  Expected ~$27-29 at ~$0.0058 per accepted row; if a cap stops the run the shortfall is reported.
