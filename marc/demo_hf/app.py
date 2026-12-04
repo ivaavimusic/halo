@@ -6,6 +6,7 @@ The engine loads in a background thread so /health answers {"ok": false} while t
 
 import json
 import math
+import os
 import re
 import threading
 import time
@@ -22,6 +23,8 @@ CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovabl
 RATE_PER_MINUTE = 6
 GLOBAL_RATE_PER_MINUTE = 60
 MAX_TRACKED_CLIENTS = 10_000
+# Proxies in front of the app that append to X-Forwarded-For. Confirm from the logged header after deploy.
+TRUSTED_PROXY_HOPS = int(os.environ.get("TRUSTED_PROXY_HOPS", "1"))
 DECISION_RE = re.compile(r'"decision_type"\s*:\s*"[^"]*"|"selected_services"\s*:\s*\[[^\]]*\]')
 HERE = Path(__file__).parent
 
@@ -30,6 +33,7 @@ SAMPLES = json.loads((HERE / "samples.json").read_text())
 BENCHMARKS = json.loads((HERE / "benchmarks.json").read_text())
 state: dict = {}
 engine_lock = threading.Lock()
+logged_first_caller = threading.Event()
 limiter = RateLimiter(RATE_PER_MINUTE, GLOBAL_RATE_PER_MINUTE, MAX_TRACKED_CLIENTS)
 
 
@@ -107,9 +111,14 @@ def decide(request: dict, http: Request) -> dict:
         req = _validated(request)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
-    # Spaces sit behind a proxy that appends the caller to X-Forwarded-For: use the rightmost entry, never a
-    # client-supplied one.
-    caller = caller_address(http.headers.get("x-forwarded-for"), http.client.host if http.client else None)
+    # Spaces sit behind proxies that append to X-Forwarded-For: take the entry TRUSTED_PROXY_HOPS from the right of
+    # all header lines joined, never a client-supplied one. The first call logs the full header to confirm the hop.
+    xff = http.headers.getlist("x-forwarded-for")
+    caller = caller_address(xff, http.client.host if http.client else None, TRUSTED_PROXY_HOPS)
+    if not logged_first_caller.is_set():
+        logged_first_caller.set()
+        print(f"first caller: x-forwarded-for={xff} client.host={http.client.host if http.client else None} "
+              f"hops={TRUSTED_PROXY_HOPS} -> {caller}", flush=True)  # noqa: T201
     refused = limiter.check(caller)
     if refused:
         raise HTTPException(429, refused)

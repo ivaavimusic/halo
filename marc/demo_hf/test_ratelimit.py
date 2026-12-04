@@ -35,3 +35,16 @@ def test_refused_callers_store_nothing_and_table_is_bounded():
         rl.check(f"c{i}")
         t[0] += 7
     assert len(rl.by_client) <= 20
+
+
+def test_extra_header_lines_cannot_win():
+    # A client-sent extra XFF line arrives before the proxy's line; joined, the proxy's entry is still rightmost.
+    assert caller_address(["6.6.6.6", "1.2.3.4, 9.9.9.9"], None) == "9.9.9.9"
+    assert caller_address(["1.2.3.4, 9.9.9.9", "6.6.6.6"], None, hops=2) == "9.9.9.9"
+
+
+def test_trusted_hops_skips_internal_proxy():
+    # user 9.9.9.9, then HF's internal proxy 10.0.0.5 appends: hops=2 picks the user, not the shared proxy.
+    assert caller_address("6.6.6.6, 9.9.9.9, 10.0.0.5", None, hops=2) == "9.9.9.9"
+    assert caller_address("6.6.6.6, 8.8.8.8, 10.0.0.5", None, hops=2) == "8.8.8.8"
+    assert caller_address("10.0.0.5", "172.16.0.1", hops=2) == "172.16.0.1"  # too few entries: connection address

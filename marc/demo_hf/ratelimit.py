@@ -5,14 +5,18 @@ import time
 from collections import deque
 
 
-def caller_address(xff: str | None, client_host: str | None) -> str:
-    """The caller as the Space's proxy saw it: the RIGHTMOST X-Forwarded-For entry, which the proxy appends.
+def caller_address(xff_lines: list[str] | str | None, client_host: str | None, hops: int = 1) -> str:
+    """The caller as our trusted proxies saw it: the entry ``hops`` places from the RIGHT of X-Forwarded-For.
 
-    Entries to its left come from the client and can be forged, so they are never used."""
-    if xff:
-        last = xff.split(",")[-1].strip()
-        if last:
-            return last
+    Every header line is joined first (a client cannot add a second line that wins). Entries left of the trusted hops
+    come from the client and are never used. ``hops`` is how many proxies in front of the app append an entry
+    (TRUSTED_PROXY_HOPS; confirm it from the logged header at deploy time)."""
+    if isinstance(xff_lines, str):
+        xff_lines = [xff_lines]
+    entries = [e.strip() for e in ",".join(xff_lines or []).split(",") if e.strip()]
+    hops = max(1, hops)
+    if len(entries) >= hops:
+        return entries[-hops]
     return client_host or "unknown"
 
 
