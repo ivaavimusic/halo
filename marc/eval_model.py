@@ -246,9 +246,10 @@ def main() -> None:
     )
     out.write_text(json.dumps(report, indent=2))  # the MARC part survives a failure of the general check
 
-    report["general"] = {
-        name: backend.choice_accuracy(items) for name, items in general_items(args.seed, args.mmlu_rows).items()
-    }
+    if args.mmlu_rows > 0:  # --mmlu-rows 0 skips the general check (small side sets such as MARC-realworld)
+        report["general"] = {
+            name: backend.choice_accuracy(items) for name, items in general_items(args.seed, args.mmlu_rows).items()
+        }
     report["minutes"] = round((time.time() - started) / 60, 1)
     out.write_text(json.dumps(report, indent=2))
     sys.stdout.write(json.dumps(report, indent=2) + "\n")
