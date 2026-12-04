@@ -30,13 +30,18 @@ def main() -> None:
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--max-length", type=int, default=16384, help="state + schema tokens; longer states are cut")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--eval-file", help="local JSONL in MARC-eval format instead of MARC-eval-unseen")
     args = parser.parse_args()
 
     path = snapshot_download(args.model)
     sys.path.insert(0, path)
     runtime = importlib.import_module("joint_schema_model")
     model, processor = runtime.load_release_model(path, device="cuda", dtype=torch.bfloat16)
-    rows = load_split(EVAL_DATASET, "test")
+    rows = (
+        [json.loads(line) for line in Path(args.eval_file).read_text(encoding="utf-8").splitlines() if line.strip()]
+        if args.eval_file
+        else load_split(EVAL_DATASET, "test")
+    )
     if args.limit:
         rows = rows[: args.limit]
 
