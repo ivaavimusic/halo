@@ -126,9 +126,17 @@ def run_llamacpp(url: str, pid: int, rows: list[dict], parallel: int) -> dict:
 
     def sample() -> None:
         while not peak["stop"]:
-            out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
-            if out:
-                peak["rss"] = max(peak["rss"], int(out) * 1024)
+            if platform.system() == "Darwin":  # top's MEM is the physical footprint, which includes Metal buffers
+                out = subprocess.run(["top", "-l", "1", "-pid", str(pid), "-stats", "mem"], capture_output=True,
+                                     text=True).stdout.strip().splitlines()
+                val = out[-1].strip().rstrip("+-") if out else ""
+                mult = {"K": 1e3, "M": 1e6, "G": 1e9}.get(val[-1:], 0)
+                if mult:
+                    peak["rss"] = max(peak["rss"], int(float(val[:-1]) * mult))
+            else:
+                out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+                if out:
+                    peak["rss"] = max(peak["rss"], int(out) * 1024)
             time.sleep(0.1)
 
     threading.Thread(target=sample, daemon=True).start()
@@ -157,7 +165,7 @@ def run_llamacpp(url: str, pid: int, rows: list[dict], parallel: int) -> dict:
             "hardware": platform.platform(), "dtype": Path(props.get("model_path", "")).name,
             "latencies": [x[2] for x in res],
             "batched_decisions_per_s": len(rows) / wall, "peak_memory_gb": round(peak["rss"] / 1e9, 2),
-            "memory_note": f"server process peak RSS (unified memory), {parallel} concurrent requests",
+            "memory_note": f"server process peak physical footprint (unified memory, incl. GPU buffers), {parallel} concurrent requests",
             "outputs": {x[0]: x[1] for x in res}}
 
 
