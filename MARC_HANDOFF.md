@@ -711,3 +711,7 @@ Plan (written before spend):
   model" and "language" were dropped (0-17% pass). Both runs restarted on v7.
 - v7 payment check narrowed to payment RULES (card, pay via USDC/crypto/x402/wallet); crypto task domains no longer flagged. It had caused most workflow repair failures (workflow pass 27%).
 - Workflows exempted from the payment-wording check (authors could not repair pay-per-request rails out; 16 of 34 workflow failures). Their payment share is reported at the end.
+- Eval refresh done (151 clarify, 61 abstain on v6/v7). New eval selection (`data/marc_llm/stage2_eval/
+  eval_unseen.final.jsonl`, 1,000 rows, 500/200/150/150): region clarify 5.3% (was 97%), payment abstain 33%
+  (was 66%), shortcuts 0.202 vs chance 0.203, 0 duplicates. v7 current round passes 56% (workflow 47%,
+  single 54%, clarify 59%, abstain 80%).
