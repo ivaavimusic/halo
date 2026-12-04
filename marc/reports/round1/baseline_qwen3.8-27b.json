@@ -1,0 +1,39 @@
+{
+  "model": "nebius:Qwen/Qwen3.8-27B",
+  "schema_hint": true,
+  "marc": {
+    "rows": 1000,
+    "exact_match": 0.871,
+    "valid_json_rate": 0.97,
+    "hard_violation_rate": 0.037,
+    "hard_violation_rate_of_picks": 0.0553,
+    "exact_match_single": 0.924,
+    "exact_match_workflow": 0.72,
+    "exact_match_abstain": 0.7933,
+    "exact_match_clarify": 0.9733,
+    "abstain_precision": 0.8264,
+    "abstain_recall": 0.7933,
+    "clarify_precision": 0.9299,
+    "clarify_recall": 0.9733,
+    "ece": 0.0503,
+    "brier": 0.0906
+  },
+  "typed": {
+    "rows": 1000,
+    "typed_accuracy": 0.881,
+    "decision_mode_accuracy": 0.903,
+    "single_pick_accuracy": 0.924,
+    "decision_ece": 0.0183,
+    "decision_brier": 0.0622
+  },
+  "errors": 0,
+  "latency_p50_s": 1.502,
+  "latency_p95_s": 2.438,
+  "spend": {
+    "nebius": {
+      "calls": 1000,
+      "usd": 2.5681
+    }
+  },
+  "usd_per_call": 0.002568
+}

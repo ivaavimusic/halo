@@ -38,7 +38,7 @@ partner_tracks:
 title: "MARC: Multi-protocol Agentic Reasoning & Commerce decision model"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-training Qwen3.5-0.8B with Halo (SFT + White Circle GRPO + System-1 joint decision head) to learn protocol-agnostic service selection, hard/soft constraint reasoning, trust evaluation, workflow composition, and abstention."
+description: "Halo SFT (full fine-tune of the text tower) of Qwen3.5-0.8B on MARC-train, a code-validated, cross-family-graded set of 9,999 multi-protocol service decisions (single pick, workflow DAG, abstain, clarify) plus tool-decision warm-up and general instruction rows. On 1,000 unseen-brand eval rows exact decision match goes from 0.261 to 0.926 and hard-constraint violations from 42.3% to 2.3%, with no loss on ARC-Challenge or MMLU."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -58,11 +58,11 @@ base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"       # ONE command that reproduces your result
+  config: "marc/configs/sft_qwen35_0.8b.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 2     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,18 +72,37 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "exact decision match on MARC-eval-unseen (decision mode + services + workflow DAG edges)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of 1,000 rows"
+  baseline: 0.261    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.926       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "greedy decoding, max 1,024 new tokens, vLLM 0.32 (Halo vllm-0.32.0-1.3.0 image), 1x H200, system prompt plus output-schema hint for both models; eval seeds 0/1/2 give identical MARC scores; base = Qwen/Qwen3.5-0.8B; training seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "exact match, all rows", baseline: 0.261, value: 0.926}
+    - {label: "exact match, single", baseline: 0.52, value: 0.962}
+    - {label: "exact match, workflow", baseline: 0.005, value: 0.82}
+    - {label: "exact match, abstain", baseline: 0.0, value: 0.9}
+    - {label: "exact match, clarify", baseline: 0.0, value: 0.973}
+    - {label: "hard-constraint violation rate (lower is better)", baseline: 0.423, value: 0.023}
+    - {label: "abstain precision", baseline: 0.0, value: 0.98}
+    - {label: "abstain recall", baseline: 0.0, value: 0.9}
+    - {label: "clarify precision", baseline: 0.0, value: 1.0}
+    - {label: "clarify recall", baseline: 0.0, value: 0.973}
+    - {label: "candidate-order consistency, seed 0", baseline: 0.287, value: 0.953}
+    - {label: "candidate-order consistency, seed 1", baseline: 0.317, value: 0.953}
+    - {label: "candidate-order consistency, seed 2", baseline: 0.353, value: 0.937}
+    - {label: "confidence ECE (lower is better)", baseline: 0.565, value: 0.1082}
+    - {label: "confidence Brier (lower is better)", baseline: 0.5479, value: 0.0859}
+    - {label: "ARC-Challenge test (general check)", baseline: 0.6203, value: 0.6604}
+    - {label: "MMLU 1,000-question sample, seed 0 (general check)", baseline: 0.454, value: 0.458}
+    - {label: "MMLU 1,000-question sample, seed 1 (general check)", baseline: 0.481, value: 0.519}
+    - {label: "MMLU 1,000-question sample, seed 2 (general check)", baseline: 0.442, value: 0.426}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -106,15 +125,21 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "singularity-layer/Singularity-MARC-0.8B"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "marc/configs/sft_qwen35_0.8b.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/sft.py marc/configs/sft_qwen35_0.8b.yaml --output_dir=/tmp/marc-sft"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "singularity-layer/MARC-train"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "marc/"      # path of the code that generated it
+  generated_with:      # models that generated the data, each as "<service>: <model>"
+    - "baseten: deepseek-ai/DeepSeek-V4-Flash-0731"
+    - "baseten: openai/gpt-oss-120b"
+    - "nebius: openai/gpt-oss-120b"
+    - "nebius: zai-org/GLM-5.3-Flash"
+    - "mistral: mistral-large-2512"
+    - "nebius: Qwen/Qwen3-30B-A3B-Instruct-2507"
+  eval_command: "python -m marc.eval_model --backend vllm --model singularity-layer/Singularity-MARC-0.8B --schema-hint --seed 0 --output /tmp/marc-eval/report.json"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "singularity-layer/MARC-eval-unseen"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -159,8 +184,11 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+artifacts:          # paths with logs, traces or profiles
+  - marc/reports/round1/
+  - marc/runs/registry.jsonl
+agents:             # coding agents used: - {name: "Claude Code", model: "..."}
+  - {name: "Claude Code", model: "claude-opus-5-5"}
 notes: ""           # free form: anything else the judges should know
 limitations: ""     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
