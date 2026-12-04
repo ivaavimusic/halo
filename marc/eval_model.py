@@ -25,7 +25,7 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download, list_repo_files
 from transformers import AutoTokenizer
 
-from marc.model_scoring import permutation_consistency, permuted_row, score, with_schema_hint
+from marc.model_scoring import decision_spans, permutation_consistency, permuted_row, score, with_schema_hint
 from marc.typed_decisions import answers_from_generation, score_typed
 
 logger = logging.getLogger(__name__)
@@ -106,10 +106,28 @@ class VLLMBackend:
         self.llm = LLM(model=name, dtype="bfloat16", max_model_len=12288, seed=0, enable_prefix_caching=True)
 
     def generate(self, prompts: dict[str, str], max_new_tokens: int) -> dict[str, str]:
+        """Greedy texts; ``self.token_confidence`` then holds, per row, the product of the probabilities of the tokens
+        that write the decision fields (``decision_type`` and ``selected_services``)."""
         ids = list(prompts)
-        params = self.sampling(temperature=0.0, max_tokens=max_new_tokens, stop=["<|im_end|>"])
+        params = self.sampling(temperature=0.0, max_tokens=max_new_tokens, stop=["<|im_end|>"], logprobs=0)
         outs = self.llm.generate([prompts[r] for r in ids], params)
-        return {rid: o.outputs[0].text for rid, o in zip(ids, outs, strict=True)}
+        self.token_confidence = {}
+        texts = {}
+        for rid, o in zip(ids, outs, strict=True):
+            gen = o.outputs[0]
+            texts[rid] = gen.text
+            spans = decision_spans(gen.text)
+            if not spans or not gen.logprobs:
+                continue
+            pos, logp = 0, 0.0
+            for tid, lp in zip(gen.token_ids, gen.logprobs, strict=False):
+                piece = self.tokenizer.decode([tid])
+                end = pos + len(piece)
+                if any(pos < b and end > a for a, b in spans):
+                    logp += lp[tid].logprob
+                pos = end
+            self.token_confidence[rid] = math.exp(logp)
+        return texts
 
     def choice_accuracy(self, items: list[tuple[str, list[str], int]]) -> float:
         letter_ids = [self.tokenizer(f" {c}", add_special_tokens=False)["input_ids"][-1] for c in LETTERS]
@@ -210,7 +228,7 @@ def main() -> None:
         "backend": args.backend,
         "seed": args.seed,
         "schema_hint": args.schema_hint,
-        "marc": score(rows, outputs),
+        "marc": score(rows, outputs, getattr(backend, "token_confidence", None)),
         "typed": score_typed(rows, {rid: answers_from_generation(t) for rid, t in outputs.items()}),
         "batched_seconds_per_row": round(seconds_per_row, 4),
     }

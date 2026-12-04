@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 from typing import Any
 
 from marc.eval_suite import compute_ece_and_brier
@@ -132,9 +133,39 @@ def _precision_recall(pred: list[str], gold: list[str], mode: str) -> tuple[floa
     return tp / max(1, sum(p == mode for p in pred)), tp / max(1, sum(g == mode for g in gold))
 
 
-def score(rows: list[dict[str, Any]], outputs: dict[str, str]) -> dict[str, Any]:
-    """Metrics over ``rows`` given each row id's raw model text."""
-    gold_modes, pred_modes, correct, confidences = [], [], [], []
+def auroc(scores: list[float], labels: list[int]) -> float | None:
+    """Probability that a correct row scores above a wrong one (ties count half); None with one class only."""
+    pos = sorted(s for s, y in zip(scores, labels, strict=True) if y)
+    neg = sorted(s for s, y in zip(scores, labels, strict=True) if not y)
+    if not pos or not neg:
+        return None
+    wins, j, k = 0.0, 0, 0
+    for p in pos:
+        while j < len(neg) and neg[j] < p:
+            j += 1
+        k = j
+        while k < len(neg) and neg[k] == p:
+            k += 1
+        wins += j + 0.5 * (k - j)
+    return round(wins / (len(pos) * len(neg)), 4)
+
+
+DECISION_FIELDS_RE = re.compile(r'"decision_type"\s*:\s*"[^"]*"|"selected_services"\s*:\s*\[[^\]]*\]')
+
+
+def decision_spans(text: str) -> list[tuple[int, int]]:
+    """Character spans of the decision-defining values (mode and chosen services) in a generated decision."""
+    start = text.rfind("</think>")
+    start = 0 if start < 0 else start
+    return [(m.start(), m.end()) for m in DECISION_FIELDS_RE.finditer(text, start)][:2]
+
+
+def score(
+    rows: list[dict[str, Any]], outputs: dict[str, str], token_confidence: dict[str, float] | None = None
+) -> dict[str, Any]:
+    """Metrics over ``rows`` given each row id's raw model text. ``token_confidence`` (the probability the model gave
+    its own decision fields) is scored for calibration beside the stated ``confidence``."""
+    gold_modes, pred_modes, correct, confidences, token_conf = [], [], [], [], []
     per_mode: dict[str, list[int]] = {m: [] for m in MODES}
     violations = picks = valid = 0
     for row in rows:
@@ -156,6 +187,7 @@ def score(rows: list[dict[str, Any]], outputs: dict[str, str]) -> dict[str, Any]
         correct.append(int(ok))
         per_mode[gold.decision_type].append(int(ok))
         confidences.append(pred.confidence if pred is not None else 0.0)
+        token_conf.append((token_confidence or {}).get(row["id"], 0.0) if pred is not None else 0.0)
     n = len(rows)
     ece, brier = compute_ece_and_brier(confidences, correct)
     out: dict[str, Any] = {
@@ -171,6 +203,10 @@ def score(rows: list[dict[str, Any]], outputs: dict[str, str]) -> dict[str, Any]
         p, r = _precision_recall(pred_modes, gold_modes, m)
         out[f"{m}_precision"], out[f"{m}_recall"] = round(p, 4), round(r, 4)
     out["ece"], out["brier"] = ece, brier
+    out["confidence_auroc"] = auroc(confidences, correct)
+    if token_confidence is not None:
+        out["token_ece"], out["token_brier"] = compute_ece_and_brier(token_conf, correct)
+        out["token_confidence_auroc"] = auroc(token_conf, correct)
     return out
 
 
