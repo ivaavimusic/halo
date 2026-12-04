@@ -827,3 +827,27 @@ model on an H200). The HF-transformers backend works but took over 20 min a seed
 *decision-question ECE of the typed models. Not yet measured: Jev (key 401; the working key is in the macOS Keychain,
 which agents must not read), Kev (needs its own server), Laya (pip package). Spend through round 1: see the registry
 (about $15.70: HF Jobs $13.09, Nebius $2.61).
+
+### Round 2: workflow and abstain rows twice (rejected)
+
+- Error analysis on the held-out dev split (192 MARC rows Halo held out in round 1, not the eval): misses were
+  workflow 6/41 (3 wrong services, 3 wrong edges), abstain 2/22 (both answered single), single 3/102, clarify 0/27.
+- Recipe `marc/configs/sft_qwen35_0.8b_r2.yaml`: round 1 plus `MARC-train:marc_workflow_abstain` (the existing 1,959
+  workflow + 1,478 abstain MARC rows, held-out rows excluded; no new data). 722 steps, 62.5 min job, $5.21.
+- Result vs round 1 on MARC-eval-unseen: EM 0.918 vs 0.926; workflow 0.820 vs 0.820; abstain 0.940 vs 0.900; single
+  0.936 vs 0.962; violations 0.021 vs 0.023; MMLU 3-seed mean 0.450 vs 0.468; held-out dev 0.932 vs 0.943.
+  Rule was "keep only if the eval improves without hurting ARC/MMLU": rejected. Round 1 stays the published model.
+- GRPO not started: workflow headroom remains (0.82 exact, 0.85 valid), but online GRPO needs a rollout server job,
+  a reward and a White Circle environment that do not exist yet; not worth the risk before the cutoff.
+
+### Calibration and extra benchmarks (no retrain)
+
+- Stated confidence does not rank errors (AUROC 0.435). The decision-token probability does: eval ECE 0.108 -> 0.023,
+  Brier 0.086 -> 0.053, AUROC 0.857 (held-out: ECE 0.048, AUROC 0.887). Reported by `marc.eval_model` as `token_*`.
+- Jev (jev-1.14.0) on the shared typed payload: 0.906 typed accuracy ($0.16 for 1,000 calls).
+- GPT-6.1-Terra (OpenRouter), 120-row stratified sample: EM 0.767 (over-abstains); MARC 0.942 on the same rows.
+- Laya's benchmark (LocalLLaMA/typed-decisions all/test, 2,000 decisions; no overlap with MARC-train): Jev 0.738,
+  CLEF-flash 0.700, xMESH 0.476, Kev 0.460, base 0.415, MARC r1 0.397, Laya 0.361. MARC beats base Laya there, not the
+  others: it is a specialist.
+- Valid workflow rate (rescored): MARC 0.850 vs exact 0.820; of 36 workflow misses 7 are valid alternatives, 24 miss a
+  capability or an ordering, 3 use an infeasible service, 2 abstain.

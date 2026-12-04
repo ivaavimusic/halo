@@ -1,0 +1,18 @@
+{
+  "model": "/outputs/round2/sft/checkpoint-722",
+  "runtime": "vllm",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.432,
+  "kl_from_gold": 1.1649,
+  "brier": 0.4396,
+  "ece": 0.316,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.4,
+    "customer_service": 0.366,
+    "invoice_processing": 0.514,
+    "security_incidents": 0.448
+  },
+  "minutes": 1.5
+}
