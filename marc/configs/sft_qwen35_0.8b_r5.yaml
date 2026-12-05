@@ -1,0 +1,51 @@
+# MARC SFT round 5a: from base, round 3's exact budget. One epoch over r5_mix, built by marc/r5_data.py:
+# pass A = round 3's rows; pass B = the same rows again with every MARC row's candidates reshuffled, ~7% of MARC rows
+# made sparse (no context, no structured constraints; same share per mode) and 245 near-miss pairs (abstain when the
+# closest candidate lacks the asked feature, single when one has it) in place of 245 single + 245 abstain pass-B rows.
+# The 192 round-1 held-out dev rows are excluded from both passes by id (one merged file changes Halo's 2% split).
+# One H200, inside the Halo image, from the root of this checkout, with r5_mix built at marc_r5_data/:
+#   python -m marc.r5_data --train-dir data/hf/MARC-train --heldout <heldout_marc.jsonl> \
+#       --avoid <eval_unseen.jsonl> --avoid <realworld.jsonl> --out marc_r5_data
+#   python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r5.yaml --output_dir=<dir outside the repo>
+# Score it: python -m marc.eval_model --backend vllm --model <output_dir>/checkpoint-<last> --schema-hint --output <report.json>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-0.8B
+text_only_model: true
+
+# --- Dataset ---
+dataset:
+- marc_r5_data/subsets/r5_mix/train.jsonl
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+packing: true
+max_length: 8192
+
+# --- Training ---
+use_peft: false
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0  # one pass over r5_mix = two passes over round 3's rows
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Checkpointing & evaluation ---
+output_dir: checkpoints/marc-sft-qwen35-0.8b-r5a
+eval_strategy: steps
+eval_steps: 100
+save_strategy: steps
+save_steps: 5000  # larger than the run: only the final step saves (output_dir/checkpoint-<last>)
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+seed: 42
+dataloader_num_workers: 2

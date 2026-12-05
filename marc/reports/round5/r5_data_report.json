@@ -1,0 +1,42 @@
+{
+ "rows": 46456,
+ "pass_a": 23228,
+ "pass_b": 23228,
+ "heldout_excluded": 192,
+ "heldout_ids_present": 0,
+ "pass_a_mix": {
+  "marc_single": 4897,
+  "general_instruction": 1773,
+  "marc_abstain": 1478,
+  "warmup_tool_decision": 5788,
+  "marc_workflow": 1959,
+  "marc_clarify": 1473,
+  "typed_decisions": 5860
+ },
+ "pass_b_mix": {
+  "marc_single": 4897,
+  "general_instruction": 1773,
+  "marc_abstain": 1478,
+  "warmup_tool_decision": 5788,
+  "marc_workflow": 1959,
+  "marc_clarify": 1473,
+  "typed_decisions": 5860
+ },
+ "near_miss": {
+  "abstain": 245,
+  "single": 245
+ },
+ "near_miss_dups_dropped": 0,
+ "near_miss_categories": 68,
+ "chars_pass_a": 155735442,
+ "chars_pass_b": 154025119,
+ "sparse_eligible_single": 336,
+ "sparse_eligible_abstain": 262,
+ "sparse_eligible_workflow": 269,
+ "sparse_eligible_clarify": 162,
+ "sparse_share": 0.0686,
+ "sparse_single": 336,
+ "sparse_abstain": 101,
+ "sparse_workflow": 134,
+ "sparse_clarify": 101
+}
