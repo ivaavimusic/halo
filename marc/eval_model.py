@@ -235,14 +235,21 @@ def main() -> None:
 
     perm_rows = rng.sample(rows, min(args.perm_rows, len(rows)))
     permuted = [permuted_row(r, rng) for r in perm_rows]
-    report["permutation"] = permutation_consistency(
-        perm_rows, outputs, backend.generate(prompts(permuted), args.max_new_tokens)
-    )
+    perm_outputs = backend.generate(prompts(permuted), args.max_new_tokens)
+    report["permutation"] = permutation_consistency(perm_rows, outputs, perm_outputs)
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".outputs.jsonl").write_text(
         "".join(json.dumps({"id": r, "text": t}) + "\n" for r, t in outputs.items())
+    )
+    # the permuted re-asks too (same ids, candidates in the new order), so order flips can be read row by row
+    out.with_suffix(".perm_outputs.jsonl").write_text(
+        "".join(
+            json.dumps({"id": r["id"], "order": [c["service_id"] for c in json.loads(r["request_json"])["candidates"]],
+                        "text": perm_outputs.get(r["id"], "")}) + "\n"
+            for r in permuted
+        )
     )
     out.write_text(json.dumps(report, indent=2))  # the MARC part survives a failure of the general check
 
