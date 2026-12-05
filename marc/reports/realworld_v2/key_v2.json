@@ -1,0 +1,1308 @@
+[
+ {
+  "id": "rw-e4bac11acd",
+  "url": "https://news.ycombinator.com/item?id=198502",
+  "title": "Ask YC: Subscription Billing For On-Demand Startup",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Chargebee"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_13b35d",
+    "svc_8a9080",
+    "svc_c59f49",
+    "svc_eb6bcc"
+   ],
+   "single_names": [
+    "Stripe",
+    "Zoho Invoice",
+    "Chargebee",
+    "Polar"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Several candidates state recurring/subscription billing: Chargebee, Stripe (REST, 'subscriptions'), Polar (SaaS billing), Zoho Invoice ('recurring billing'). Paystack excluded (scoped to African merchants); Stripe connector, GoCardless, Razorpay do not state recurring billing."
+ },
+ {
+  "id": "rw-d31c562d4d",
+  "url": "https://news.ycombinator.com/item?id=34830465",
+  "title": "Ask HN: Alternatives to Bing Search API",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Tavily Search API"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_554cce",
+    "svc_714ee0",
+    "svc_c53a0e"
+   ],
+   "single_names": [
+    "Exa Search",
+    "Tavily Search API",
+    "Exa Search"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Exa (REST and MCP) is also a legitimate search API, not a scraping operator. Scraper-based candidates stay excluded."
+ },
+ {
+  "id": "rw-1a96ed4da4",
+  "url": "https://news.ycombinator.com/item?id=23904420",
+  "title": "Affordable Forward Geocoding API?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "open-meteo-mcp-server"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_7932a5",
+    "svc_b1e1e1"
+   ],
+   "single_names": [
+    "open-meteo-mcp-server",
+    "2s-io/sdk"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Both state geocoding. v1 keyed only the weather server (its geocoding is place-name only); 2s-io states geocoding and is pay-per-call, which fits 'affordable'."
+ },
+ {
+  "id": "rw-d311d4beaa",
+  "url": "https://news.ycombinator.com/item?id=22118077",
+  "title": "Ask HN: How does Google maintain/update the information for the GeoCoding API?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-02805ff2dd",
+  "url": "https://news.ycombinator.com/item?id=28158792",
+  "title": "Can I cache my API response if it contains data from Google geocoding/places API",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-4c600e65e2",
+  "url": "https://news.ycombinator.com/item?id=39905596",
+  "title": "Ask HN: Which Authentication provider to use?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Better Auth"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_e72ca8"
+   ],
+   "single_names": [
+    "Better Auth"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-2927e865cb",
+  "url": "https://news.ycombinator.com/item?id=34200819",
+  "title": "Ask HN: Recommended user authentication/management provider with paid accounts?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [
+    "svc_a8a093"
+   ],
+   "single_names": [
+    "Memberstack"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "Memberstack states 'Auth & Payments' in one provider, the core ask. JWT-cookie validation is not stated, so abstain also stays accepted."
+ },
+ {
+  "id": "rw-175548d3b1",
+  "url": "https://news.ycombinator.com/item?id=14835688",
+  "title": "Ask HN: Is there mandarin speech-to-text API with result confidence per word?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-0a46a19b0e",
+  "url": "https://news.ycombinator.com/item?id=40269119",
+  "title": "Best Speech-to-text API with speaker diarization?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-1bbbe640d2",
+  "url": "https://news.ycombinator.com/item?id=30947854",
+  "title": "Ask HN: Is there a lightweight headless browser (to scrape SPAs)?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Playwright CLI"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_06124d"
+   ],
+   "single_names": [
+    "Playwright CLI"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-e3c58683ad",
+  "url": "https://news.ycombinator.com/item?id=39543080",
+  "title": "Ask HN: Storing Images in PostgreSQL vs. Object Storage for Large Datasets",
+  "v1_key": {
+   "decision_type": "workflow",
+   "services": [
+    "Cloud Storage API",
+    "AlloyDB API"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_70962f",
+    "svc_7ce2a0"
+   ],
+   "single_names": [
+    "DigitalOcean",
+    "Cloud Storage API"
+   ],
+   "workflow_sets": [
+    [
+     "svc_2b5957",
+     "svc_7641c9"
+    ],
+    [
+     "svc_2b5957",
+     "svc_7ce2a0"
+    ],
+    [
+     "svc_5c30a5",
+     "svc_7641c9"
+    ],
+    [
+     "svc_5c30a5",
+     "svc_7ce2a0"
+    ],
+    [
+     "svc_6599b2",
+     "svc_7641c9"
+    ],
+    [
+     "svc_6599b2",
+     "svc_7ce2a0"
+    ],
+    [
+     "svc_7641c9",
+     "svc_d0300c"
+    ],
+    [
+     "svc_7ce2a0",
+     "svc_d0300c"
+    ]
+   ]
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "DigitalOcean alone states both managed Postgres and object storage; the ask itself is 'PG or object storage', and Cloud Storage (object storage with references) answers it. Workflow of any object store + any Postgres also accepted (edges ignored)."
+ },
+ {
+  "id": "rw-3003693f5d",
+  "url": "https://news.ycombinator.com/item?id=16593119",
+  "title": "Ask HN: What are the best open source calendar APIs?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-69ddd847b4",
+  "url": "https://news.ycombinator.com/item?id=7723846",
+  "title": "Ask HN: What's everyone using for background job processing?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Upstash Redis"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_62509e",
+    "svc_e2bbce"
+   ],
+   "single_names": [
+    "Cloudflare Queues",
+    "Upstash Redis"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Cloudflare Queues (acknowledge/retry API) is also a job queue that can track and redeliver failed jobs. task-spooler (local linear queue) and Qakka (no stated features) stay excluded."
+ },
+ {
+  "id": "rw-cd0f4574da",
+  "url": "https://news.ycombinator.com/item?id=34200358",
+  "title": "Ask HN: Weather API Recommendations?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "api.zkrobotics.fr/x402/weather/forecast"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_25e507",
+    "svc_86b740",
+    "svc_a81792"
+   ],
+   "single_names": [
+    "NWS Weather & Aviation",
+    "api.zkrobotics.fr/x402/weather/forecast",
+    "United States Weather"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "US Weather MCP and NWS also give detailed forecasts (hourly, multi-day, alerts) at no cost. Current-conditions-only services stay excluded."
+ },
+ {
+  "id": "rw-1e3b31c4dc",
+  "url": "https://news.ycombinator.com/item?id=22127302",
+  "title": "Ask HN: Is there any free Weather API?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Weather API"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_25e507",
+    "svc_a81792",
+    "svc_b60373"
+   ],
+   "single_names": [
+    "NWS Weather & Aviation",
+    "United States Weather",
+    "Weather API"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "All three are $0 per call; paid x402 services fail 'free'. Zapier weather is a trigger, not an API."
+ },
+ {
+  "id": "rw-b08cae813f",
+  "url": "https://news.ycombinator.com/item?id=199892",
+  "title": "Ask HN: Streaming stock market data?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-404c58c0f5",
+  "url": "https://news.ycombinator.com/item?id=37816354",
+  "title": "Are there any FreeQuoteAPIs on GitHub to help familiarize the stock market?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-eeb287bc36",
+  "url": "https://news.ycombinator.com/item?id=32255747",
+  "title": "Ask HN: Free/low-cost crypto price APIs?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "CoinGecko"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_128c1a",
+    "svc_1cccbd",
+    "svc_291952",
+    "svc_3bf675",
+    "svc_47d923",
+    "svc_4e09a4",
+    "svc_81d0a5",
+    "svc_82190e",
+    "svc_fb51a0"
+   ],
+   "single_names": [
+    "www.x402financialdata.com/crypto-prices",
+    "crypto.openverbs.com/v1/price",
+    "crypto.apitoll.cloud/v1/crypto/price",
+    "Shumi",
+    "api.zkrobotics.fr/x402/crypto/price",
+    "api.kadec0.xyz/v1/token-price",
+    "chain.tollkit.dev/chain/history",
+    "BitcoinAverage",
+    "CoinGecko"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Any non-Binance/Kucoin crypto price API that is free or a fraction of a cent per call fits. Only DefiLlama is excluded (evidence: $300/month API)."
+ },
+ {
+  "id": "rw-f53730ac8e",
+  "url": "https://news.ycombinator.com/item?id=36909289",
+  "title": "Ask HN: Image Generation Through API",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "www.trezalabs.com/api/x402/image"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_015b3e",
+    "svc_3b65f8",
+    "svc_53cb68",
+    "svc_5a7228",
+    "svc_70507a",
+    "svc_c9d05f",
+    "svc_ce5bfe",
+    "svc_e0551a",
+    "svc_ece7a0"
+   ],
+   "single_names": [
+    "AceDataCloud/MCPSeedream",
+    "gpu-bridge/mcp-server",
+    "blockrun.ai/api/v1/images/generations",
+    "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+    "j-east/pixel-surgeon-mcp",
+    "SureScaleAI/openai-gpt-image-mcp",
+    "www.trezalabs.com/api/x402/image",
+    "OpenAI: GPT-5.4 Image 2",
+    "Glitterly"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Any image-generation API fits; no budget or style limit. EverArt excluded (archived)."
+ },
+ {
+  "id": "rw-28d9f35ca8",
+  "url": "https://news.ycombinator.com/item?id=13327877",
+  "title": "Ask HN: What is the “stack” for streaming/transcoding video?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "ffmpeg"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_20ca61",
+    "svc_3e3c34",
+    "svc_3ec8b9"
+   ],
+   "single_names": [
+    "ffmpeg",
+    "Transcoder API",
+    "api.video"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "The ask is 'tools or services'; GCP Transcoder and api.video both state video transcoding for streaming."
+ },
+ {
+  "id": "rw-472667c748",
+  "url": "https://news.ycombinator.com/item?id=37515176",
+  "title": "Ask HN: Helpdesk/ticketing software for small SaaS company",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Zoho Desk"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_7ec16d"
+   ],
+   "single_names": [
+    "Zoho Desk"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-0f2f49b198",
+  "url": "https://news.ycombinator.com/item?id=23686265",
+  "title": "Ask HN: Standalone Helpdesk Software?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Freshdesk"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_276bea"
+   ],
+   "single_names": [
+    "Freshdesk"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-238a63b27d",
+  "url": "https://news.ycombinator.com/item?id=18622284",
+  "title": "Ask HN: Need for a human-powered text-to-speech API?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-0289acbeba",
+  "url": "https://news.ycombinator.com/item?id=245559",
+  "title": "Ask HN: Is there any text-to-speech API or library for web apps?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Cloud Text-to-Speech API"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_0bd07a",
+    "svc_259ad2",
+    "svc_397c02",
+    "svc_3b65f8",
+    "svc_7ab345",
+    "svc_86394b",
+    "svc_bef1e6",
+    "svc_fe702d"
+   ],
+   "single_names": [
+    "IBM Text to Speech",
+    "api.language123.net/v1/tts",
+    "kino402.com/v1/audio/tts",
+    "gpu-bridge/mcp-server",
+    "bilbop",
+    "Cloud Text-to-Speech API",
+    "Amazon Polly",
+    "voice.madebydevx.com/v1/tts"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Any HTTP TTS API can be called from server-side Python on App Engine with dynamic text."
+ },
+ {
+  "id": "rw-b71b2982a5",
+  "url": "https://news.ycombinator.com/item?id=29742222",
+  "title": "Ask HN: Where best to host multiple side projects?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "DigitalOcean"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_450299",
+    "svc_70962f"
+   ],
+   "single_names": [
+    "Hetzner Cloud",
+    "DigitalOcean"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Hetzner Cloud VPS (Linux, SSH, cron, many domains, ~$4-6/mo) fits as well as DigitalOcean. PaaS candidates without stated SSH stay excluded."
+ },
+ {
+  "id": "rw-192e816578",
+  "url": "https://news.ycombinator.com/item?id=33954435",
+  "title": "Ask HN: Database Hosting",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-c241c22dc9",
+  "url": "https://news.ycombinator.com/item?id=46149781",
+  "title": "Ask HN: Anyone here self-hosting databases and needing advanced features?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-b409d1bfce",
+  "url": "https://news.ycombinator.com/item?id=16808876",
+  "title": "What is better to do on the shortest com domain ḷ.com? Url shortener? Iframes?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Short.io"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_91b043"
+   ],
+   "single_names": [
+    "Short.io"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-3dbe5a6663",
+  "url": "https://softwarerecs.stackexchange.com/questions/12012/looking-for-fee-free-services-to-transfer-small-amounts-of-money-between-account",
+  "title": "Looking for fee free services to transfer small amounts of money between accounts owned by the same person",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-835e8e3ff6",
+  "url": "https://softwarerecs.stackexchange.com/questions/16588/public-api-for-sunrise-sunset-data",
+  "title": "Public API for sunrise/sunset data",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "api.qist.info/api/prayer-times"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_f285d4"
+   ],
+   "single_names": [
+    "api.qist.info/api/prayer-times"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-2c8761680e",
+  "url": "https://softwarerecs.stackexchange.com/questions/18957/crypto-currency-price-api-with-price-listed-in-usd",
+  "title": "Crypto-Currency price API with price listed in USD?",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "CoinXview"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_7ad595",
+    "svc_8c1a36"
+   ],
+   "single_names": [
+    "CoinXview",
+    "Coinpaprika"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": false,
+  "reason": "Coinpaprika also has auth 'none' (no login) and multi-coin USD prices. API-key candidates fail 'no account'."
+ },
+ {
+  "id": "rw-551bd6acba",
+  "url": "https://softwarerecs.stackexchange.com/questions/190/tool-that-displays-outline-of-html5-documents",
+  "title": "Tool that displays outline of HTML5 documents",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-794d644b9d",
+  "url": "https://softwarerecs.stackexchange.com/questions/52480/what-are-some-open-source-alternatives-to-firebase",
+  "title": "What are some open source alternatives to Firebase?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-3b895d931e",
+  "url": "https://softwarerecs.stackexchange.com/questions/25623/online-flexible-survey-constructor-maybe-kind-of-decision-making-software",
+  "title": "Online flexible survey constructor (maybe kind of decision making software)",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-4de99c16f6",
+  "url": "https://softwarerecs.stackexchange.com/questions/3340/javascript-html5-based-solution-for-a-t-shirt-design-tool",
+  "title": "JavaScript/HTML5 based solution for a t-shirt design tool",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-1ca97723f1",
+  "url": "https://softwarerecs.stackexchange.com/questions/18789/is-there-an-alternative-google-play-store-app",
+  "title": "Is there an alternative Google Play Store app?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-21086e4069",
+  "url": "https://softwarerecs.stackexchange.com/questions/40128/voice-control-without-cloud-service",
+  "title": "Voice control without cloud service",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-fa12572e32",
+  "url": "https://softwarerecs.stackexchange.com/questions/4075/free-offline-geocoding",
+  "title": "Free offline geocoding",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-592b401461",
+  "url": "https://softwarerecs.stackexchange.com/questions/54566/openstreetmap-based-geocoding-geolocation-maps-places-api",
+  "title": "OpenStreetMap-based geocoding/geolocation/maps/places API",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-3bce336625",
+  "url": "https://softwarerecs.stackexchange.com/questions/30095/batch-geocoding-software-that-works-in-japan",
+  "title": "Batch geocoding software that works in Japan",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-58ec495c2f",
+  "url": "https://softwarerecs.stackexchange.com/questions/52520/reverse-geocoding-api-to-check-if-location-is-residential",
+  "title": "Reverse geocoding API to check if location is residential",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "openstreetmap-mcp-server"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_557755"
+   ],
+   "single_names": [
+    "openstreetmap-mcp-server"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-ee5f7399a5",
+  "url": "https://softwarerecs.stackexchange.com/questions/2010/how-can-i-send-one-off-faxes-to-a-usa-recipient-online",
+  "title": "How can I send one-off faxes to a USA recipient online?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [
+    "svc_2c5e7c"
+   ],
+   "single_names": [
+    "ClickSend SMS"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "ClickSend states fax and per-message billing (no subscription). Same-day sending and PayPal are unverified, so abstain also stays accepted."
+ },
+ {
+  "id": "rw-e213499e19",
+  "url": "https://softwarerecs.stackexchange.com/questions/499/work-planning-and-time-protocolling-tool-preferably-with-invoice-generator",
+  "title": "Work planning and time protocolling tool (preferably with invoice generator)",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-74a0505ae2",
+  "url": "https://softwarerecs.stackexchange.com/questions/10298/android-app-to-convert-handwritten-math-equations-to-latex-code",
+  "title": "Android app to convert handwritten math equations to LaTeX code",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-32ccced17b",
+  "url": "https://softwarerecs.stackexchange.com/questions/3034/looking-for-ocr-api-on-mobile-platform",
+  "title": "Looking for OCR API on mobile platform",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [
+    "svc_3b65f8",
+    "svc_48b4e6",
+    "svc_5c3e78",
+    "svc_84b702"
+   ],
+   "single_names": [
+    "gpu-bridge/mcp-server",
+    "PDF.co",
+    "Cloud Vision API",
+    "Micro-SaaS AI Suite"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "A cloud OCR API is callable from Android, iOS and Windows Phone apps; the v1 abstain (no stated on-device support) also stays accepted."
+ },
+ {
+  "id": "rw-e23cdf06d2",
+  "url": "https://softwarerecs.stackexchange.com/questions/14969/ide-specifically-for-layout-and-design-of-regular-web-applications",
+  "title": "IDE specifically for layout and design of regular web applications?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-721fe3f14e",
+  "url": "https://softwarerecs.stackexchange.com/questions/979/any-collaborative-tool-website-to-localize-an-android-app",
+  "title": "Any collaborative tool/website to localize an Android app?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-437d08e645",
+  "url": "https://softwarerecs.stackexchange.com/questions/13689/which-latex-editor-can-i-use-to-create-a-sane-book-publishing-workflow-for-non-s",
+  "title": "Which LaTeX editor can I use to create a sane book publishing workflow for non-savvy writers?",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [],
+   "single_names": [],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-0f02be6b4e",
+  "url": "https://www.reddit.com/r/webdev/comments/1m68dcf/is_there_a_good_api_documentation_tool",
+  "title": "Is there a good API documentation tool? : r/webdev",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "blume"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_901e03"
+   ],
+   "single_names": [
+    "blume"
+   ],
+   "workflow_sets": []
+  },
+  "changed": false,
+  "ambiguous": false,
+  "reason": "unchanged"
+ },
+ {
+  "id": "rw-12d7308948",
+  "url": "https://www.reddit.com/r/AI_Agents",
+  "title": "AI Agents - Reddit",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Aether Bridge"
+   ]
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [
+    "svc_18832f"
+   ],
+   "single_names": [
+    "Aether Bridge"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "v1 itself says the web dashboard is not confirmed for Aether Bridge; under the contract (unstated = unverified) abstain is equally defensible."
+ },
+ {
+  "id": "rw-076e59eaee",
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/1g5ol41/i_made_a_tool_to_find_the_cheapestfastest_llm_api",
+  "title": "I made a tool to find the cheapest/fastest LLM API providers - Reddit",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Tencent: Hy4 flash"
+   ]
+  },
+  "accept": {
+   "modes": [],
+   "single": [
+    "svc_bd1234",
+    "svc_e44416",
+    "svc_f75ad4"
+   ],
+   "single_names": [
+    "OpenRouter",
+    "OpenAI: GPT-6 Luna",
+    "Tencent: Hy4 flash"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "'Cheapest and fastest' has no single winner: Hy4 flash (cheapest), GPT-6 Luna (fast, next cheapest), OpenRouter (router that sorts providers by price/speed). Batch variants are not fast and stay excluded."
+ },
+ {
+  "id": "rw-67ed412658",
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/1sfn7mh/autonomous_ai_agents_paying_for_apisanyone",
+  "title": "Autonomous AI agents paying for APIs—anyone experimenting with ...",
+  "v1_key": {
+   "decision_type": "single",
+   "services": [
+    "Singularity Compute"
+   ]
+  },
+  "accept": {
+   "modes": [
+    "clarify"
+   ],
+   "single": [
+    "svc_258a28",
+    "svc_3f85ea",
+    "svc_e0ed56"
+   ],
+   "single_names": [
+    "Singularity Compute",
+    "rhein1/agoragentic-integrations",
+    "x711io - universal gas station market and intelligence"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "The ask names no specific service; generic x402 pay-per-call platforms (agent marketplace, multi-tool API) fit as well as Singularity Compute, and clarify ('which service?') is defensible."
+ },
+ {
+  "id": "rw-55da48588f",
+  "url": "https://www.reddit.com/r/selfhosted/comments/1nz1el4/which_mail_server_for_self_hosted_apps",
+  "title": "Which Mail Server for self hosted apps? : r/selfhosted - Reddit",
+  "v1_key": {
+   "decision_type": "abstain",
+   "services": []
+  },
+  "accept": {
+   "modes": [
+    "abstain"
+   ],
+   "single": [
+    "svc_24ac8e",
+    "svc_611a55",
+    "svc_8ebe20"
+   ],
+   "single_names": [
+    "SendGrid",
+    "Mailchimp Transactional",
+    "ActiveCampaign Postmark"
+   ],
+   "workflow_sets": []
+  },
+  "changed": true,
+  "ambiguous": true,
+  "reason": "Post title is 'mail server for self-hosted apps' and the quoted answer recommends a cloud relay for deliverability; transactional relays fit that reading. The self-hosted-server reading (abstain) stays accepted."
+ }
+]

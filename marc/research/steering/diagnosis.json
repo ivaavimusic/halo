@@ -1,0 +1,148 @@
+{
+ "marc_rows": 9999,
+ "modes": {
+  "single": 4999,
+  "abstain": 1500,
+  "workflow": 2000,
+  "clarify": 1500
+ },
+ "abstain_rows": 1500,
+ "abstain_by_why": {
+  "other_limit_only": 663,
+  "mixed_capability_and_limit": 424,
+  "budget_and_other_limit": 344,
+  "budget_only": 59,
+  "capability_gap_every_candidate": 10
+ },
+ "abstain_loose_capability_mention": {
+  "some_candidates_capability_others_limits": 1038,
+  "no_capability_reason_at_all": 377,
+  "every_candidate_reason_mentions_a_missing_capability": 85
+ },
+ "capability_gap_rows_where_capability_is_stated": {
+  "structured_capabilities_constraint": 8,
+  "intent_text_only": 2
+ },
+ "abstain_examples": {
+  "mixed_capability_and_limit": [
+   {
+    "id": "marc-e1d08067e14660ac",
+    "intent": "I need to convert amounts between currencies and then record the transaction in my accounting system each month.",
+    "reasons": [
+     "pricing.unit_cost_usd 0.012 > hard budget 0.005",
+     "pricing.unit_cost_usd 0.009 > hard budget 0.005",
+     "missing workflow_integration capability required by hard constraint"
+    ]
+   },
+   {
+    "id": "marc-b0427b8a48cd9d14",
+    "intent": "I need to pull customer data from my CRM, generate a PDF report, and store the report in a compliant EU\u2011resident storage before shipping a printed copy.",
+    "reasons": [
+     "Does not provide required secure_storage capability.",
+     "Does not provide required secure_storage capability.",
+     "Does not provide required secure_storage capability."
+    ]
+   }
+  ],
+  "budget_and_other_limit": [
+   {
+    "id": "marc-eac4a130df1be5e9",
+    "intent": "I need a free messaging service I can call from my prototype without using a credit card.",
+    "reasons": [
+     "pricing.unit_cost_usd > 0 and protocol != rest",
+     "capabilities missing messaging and protocol != rest",
+     "attributes.region != us-east-1"
+    ]
+   },
+   {
+    "id": "marc-3c6ecd97fc16547a",
+    "intent": "I need a quick, latency-critical turn-based survival game simulation for a demo. It must run locally on my machine with no cloud calls, cost nothing per run, an",
+    "reasons": [
+     "verified_identity is false",
+     "p95_startup_ms is 250, exceeds 200",
+     "verified_identity is false and p95_startup_ms is 300, exceeds 200"
+    ]
+   }
+  ],
+  "other_limit_only": [
+   {
+    "id": "marc-ff8db8a45c91ddd0",
+    "intent": "I need to onboard new employees, analyze song lyrics for marketing, and process their payroll credit cards.",
+    "reasons": [
+     "auth.card_required false (hard constraint)",
+     "auth.card_required false",
+     "auth.card_required false"
+    ]
+   },
+   {
+    "id": "marc-b9c02bf14f15c678",
+    "intent": "I need a service that can process incoming customer calls and convert them into text transcripts for my crypto\u2011only AI agent.",
+    "reasons": [
+     "Missing required HIPAA compliance certification.",
+     "Missing required HIPAA compliance certification.",
+     "Compliance list does not contain HIPAA."
+    ]
+   }
+  ],
+  "budget_only": [
+   {
+    "id": "marc-f8183f06e1d75c4e",
+    "intent": "I need to add a marketing automation step to my workflow that can add new leads to our CRM.",
+    "reasons": [
+     "pricing.unit_cost_usd unknown but service is premium; exceeds $5 budget assumption",
+     "pricing.unit_cost_usd unknown; assumed > $5 per call",
+     "pricing.unit_cost_usd 7.5 > 5"
+    ]
+   },
+   {
+    "id": "marc-6c983ca399d2af09",
+    "intent": "I need a DeFi data service that can give me token price quotes, but I can only spend a fraction of a cent per API call and I prefer open\u2011source solutions when q",
+    "reasons": [
+     "pricing.unit_cost_usd missing \u2192 cannot verify \u2264 $0.001",
+     "pricing.unit_cost_usd missing \u2192 cannot verify \u2264 $0.001",
+     "pricing.unit_cost_usd = 0 (free tier) but free tier limits usage; per\u2011call cost unknown \u2192 constraint violated"
+    ]
+   }
+  ],
+  "capability_gap_every_candidate": [
+   {
+    "id": "marc-1e944a52883f374e",
+    "intent": "I need a tool to manipulate spreadsheet data while ensuring full audit logging and compliance with regulatory certifications.",
+    "reasons": [
+     "missing required capability secure_audit_logging",
+     "missing required capability secure_audit_logging",
+     "missing required capability secure_audit_logging"
+    ]
+   },
+   {
+    "id": "marc-17bc443a21dd9485",
+    "intent": "I need a tool to establish a secure remote connection with high throughput tunneling.",
+    "reasons": [
+     "Missing required capability high_throughput_tunneling.",
+     "Missing required capability high_throughput_tunneling.",
+     "Missing required capability high_throughput_tunneling."
+    ]
+   }
+  ]
+ },
+ "train_field_shape": {
+  "empty_context": 11,
+  "no_structured": 424,
+  "no_budget": 1991,
+  "empty_nl": 433,
+  "short_intent": 6093
+ },
+ "real_ask_shaped_rows": {
+  "no_context_no_structured_no_budget": 7,
+  "  of which clarify": 6,
+  "  ... and intent <= 200 chars": 7,
+  "  of which single": 1
+ },
+ "realworld_field_shape_53": {
+  "empty_context": 53,
+  "no_structured": 53,
+  "no_budget": 53,
+  "empty_nl": 18,
+  "short_intent": 36
+ }
+}

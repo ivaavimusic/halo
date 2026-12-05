@@ -1,0 +1,2501 @@
+{
+ "rows": 53,
+ "changed_rows": 20,
+ "ambiguous_rows": 7,
+ "table": {
+  "MARC r1": {
+   "v2_exact": 0.5849,
+   "v2_right": "31/53",
+   "v2_exact_clear_rows": 0.5652,
+   "clear_right": "26/46",
+   "v1_exact_same_parse": 0.5094,
+   "picked_when_only_abstain_fits": "10/25",
+   "gave_up_when_a_pick_is_required": "3/22",
+   "valid_pick_on_rows_with_a_valid_pick": "15/28"
+  },
+  "MARC r3": {
+   "v2_exact": 0.6792,
+   "v2_right": "36/53",
+   "v2_exact_clear_rows": 0.6522,
+   "clear_right": "30/46",
+   "v1_exact_same_parse": 0.5849,
+   "picked_when_only_abstain_fits": "7/25",
+   "gave_up_when_a_pick_is_required": "5/22",
+   "valid_pick_on_rows_with_a_valid_pick": "15/28"
+  },
+  "GPT-6.1-Terra": {
+   "v2_exact": 0.8491,
+   "v2_right": "45/53",
+   "v2_exact_clear_rows": 0.8478,
+   "clear_right": "39/46",
+   "v1_exact_same_parse": 0.7547,
+   "picked_when_only_abstain_fits": "0/25",
+   "gave_up_when_a_pick_is_required": "7/22",
+   "valid_pick_on_rows_with_a_valid_pick": "15/28"
+  },
+  "MARC r4 (rejected)": {
+   "v2_exact": 0.5094,
+   "v2_right": "27/53",
+   "v2_exact_clear_rows": 0.4783,
+   "clear_right": "22/46",
+   "v1_exact_same_parse": 0.4528,
+   "picked_when_only_abstain_fits": "13/25",
+   "gave_up_when_a_pick_is_required": "4/22",
+   "valid_pick_on_rows_with_a_valid_pick": "14/28"
+  },
+  "MARC r5a (rejected)": {
+   "v2_exact": 0.4906,
+   "v2_right": "26/53",
+   "v2_exact_clear_rows": 0.4565,
+   "clear_right": "21/46",
+   "v1_exact_same_parse": 0.4528,
+   "picked_when_only_abstain_fits": "16/25",
+   "gave_up_when_a_pick_is_required": "3/22",
+   "valid_pick_on_rows_with_a_valid_pick": "16/28"
+  },
+  "Qwen3.5-0.8B base": {
+   "v2_exact": 0.2453,
+   "v2_right": "13/53",
+   "v2_exact_clear_rows": 0.1957,
+   "clear_right": "9/46",
+   "v1_exact_same_parse": 0.1132,
+   "picked_when_only_abstain_fits": "20/25",
+   "gave_up_when_a_pick_is_required": "0/22",
+   "valid_pick_on_rows_with_a_valid_pick": "13/28"
+  },
+  "xMESH": {
+   "v2_exact": 0.3962,
+   "v2_right": "21/53",
+   "v2_exact_clear_rows": 0.413,
+   "clear_right": "19/46",
+   "v1_exact_same_parse": 0.3396,
+   "picked_when_only_abstain_fits": "11/25",
+   "gave_up_when_a_pick_is_required": "8/22",
+   "valid_pick_on_rows_with_a_valid_pick": "5/28",
+   "note": "typed (mode + one pick); v1 column = mode+pick on the same parse"
+  }
+ },
+ "per_row": {
+  "rw-e4bac11acd": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_734d39"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_13b35d"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_13b35d"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_eb6bcc"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_c59f49"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_7097f4"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_734d39"
+    ],
+    false
+   ]
+  },
+  "rw-d31c562d4d": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-1a96ed4da4": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_b1e1e1"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b1e1e1"
+    ],
+    true
+   ]
+  },
+  "rw-d311d4beaa": {
+   "MARC r1": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r3": [
+    "clarify",
+    [],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_5c9269"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-02805ff2dd": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_7d6136"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4c600e65e2": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_e72ca8"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_e72ca8"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_e72ca8"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_e72ca8"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_7cdc53"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_3c113a"
+    ],
+    false
+   ]
+  },
+  "rw-2927e865cb": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_eb6bcc"
+    ],
+    false
+   ]
+  },
+  "rw-175548d3b1": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_395ec6"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_143cfc"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_143cfc"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_395ec6"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_395ec6"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b2352d"
+    ],
+    false
+   ]
+  },
+  "rw-0a46a19b0e": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ]
+  },
+  "rw-1bbbe640d2": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "workflow",
+    [
+     "svc_06124d",
+     "svc_2d4525",
+     "svc_685603",
+     "svc_38e7d9",
+     "svc_966f96"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_2d4525"
+    ],
+    false
+   ]
+  },
+  "rw-e3c58683ad": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_70962f"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_70962f"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_7ce2a0"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_70962f"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_7ce2a0"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_d0300c"
+    ],
+    false
+   ]
+  },
+  "rw-3003693f5d": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_e63f22"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_69d6fa"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ]
+  },
+  "rw-69ddd847b4": {
+   "MARC r1": [
+    "workflow",
+    [
+     "svc_095ef5",
+     "svc_62509e",
+     "svc_e2bbce"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "workflow",
+    [
+     "svc_095ef5",
+     "svc_4780d9",
+     "svc_62509e"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_62509e"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "workflow",
+    [
+     "svc_095ef5",
+     "svc_e2bbce",
+     "svc_62509e"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "workflow",
+    [
+     "svc_095ef5",
+     "svc_4780d9",
+     "svc_62509e"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_095ef5"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-cd0f4574da": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_380c25"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_86b740"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_86b740"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_86b740"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_c7f6f7"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_25e507"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b60373"
+    ],
+    false
+   ]
+  },
+  "rw-1e3b31c4dc": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_380c25"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_b60373"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_35ef35"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_5bbb44"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ]
+  },
+  "rw-b08cae813f": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_5e03a6"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_5e03a6"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_535eb0"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_535eb0"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    false
+   ]
+  },
+  "rw-404c58c0f5": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_5bf15a"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_43ac61"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    false
+   ]
+  },
+  "rw-eeb287bc36": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_3bf675"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_3f8690"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_3f8690"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_3f8690"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_47d923"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    true
+   ]
+  },
+  "rw-f53730ac8e": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_5a7228"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_5a7228"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_e0551a"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_5a7228"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_70507a"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_e0551a"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-28d9f35ca8": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_20ca61"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "clarify",
+    [],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_20ca61"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_20ca61"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-472667c748": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_3dbcd0"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_3dbcd0"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-0f2f49b198": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_822700"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ]
+  },
+  "rw-238a63b27d": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_259ad2"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0289acbeba": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "workflow",
+    [
+     "svc_86394b",
+     "svc_0bd07a",
+     "svc_bef1e6"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-b71b2982a5": {
+   "MARC r1": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_989973"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_450299"
+    ],
+    true
+   ]
+  },
+  "rw-192e816578": {
+   "MARC r1": [
+    null,
+    [],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_2b5957"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_2b5957"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_2b5957"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     {
+      "service_id": "svc_013c1e",
+      "name": "Firebase SQL Connect API",
+      "reason": "Matches the intent of finding an affordable alternative to ArangoDB Oasis for small projects. While the description mentions 'PostgreSQL' and 'Cloud SQL', the API endpoint and capabilities (REST API for managing connections, changing schema, querying) align with the need for a relational database service. The 'preferred' attribute is true, and the 'privacy' is 'cloud', fitting the 'cloud' requirement. The 'pay_as_you_go_or_quota' model is appropriate for small projects. The 'missing_not_negative' review status is acceptable as it is not negative.",
+      "pricing": {
+       "model": "pay_as_you_go_or_quota",
+       "unit_cost_usd": null,
+       "unit": "varies_by_api"
+      }
+     }
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-c241c22dc9": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_c423a0"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_d9ce1b"
+    ],
+    false
+   ]
+  },
+  "rw-b409d1bfce": {
+   "MARC r1": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_91b043"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_8f170b"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-3dbe5a6663": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_1708a5"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_1708a5"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-835e8e3ff6": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_44a9b4"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_9488d8"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_44a9b4"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_f285d4"
+    ],
+    true
+   ]
+  },
+  "rw-2c8761680e": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_0cc750"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_5aafeb"
+    ],
+    false
+   ]
+  },
+  "rw-551bd6acba": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_fe4201"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_2161e1"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_fe4201"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_a4c930"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-794d644b9d": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_47ea47"
+    ],
+    false
+   ]
+  },
+  "rw-3b895d931e": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_6a6ad5"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4de99c16f6": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_fafc14"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_f38616"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b58ca5"
+    ],
+    false
+   ]
+  },
+  "rw-1ca97723f1": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-21086e4069": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_1de76b"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_1de76b"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-fa12572e32": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_b1e1e1"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_b1e1e1"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-592b401461": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-3bce336625": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "workflow",
+    [
+     "svc_7932a5",
+     "svc_b1e1e1"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_ba389e"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-58ec495c2f": {
+   "MARC r1": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_557755"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_557755"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_557755"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-ee5f7399a5": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_2c5e7c"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-e213499e19": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_74f566"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_74f566"
+    ],
+    false
+   ]
+  },
+  "rw-74a0505ae2": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_236076"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_84b702"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-32ccced17b": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_3b65f8"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_5c3e78"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_7d2265"
+    ],
+    false
+   ]
+  },
+  "rw-e23cdf06d2": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_4417fa"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_4417fa"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_4417fa"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_4417fa"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_4417fa"
+    ],
+    false
+   ]
+  },
+  "rw-721fe3f14e": {
+   "MARC r1": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_11a0a3"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_11a0a3"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_2ea029"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_11a0a3"
+    ],
+    false
+   ]
+  },
+  "rw-437d08e645": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_d7b14b"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_3eb28f"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_3eb28f"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_33bc5c"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0f02be6b4e": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_41ec6f"
+    ],
+    false
+   ]
+  },
+  "rw-12d7308948": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_18832f"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "abstain",
+    [],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_18832f"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_18832f"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_18832f"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-076e59eaee": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_1499ae"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_1499ae"
+    ],
+    false
+   ],
+   "GPT-6.1-Terra": [
+    "single",
+    [
+     "svc_f75ad4"
+    ],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_5a7228"
+    ],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_1499ae"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_e44416"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_6a73a7"
+    ],
+    false
+   ]
+  },
+  "rw-67ed412658": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r4 (rejected)": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ],
+   "Qwen3.5-0.8B base": [
+    "single",
+    [
+     "svc_115b66"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-55da48588f": {
+   "MARC r1": [
+    "single",
+    [
+     "svc_580ff4"
+    ],
+    false
+   ],
+   "MARC r3": [
+    "single",
+    [
+     "svc_8ebe20"
+    ],
+    true
+   ],
+   "GPT-6.1-Terra": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r4 (rejected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r5a (rejected)": [
+    "single",
+    [
+     "svc_580ff4"
+    ],
+    false
+   ],
+   "Qwen3.5-0.8B base": [
+    null,
+    [],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b809c1"
+    ],
+    false
+   ]
+  }
+ }
+}
