@@ -949,8 +949,16 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
   0.913 -> 0.904. Rejected. Hub main, demo, submission.yaml untouched. Local env: `~/wt/marc-v2` (uv venv, MLX
   copies; Qwen3.5 needs `model_type: qwen3_5` in a copied config for `mlx_lm convert`). Torch MPS prefill uses the
   slow reference Gated DeltaNet path (~5 s/row); MLX bf16 runs ~4 s/decision at 8 in flight.
-- **Next (needs founder OK, about $7):** one SFT run from base with ~1,000 sparse-shape "none fits / exactly one
-  fits" pairs built from real catalog services plus full r3 replay; see the session report.
+- **Round 6 data, prepared, NOT trained** (`marc/r6_data.py`, config `marc/configs/sft_qwen35_0.8b_r6.yaml`):
+  template "none fits / exactly one fits" pairs in the real-ask shape from train-side catalog listings, seed 6.
+  The ask was ~1,000 pairs; a hand audit of the abstain rows kept only 139 clean pairs (278 rows, 20 features),
+  because short directory listings leave most features unstated (Manychat has WhatsApp, Hetzner has GPUs,
+  meeting assistants transcribe, ...), and a wrong "not listed, so abstain" label teaches exactly the give-up
+  error. r3 gets 51/80 of a 40-pair sample (15 false picks, 14 give-ups): real headroom.
+  To run (not done; ~$7 on 1x H200): (1) `hf repos create singularity-layer/MARC-train-r6-private --repo-type
+  dataset --private`, upload `~/wt/marc-v2/r6data/capability_gap_rows.jsonl` as config `capability_gap`;
+  (2) train with the r6 config from base, same Halo `sft.py` and image as r3 (~$4.8); (3) round 3 gate eval
+  (~$1.8) + real-world v2 and the 49-row holdout (~$0.3); candidates go to the private candidates repo only.
 
 ### Round 5 (2026-12-05): steps 1-2 of `marc/research/IMPROVE_PLAN.md` — both candidates rejected, round 3 stays
 
