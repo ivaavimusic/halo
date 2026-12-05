@@ -1,0 +1,45 @@
+{
+  "model": "/outputs/round5/r5a/sft/checkpoint-607",
+  "backend": "vllm",
+  "seed": 0,
+  "schema_hint": true,
+  "marc": {
+    "rows": 53,
+    "exact_match": 0.4528,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.6087,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.3448,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 0.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 1,
+    "abstain_precision": 0.8333,
+    "abstain_recall": 0.3448,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.3847,
+    "brier": 0.3893,
+    "confidence_auroc": 0.6106,
+    "token_ece": 0.1776,
+    "token_brier": 0.1849,
+    "token_confidence_auroc": 0.7802
+  },
+  "typed": {
+    "rows": 53,
+    "typed_accuracy": 0.4528,
+    "decision_mode_accuracy": 0.566,
+    "single_pick_accuracy": 0.6087,
+    "decision_ece": 0.2715,
+    "decision_brier": 0.31
+  },
+  "batched_seconds_per_row": 0.0434,
+  "permutation": {
+    "rows": 0,
+    "consistency": 0.0,
+    "consistent_and_correct": 0.0
+  },
+  "minutes": 0.8
+}

@@ -59,7 +59,8 @@ def round3() -> dict:
 
 def candidate(d: Path) -> dict:
     return metrics([load(d / f"trained_hint_s{s}.json") for s in (0, 1, 2)], load(d / "heldout_trained.json"),
-                   load(d / "typed" / "report.json")["accuracy"], load(d / "realworld.json"))
+                   load(d / "typed" / "report.json" if (d / "typed").exists() else d / "typed_decisions_report.json")["accuracy"],
+                   load(d / "realworld.json"))
 
 
 LOWER_BETTER = {"hard_violation_rate", "token_ece"}

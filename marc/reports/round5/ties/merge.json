@@ -1,0 +1,1 @@
+{"method": "ties", "density": 0.5, "lam": 1.0, "base": "Qwen/Qwen3.5-0.8B", "a": "singularity-layer/Singularity-MARC-0.8B@round1", "b": "singularity-layer/Singularity-MARC-0.8B@round3", "tensors": 320, "params": 752393024, "kept_a": 417567432, "kept_b": 393875295, "sign_conflicts": 30629869}

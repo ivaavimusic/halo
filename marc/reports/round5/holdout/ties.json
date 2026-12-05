@@ -1,0 +1,45 @@
+{
+  "model": "/outputs/round5/ties/model",
+  "backend": "vllm",
+  "seed": 0,
+  "schema_hint": true,
+  "marc": {
+    "rows": 49,
+    "exact_match": 0.3878,
+    "valid_json_rate": 0.9796,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.3214,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.5263,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 0.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 1,
+    "abstain_precision": 0.625,
+    "abstain_recall": 0.5263,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.3873,
+    "brier": 0.3708,
+    "confidence_auroc": 0.6842,
+    "token_ece": 0.154,
+    "token_brier": 0.226,
+    "token_confidence_auroc": 0.7298
+  },
+  "typed": {
+    "rows": 49,
+    "typed_accuracy": 0.3878,
+    "decision_mode_accuracy": 0.6327,
+    "single_pick_accuracy": 0.3214,
+    "decision_ece": 0.1424,
+    "decision_brier": 0.2434
+  },
+  "batched_seconds_per_row": 0.2313,
+  "permutation": {
+    "rows": 0,
+    "consistency": 0.0,
+    "consistent_and_correct": 0.0
+  },
+  "minutes": 2.7
+}

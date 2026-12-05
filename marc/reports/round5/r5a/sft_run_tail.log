@@ -1,0 +1,60 @@
+
+
+                                                 [A
+
+
+
+
+
+
+                                                 
+[A{'loss': '0.3487', 'grad_norm': '2.578', 'learning_rate': '1.289e-09', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7376158, 'num_attended_tokens_seen': '7.901e+07', 'entropy': '0.3596', 'mean_token_accuracy': '0.8986', 'epoch': '0.9971'}
+
+
+
+
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-05 06:28:07,135 >>   Num examples = 199
+[INFO|trainer.py:2962] 2026-12-05 06:28:07,135 >>   Batch size = 2
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+
+                                                
+[A{'eval_loss': '0.32', 'eval_model_preparation_time': '0.0029', 'eval_runtime': '9.266', 'eval_samples_per_second': '21.48', 'eval_steps_per_second': '10.79', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7398793, 'eval_num_attended_tokens_seen': '7.901e+07', 'eval_entropy': '0.3349', 'eval_mean_token_accuracy': '0.9049', 'epoch': '1'}
+
+
+
+
+                                                 [A[INFO|trainer.py:4149] 2026-12-05 06:28:16,440 >> Saving model checkpoint to /outputs/round5/r5a/sft/checkpoint-607
+[INFO|configuration_utils.py:786] 2026-12-05 06:28:16,442 >> Configuration saved in /outputs/round5/r5a/sft/checkpoint-607/config.json
+[INFO|configuration_utils.py:941] 2026-12-05 06:28:16,443 >> Configuration saved in /outputs/round5/r5a/sft/checkpoint-607/generation_config.json
+
+
+
+[INFO|modeling_utils.py:3639] 2026-12-05 06:28:18,309 >> Model weights saved in /outputs/round5/r5a/sft/checkpoint-607/model.safetensors
+[INFO|tokenization_utils_base.py:3417] 2026-12-05 06:28:18,311 >> chat template saved in /outputs/round5/r5a/sft/checkpoint-607/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-05 06:28:18,311 >> tokenizer config file saved in /outputs/round5/r5a/sft/checkpoint-607/tokenizer_config.json
+12/05/2026 06:28:18 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /outputs/round5/r5a/sft/checkpoint-607
+[INFO|trainer.py:2003] 2026-12-05 06:28:18,501 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+
+                                                 
+[A{'train_runtime': '2627', 'train_samples_per_second': '3.696', 'train_steps_per_second': '0.231', 'train_loss': '0.4038', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7398793, 'epoch': '1'}
+
+
+12/05/2026 06:28:18 - INFO - halo.entrypoints.script - SFT training completed successfully!

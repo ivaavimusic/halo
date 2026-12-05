@@ -1,0 +1,18 @@
+{
+  "model": "/tmp/ties",
+  "runtime": "vllm",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.699,
+  "kl_from_gold": 0.3962,
+  "brier": 0.154,
+  "ece": 0.067,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.594,
+    "customer_service": 0.732,
+    "invoice_processing": 0.8,
+    "security_incidents": 0.67
+  },
+  "minutes": 1.1
+}

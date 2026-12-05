@@ -933,3 +933,28 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
   others: it is a specialist.
 - Valid workflow rate (rescored): MARC 0.850 vs exact 0.820; of 36 workflow misses 7 are valid alternatives, 24 miss a
   capability or an ordering, 3 use an infeasible service, 2 abstain.
+
+### Round 5 (2026-12-05): steps 1-2 of `marc/research/IMPROVE_PLAN.md` — both candidates rejected, round 3 stays
+
+Founder approved about $9; hard cap $12. Spent **$9.47**: HF Jobs $8.21 (TIES eval 1.44, r5a train 4.75, r5a eval 1.75,
+holdout scoring on A10G 0.27) + API $1.26 (holdout labelling). Nothing promoted: Hub main, tags, demo pin and
+submission.yaml untouched. Candidates sit in a new **private** repo `singularity-layer/Singularity-MARC-0.8B-r5-candidates`
+(branches `ties-r1r3`, `r5a`); holdout in private dataset `singularity-layer/MARC-realworld-holdout-r5`.
+Full table + verdicts: `marc/reports/round5/summary.json` (`python3 -m marc.round5_report`).
+
+- **TIES r1+r3** (`marc/ties_merge.py`, density 0.5, lambda 1.0, in-job): single 0.952, order 0.950 up, but workflow
+  0.830, valid workflow 0.86, typed-decisions 0.699, MMLU 0.463 down; real-world 0.585 (= r3). Fails strict and relaxed.
+  Note: bf16 deltas tie in magnitude, so the trim kept ~55%/52% of entries, not 50%.
+- **r5a** (`marc/r5_data.py`, `marc/configs/sft_qwen35_0.8b_r5.yaml`; 607 steps, 7.40M tokens vs r3 622): EM 0.932 (=),
+  single 0.956, order 0.948, ECE 0.0226, abstain precision 0.972, typed-decisions 0.770 up; held-out 0.922, workflow
+  0.840, abstain recall 0.940, MMLU 0.455 down; **real-world 0.585 -> 0.453**: it picks a service on 18 of 29 "nothing
+  fits" asks (r3: 8). Likely cause: the sparse-shaped rows (672 sparse rewrites + 490 near-miss) make "no context and
+  no structured limits" look like a pick-one task; near-miss abstains only fire when a keyword is literally absent,
+  which real asks never show. Fails strict and relaxed.
+- Deviations from the plan: sparse share is 6.9% (not 10%), equal per mode, because only 336 single rows passed the
+  "every hard constraint stated in the NL text" check; near-miss = 245 templated pairs from train-side real catalog
+  services, no paid labelling; the ~250 harvested real-ask training rows were not built (budget).
+- **Fresh holdout (49 rows, not 100):** 491 new posts (earlier URLs excluded) -> 190 requests -> 49 with two-labeler
+  agreement. Nebius Qwen3-30B timed out, so extraction/pick used Mistral ministral-14b (`MARC_RW_CHEAP`). EM: r3 0.490,
+  r5a 0.408, TIES 0.388, r1 0.327 (`marc/reports/round5/holdout/`). First look only; not used for any choice.
+- Gotcha: `hf jobs run ... IMAGE bash -lc "..."` drops `-lc` (exit 127); put `--` before the command.

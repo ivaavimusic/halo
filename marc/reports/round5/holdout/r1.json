@@ -1,0 +1,45 @@
+{
+  "model": "/outputs/full/sft/checkpoint-542",
+  "backend": "vllm",
+  "seed": 0,
+  "schema_hint": true,
+  "marc": {
+    "rows": 49,
+    "exact_match": 0.3265,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.25,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.4737,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 0.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 1,
+    "abstain_precision": 0.8182,
+    "abstain_recall": 0.4737,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.4586,
+    "brier": 0.4152,
+    "confidence_auroc": 0.6733,
+    "token_ece": 0.1369,
+    "token_brier": 0.2006,
+    "token_confidence_auroc": 0.7462
+  },
+  "typed": {
+    "rows": 49,
+    "typed_accuracy": 0.3265,
+    "decision_mode_accuracy": 0.6939,
+    "single_pick_accuracy": 0.25,
+    "decision_ece": 0.0912,
+    "decision_brier": 0.2221
+  },
+  "batched_seconds_per_row": 0.1928,
+  "permutation": {
+    "rows": 0,
+    "consistency": 0.0,
+    "consistent_and_correct": 0.0
+  },
+  "minutes": 2.6
+}
