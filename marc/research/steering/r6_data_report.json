@@ -1,0 +1,28 @@
+{
+ "rows": 278,
+ "modes": {
+  "abstain": 139,
+  "single": 139
+ },
+ "styles": {
+  "other_area": 258,
+  "same_area": 20
+ },
+ "features": 20,
+ "holders": 70,
+ "empty_nl": 140,
+ "candidates_hist": {
+  "2": 36,
+  "3": 34,
+  "4": 34,
+  "5": 28,
+  "6": 38,
+  "7": 20,
+  "8": 20,
+  "9": 34,
+  "10": 34
+ },
+ "pairs_dropped_for_overlap": 0,
+ "pool_services": 2811,
+ "seed": 6
+}
