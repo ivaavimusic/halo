@@ -51,7 +51,7 @@ SYSTEM = (
 )
 CHEAP = ("nebius", "Qwen/Qwen3-30B-A3B-Instruct-2507")
 LABELERS = [("nebius", "deepseek-ai/DeepSeek-V4.1-Flash-1017"), ("mistral", "mistral-large-2512")]
-CAPS = {"nebius": 1.5, "mistral": 1.5}
+CAPS = {p: float(os.environ.get(f"MARC_RW_CAP_{p.upper()}", v)) for p, v in {"nebius": 1.5, "mistral": 1.5}.items()}
 UA = {"User-Agent": "marc-realworld-research/1.0"}
 
 HN_QUERIES = [
@@ -76,6 +76,26 @@ TAVILY = [
     ("web search API for agents recommendation", ["reddit.com/r/AI_Agents", "github.com"]),
 ]
 
+# Round 5 fresh holdout: new queries and later result pages, every URL of an earlier collection excluded.
+HN_QUERIES_2 = [
+    "email API for startup", "send SMS from app", "accept payments online", "recurring payments API", "scraping service",
+    "search engine API", "address autocomplete API", "CRM recommendation", "login provider", "crash reporting",
+    "website monitoring service", "embeddings database", "cheap LLM inference", "transcription service",
+    "document parsing API", "browser automation service", "mobile push service", "file storage API",
+    "machine translation", "HTML to PDF", "billing platform", "scheduling API", "survey tool API", "mailing list",
+    "privacy friendly analytics", "A/B testing service", "task queue hosted", "maps API alternative",
+    "financial data API", "blockchain API", "agent framework tools", "text to image API", "video hosting API",
+    "logging service", "incident management", "customer support tool", "digital signature", "bookkeeping API",
+    "semantic search API", "voice API", "static site hosting", "postgres hosting", "link shortener",
+]
+SE_QUERIES_2 = ["REST API", "online service", "hosted", "notification", "storage", "speech", "maps", "invoice", "chat"]
+TAVILY_2 = [
+    ("what service do you use for", ["reddit.com/r/SaaS", "reddit.com/r/selfhosted"]),
+    ("API recommendation for my agent", ["reddit.com/r/AI_Agents", "reddit.com/r/LangChain"]),
+    ("which provider should I pick for", ["reddit.com/r/webdev", "reddit.com/r/node"]),
+    ("alternative to", ["reddit.com/r/selfhosted", "reddit.com/r/SaaS"]),
+]
+
 
 def _get(url: str, data: dict | None = None, headers: dict | None = None) -> Any:
     req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
@@ -93,24 +113,25 @@ def _strip(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", text or "")).strip()
 
 
-def collect(out: Path) -> None:
+def collect(out: Path, second: bool = False, exclude: list[Path] | None = None) -> None:
     posts: dict[str, dict] = {}
-    for q in HN_QUERIES:
-        d = _get("https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode({"query": q, "tags": "ask_hn", "hitsPerPage": 4}))
+    hn, se, tav = (HN_QUERIES_2, SE_QUERIES_2, TAVILY_2) if second else (HN_QUERIES, SE_QUERIES, TAVILY)
+    for q in hn:
+        d = _get("https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode({"query": q, "tags": "ask_hn", "hitsPerPage": 10 if second else 4}))
         for h in d["hits"]:
             url = f"https://news.ycombinator.com/item?id={h['objectID']}"
             posts[url] = {"source": "hacker_news", "url": url, "date": h["created_at"][:10], "title": h["title"],
                           "text": _strip(h.get("story_text") or "")[:3000], "query": q}
-    for q in SE_QUERIES:
+    for q in se:
         d = _get("https://api.stackexchange.com/2.3/search/advanced?" + urllib.parse.urlencode(
-            {"site": "softwarerecs", "q": q, "pagesize": 8, "filter": "withbody", "sort": "votes"}))
+            {"site": "softwarerecs", "q": q, "pagesize": 8, "filter": "withbody", "sort": "votes", "page": 2 if second else 1}))
         for i in d.get("items", []):
             posts[i["link"]] = {"source": "softwarerecs_stackexchange", "url": i["link"],
                                 "date": time.strftime("%Y-%m-%d", time.gmtime(i["creation_date"])),
                                 "title": html.unescape(i["title"]), "text": _strip(i["body"])[:3000], "query": q}
         time.sleep(0.5)
     key = os.environ["TAVILY_API_KEY"]
-    for q, domains in TAVILY:
+    for q, domains in tav:
         d = _get("https://api.tavily.com/search", {"query": q, "max_results": 8, "include_domains": domains,
                                                    "include_raw_content": True},
                  {"Authorization": f"Bearer {key}"})
@@ -118,6 +139,12 @@ def collect(out: Path) -> None:
             posts.setdefault(r["url"], {"source": "web_tavily", "url": r["url"], "date": r.get("published_date"),
                                         "title": r["title"], "text": (r.get("raw_content") or r.get("content") or "")[:6000],
                                         "query": q})
+    seen = set()
+    for f in exclude or []:
+        for line in f.read_text().splitlines():
+            r = json.loads(line)
+            seen.add(r.get("url") or json.loads(r.get("provenance_json") or "{}").get("url"))
+    posts = {u: p for u, p in posts.items() if u not in seen}
     out.mkdir(parents=True, exist_ok=True)
     (out / "posts.jsonl").write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in posts.values()))
     print(json.dumps(collections.Counter(p["source"] for p in posts.values())))
@@ -282,7 +309,7 @@ def label(out: Path) -> None:
     print(f"{len(jobs)} label calls ({len(done)} kept from before); spend {ledger.summary()}")
 
 
-def finalize(out: Path, train_file: Path) -> None:
+def finalize(out: Path, train_file: Path, avoid: list[Path] | None = None) -> None:
     rows = {json.loads(line)["id"]: json.loads(line) for line in (out / "unlabeled.jsonl").read_text().splitlines()}
     by = collections.defaultdict(dict)
     for line in (out / "labels.jsonl").read_text().splitlines():
@@ -299,6 +326,10 @@ def finalize(out: Path, train_file: Path) -> None:
         except (json.JSONDecodeError, AttributeError):
             pass
         train[t["id"]] = u if isinstance(u, str) else json.dumps(u)
+    for f in avoid or []:  # earlier real-world rows: their intents count as "seen", so a near-duplicate ask is dropped
+        for line in f.read_text().splitlines():
+            t = json.loads(line)
+            train[t["id"]] = json.loads(t["request_json"])["intent"]
     index = TestIndex(train)
     kept, disagree, dups = [], [], 0
     for rid, row in rows.items():
@@ -348,10 +379,13 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--catalog", type=Path)
     ap.add_argument("--train-file", type=Path)
+    ap.add_argument("--second", action="store_true", help="collect: the round-5 query set (fresh holdout)")
+    ap.add_argument("--exclude", type=Path, action="append", default=[], help="collect: skip URLs in these jsonl files")
+    ap.add_argument("--avoid", type=Path, action="append", default=[], help="finalize: drop 8-gram near-dups of these rows")
     a = ap.parse_args()
-    {"collect": lambda: collect(a.out_dir), "extract": lambda: extract(a.out_dir),
+    {"collect": lambda: collect(a.out_dir, a.second, a.exclude), "extract": lambda: extract(a.out_dir),
      "build": lambda: build(a.out_dir, a.catalog), "label": lambda: label(a.out_dir),
-     "finalize": lambda: finalize(a.out_dir, a.train_file)}[a.stage]()
+     "finalize": lambda: finalize(a.out_dir, a.train_file, a.avoid)}[a.stage]()
 
 
 if __name__ == "__main__":
