@@ -35,3 +35,20 @@ real asks, the eval set or the held-out split.
 
 Practitioner notes (HN): abliteration threads (item 40665721) report anything from "lobotomized" to negligible
 change; the persona-vector thread (44777760) agrees steering during training is the safe form.
+
+## Result (local Mac, $0): steering rejected
+
+Direction: 240 contrastive pairs from MARC-train. The residual direction separates no-fit from fit on held-out
+pairs (AUC 0.97-0.98 at layers 11-17, 0.68-0.72 at layers 5-8). r3 itself abstains on only 60% of no-fit pairs.
+
+Mode-token screen (120 eval + 20 held-out + 53 real asks + 40 permuted; `screen.json`): stronger edits raise
+abstain on no-fit pairs (0.60 -> 0.78) and cut false picks on real asks (7/25 -> 2/25), but give-ups on asks
+with a clear fit rise as fast (5/22 -> 14/22). Every layer and strength moves along the same trade-off.
+
+Full decisions, MLX bf16 on the fixed sample (240 eval + 60 held-out + 100 permuted + 53 real; folded weights at
+L17, alpha = 1.0 x gap; `compare_local_r3_vs_steer.json`), r3 -> steered: eval EM 0.913 -> 0.904, single 0.922 ->
+0.911, workflow 0.80 -> 0.78, abstain precision 0.979 -> 0.940, stated-confidence ECE 0.119 -> 0.129, held-out EM
+0.917 -> 0.900, order consistency 0.93 -> 0.94, real-world v2 35/53 -> 35/53 (false picks 7 -> 3, give-ups 5 -> 10).
+It fails both gates. Reading: inside r3, "the needed capability is missing" and "short real ask, so be careful"
+share one direction, so a weight edit can move the boundary but cannot make it sharper. Fixing it needs data
+that separates the two (exactly-one-fits rows next to none-fits rows in the sparse real-ask shape).

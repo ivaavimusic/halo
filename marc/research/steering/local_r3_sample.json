@@ -1,0 +1,51 @@
+{
+ "label": "full-marc-r3",
+ "model": "mlx/marc-r3",
+ "eval": {
+  "rows": 240,
+  "exact_match": 0.9125,
+  "valid_json_rate": 0.9875,
+  "hard_violation_rate": 0.0208,
+  "hard_violation_rate_of_picks": 0.0357,
+  "exact_match_single": 0.9222,
+  "exact_match_workflow": 0.8,
+  "exact_match_abstain": 0.94,
+  "exact_match_clarify": 0.98,
+  "valid_workflow_rate": 0.84,
+  "workflow_misses_valid_but_different": 2,
+  "workflow_misses": 10,
+  "abstain_precision": 0.9792,
+  "abstain_recall": 0.94,
+  "clarify_precision": 1.0,
+  "clarify_recall": 0.98,
+  "ece": 0.1189,
+  "brier": 0.095,
+  "confidence_auroc": 0.466
+ },
+ "heldout": {
+  "rows": 60,
+  "exact_match": 0.9167,
+  "valid_json_rate": 1.0,
+  "hard_violation_rate": 0.0333,
+  "hard_violation_rate_of_picks": 0.0444,
+  "exact_match_single": 0.9062,
+  "exact_match_workflow": 0.8462,
+  "exact_match_abstain": 1.0,
+  "exact_match_clarify": 1.0,
+  "valid_workflow_rate": 1.0,
+  "workflow_misses_valid_but_different": 2,
+  "workflow_misses": 2,
+  "abstain_precision": 1.0,
+  "abstain_recall": 1.0,
+  "clarify_precision": 1.0,
+  "clarify_recall": 1.0,
+  "ece": 0.0912,
+  "brier": 0.0976,
+  "confidence_auroc": 0.4545
+ },
+ "permutation": {
+  "rows": 100,
+  "consistency": 0.93,
+  "consistent_and_correct": 0.88
+ }
+}

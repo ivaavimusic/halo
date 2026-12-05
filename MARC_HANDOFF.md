@@ -934,6 +934,24 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
 - Valid workflow rate (rescored): MARC 0.850 vs exact 0.820; of 36 workflow misses 7 are valid alternatives, 24 miss a
   capability or an ordering, 3 use an infeasible service, 2 abstain.
 
+### Round 6 prep (2026-12-05, $0, local Mac only): real-world v2 key, diagnosis, steering (rejected)
+
+- **Real-world v2 key** (`marc/reports/realworld_v2/`, `python3 -m marc.realworld_v2_report`): all 53 rows hand
+  reviewed, every valid answer listed, 20 rows changed (7 ambiguous: abstain and a pick both accepted), reason per
+  row. Rescored from saved outputs: GPT-6.1-Terra 0.755 -> 0.849, r3 0.585 -> 0.679, r1 0.509 -> 0.585,
+  xMESH 0.340 -> 0.396. r3 misses: 7 false picks, 5 give-ups where one service clearly fits, 5 other.
+- **Diagnosis** (`marc/research/steering/diagnosis.json`): of 1,500 r3 abstain rows only 10 (strict) to 28
+  (looser regex) are "a needed capability is missing from every candidate"; ~1,066 are budget/other limits, ~424
+  mixed. Real-ask-shaped rows (no context, no structured limits, no budget): 7 of 9,999 (6 clarify, 1 single).
+- **Steering** (`marc/research/steering/RESEARCH.md`): best foldable method = conditional rank-1 `down_proj` edit
+  (vLLM Qwen3.5 has no o_proj/down_proj bias, so plain vector adds do not ship). Tested locally at layers 11/17 and
+  3 strengths: it trades false picks for give-ups, real-world v2 flat (35/53 both, MLX bf16), main sample EM
+  0.913 -> 0.904. Rejected. Hub main, demo, submission.yaml untouched. Local env: `~/wt/marc-v2` (uv venv, MLX
+  copies; Qwen3.5 needs `model_type: qwen3_5` in a copied config for `mlx_lm convert`). Torch MPS prefill uses the
+  slow reference Gated DeltaNet path (~5 s/row); MLX bf16 runs ~4 s/decision at 8 in flight.
+- **Next (needs founder OK, about $7):** one SFT run from base with ~1,000 sparse-shape "none fits / exactly one
+  fits" pairs built from real catalog services plus full r3 replay; see the session report.
+
 ### Round 5 (2026-12-05): steps 1-2 of `marc/research/IMPROVE_PLAN.md` — both candidates rejected, round 3 stays
 
 Founder approved about $9; hard cap $12. Spent **$9.47**: HF Jobs $8.21 (TIES eval 1.44, r5a train 4.75, r5a eval 1.75,
