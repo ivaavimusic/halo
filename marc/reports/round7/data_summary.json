@@ -1,0 +1,70 @@
+{
+ "requests": 3018,
+ "agreed_kept": 2389,
+ "train_rows": 1215,
+ "train_modes": {
+  "abstain": 729,
+  "single": 452,
+  "workflow": 32,
+  "clarify": 2
+ },
+ "max_abstain_ratio": 1.5,
+ "disagreed": 414,
+ "dropped_dup_of_avoided": 0,
+ "dropped_dup_within": 0,
+ "dropped_invalid": 0,
+ "unlabelled_by_both": 49,
+ "unparsed_or_invalid": 166,
+ "modes": {
+  "abstain": 1903,
+  "single": 452,
+  "workflow": 32,
+  "clarify": 2
+ },
+ "variants": {
+  "none_fits": 447,
+  "one_fits": 852,
+  "natural_fallback": 1051,
+  "natural": 39
+ },
+ "modes_by_variant": {
+  "natural": {
+   "abstain": 39
+  },
+  "natural_fallback": {
+   "single": 287,
+   "abstain": 745,
+   "workflow": 19
+  },
+  "none_fits": {
+   "abstain": 420,
+   "single": 26,
+   "clarify": 1
+  },
+  "one_fits": {
+   "abstain": 699,
+   "single": 139,
+   "workflow": 13,
+   "clarify": 1
+  }
+ },
+ "sources": {
+  "softwarerecs_stackexchange": 1377,
+  "hacker_news": 1012
+ },
+ "disagreement_modes": {
+  "abstain|single": 131,
+  "single|abstain": 128,
+  "abstain|workflow": 16,
+  "single|single": 72,
+  "single|workflow": 9,
+  "workflow|abstain": 9,
+  "workflow|workflow": 23,
+  "clarify|abstain": 5,
+  "abstain|clarify": 4,
+  "workflow|single": 9,
+  "clarify|workflow": 1,
+  "single|clarify": 4,
+  "clarify|single": 3
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "metrics": {
+  "r3": {
+   "exact_match": 0.932,
+   "single": 0.946,
+   "workflow": 0.855,
+   "abstain": 0.9533,
+   "clarify": 0.9667,
+   "hard_violation_rate": 0.015,
+   "abstain_precision": 0.9533,
+   "abstain_recall": 0.9533,
+   "clarify_precision": 1.0,
+   "clarify_recall": 0.9667,
+   "valid_json_rate": 0.995,
+   "valid_workflow_rate": 0.89,
+   "token_ece": 0.0234,
+   "token_confidence_auroc": 0.8793,
+   "typed_accuracy": 0.961,
+   "arc_challenge": 0.6672,
+   "permutation_consistency": 0.9355,
+   "mmlu_mean": 0.4763,
+   "heldout_dev_exact_match": 0.9271,
+   "typed_decisions_test_accuracy": 0.7595,
+   "realworld_exact_match": 0.5849,
+   "realworld_abstain_recall": 0.6897,
+   "realworld_v2_exact_match": 0.6792,
+   "rw_v2_false_picks_of_25": 7,
+   "rw_v2_give_ups_of_22": 5,
+   "holdout_exact_match": 0.4898
+  },
+  "r7": {
+   "exact_match": 0.918,
+   "single": 0.95,
+   "workflow": 0.795,
+   "abstain": 0.9267,
+   "clarify": 0.9667,
+   "hard_violation_rate": 0.019,
+   "abstain_precision": 0.9329,
+   "abstain_recall": 0.9267,
+   "clarify_precision": 1.0,
+   "clarify_recall": 0.9667,
+   "valid_json_rate": 0.995,
+   "valid_workflow_rate": 0.845,
+   "token_ece": 0.0305,
+   "token_confidence_auroc": 0.8685,
+   "typed_accuracy": 0.954,
+   "arc_challenge": 0.6732,
+   "permutation_consistency": 0.93,
+   "mmlu_mean": 0.4633,
+   "heldout_dev_exact_match": 0.9323,
+   "typed_decisions_test_accuracy": 0.7565,
+   "realworld_exact_match": 0.8113,
+   "realworld_abstain_recall": 0.931,
+   "realworld_v2_exact_match": 0.9057,
+   "rw_v2_false_picks_of_25": 1,
+   "rw_v2_give_ups_of_22": 2,
+   "holdout_exact_match": 0.4694
+  }
+ },
+ "realworld_v2": {
+  "r3": {
+   "v2_exact": 0.6792,
+   "v2_right": "36/53",
+   "v2_exact_clear_rows": 0.6522,
+   "clear_right": "30/46",
+   "v1_exact_same_parse": 0.5849,
+   "picked_when_only_abstain_fits": "7/25",
+   "gave_up_when_a_pick_is_required": "5/22",
+   "valid_pick_on_rows_with_a_valid_pick": "15/28"
+  },
+  "r7": {
+   "v2_exact": 0.9057,
+   "v2_right": "48/53",
+   "v2_exact_clear_rows": 0.913,
+   "clear_right": "42/46",
+   "v1_exact_same_parse": 0.8113,
+   "picked_when_only_abstain_fits": "1/25",
+   "gave_up_when_a_pick_is_required": "2/22",
+   "valid_pick_on_rows_with_a_valid_pick": "21/28"
+  }
+ },
+ "verdicts": {
+  "r7": {
+   "strict_pass": false,
+   "relaxed_pass": false,
+   "relaxed_no_big_drop": false,
+   "relaxed_both_up": false,
+   "worse_than_r3": [
+    "exact_match: 0.932 -> 0.918",
+    "workflow: 0.855 -> 0.795",
+    "abstain: 0.9533 -> 0.9267",
+    "hard_violation_rate: 0.015 -> 0.019",
+    "abstain_precision: 0.9533 -> 0.9329",
+    "abstain_recall: 0.9533 -> 0.9267",
+    "valid_workflow_rate: 0.89 -> 0.845",
+    "token_ece: 0.0234 -> 0.0305",
+    "token_confidence_auroc: 0.8793 -> 0.8685",
+    "typed_accuracy: 0.961 -> 0.954",
+    "permutation_consistency: 0.9355 -> 0.93",
+    "mmlu_mean: 0.4763 -> 0.4633",
+    "typed_decisions_test_accuracy: 0.7595 -> 0.7565"
+   ],
+   "drops_of_1pt_or_more": [
+    "exact_match: 0.932 -> 0.918",
+    "workflow: 0.855 -> 0.795",
+    "abstain: 0.9533 -> 0.9267",
+    "abstain_precision: 0.9533 -> 0.9329",
+    "abstain_recall: 0.9533 -> 0.9267",
+    "valid_workflow_rate: 0.89 -> 0.845",
+    "token_confidence_auroc: 0.8793 -> 0.8685",
+    "mmlu_mean: 0.4763 -> 0.4633"
+   ]
+  }
+ },
+ "not_gated": [
+  "holdout_exact_match",
+  "realworld_abstain_recall",
+  "realworld_exact_match",
+  "rw_v2_false_picks_of_25",
+  "rw_v2_give_ups_of_22"
+ ]
+}

@@ -934,6 +934,52 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
 - Valid workflow rate (rescored): MARC 0.850 vs exact 0.820; of 36 workflow misses 7 are valid alternatives, 24 miss a
   capability or an ordering, 3 use an infeasible service, 2 abstain.
 
+### Round 7 (2026-12-05): real-style asks distilled from two MIT teachers — r7 rejected, round 3 stays
+
+Founder-approved; caps $10 HF cash, ~$15 partner credits. Spent **HF $6.91** (train 5.02 + eval 1.89) and **Nebius
+$13.42** (teacher check 0.22 + data 13.20). No OpenAI/Anthropic/GLM coding plan. Nothing uploaded or promoted: Hub
+main, tags, demo pin and submission.yaml untouched. Report: `marc/reports/round7/summary.json`
+(`python3 -m marc.round7_report --cand r7=marc/reports/round7/r7 --rows <realworld.jsonl>`).
+
+- **Teachers:** latest MIT DeepSeek = `DeepSeek-V4.1-Flash-1017`; latest MIT GLM = `GLM-5.3-Flash` (GLM-5.4 has no
+  public HF repo, so its licence cannot be checked; GLM-5.3 is a custom licence). The Pro-tier pair (V4-Pro, GLM-5.4)
+  is ~$0.01/call, too costly for 3,000 rows; rescored from the frontier run's saved outputs it agrees on 43/53 (0 FP, 1 GU).
+- **Step 1, teacher check** (`marc/r7_teacher_check.py`, `marc/reports/round7/teacher_check/`, same harness as the GPT
+  run): DeepSeek 49/53 (false picks 0/25, give-ups 1/22), GLM 43/53 (0/25, 0/22; 10 outputs ran out of reasoning at
+  4,096 tokens). Agreement-only: 40/53 rows (75%), all 40 right, 0/25 false picks, 0/22 give-ups: PASS. Caveat:
+  DeepSeek V4.1 Flash was one of the two labellers of the 53-row v1 key (v2 was hand-reviewed).
+- **Step 2, data** (`marc/r7_distill.py`, `marc/reports/round7/data_summary.json`): 8,000 posts (HN Algolia ask_hn,
+  Software Recommendations SE; every URL of the 53-row set, the 49-row holdout and both earlier collections excluded)
+  -> 4,445 asks (Nebius Qwen3-30B extract) -> 3,018 rows with 2-10 candidates from an eval-isolated catalog (every
+  MARC-eval-unseen name and provider removed). Mix prior: the pick step also marks "fits"; asks with fits were built as
+  none-fits or one-fits (URL hash). Both teachers labelled; 2,389 agreed (79%; 414 disagreed, 215 unparsed). Agreed
+  mix is 80% abstain (1,903 abstain / 452 single / 32 workflow / 2 clarify): real asks with unverifiable limits.
+  Train set keeps every non-abstain row and abstain at 1.5x: **1,215 rows** (729 / 452 / 32 / 2). 0 near-dups of the
+  avoided sets (53, 49, MARC-eval-unseen, held-out dev). Private dataset `singularity-layer/MARC-train-r7-private@f0bca965`.
+- **Step 3, train + gate:** r3 recipe + `realstyle_distill`, from base, unmodified sft.py, hopper-1.3.0 image, 1x H200
+  (664 steps, loss 0.401). Round-3 gate eval + real-world v2 + holdout:
+
+| | r3 | r7 |
+|---|---:|---:|
+| MARC-eval EM | 0.932 | 0.918 |
+| held-out dev | 0.927 | 0.932 |
+| single / workflow | 0.946 / 0.855 | 0.950 / 0.795 |
+| order (permutation) | 0.936 | 0.930 |
+| abstain recall | 0.953 | 0.927 |
+| token ECE | 0.0234 | 0.0305 |
+| MMLU (3 seeds) | 0.476 | 0.463 |
+| Laya typed-decisions | 0.760 | 0.757 |
+| real-world v2 EM | 0.679 (36/53) | **0.906 (48/53)** |
+| false picks / give-ups | 7/25, 5/22 | **1/25, 2/22** |
+| holdout 49 | 0.490 | 0.469 |
+
+  Strict FAIL (13 metrics worse); relaxed FAIL (8 drops of >= 1 point, main EM down). Not uploaded.
+- **Reading:** the distilled rows fix the real-ask failure on the 53 (r7 now matches the teachers and beats
+  GPT-6.1-Terra's 0.849), but they cost workflow (-6 pts) and abstain on the synthetic eval, and the fresh holdout does
+  not move (r7 abstains more there: holdout single 0.393 -> 0.321). The 53-row gain may partly be teacher style (the
+  v1 key's labeller is a teacher). Next, if wanted (~$7): same rows plus a workflow replay or a lower abstain ratio
+  (1.0), or 1 epoch over the distilled config; check the holdout before the 53.
+
 ### Round 6 results (2026-12-05): r6 rejected, round 3 stays; frontier models lead on real asks
 
 Approved cap $25; spent **$22.53**: HF Jobs $6.72 (train `hf-6b13f042` $4.83, eval `hf-6b13fdff` $1.89) + APIs $15.81
