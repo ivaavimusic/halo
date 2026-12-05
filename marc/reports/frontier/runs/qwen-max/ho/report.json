@@ -1,0 +1,43 @@
+{
+  "model": "openrouter:qwen/qwen3.8-max-0902",
+  "schema_hint": true,
+  "marc": {
+    "rows": 49,
+    "exact_match": 0.8776,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.8214,
+    "exact_match_workflow": 1.0,
+    "exact_match_abstain": 1.0,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 1.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 0,
+    "abstain_precision": 0.8636,
+    "abstain_recall": 1.0,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.0392,
+    "brier": 0.1084,
+    "confidence_auroc": 0.6764
+  },
+  "typed": {
+    "rows": 49,
+    "typed_accuracy": 0.8776,
+    "decision_mode_accuracy": 0.9388,
+    "single_pick_accuracy": 0.8214,
+    "decision_ece": 0.0963,
+    "decision_brier": 0.0733
+  },
+  "errors": 0,
+  "latency_p50_s": 27.262,
+  "latency_p95_s": 46.927,
+  "spend": {
+    "openrouter": {
+      "calls": 49,
+      "usd": 0.6916
+    }
+  },
+  "usd_per_call": 0.014114
+}

@@ -1,0 +1,43 @@
+{
+  "model": "openrouter:google/gemini-3.8-flash",
+  "schema_hint": true,
+  "marc": {
+    "rows": 150,
+    "exact_match": 0.9533,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.9733,
+    "exact_match_workflow": 0.8333,
+    "exact_match_abstain": 1.0,
+    "exact_match_clarify": 1.0,
+    "valid_workflow_rate": 0.8333,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 5,
+    "abstain_precision": 0.9583,
+    "abstain_recall": 1.0,
+    "clarify_precision": 1.0,
+    "clarify_recall": 1.0,
+    "ece": 0.005,
+    "brier": 0.0441,
+    "confidence_auroc": 0.6304
+  },
+  "typed": {
+    "rows": 150,
+    "typed_accuracy": 0.98,
+    "decision_mode_accuracy": 0.9933,
+    "single_pick_accuracy": 0.9733,
+    "decision_ece": 0.0413,
+    "decision_brier": 0.009
+  },
+  "errors": 0,
+  "latency_p50_s": 4.556,
+  "latency_p95_s": 6.682,
+  "spend": {
+    "openrouter": {
+      "calls": 150,
+      "usd": 0.5979
+    }
+  },
+  "usd_per_call": 0.003986
+}

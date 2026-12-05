@@ -1,0 +1,43 @@
+{
+  "model": "nebius:zai-org/GLM-5.4",
+  "schema_hint": true,
+  "marc": {
+    "rows": 53,
+    "exact_match": 0.8302,
+    "valid_json_rate": 0.9623,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.7826,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.8966,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 0.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 1,
+    "abstain_precision": 0.9286,
+    "abstain_recall": 0.8966,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.0536,
+    "brier": 0.1079,
+    "confidence_auroc": 0.779
+  },
+  "typed": {
+    "rows": 53,
+    "typed_accuracy": 0.8302,
+    "decision_mode_accuracy": 0.8679,
+    "single_pick_accuracy": 0.7826,
+    "decision_ece": 0.063,
+    "decision_brier": 0.0947
+  },
+  "errors": 0,
+  "latency_p50_s": 16.236,
+  "latency_p95_s": 37.222,
+  "spend": {
+    "nebius": {
+      "calls": 53,
+      "usd": 0.5732
+    }
+  },
+  "usd_per_call": 0.010815
+}

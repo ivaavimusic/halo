@@ -32,6 +32,8 @@ def main() -> None:
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--schema-hint", action="store_true", help="append the output schema to the system prompt")
     parser.add_argument("--no-thinking", action="store_true", help="send chat_template_kwargs enable_thinking=false")
+    parser.add_argument("--extra-json", default="", help='extra request body fields, e.g. \'{"reasoning": {"effort": "low"}}\'')
+    parser.add_argument("--timeout", type=int, default=120)
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in Path(args.eval_file).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -40,7 +42,10 @@ def main() -> None:
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     ledger = SpendLedger(out / "spend.jsonl", {args.provider: args.cap_usd})
-    extra = {"chat_template_kwargs": {"enable_thinking": False}} if args.no_thinking else None
+    extra = {"chat_template_kwargs": {"enable_thinking": False}} if args.no_thinking else {}
+    if args.extra_json:
+        extra.update(json.loads(args.extra_json))
+    extra = extra or None
 
     def run(row: dict) -> dict:
         started = time.time()
@@ -56,6 +61,7 @@ def main() -> None:
                 json_mode=False,
                 tag="marc-eval-baseline",
                 extra=extra,
+                timeout=args.timeout,
             )
             error = ""
         except Exception as exc:  # noqa: BLE001 - a failed call is scored as no decision and reported

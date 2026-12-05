@@ -41,6 +41,18 @@ PRICES_PER_M = {
     ("mistral", "ministral-14b-2512"): (0.20, 0.20),
     ("openrouter", "openai/gpt-6.1-terra:batch"): (0.50, 2.50),
     ("openrouter", "openai/gpt-6.1-terra"): (1.00, 5.00),
+    # round 6 frontier comparison (OpenRouter /api/v1/models and Nebius /v1/models?verbose=true on 2026-12-05;
+    # Mistral Large 4 at OpenRouter's listed price for the same model)
+    ("openrouter", "anthropic/claude-opus-5.5"): (4.00, 20.00),
+    ("openrouter", "anthropic/claude-sonnet-5.5"): (2.00, 10.00),
+    ("openrouter", "anthropic/claude-haiku-5.5"): (0.10, 0.50),
+    ("openrouter", "google/gemini-4-argon"): (4.00, 20.00),
+    ("openrouter", "google/gemini-3.8-flash"): (0.825, 4.125),
+    ("openrouter", "x-ai/grok-4.7"): (2.00, 6.00),
+    ("openrouter", "qwen/qwen3.8-max-0902"): (2.00, 6.00),
+    ("mistral", "mistral-large-4-0"): (0.70, 2.10),
+    ("nebius", "deepseek-ai/DeepSeek-V4-Pro-0813"): (1.32, 3.96),
+    ("nebius", "zai-org/GLM-5.4"): (1.40, 4.40),
 }
 
 
@@ -178,6 +190,8 @@ def chat(
         usage = raw.get("usage") or {}
         ledger.record(provider, model, usage, tag)
         content = raw["choices"][0]["message"].get("content") or ""
+        if isinstance(content, list):  # Mistral reasoning models return typed chunks; keep the answer text only
+            content = "".join(c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text")
         return content, usage
     raise RuntimeError(f"{provider}/{model} failed after {retries + 1} attempts: {last_error}")
 

@@ -1,0 +1,43 @@
+{
+  "model": "openrouter:anthropic/claude-opus-5.5",
+  "schema_hint": true,
+  "marc": {
+    "rows": 53,
+    "exact_match": 0.7925,
+    "valid_json_rate": 0.9811,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.6957,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.8966,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 0.0,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 1,
+    "abstain_precision": 0.963,
+    "abstain_recall": 0.8966,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.0913,
+    "brier": 0.135,
+    "confidence_auroc": 0.8117
+  },
+  "typed": {
+    "rows": 53,
+    "typed_accuracy": 0.7925,
+    "decision_mode_accuracy": 0.8868,
+    "single_pick_accuracy": 0.6957,
+    "decision_ece": 0.1291,
+    "decision_brier": 0.0984
+  },
+  "errors": 0,
+  "latency_p50_s": 6.789,
+  "latency_p95_s": 9.609,
+  "spend": {
+    "openrouter": {
+      "calls": 53,
+      "usd": 1.4317
+    }
+  },
+  "usd_per_call": 0.027012
+}

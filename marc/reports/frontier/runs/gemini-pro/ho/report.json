@@ -1,0 +1,43 @@
+{
+  "model": "openrouter:google/gemini-4-argon",
+  "schema_hint": true,
+  "marc": {
+    "rows": 49,
+    "exact_match": 0.6531,
+    "valid_json_rate": 0.9796,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.5357,
+    "exact_match_workflow": 0.0,
+    "exact_match_abstain": 0.8947,
+    "exact_match_clarify": 0.0,
+    "valid_workflow_rate": 1.0,
+    "workflow_misses_valid_but_different": 1,
+    "workflow_misses": 1,
+    "abstain_precision": 0.6071,
+    "abstain_recall": 0.8947,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "ece": 0.2424,
+    "brier": 0.2675,
+    "confidence_auroc": 0.6397
+  },
+  "typed": {
+    "rows": 49,
+    "typed_accuracy": 0.6735,
+    "decision_mode_accuracy": 0.7143,
+    "single_pick_accuracy": 0.5357,
+    "decision_ece": 0.1812,
+    "decision_brier": 0.2185
+  },
+  "errors": 0,
+  "latency_p50_s": 9.736,
+  "latency_p95_s": 16.039,
+  "spend": {
+    "openrouter": {
+      "calls": 49,
+      "usd": 0.9434
+    }
+  },
+  "usd_per_call": 0.019253
+}

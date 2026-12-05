@@ -1,0 +1,43 @@
+{
+  "model": "nebius:deepseek-ai/DeepSeek-V4-Pro-0813",
+  "schema_hint": true,
+  "marc": {
+    "rows": 150,
+    "exact_match": 0.9133,
+    "valid_json_rate": 0.9867,
+    "hard_violation_rate": 0.0067,
+    "hard_violation_rate_of_picks": 0.0101,
+    "exact_match_single": 0.9333,
+    "exact_match_workflow": 0.7667,
+    "exact_match_abstain": 1.0,
+    "exact_match_clarify": 0.9545,
+    "valid_workflow_rate": 0.7667,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 7,
+    "abstain_precision": 0.8214,
+    "abstain_recall": 1.0,
+    "clarify_precision": 1.0,
+    "clarify_recall": 0.9545,
+    "ece": 0.0281,
+    "brier": 0.0608,
+    "confidence_auroc": 0.8307
+  },
+  "typed": {
+    "rows": 150,
+    "typed_accuracy": 0.9267,
+    "decision_mode_accuracy": 0.9467,
+    "single_pick_accuracy": 0.9333,
+    "decision_ece": 0.0443,
+    "decision_brier": 0.0412
+  },
+  "errors": 0,
+  "latency_p50_s": 11.4255,
+  "latency_p95_s": 29.177,
+  "spend": {
+    "nebius": {
+      "calls": 150,
+      "usd": 1.4985
+    }
+  },
+  "usd_per_call": 0.00999
+}

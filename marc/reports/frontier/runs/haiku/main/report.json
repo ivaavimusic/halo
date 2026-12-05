@@ -1,0 +1,43 @@
+{
+  "model": "openrouter:anthropic/claude-haiku-5.5",
+  "schema_hint": true,
+  "marc": {
+    "rows": 150,
+    "exact_match": 0.8867,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0,
+    "hard_violation_rate_of_picks": 0.0,
+    "exact_match_single": 0.92,
+    "exact_match_workflow": 0.6333,
+    "exact_match_abstain": 1.0,
+    "exact_match_clarify": 1.0,
+    "valid_workflow_rate": 0.6333,
+    "workflow_misses_valid_but_different": 0,
+    "workflow_misses": 11,
+    "abstain_precision": 0.7419,
+    "abstain_recall": 1.0,
+    "clarify_precision": 0.9167,
+    "clarify_recall": 1.0,
+    "ece": 0.14,
+    "brier": 0.1218,
+    "confidence_auroc": 0.6592
+  },
+  "typed": {
+    "rows": 150,
+    "typed_accuracy": 0.9067,
+    "decision_mode_accuracy": 0.9333,
+    "single_pick_accuracy": 0.92,
+    "decision_ece": 0.168,
+    "decision_brier": 0.1091
+  },
+  "errors": 0,
+  "latency_p50_s": 5.484500000000001,
+  "latency_p95_s": 8.451,
+  "spend": {
+    "openrouter": {
+      "calls": 150,
+      "usd": 0.1473
+    }
+  },
+  "usd_per_call": 0.000982
+}

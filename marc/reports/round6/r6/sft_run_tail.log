@@ -1,0 +1,400 @@
+
+ 84%|████████▍ | 534/634 [38:01<06:35,  3.95s/it][A
+
+ 84%|████████▍ | 535/634 [38:05<06:44,  4.09s/it][A
+
+                                                 
+[A{'loss': '0.2719', 'grad_norm': '2.453', 'learning_rate': '1.281e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6526746, 'num_attended_tokens_seen': '6.977e+07', 'entropy': '0.2792', 'mean_token_accuracy': '0.9163', 'epoch': '1.689'}
+
+
+ 84%|████████▍ | 535/634 [38:05<06:44,  4.09s/it][A
+
+ 85%|████████▍ | 536/634 [38:09<06:34,  4.02s/it][A
+
+ 85%|████████▍ | 537/634 [38:13<06:27,  4.00s/it][A
+
+ 85%|████████▍ | 538/634 [38:17<06:21,  3.98s/it][A
+
+ 85%|████████▌ | 539/634 [38:21<06:18,  3.98s/it][A
+
+ 85%|████████▌ | 540/634 [38:25<06:13,  3.97s/it][A
+
+                                                 
+[A{'loss': '0.2613', 'grad_norm': '2.312', 'learning_rate': '1.158e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6582255, 'num_attended_tokens_seen': '7.042e+07', 'entropy': '0.2885', 'mean_token_accuracy': '0.9162', 'epoch': '1.705'}
+
+
+ 85%|████████▌ | 540/634 [38:25<06:13,  3.97s/it][A
+
+ 85%|████████▌ | 541/634 [38:29<06:08,  3.97s/it][A
+
+ 85%|████████▌ | 542/634 [38:33<06:05,  3.98s/it][A
+
+ 86%|████████▌ | 543/634 [38:37<06:01,  3.97s/it][A
+
+ 86%|████████▌ | 544/634 [38:41<05:56,  3.96s/it][A
+
+ 86%|████████▌ | 545/634 [38:45<05:51,  3.95s/it][A
+
+                                                 
+[A{'loss': '0.2454', 'grad_norm': '1.969', 'learning_rate': '1.042e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6649414, 'num_attended_tokens_seen': '7.108e+07', 'entropy': '0.2519', 'mean_token_accuracy': '0.9242', 'epoch': '1.721'}
+
+
+ 86%|████████▌ | 545/634 [38:45<05:51,  3.95s/it][A
+
+ 86%|████████▌ | 546/634 [38:49<05:47,  3.94s/it][A
+
+ 86%|████████▋ | 547/634 [38:53<05:42,  3.94s/it][A
+
+ 86%|████████▋ | 548/634 [38:57<05:48,  4.05s/it][A
+
+ 87%|████████▋ | 549/634 [39:01<05:41,  4.02s/it][A
+
+ 87%|████████▋ | 550/634 [39:05<05:34,  3.99s/it][A
+
+                                                 
+[A{'loss': '0.2496', 'grad_norm': '2', 'learning_rate': '9.309e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6708941, 'num_attended_tokens_seen': '7.173e+07', 'entropy': '0.2614', 'mean_token_accuracy': '0.92', 'epoch': '1.737'}
+
+
+ 87%|████████▋ | 550/634 [39:05<05:34,  3.99s/it][A
+
+ 87%|████████▋ | 551/634 [39:09<05:28,  3.96s/it][A
+
+ 87%|████████▋ | 552/634 [39:13<05:23,  3.95s/it][A
+
+ 87%|████████▋ | 553/634 [39:17<05:18,  3.93s/it][A
+
+ 87%|████████▋ | 554/634 [39:20<05:13,  3.92s/it][A
+
+ 88%|████████▊ | 555/634 [39:24<05:09,  3.92s/it][A
+
+                                                 
+[A{'loss': '0.2399', 'grad_norm': '1.664', 'learning_rate': '8.261e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6769933, 'num_attended_tokens_seen': '7.238e+07', 'entropy': '0.2752', 'mean_token_accuracy': '0.9238', 'epoch': '1.753'}
+
+
+ 88%|████████▊ | 555/634 [39:24<05:09,  3.92s/it][A
+
+ 88%|████████▊ | 556/634 [39:28<05:05,  3.92s/it][A
+
+ 88%|████████▊ | 557/634 [39:32<05:01,  3.92s/it][A
+
+ 88%|████████▊ | 558/634 [39:36<04:57,  3.91s/it][A
+
+ 88%|████████▊ | 559/634 [39:40<04:54,  3.92s/it][A
+
+ 88%|████████▊ | 560/634 [39:44<04:50,  3.92s/it][A
+
+                                                 
+[A{'loss': '0.241', 'grad_norm': '2.156', 'learning_rate': '7.273e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6830296, 'num_attended_tokens_seen': '7.304e+07', 'entropy': '0.2613', 'mean_token_accuracy': '0.9231', 'epoch': '1.768'}
+
+
+ 88%|████████▊ | 560/634 [39:44<04:50,  3.92s/it][A
+
+ 88%|████████▊ | 561/634 [39:48<04:55,  4.04s/it][A
+
+ 89%|████████▊ | 562/634 [39:52<04:50,  4.04s/it][A
+
+ 89%|████████▉ | 563/634 [39:56<04:48,  4.06s/it][A
+
+ 89%|████████▉ | 564/634 [40:00<04:43,  4.05s/it][A
+
+ 89%|████████▉ | 565/634 [40:04<04:38,  4.03s/it][A
+
+                                                 
+[A{'loss': '0.2568', 'grad_norm': '2.25', 'learning_rate': '6.346e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6891638, 'num_attended_tokens_seen': '7.369e+07', 'entropy': '0.2706', 'mean_token_accuracy': '0.9211', 'epoch': '1.784'}
+
+
+ 89%|████████▉ | 565/634 [40:04<04:38,  4.03s/it][A
+
+ 89%|████████▉ | 566/634 [40:08<04:30,  3.98s/it][A
+
+ 89%|████████▉ | 567/634 [40:12<04:26,  3.97s/it][A
+
+ 90%|████████▉ | 568/634 [40:16<04:18,  3.92s/it][A
+
+ 90%|████████▉ | 569/634 [40:20<04:15,  3.93s/it][A
+
+ 90%|████████▉ | 570/634 [40:24<04:10,  3.92s/it][A
+
+                                                 
+[A{'loss': '0.2725', 'grad_norm': '2.625', 'learning_rate': '5.48e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 6950056, 'num_attended_tokens_seen': '7.434e+07', 'entropy': '0.2859', 'mean_token_accuracy': '0.9156', 'epoch': '1.8'}
+
+
+ 90%|████████▉ | 570/634 [40:24<04:10,  3.92s/it][A
+
+ 90%|█████████ | 571/634 [40:28<04:06,  3.92s/it][A
+
+ 90%|█████████ | 572/634 [40:32<04:02,  3.92s/it][A
+
+ 90%|█████████ | 573/634 [40:36<04:06,  4.04s/it][A
+
+ 91%|█████████ | 574/634 [40:40<04:00,  4.01s/it][A
+
+ 91%|█████████ | 575/634 [40:44<03:55,  3.99s/it][A
+
+                                                 
+[A{'loss': '0.2707', 'grad_norm': '1.789', 'learning_rate': '4.675e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7010823, 'num_attended_tokens_seen': '7.499e+07', 'entropy': '0.2877', 'mean_token_accuracy': '0.9154', 'epoch': '1.816'}
+
+
+ 91%|█████████ | 575/634 [40:44<03:55,  3.99s/it][A
+
+ 91%|█████████ | 576/634 [40:48<03:50,  3.97s/it][A
+
+ 91%|█████████ | 577/634 [40:52<03:45,  3.96s/it][A
+
+ 91%|█████████ | 578/634 [40:56<03:40,  3.94s/it][A
+
+ 91%|█████████▏| 579/634 [41:00<03:36,  3.94s/it][A
+
+ 91%|█████████▏| 580/634 [41:04<03:32,  3.94s/it][A
+
+                                                 
+[A{'loss': '0.2734', 'grad_norm': '2.031', 'learning_rate': '3.934e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7071957, 'num_attended_tokens_seen': '7.565e+07', 'entropy': '0.2859', 'mean_token_accuracy': '0.915', 'epoch': '1.832'}
+
+
+ 91%|█████████▏| 580/634 [41:04<03:32,  3.94s/it][A
+
+ 92%|█████████▏| 581/634 [41:07<03:28,  3.93s/it][A
+
+ 92%|█████████▏| 582/634 [41:11<03:24,  3.93s/it][A
+
+ 92%|█████████▏| 583/634 [41:15<03:20,  3.93s/it][A
+
+ 92%|█████████▏| 584/634 [41:19<03:16,  3.92s/it][A
+
+ 92%|█████████▏| 585/634 [41:23<03:12,  3.92s/it][A
+
+                                                 
+[A{'loss': '0.2354', 'grad_norm': '2.188', 'learning_rate': '3.255e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7131705, 'num_attended_tokens_seen': '7.63e+07', 'entropy': '0.255', 'mean_token_accuracy': '0.926', 'epoch': '1.847'}
+
+
+ 92%|█████████▏| 585/634 [41:23<03:12,  3.92s/it][A
+
+ 92%|█████████▏| 586/634 [41:28<03:14,  4.05s/it][A
+
+ 93%|█████████▎| 587/634 [41:31<03:08,  4.00s/it][A
+
+ 93%|█████████▎| 588/634 [41:35<03:02,  3.98s/it][A
+
+ 93%|█████████▎| 589/634 [41:39<02:58,  3.97s/it][A
+
+ 93%|█████████▎| 590/634 [41:43<02:54,  3.96s/it][A
+
+                                                 
+[A{'loss': '0.2577', 'grad_norm': '2.266', 'learning_rate': '2.639e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7194287, 'num_attended_tokens_seen': '7.696e+07', 'entropy': '0.2769', 'mean_token_accuracy': '0.9198', 'epoch': '1.863'}
+
+
+ 93%|█████████▎| 590/634 [41:43<02:54,  3.96s/it][A
+
+ 93%|█████████▎| 591/634 [41:47<02:49,  3.95s/it][A
+
+ 93%|█████████▎| 592/634 [41:51<02:45,  3.94s/it][A
+
+ 94%|█████████▎| 593/634 [41:55<02:41,  3.93s/it][A
+
+ 94%|█████████▎| 594/634 [41:59<02:36,  3.91s/it][A
+
+ 94%|█████████▍| 595/634 [42:03<02:32,  3.90s/it][A
+
+                                                 
+[A{'loss': '0.2537', 'grad_norm': '2.188', 'learning_rate': '2.087e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7249874, 'num_attended_tokens_seen': '7.761e+07', 'entropy': '0.2646', 'mean_token_accuracy': '0.9196', 'epoch': '1.879'}
+
+
+ 94%|█████████▍| 595/634 [42:03<02:32,  3.90s/it][A
+
+ 94%|█████████▍| 596/634 [42:07<02:28,  3.91s/it][A
+
+ 94%|█████████▍| 597/634 [42:11<02:24,  3.92s/it][A
+
+ 94%|█████████▍| 598/634 [42:15<02:25,  4.04s/it][A
+
+ 94%|█████████▍| 599/634 [42:19<02:19,  4.00s/it][A
+
+ 95%|█████████▍| 600/634 [42:23<02:15,  3.98s/it][A
+
+                                                 
+[A{'loss': '0.2875', 'grad_norm': '1.906', 'learning_rate': '1.599e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7310940, 'num_attended_tokens_seen': '7.826e+07', 'entropy': '0.2967', 'mean_token_accuracy': '0.9111', 'epoch': '1.895'}
+
+
+ 95%|█████████▍| 600/634 [42:23<02:15,  3.98s/it][A[INFO|trainer.py:2957] 2026-12-05 12:02:00,174 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-05 12:02:00,174 >>   Num examples = 103
+[INFO|trainer.py:2962] 2026-12-05 12:02:00,174 >>   Batch size = 2
+
+
+  0%|          | 0/52 [00:00<?, ?it/s][A
+
+ 23%|██▎       | 12/52 [00:01<00:03, 11.82it/s][A
+
+ 46%|████▌     | 24/52 [00:02<00:02, 11.24it/s][A
+
+ 69%|██████▉   | 36/52 [00:03<00:01, 11.07it/s][A
+
+ 92%|█████████▏| 48/52 [00:04<00:00, 11.05it/s][A
+
+                                                 
+[A
+
+                                               
+[A{'eval_loss': '0.439', 'eval_model_preparation_time': '0.0029', 'eval_runtime': '4.961', 'eval_samples_per_second': '20.76', 'eval_steps_per_second': '10.48', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7310940, 'eval_num_attended_tokens_seen': '7.826e+07', 'eval_entropy': '0.3241', 'eval_mean_token_accuracy': '0.8807', 'epoch': '1.895'}
+
+
+ 95%|█████████▍| 600/634 [42:28<02:15,  3.98s/it][A
+
+100%|██████████| 52/52 [00:04<00:00, 11.05it/s][A
+
+                                               [A
+
+ 95%|█████████▍| 601/634 [42:32<03:00,  5.46s/it][A
+
+ 95%|█████████▍| 602/634 [42:36<02:40,  5.00s/it][A
+
+ 95%|█████████▌| 603/634 [42:39<02:24,  4.68s/it][A
+
+ 95%|█████████▌| 604/634 [42:43<02:13,  4.45s/it][A
+
+ 95%|█████████▌| 605/634 [42:47<02:04,  4.29s/it][A
+
+                                                 
+[A{'loss': '0.2895', 'grad_norm': '1.945', 'learning_rate': '1.176e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7376350, 'num_attended_tokens_seen': '7.892e+07', 'entropy': '0.3025', 'mean_token_accuracy': '0.9121', 'epoch': '1.911'}
+
+
+ 95%|█████████▌| 605/634 [42:47<02:04,  4.29s/it][A
+
+ 96%|█████████▌| 606/634 [42:51<01:57,  4.18s/it][A
+
+ 96%|█████████▌| 607/634 [42:55<01:50,  4.09s/it][A
+
+ 96%|█████████▌| 608/634 [42:59<01:44,  4.04s/it][A
+
+ 96%|█████████▌| 609/634 [43:03<01:39,  3.98s/it][A
+
+ 96%|█████████▌| 610/634 [43:07<01:38,  4.10s/it][A
+
+                                                 
+[A{'loss': '0.277', 'grad_norm': '2.188', 'learning_rate': '8.17e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7441247, 'num_attended_tokens_seen': '7.957e+07', 'entropy': '0.2925', 'mean_token_accuracy': '0.915', 'epoch': '1.926'}
+
+
+ 96%|█████████▌| 610/634 [43:07<01:38,  4.10s/it][A
+
+ 96%|█████████▋| 611/634 [43:11<01:33,  4.05s/it][A
+
+ 97%|█████████▋| 612/634 [43:15<01:28,  4.01s/it][A
+
+ 97%|█████████▋| 613/634 [43:19<01:23,  3.99s/it][A
+
+ 97%|█████████▋| 614/634 [43:23<01:19,  3.97s/it][A
+
+ 97%|█████████▋| 615/634 [43:27<01:15,  3.95s/it][A
+
+                                                 
+[A{'loss': '0.256', 'grad_norm': '2.5', 'learning_rate': '5.231e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7509702, 'num_attended_tokens_seen': '8.022e+07', 'entropy': '0.2759', 'mean_token_accuracy': '0.9209', 'epoch': '1.942'}
+
+
+ 97%|█████████▋| 615/634 [43:27<01:15,  3.95s/it][A
+
+ 97%|█████████▋| 616/634 [43:31<01:11,  3.95s/it][A
+
+ 97%|█████████▋| 617/634 [43:35<01:06,  3.93s/it][A
+
+ 97%|█████████▋| 618/634 [43:39<01:02,  3.93s/it][A
+
+ 98%|█████████▊| 619/634 [43:43<00:58,  3.93s/it][A
+
+ 98%|█████████▊| 620/634 [43:47<00:54,  3.92s/it][A
+
+                                                 
+[A{'loss': '0.3012', 'grad_norm': '2.047', 'learning_rate': '2.944e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7570812, 'num_attended_tokens_seen': '8.087e+07', 'entropy': '0.3191', 'mean_token_accuracy': '0.9093', 'epoch': '1.958'}
+
+
+ 98%|█████████▊| 620/634 [43:47<00:54,  3.92s/it][A
+
+ 98%|█████████▊| 621/634 [43:50<00:50,  3.92s/it][A
+
+ 98%|█████████▊| 622/634 [43:55<00:48,  4.03s/it][A
+
+ 98%|█████████▊| 623/634 [43:59<00:43,  3.99s/it][A
+
+ 98%|█████████▊| 624/634 [44:03<00:39,  3.97s/it][A
+
+ 99%|█████████▊| 625/634 [44:06<00:35,  3.95s/it][A
+
+                                                 
+[A{'loss': '0.3012', 'grad_norm': '2.406', 'learning_rate': '1.309e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7627971, 'num_attended_tokens_seen': '8.153e+07', 'entropy': '0.3239', 'mean_token_accuracy': '0.9079', 'epoch': '1.974'}
+
+
+ 99%|█████████▊| 625/634 [44:06<00:35,  3.95s/it][A
+
+ 99%|█████████▊| 626/634 [44:10<00:31,  3.95s/it][A
+
+ 99%|█████████▉| 627/634 [44:14<00:27,  3.94s/it][A
+
+ 99%|█████████▉| 628/634 [44:18<00:23,  3.91s/it][A
+
+ 99%|█████████▉| 629/634 [44:22<00:19,  3.92s/it][A
+
+ 99%|█████████▉| 630/634 [44:26<00:15,  3.92s/it][A
+
+                                                 
+[A{'loss': '0.2678', 'grad_norm': '2.188', 'learning_rate': '3.272e-09', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7687359, 'num_attended_tokens_seen': '8.218e+07', 'entropy': '0.2818', 'mean_token_accuracy': '0.9155', 'epoch': '1.99'}
+
+
+ 99%|█████████▉| 630/634 [44:26<00:15,  3.92s/it][A
+
+100%|█████████▉| 631/634 [44:30<00:11,  3.93s/it][A
+
+100%|█████████▉| 632/634 [44:34<00:07,  3.93s/it][A
+
+100%|█████████▉| 633/634 [44:38<00:03,  3.92s/it][A[INFO|trainer.py:2957] 2026-12-05 12:04:16,153 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-05 12:04:16,153 >>   Num examples = 103
+[INFO|trainer.py:2962] 2026-12-05 12:04:16,153 >>   Batch size = 2
+
+
+  0%|          | 0/52 [00:00<?, ?it/s][A
+
+ 23%|██▎       | 12/52 [00:01<00:03, 11.83it/s][A
+
+ 46%|████▌     | 24/52 [00:02<00:02, 11.22it/s][A
+
+ 69%|██████▉   | 36/52 [00:03<00:01, 11.07it/s][A
+
+ 92%|█████████▏| 48/52 [00:04<00:00, 11.04it/s][A
+
+                                                 
+[A
+
+                                               
+[A{'eval_loss': '0.4389', 'eval_model_preparation_time': '0.0029', 'eval_runtime': '4.986', 'eval_samples_per_second': '20.66', 'eval_steps_per_second': '10.43', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7723584, 'eval_num_attended_tokens_seen': '8.218e+07', 'eval_entropy': '0.3242', 'eval_mean_token_accuracy': '0.8806', 'epoch': '2'}
+
+
+100%|██████████| 634/634 [44:44<00:00,  3.92s/it][A
+
+100%|██████████| 52/52 [00:04<00:00, 11.04it/s][A
+
+                                               [A[INFO|trainer.py:4149] 2026-12-05 12:04:21,172 >> Saving model checkpoint to /outputs/round6/r6/sft/checkpoint-634
+[INFO|configuration_utils.py:786] 2026-12-05 12:04:21,174 >> Configuration saved in /outputs/round6/r6/sft/checkpoint-634/config.json
+[INFO|configuration_utils.py:941] 2026-12-05 12:04:21,175 >> Configuration saved in /outputs/round6/r6/sft/checkpoint-634/generation_config.json
+
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.03s/it][A
+Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.03s/it]
+[INFO|modeling_utils.py:3639] 2026-12-05 12:04:23,230 >> Model weights saved in /outputs/round6/r6/sft/checkpoint-634/model.safetensors
+[INFO|tokenization_utils_base.py:3417] 2026-12-05 12:04:23,231 >> chat template saved in /outputs/round6/r6/sft/checkpoint-634/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-05 12:04:23,231 >> tokenizer config file saved in /outputs/round6/r6/sft/checkpoint-634/tokenizer_config.json
+12/05/2026 12:04:23 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /outputs/round6/r6/sft/checkpoint-634
+[INFO|trainer.py:2003] 2026-12-05 12:04:23,424 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+
+                                                 
+[A{'train_runtime': '2686', 'train_samples_per_second': '3.766', 'train_steps_per_second': '0.236', 'train_loss': '0.3811', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7723584, 'epoch': '2'}
+
+
+100%|██████████| 634/634 [44:46<00:00,  3.92s/it][A
+100%|██████████| 634/634 [44:46<00:00,  4.24s/it]
+12/05/2026 12:04:23 - INFO - halo.entrypoints.script - SFT training completed successfully!

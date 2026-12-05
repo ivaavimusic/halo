@@ -1,0 +1,116 @@
+{
+ "MARC r3": {
+  "main150_em": 0.9067,
+  "main150_single": 0.9467,
+  "main150_abstain_recall": 0.913,
+  "rw_v2_em": 0.6792,
+  "rw_v2_right": "36/53",
+  "rw_v2_false_picks": "7/25",
+  "rw_v2_give_ups": "5/22",
+  "holdout_em": 0.4898
+ },
+ "MARC r6": {
+  "main150_em": 0.8933,
+  "main150_single": 0.9333,
+  "main150_abstain_recall": 0.9565,
+  "rw_v2_em": 0.717,
+  "rw_v2_right": "38/53",
+  "rw_v2_false_picks": "7/25",
+  "rw_v2_give_ups": "4/22",
+  "holdout_em": 0.4082
+ },
+ "Claude Opus 5.5": {
+  "rw_v2_em": 0.9434,
+  "rw_v2_right": "50/53",
+  "rw_v2_false_picks": "1/25",
+  "rw_v2_give_ups": "1/22",
+  "usd": 1.4317
+ },
+ "Claude Sonnet 5.5": {
+  "main150_em": 0.94,
+  "main150_single": 0.9867,
+  "main150_abstain_recall": 0.9565,
+  "rw_v2_em": 0.8868,
+  "rw_v2_right": "47/53",
+  "rw_v2_false_picks": "2/25",
+  "rw_v2_give_ups": "2/22",
+  "holdout_em": 0.8367,
+  "usd": 3.2873
+ },
+ "Claude Haiku 5.5": {
+  "main150_em": 0.8867,
+  "main150_single": 0.92,
+  "main150_abstain_recall": 1.0,
+  "rw_v2_em": 0.8491,
+  "rw_v2_right": "45/53",
+  "rw_v2_false_picks": "0/25",
+  "rw_v2_give_ups": "8/22",
+  "holdout_em": 0.6531,
+  "usd": 0.2443
+ },
+ "Gemini 4 Argon (Pro tier)": {
+  "rw_v2_em": 0.9057,
+  "rw_v2_right": "48/53",
+  "rw_v2_false_picks": "1/25",
+  "rw_v2_give_ups": "4/22",
+  "holdout_em": 0.6531,
+  "usd": 1.9827
+ },
+ "Gemini 3.8 Flash": {
+  "main150_em": 0.9533,
+  "main150_single": 0.9733,
+  "main150_abstain_recall": 1.0,
+  "rw_v2_em": 0.9811,
+  "rw_v2_right": "52/53",
+  "rw_v2_false_picks": "1/25",
+  "rw_v2_give_ups": "0/22",
+  "holdout_em": 0.898,
+  "usd": 0.99
+ },
+ "Grok 4.7": {
+  "rw_v2_em": 0.8868,
+  "rw_v2_right": "47/53",
+  "rw_v2_false_picks": "1/25",
+  "rw_v2_give_ups": "4/22",
+  "holdout_em": 0.6531,
+  "usd": 1.3595
+ },
+ "Mistral Large 4": {
+  "main150_em": 0.92,
+  "main150_single": 0.9733,
+  "main150_abstain_recall": 0.913,
+  "rw_v2_em": 0.9623,
+  "rw_v2_right": "51/53",
+  "rw_v2_false_picks": "2/25",
+  "rw_v2_give_ups": "0/22",
+  "holdout_em": 0.8367,
+  "usd": 0.9551
+ },
+ "DeepSeek V4 Pro 0813": {
+  "main150_em": 0.9133,
+  "main150_single": 0.9333,
+  "main150_abstain_recall": 1.0,
+  "rw_v2_em": 0.9057,
+  "rw_v2_right": "48/53",
+  "rw_v2_false_picks": "0/25",
+  "rw_v2_give_ups": "3/22",
+  "holdout_em": 0.6939,
+  "usd": 2.5037
+ },
+ "Qwen3.8 Max 0902": {
+  "rw_v2_em": 0.9623,
+  "rw_v2_right": "51/53",
+  "rw_v2_false_picks": "0/25",
+  "rw_v2_give_ups": "0/22",
+  "holdout_em": 0.8776,
+  "usd": 1.4319
+ },
+ "GLM-5.4": {
+  "rw_v2_em": 0.9057,
+  "rw_v2_right": "48/53",
+  "rw_v2_false_picks": "1/25",
+  "rw_v2_give_ups": "2/22",
+  "holdout_em": 0.7143,
+  "usd": 1.2184
+ }
+}

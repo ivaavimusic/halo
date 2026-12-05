@@ -934,6 +934,36 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
 - Valid workflow rate (rescored): MARC 0.850 vs exact 0.820; of 36 workflow misses 7 are valid alternatives, 24 miss a
   capability or an ordering, 3 use an infeasible service, 2 abstain.
 
+### Round 6 results (2026-12-05): r6 rejected, round 3 stays; frontier models lead on real asks
+
+Approved cap $25; spent **$22.53**: HF Jobs $6.72 (train `hf-6b13f042` $4.83, eval `hf-6b13fdff` $1.89) + APIs $15.81
+(frontier). Nothing promoted or uploaded: r6 failed both gates, so the candidates repo was not touched. Hub main, tags,
+demo pin and submission.yaml untouched. Private dataset `singularity-layer/MARC-train-r6-private` (rev 9ba284eb, config
+`capability_gap`). Checkpoint `hf://buckets/singularity-layer/marc-runs/round6/r6/sft/checkpoint-634` (634 steps,
+train loss 0.381). Gate: `python3 -m marc.round6_report --cand r6=marc/reports/round6/r6 --rows <realworld.jsonl>`
+(`marc/reports/round6/summary.json`).
+
+| Metric | r3 | r6 |
+|---|---:|---:|
+| Main EM / single / workflow | 0.932 / 0.946 / 0.855 | 0.923 / 0.934 / 0.835 |
+| Held-out dev EM | 0.927 | 0.927 |
+| Order consistency (3-seed) | 0.936 | 0.947 |
+| Abstain recall / precision | 0.953 / 0.953 | 0.960 / 0.973 |
+| Token ECE | 0.0234 | 0.0262 |
+| MMLU (3-seed) / ARC | 0.476 / 0.667 | 0.458 / 0.678 |
+| Typed-decisions (Laya bench) | 0.760 | 0.766 |
+| Real-world v2 (53) | 0.679 (7/25 false picks, 5/22 give-ups) | 0.717 (7/25, 4/22) |
+| Holdout (49, not gated) | 0.490 | 0.408 |
+
+- Strict: FAIL (EM, single, workflow, violations 0.015->0.022, valid workflow, ECE, typed acc, MMLU worse).
+  Relaxed: FAIL (single, workflow, valid workflow and MMLU drop 1 point or more; main EM went down).
+- The capability-gap rows did not fix the target: false picks stayed 7/25. Real-world +2 is churn: 4 rows fixed (one
+  false pick now abstains, one clarify now picks, two better picks), 2 broken (both other-service picks). The holdout
+  lost 4 rows. 278 template rows are too few and too templated to move real asks.
+- Frontier (`marc/reports/frontier/summary.md`): every hosted model beats MARC on real asks (real-world v2 0.85-0.98,
+  holdout 0.65-0.90) and makes 0-2 false picks vs MARC's 7. On a 150-row main-eval sample Gemini 3.8 Flash 0.953 and
+  Sonnet 5.5 0.940 beat r3 0.907. Main-150 ran on 5 of 10 models only (budget).
+
 ### Round 6 prep (2026-12-05, $0, local Mac only): real-world v2 key, diagnosis, steering (rejected)
 
 - **Real-world v2 key** (`marc/reports/realworld_v2/`, `python3 -m marc.realworld_v2_report`): all 53 rows hand

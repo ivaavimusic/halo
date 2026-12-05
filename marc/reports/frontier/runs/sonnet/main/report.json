@@ -1,0 +1,43 @@
+{
+  "model": "openrouter:anthropic/claude-sonnet-5.5",
+  "schema_hint": true,
+  "marc": {
+    "rows": 150,
+    "exact_match": 0.94,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0133,
+    "hard_violation_rate_of_picks": 0.0194,
+    "exact_match_single": 0.9867,
+    "exact_match_workflow": 0.7667,
+    "exact_match_abstain": 0.9565,
+    "exact_match_clarify": 1.0,
+    "valid_workflow_rate": 0.8333,
+    "workflow_misses_valid_but_different": 2,
+    "workflow_misses": 7,
+    "abstain_precision": 0.88,
+    "abstain_recall": 0.9565,
+    "clarify_precision": 1.0,
+    "clarify_recall": 1.0,
+    "ece": 0.0778,
+    "brier": 0.0627,
+    "confidence_auroc": 0.7187
+  },
+  "typed": {
+    "rows": 150,
+    "typed_accuracy": 0.9667,
+    "decision_mode_accuracy": 0.9733,
+    "single_pick_accuracy": 0.9867,
+    "decision_ece": 0.1111,
+    "decision_brier": 0.0407
+  },
+  "errors": 0,
+  "latency_p50_s": 4.1515,
+  "latency_p95_s": 5.563,
+  "spend": {
+    "openrouter": {
+      "calls": 150,
+      "usd": 1.9839
+    }
+  },
+  "usd_per_call": 0.013226
+}
