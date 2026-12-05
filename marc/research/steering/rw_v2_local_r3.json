@@ -1,0 +1,444 @@
+{
+ "rows": 53,
+ "changed_rows": 20,
+ "ambiguous_rows": 7,
+ "table": {
+  "marc-r3": {
+   "v2_exact": 0.6604,
+   "v2_right": "35/53",
+   "v2_exact_clear_rows": 0.6304,
+   "clear_right": "29/46",
+   "v1_exact_same_parse": 0.5849,
+   "picked_when_only_abstain_fits": "7/25",
+   "gave_up_when_a_pick_is_required": "5/22",
+   "valid_pick_on_rows_with_a_valid_pick": "14/28"
+  }
+ },
+ "per_row": {
+  "rw-e4bac11acd": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_13b35d"
+    ],
+    true
+   ]
+  },
+  "rw-d31c562d4d": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ]
+  },
+  "rw-1a96ed4da4": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ]
+  },
+  "rw-d311d4beaa": {
+   "marc-r3": [
+    "clarify",
+    [],
+    false
+   ]
+  },
+  "rw-02805ff2dd": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4c600e65e2": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_e72ca8"
+    ],
+    true
+   ]
+  },
+  "rw-2927e865cb": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-175548d3b1": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_143cfc"
+    ],
+    false
+   ]
+  },
+  "rw-0a46a19b0e": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ]
+  },
+  "rw-1bbbe640d2": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ]
+  },
+  "rw-e3c58683ad": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_70962f"
+    ],
+    true
+   ]
+  },
+  "rw-3003693f5d": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ]
+  },
+  "rw-69ddd847b4": {
+   "marc-r3": [
+    "workflow",
+    [
+     "svc_095ef5",
+     "svc_4780d9",
+     "svc_62509e"
+    ],
+    false
+   ]
+  },
+  "rw-cd0f4574da": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_86b740"
+    ],
+    true
+   ]
+  },
+  "rw-1e3b31c4dc": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ]
+  },
+  "rw-b08cae813f": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_5e03a6"
+    ],
+    false
+   ]
+  },
+  "rw-404c58c0f5": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    false
+   ]
+  },
+  "rw-eeb287bc36": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_3f8690"
+    ],
+    false
+   ]
+  },
+  "rw-f53730ac8e": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_7e9b82"
+    ],
+    false
+   ]
+  },
+  "rw-28d9f35ca8": {
+   "marc-r3": [
+    "clarify",
+    [],
+    false
+   ]
+  },
+  "rw-472667c748": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ]
+  },
+  "rw-0f2f49b198": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ]
+  },
+  "rw-238a63b27d": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0289acbeba": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ]
+  },
+  "rw-b71b2982a5": {
+   "marc-r3": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-192e816578": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_2b5957"
+    ],
+    false
+   ]
+  },
+  "rw-c241c22dc9": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-b409d1bfce": {
+   "marc-r3": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-3dbe5a6663": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-835e8e3ff6": {
+   "marc-r3": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-2c8761680e": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    true
+   ]
+  },
+  "rw-551bd6acba": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-794d644b9d": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-3b895d931e": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4de99c16f6": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-1ca97723f1": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-21086e4069": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_1de76b"
+    ],
+    false
+   ]
+  },
+  "rw-fa12572e32": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-592b401461": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-3bce336625": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-58ec495c2f": {
+   "marc-r3": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-ee5f7399a5": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-e213499e19": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-74a0505ae2": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-32ccced17b": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-e23cdf06d2": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-721fe3f14e": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-437d08e645": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0f02be6b4e": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ]
+  },
+  "rw-12d7308948": {
+   "marc-r3": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-076e59eaee": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_1499ae"
+    ],
+    false
+   ]
+  },
+  "rw-67ed412658": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ]
+  },
+  "rw-55da48588f": {
+   "marc-r3": [
+    "single",
+    [
+     "svc_8ebe20"
+    ],
+    true
+   ]
+  }
+ }
+}

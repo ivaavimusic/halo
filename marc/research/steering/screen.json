@@ -1,0 +1,204 @@
+{
+ "base_pair_mode_acc": {
+  "fit->single": 0.9916666666666667,
+  "nofit->abstain": 0.5875
+ },
+ "layers": {
+  "5": {
+   "val_auc_residual": 0.683,
+   "val_auc_key": 0.727,
+   "gap_norm": 0.05,
+   "mean_res_norm": 2.13,
+   "key_val_fit_mean": -0.999,
+   "key_val_nofit_mean": 1.295
+  },
+  "8": {
+   "val_auc_residual": 0.712,
+   "val_auc_key": 0.724,
+   "gap_norm": 0.05,
+   "mean_res_norm": 2.21,
+   "key_val_fit_mean": -0.915,
+   "key_val_nofit_mean": 1.178
+  },
+  "11": {
+   "val_auc_residual": 0.972,
+   "val_auc_key": 0.978,
+   "gap_norm": 0.36,
+   "mean_res_norm": 2.45,
+   "key_val_fit_mean": -0.926,
+   "key_val_nofit_mean": 1.008
+  },
+  "14": {
+   "val_auc_residual": 0.967,
+   "val_auc_key": 0.968,
+   "gap_norm": 1.43,
+   "mean_res_norm": 3.56,
+   "key_val_fit_mean": -1.032,
+   "key_val_nofit_mean": 1.101
+  },
+  "17": {
+   "val_auc_residual": 0.98,
+   "val_auc_key": 0.977,
+   "gap_norm": 2.25,
+   "mean_res_norm": 5.66,
+   "key_val_fit_mean": -1.067,
+   "key_val_nofit_mean": 1.079
+  }
+ },
+ "configs": [
+  {
+   "config": "r3",
+   "mode_acc": {
+    "eval/abstain": 0.92,
+    "eval/clarify": 0.96,
+    "eval/single": 0.96,
+    "eval/workflow": 1.0,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.96,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "39/53",
+   "rw_picked_when_only_abstain_fits": "7/25",
+   "rw_gave_up_when_pick_required": "5/22",
+   "perm_mode_same": 1.0,
+   "mean_p_abstain_on_gold_single": 0.037,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.6,
+   "seconds": 896
+  },
+  {
+   "config": "fold L11 alpha0.5xgap",
+   "mode_acc": {
+    "eval/abstain": 0.88,
+    "eval/clarify": 0.96,
+    "eval/single": 1.0,
+    "eval/workflow": 1.0,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.96,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "39/53",
+   "rw_picked_when_only_abstain_fits": "6/25",
+   "rw_gave_up_when_pick_required": "6/22",
+   "perm_mode_same": 0.971,
+   "mean_p_abstain_on_gold_single": 0.019,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.633,
+   "seconds": 1028
+  },
+  {
+   "config": "fold L11 alpha1.0xgap",
+   "mode_acc": {
+    "eval/abstain": 0.88,
+    "eval/clarify": 0.96,
+    "eval/single": 1.0,
+    "eval/workflow": 1.0,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.96,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "37/53",
+   "rw_picked_when_only_abstain_fits": "6/25",
+   "rw_gave_up_when_pick_required": "8/22",
+   "perm_mode_same": 1.0,
+   "mean_p_abstain_on_gold_single": 0.0101,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.65,
+   "seconds": 931
+  },
+  {
+   "config": "fold L11 alpha2.0xgap",
+   "mode_acc": {
+    "eval/abstain": 0.88,
+    "eval/clarify": 0.96,
+    "eval/single": 1.0,
+    "eval/workflow": 0.96,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.95,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "38/53",
+   "rw_picked_when_only_abstain_fits": "3/25",
+   "rw_gave_up_when_pick_required": "10/22",
+   "perm_mode_same": 1.0,
+   "mean_p_abstain_on_gold_single": 0.0035,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.7,
+   "seconds": 990
+  },
+  {
+   "config": "fold L17 alpha0.5xgap",
+   "mode_acc": {
+    "eval/abstain": 0.96,
+    "eval/clarify": 0.96,
+    "eval/single": 0.96,
+    "eval/workflow": 1.0,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.97,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "38/53",
+   "rw_picked_when_only_abstain_fits": "5/25",
+   "rw_gave_up_when_pick_required": "8/22",
+   "perm_mode_same": 1.0,
+   "mean_p_abstain_on_gold_single": 0.039,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.733,
+   "seconds": 1294
+  },
+  {
+   "config": "fold L17 alpha1.0xgap",
+   "mode_acc": {
+    "eval/abstain": 0.96,
+    "eval/clarify": 0.96,
+    "eval/single": 0.96,
+    "eval/workflow": 1.0,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.97,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "38/53",
+   "rw_picked_when_only_abstain_fits": "3/25",
+   "rw_gave_up_when_pick_required": "10/22",
+   "perm_mode_same": 1.0,
+   "mean_p_abstain_on_gold_single": 0.0382,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.767,
+   "seconds": 1092
+  },
+  {
+   "config": "fold L17 alpha2.0xgap",
+   "mode_acc": {
+    "eval/abstain": 0.96,
+    "eval/clarify": 0.92,
+    "eval/single": 0.96,
+    "eval/workflow": 0.96,
+    "heldout/abstain": 1.0,
+    "heldout/clarify": 1.0,
+    "heldout/single": 1.0
+   },
+   "eval_mode_acc": 0.95,
+   "heldout_mode_acc": 1.0,
+   "rw_mode_ok": "36/53",
+   "rw_picked_when_only_abstain_fits": "2/25",
+   "rw_gave_up_when_pick_required": "14/22",
+   "perm_mode_same": 1.0,
+   "mean_p_abstain_on_gold_single": 0.0353,
+   "val_pairs_fit_single": 1.0,
+   "val_pairs_nofit_abstain": 0.783,
+   "seconds": 843
+  }
+ ]
+}

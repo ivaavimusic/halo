@@ -1,0 +1,424 @@
+{
+ "rows": 53,
+ "changed_rows": 20,
+ "ambiguous_rows": 7,
+ "table": {
+  "steer-L17-a1": {
+   "v2_exact": 0.6604,
+   "v2_right": "35/53",
+   "v2_exact_clear_rows": 0.6522,
+   "clear_right": "30/46",
+   "v1_exact_same_parse": 0.6038,
+   "picked_when_only_abstain_fits": "3/25",
+   "gave_up_when_a_pick_is_required": "10/22",
+   "valid_pick_on_rows_with_a_valid_pick": "9/28"
+  }
+ },
+ "per_row": {
+  "rw-e4bac11acd": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_13b35d"
+    ],
+    true
+   ]
+  },
+  "rw-d31c562d4d": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ]
+  },
+  "rw-1a96ed4da4": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ]
+  },
+  "rw-d311d4beaa": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-02805ff2dd": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4c600e65e2": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-2927e865cb": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-175548d3b1": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_143cfc"
+    ],
+    false
+   ]
+  },
+  "rw-0a46a19b0e": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ]
+  },
+  "rw-1bbbe640d2": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ]
+  },
+  "rw-e3c58683ad": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_70962f"
+    ],
+    true
+   ]
+  },
+  "rw-3003693f5d": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-69ddd847b4": {
+   "steer-L17-a1": [
+    "workflow",
+    [
+     "svc_095ef5",
+     "svc_4780d9",
+     "svc_62509e"
+    ],
+    false
+   ]
+  },
+  "rw-cd0f4574da": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_86b740"
+    ],
+    true
+   ]
+  },
+  "rw-1e3b31c4dc": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ]
+  },
+  "rw-b08cae813f": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_5e03a6"
+    ],
+    false
+   ]
+  },
+  "rw-404c58c0f5": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-eeb287bc36": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_3f8690"
+    ],
+    false
+   ]
+  },
+  "rw-f53730ac8e": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-28d9f35ca8": {
+   "steer-L17-a1": [
+    "clarify",
+    [],
+    false
+   ]
+  },
+  "rw-472667c748": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ]
+  },
+  "rw-0f2f49b198": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-238a63b27d": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0289acbeba": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-b71b2982a5": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-192e816578": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-c241c22dc9": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-b409d1bfce": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-3dbe5a6663": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-835e8e3ff6": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-2c8761680e": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-551bd6acba": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-794d644b9d": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-3b895d931e": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4de99c16f6": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-1ca97723f1": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-21086e4069": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-fa12572e32": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-592b401461": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-3bce336625": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-58ec495c2f": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-ee5f7399a5": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-e213499e19": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-74a0505ae2": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-32ccced17b": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-e23cdf06d2": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-721fe3f14e": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-437d08e645": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0f02be6b4e": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ]
+  },
+  "rw-12d7308948": {
+   "steer-L17-a1": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-076e59eaee": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_1499ae"
+    ],
+    false
+   ]
+  },
+  "rw-67ed412658": {
+   "steer-L17-a1": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ]
+  },
+  "rw-55da48588f": {
+   "steer-L17-a1": [
+    "clarify",
+    [],
+    false
+   ]
+  }
+ }
+}

@@ -5,7 +5,7 @@ picked by two labelling models. v2 lists every answer that validly satisfies the
 candidate on all 53 rows. A pick is valid when the candidate's own description or capabilities state the core
 capability the ask needs and no explicit limit in the ask rules it out. 20 rows changed (reason per row in
 `key_v2.json`); 7 of them are marked ambiguous (both abstain and a pick are accepted). No row's v1 answer was
-removed except the weather-only key on the geocoding ask, which now also accepts the geocoding API.
+removed: v2 only adds accepted answers (e.g. the geocoding ask keyed to the weather server now also accepts the geocoding API).
 
 Scoring (`python3 -m marc.realworld_v2_report`): right when the decision is one the key accepts (single = exactly
 one accepted service; workflow = an accepted service set, edges ignored). Rescored from saved outputs only.
