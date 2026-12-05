@@ -1,0 +1,18 @@
+{
+  "model": "/tmp/m/a20",
+  "runtime": "vllm",
+  "dataset": "LocalLLaMA/typed-decisions@93e940ed20f3671d74b4bdc15e49050355fa397a all/test",
+  "n_cases": 400,
+  "n_decisions": 2000,
+  "accuracy": 0.757,
+  "kl_from_gold": 0.4876,
+  "brier": 0.1439,
+  "ece": 0.0606,
+  "accuracy_by_workflow": {
+    "agent_trace_observability": 0.672,
+    "customer_service": 0.778,
+    "invoice_processing": 0.844,
+    "security_incidents": 0.734
+  },
+  "minutes": 0.6
+}

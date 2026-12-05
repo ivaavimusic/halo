@@ -949,6 +949,11 @@ Rerun (~$3): mount a tarball, not the repo (`cp -a` of the bucket mount took 12.
   1-2. Those reuse the engine (warm prefix cache), and their outputs drift (EM 0.927/0.930), so the script exited.
   That was stricter than the founder's rule (the gate reads seed 0). No blend scored, nothing uploaded. Blend total
   spend $2.41. A working run needs a seed-0-only check, or `llm.reset_prefix_cache()` between steps: ~30 min, ~$2.5.
+- **Final run ($1.81, `hf-6b1476fd`): no blend passes; r3 stays.** a=0 reproduced r3 exactly (seed 0). Real-world v2
+  rises with alpha (a .2/.3/.4/.5: 0.698/0.698/0.755/0.792; MLP-only .5: 0.717), but every blend drops workflow,
+  MMLU, confidence AUROC or abstain by 1 point or more, and the 49-row holdout is never above r3 (best: a .5 equal at
+  0.490). Strict and relaxed: none. Nothing uploaded. Blend total $4.22 (approved final attempt $2.20 of $4).
+  Table: `marc/reports/blend_r3r7/README.md`.
 
 ### Round 7 (2026-12-05): real-style asks distilled from two MIT teachers — r7 rejected, round 3 stays
 

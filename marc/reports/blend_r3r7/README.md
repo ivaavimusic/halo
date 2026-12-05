@@ -30,3 +30,24 @@ real-world v2, holdout (permutation +0.0012). The in-job check also required see
 engine with a warm prefix cache, and their outputs drift (EM 0.927 / 0.930), so the script stopped the job. That
 check was stricter than the founder's rule: the gate reads EM, workflow and ECE from seed 0. Agent error. Fix: check
 seed 0 only, or reset the prefix cache between steps. A full run is about 30 min, about $2.5.
+
+## Final run (2026-12-05, $1.81): no blend passes; r3 stays
+
+a=0 reproduced r3 exactly on seed 0 (seeds 1-2 drift slightly on the reused engine, reported as noise).
+
+| | r3 | a .2 | a .3 | a .4 | a .5 | mlp .5 |
+|---|---:|---:|---:|---:|---:|---:|
+| main EM | .932 | .931 | .931 | .934 | .929 | .930 |
+| held-out | .927 | .938 | .922 | .922 | .922 | .927 |
+| single / workflow | .946 / .855 | .946 / .840 | .950 / .840 | .956 / .850 | .950 / .830 | .950 / .835 |
+| order | .936 | .946 | .947 | .944 | .947 | .949 |
+| abstain recall | .953 | .967 | .953 | .940 | .953 | .953 |
+| ECE | .0234 | .0302 | .0259 | .0265 | .0270 | .0236 |
+| MMLU | .476 | .473 | .465 | .463 | .465 | .463 |
+| Laya | .760 | .757 | .758 | .759 | .758 | .760 |
+| real-world v2 | .679 | .698 | .698 | .755 | .792 | .717 |
+| holdout 49 | .490 | .469 | .469 | .449 | .490 | .449 |
+
+Strict: none. Relaxed: none (each has 3-5 drops of 1 point or more: workflow, MMLU, confidence AUROC, abstain).
+Nothing uploaded. Closest trade-off: a .5 (real-world v2 +11 points, holdout equal) at workflow -2.5 and MMLU -1.1.
+Real-world v2 labels came partly from DeepSeek, which also taught r7; the holdout shows no gain at any alpha.

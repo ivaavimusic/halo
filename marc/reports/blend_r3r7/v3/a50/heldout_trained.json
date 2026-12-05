@@ -1,0 +1,49 @@
+{
+  "model": "/tmp/m/a50",
+  "backend": "vllm",
+  "seed": 0,
+  "schema_hint": true,
+  "marc": {
+    "rows": 192,
+    "exact_match": 0.9219,
+    "valid_json_rate": 1.0,
+    "hard_violation_rate": 0.0208,
+    "hard_violation_rate_of_picks": 0.028,
+    "exact_match_single": 0.9412,
+    "exact_match_workflow": 0.8293,
+    "exact_match_abstain": 0.9091,
+    "exact_match_clarify": 1.0,
+    "valid_workflow_rate": 0.9024,
+    "workflow_misses_valid_but_different": 3,
+    "workflow_misses": 7,
+    "abstain_precision": 0.9091,
+    "abstain_recall": 0.9091,
+    "clarify_precision": 1.0,
+    "clarify_recall": 1.0,
+    "ece": 0.1015,
+    "brier": 0.0949,
+    "confidence_auroc": 0.4192,
+    "token_ece": 0.0479,
+    "token_brier": 0.0542,
+    "token_confidence_auroc": 0.9096
+  },
+  "typed": {
+    "rows": 192,
+    "typed_accuracy": 0.9531,
+    "decision_mode_accuracy": 0.9792,
+    "single_pick_accuracy": 0.9412,
+    "decision_ece": 0.1588,
+    "decision_brier": 0.053
+  },
+  "batched_seconds_per_row": 0.0293,
+  "permutation": {
+    "rows": 0,
+    "consistency": 0.0,
+    "consistent_and_correct": 0.0
+  },
+  "general": {
+    "arc_challenge": 0.6655,
+    "mmlu_sample": 0.61
+  },
+  "minutes": 0.1
+}
