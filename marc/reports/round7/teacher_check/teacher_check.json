@@ -1,0 +1,46 @@
+{
+ "teachers": {
+  "DeepSeek-V4.1-Flash-1017": {
+   "v2_exact": 0.9245,
+   "v2_right": "49/53",
+   "v2_exact_clear_rows": 0.913,
+   "clear_right": "42/46",
+   "v1_exact_same_parse": 0.5472,
+   "picked_when_only_abstain_fits": "0/25",
+   "gave_up_when_a_pick_is_required": "1/22",
+   "valid_pick_on_rows_with_a_valid_pick": "19/28",
+   "parsed": 51
+  },
+  "GLM-5.3-Flash": {
+   "v2_exact": 0.8113,
+   "v2_right": "43/53",
+   "v2_exact_clear_rows": 0.8261,
+   "clear_right": "38/46",
+   "v1_exact_same_parse": 0.4906,
+   "picked_when_only_abstain_fits": "0/25",
+   "gave_up_when_a_pick_is_required": "0/22",
+   "valid_pick_on_rows_with_a_valid_pick": "17/28",
+   "parsed": 43
+  }
+ },
+ "agreement_only": {
+  "agreed_rows": "40/53",
+  "coverage": 0.7547,
+  "agreed_right": "40/40",
+  "agreed_accuracy": 1.0,
+  "false_picks_in_agreed": "0/23",
+  "false_picks_of_25": 0,
+  "give_ups_in_agreed": "0/13",
+  "give_ups_of_22": 0,
+  "agreed_modes": {
+   "single": 14,
+   "workflow": 0,
+   "abstain": 26,
+   "clarify": 0
+  }
+ },
+ "gate": {
+  "rule": "agreement set: false picks <= 2/25 and give-ups <= 5/22 at a reasonable coverage",
+  "pass": true
+ }
+}

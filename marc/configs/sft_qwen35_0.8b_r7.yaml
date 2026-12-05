@@ -1,0 +1,56 @@
+# MARC SFT round 7: round 3 recipe unchanged (full replay), from base, plus real-style asks distilled from two MIT teachers (marc/r7_distill.py).
+# One H200, inside the Halo image, from the root of this checkout:
+#   python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r3.yaml --output_dir=<dir outside the repo>
+# Score it: python -m marc.eval_model --model <output_dir> --output <report.json>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-0.8B
+text_only_model: true
+
+# --- Dataset ---
+# default config: 9,999 MARC decisions + 3,000 tool-decision warm-up + 1,773 general instruction rows, shuffled.
+# Rows are at most ~6.7k tokens under the model's own chat template, so 8,192 truncates none.
+# Round 3 adds two configs built by marc/r3_data.py, each deduplicated against the typed-decisions TEST split and
+# MARC-eval-unseen: typed_decisions (5,860 rows, typed-decisions train split, Apache-2.0) and
+# warmup_tool_decision_extra (2,788 more AgentToolDecisions rows, CC BY 4.0). MARC rows stay ~75% of the tokens.
+# default is listed first, so Halo's 2% held-out split of it (the round-1 dev split) is unchanged and unseen.
+dataset:
+- singularity-layer/MARC-train@train
+- singularity-layer/MARC-train:typed_decisions@train
+- singularity-layer/MARC-train:warmup_tool_decision_extra@train
+# round 7: real posted asks (HN / Stack Exchange) with real eval-isolated catalog candidates, decisions agreed by
+# DeepSeek-V4.1-Flash-1017 and GLM-5.3-Flash (both MIT). PRIVATE dataset; never into the public MARC-train.
+- singularity-layer/MARC-train-r7-private:realstyle_distill@train
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+packing: true
+max_length: 8192
+
+# --- Training ---
+use_peft: false
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 2.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Checkpointing & evaluation ---
+output_dir: checkpoints/marc-sft-qwen35-0.8b-r7
+eval_strategy: steps
+eval_steps: 100
+save_strategy: steps
+save_steps: 5000  # larger than the run: only the final step saves (output_dir/checkpoint-<last>)
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+seed: 42
+dataloader_num_workers: 2
