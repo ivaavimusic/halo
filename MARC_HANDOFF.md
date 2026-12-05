@@ -934,6 +934,17 @@ which agents must not read), Kev (needs its own server), Laya (pip package). Spe
 - Valid workflow rate (rescored): MARC 0.850 vs exact 0.820; of 36 workflow misses 7 are valid alternatives, 24 miss a
   capability or an ordering, 3 use an infeasible service, 2 abstain.
 
+### r3/r7 weight blends (2026-12-05): stopped at the sanity check, nothing picked
+
+Founder-approved (cap $4). Spent **HF $2.02** (job `hf-6b146123`, 24.2 min H200, cancelled by the agent). Plan:
+W = (1-a) r3 + a r7, a in {0.2..0.6} + MLP-only a 0.5, full round-7 gate + real-world v2 + holdout, with a=0 as the
+harness check. The a=0 weights are byte-identical to r3, but MARC-eval did not reproduce (EM 0.929/0.931/0.928 vs
+0.932, ECE 0.0265 vs 0.0234, valid JSON 0.991 vs 0.995). Greedy outputs varied between seed runs, which the
+round-7 job never showed. Cause: 7 parallel vLLM lanes at 0.11 GPU memory each. Stopped as the rule says. No upload;
+Hub main, tags, demo pin and submission.yaml untouched. Details and partial numbers: `marc/reports/blend_r3r7/`.
+Rerun (~$3): mount a tarball, not the repo (`cp -a` of the bucket mount took 12.3 min, also in the r7 job), run
+`marc.eval_lane` one model at a time at default memory, a=0 first. Gate with `marc.blend_r3r7_report`.
+
 ### Round 7 (2026-12-05): real-style asks distilled from two MIT teachers — r7 rejected, round 3 stays
 
 Founder-approved; caps $10 HF cash, ~$15 partner credits. Spent **HF $6.91** (train 5.02 + eval 1.89) and **Nebius

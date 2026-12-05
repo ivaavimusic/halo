@@ -1,0 +1,188 @@
+{
+ "status": "STOPPED: the pure-r3 sanity run (a=0) did not reproduce round 3, so no alpha was gated or picked",
+ "job": {
+  "id": "ivaavi-ehlabs/6b1461235f905d98005c382d",
+  "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+  "hardware": "1x H200",
+  "minutes": 24.2,
+  "cost_usd": 2.02,
+  "cancelled_by_agent": true
+ },
+ "design": {
+  "blend": "W = (1-a) r3 + a r7, float32 then bf16 (marc.blend --a r3 --b r7 --alpha 1-a); bonus mlp50 = a 0.5 on .mlp. tensors only",
+  "r3": "singularity-layer/Singularity-MARC-0.8B@2ed4b4a2 (sha256 68f6e6fd...)",
+  "r7": "hf://buckets/singularity-layer/marc-runs/round7/r7/sft/checkpoint-664",
+  "eval": "marc.eval_lane: round-7 gate steps, one vLLM engine per model, 7 lanes in parallel on one H200 at gpu_memory_utilization 0.11"
+ },
+ "sanity_a00": {
+  "weights_identical_to_r3": true,
+  "per_seed": [
+   {
+    "exact_match": 0.929,
+    "exact_match_workflow": 0.85,
+    "abstain_recall": 0.9467,
+    "valid_json_rate": 0.991,
+    "token_ece": 0.0265
+   },
+   {
+    "exact_match": 0.931,
+    "exact_match_workflow": 0.84,
+    "abstain_recall": 0.9667,
+    "valid_json_rate": 0.994,
+    "token_ece": 0.0267
+   },
+   {
+    "exact_match": 0.928,
+    "exact_match_workflow": 0.845,
+    "abstain_recall": 0.9467,
+    "valid_json_rate": 0.994,
+    "token_ece": 0.0269
+   }
+  ],
+  "saved_r3": {
+   "exact_match": 0.932,
+   "exact_match_workflow": 0.855,
+   "abstain_recall": 0.9533,
+   "valid_json_rate": 0.995,
+   "token_ece": 0.0234
+  },
+  "greedy_outputs_differ_between_seed_runs": "482/1000 rows (s0 vs s1), 456/1000 (s1 vs s2); in the round-7 job the three seed runs were byte-identical",
+  "identical_to_saved_r3": [
+   "heldout_dev_exact_match",
+   "typed_decisions_test_accuracy",
+   "realworld_v2_exact_match",
+   "holdout_exact_match",
+   "arc_challenge",
+   "mmlu per seed"
+  ],
+  "gap_to_saved_r3": {
+   "exact_match": -0.003,
+   "single": -0.002,
+   "workflow": -0.005,
+   "abstain": -0.0066,
+   "clarify": 0.0,
+   "hard_violation_rate": -0.001,
+   "abstain_precision": 0.0062,
+   "abstain_recall": -0.0066,
+   "clarify_precision": 0.0,
+   "clarify_recall": 0.0,
+   "valid_json_rate": -0.004,
+   "valid_workflow_rate": 0.0,
+   "token_ece": 0.0031,
+   "token_confidence_auroc": 0.0007,
+   "typed_accuracy": -0.003,
+   "arc_challenge": 0.0,
+   "permutation_consistency": -0.0033,
+   "mmlu_mean": 0.0,
+   "heldout_dev_exact_match": 0.0,
+   "typed_decisions_test_accuracy": 0.0,
+   "realworld_exact_match": 0.0,
+   "realworld_abstain_recall": 0.0,
+   "realworld_v2_exact_match": 0.0,
+   "rw_v2_false_picks_of_25": 0,
+   "rw_v2_give_ups_of_22": 0,
+   "holdout_exact_match": 0.0
+  }
+ },
+ "partial_blend_results_not_gated": {
+  "a20": {
+   "seeds_done": 3,
+   "exact_match": [
+    0.932,
+    0.932,
+    0.932
+   ],
+   "workflow": [
+    0.845,
+    0.845,
+    0.845
+   ],
+   "abstain_recall": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "token_ece": [
+    0.0319,
+    0.0319,
+    0.0319
+   ],
+   "mmlu_sample": [
+    0.465,
+    0.524,
+    0.43
+   ],
+   "permutation": [
+    0.9333,
+    0.9667,
+    0.9367
+   ],
+   "heldout_dev_exact_match": 0.9323,
+   "typed_decisions_test_accuracy": 0.757
+  },
+  "a30": {
+   "seeds_done": 2,
+   "exact_match": [
+    0.933,
+    0.933
+   ],
+   "workflow": [
+    0.845,
+    0.84
+   ],
+   "abstain_recall": [
+    0.96,
+    0.96
+   ],
+   "token_ece": [
+    0.0294,
+    0.0253
+   ],
+   "mmlu_sample": [
+    0.458,
+    0.515
+   ],
+   "permutation": [
+    0.9467,
+    0.97
+   ]
+  },
+  "a40": {
+   "seeds_done": 1,
+   "exact_match": [
+    0.933
+   ],
+   "workflow": [
+    0.855
+   ],
+   "abstain_recall": [
+    0.94
+   ],
+   "token_ece": [
+    0.0263
+   ],
+   "mmlu_sample": [
+    0.461
+   ],
+   "permutation": [
+    0.94
+   ]
+  }
+ },
+ "not_run": [
+  "a50",
+  "a60",
+  "mlp50 (engines up, cancelled before any step finished)",
+  "real-world v2 and holdout for every a>0"
+ ],
+ "blend_sha256": [
+  "68f6e6fd248bc829334857c8a9ee1a69cc9ce1b0ec4224a6fefefcba324d194a  a00/model.safetensors",
+  "2902bb5ac350d082fe0e5f336f2d6d154cd5d5489a8aab59d4cec6d54f26f4e1  a20/model.safetensors",
+  "e8c3b8f27fa5ad341f9be507040c1088edb8d8ed1bc0f6eb2b41151fb0c766cd  a30/model.safetensors",
+  "da66835b2835c9e9a2ed5653f2a5bf9b86028dbacc2afa9dcfc05307695a2a35  a40/model.safetensors",
+  "3bac29e90fb87cbe404294b4ea0f9a03b16c1c103c5f011c78f37eebdd71b9ad  a50/model.safetensors",
+  "79318c025c2c111644de41c69c471df8e762b38149d0c462f25a5a367f14be37  a60/model.safetensors",
+  "6209870e58140bfe1c0bd6be8796888f9f58c96c0e1bab40c6f9f654ca562e1d  mlp50/model.safetensors",
+  ""
+ ]
+}
