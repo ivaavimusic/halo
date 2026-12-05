@@ -184,5 +184,63 @@
   "79318c025c2c111644de41c69c471df8e762b38149d0c462f25a5a367f14be37  a60/model.safetensors",
   "6209870e58140bfe1c0bd6be8796888f9f58c96c0e1bab40c6f9f654ca562e1d  mlp50/model.safetensors",
   ""
- ]
+ ],
+ "rerun_v2": {
+  "job": "ivaavi-ehlabs/6b147541dccc34da9454d4bf",
+  "minutes": 4.7,
+  "cost_usd": 0.39,
+  "status": "stopped by the in-job sanity script after a=0; no blend scored",
+  "gate_metrics_vs_saved_r3": {
+   "name": "a00",
+   "gap_to_saved_r3": {
+    "exact_match": 0.0,
+    "single": 0.0,
+    "workflow": 0.0,
+    "abstain": 0.0,
+    "clarify": 0.0,
+    "hard_violation_rate": 0.0,
+    "abstain_precision": 0.0,
+    "abstain_recall": 0.0,
+    "clarify_precision": 0.0,
+    "clarify_recall": 0.0,
+    "valid_json_rate": 0.0,
+    "valid_workflow_rate": 0.0,
+    "token_ece": 0.0,
+    "token_confidence_auroc": 0.0,
+    "typed_accuracy": 0.0,
+    "arc_challenge": 0.0,
+    "permutation_consistency": 0.0012,
+    "mmlu_mean": 0.0,
+    "heldout_dev_exact_match": 0.0,
+    "typed_decisions_test_accuracy": 0.0,
+    "realworld_exact_match": 0.0,
+    "realworld_abstain_recall": 0.0,
+    "realworld_v2_exact_match": 0.0,
+    "rw_v2_false_picks_of_25": 0,
+    "rw_v2_give_ups_of_22": 0,
+    "holdout_exact_match": 0.0
+   },
+   "max_abs_gap": 0.0012
+  },
+  "seed_runs": {
+   "s0": {
+    "exact_match": 0.932,
+    "workflow": 0.855,
+    "token_ece": 0.0234
+   },
+   "s1": {
+    "exact_match": 0.927,
+    "workflow": 0.835,
+    "token_ece": 0.0284
+   },
+   "s2": {
+    "exact_match": 0.93,
+    "workflow": 0.85,
+    "token_ece": 0.0249
+   }
+  },
+  "reading": "The gate takes EM, workflow and ECE from seed 0, which ran on a fresh engine and matched r3 exactly; every gated metric matched (permutation +0.0012). Seeds 1-2 reuse the engine (warm prefix cache) and their greedy outputs drift; they feed only the permutation and MMLU means. The in-job check required all three seeds, stricter than the founder rule, and stopped the job. Agent error.",
+  "fix_for_a_rerun": "check seed 0 only (the gate fields), or call llm.reset_prefix_cache() between steps in marc.eval_lane; est. ~30 min, ~$2.5 for a00 + 4 alphas + mlp50"
+ },
+ "total_cost_usd": 2.41
 }

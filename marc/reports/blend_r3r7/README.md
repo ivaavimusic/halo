@@ -21,3 +21,12 @@ Two findings for the rerun:
   `marc.eval_lane`), score a=0 first and stop if it is off. About 5 min per model.
 
 Partial numbers (not gated, same unreliable harness): `summary.json` -> `partial_blend_results_not_gated`.
+
+## Rerun (2026-12-05, $0.39): stopped by my own check, no blend scored
+
+Setup as proposed: source as one archive (startup 13 s instead of 12 min) and one model at a time with the GPU to
+itself. a=0 reproduced every gated metric exactly: EM 0.932, workflow 0.855, ECE 0.0234, held-out, Laya, MMLU,
+real-world v2, holdout (permutation +0.0012). The in-job check also required seeds 1 and 2 to match. Those reuse the
+engine with a warm prefix cache, and their outputs drift (EM 0.927 / 0.930), so the script stopped the job. That
+check was stricter than the founder's rule: the gate reads EM, workflow and ECE from seed 0. Agent error. Fix: check
+seed 0 only, or reset the prefix cache between steps. A full run is about 30 min, about $2.5.

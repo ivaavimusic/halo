@@ -944,6 +944,11 @@ round-7 job never showed. Cause: 7 parallel vLLM lanes at 0.11 GPU memory each. 
 Hub main, tags, demo pin and submission.yaml untouched. Details and partial numbers: `marc/reports/blend_r3r7/`.
 Rerun (~$3): mount a tarball, not the repo (`cp -a` of the bucket mount took 12.3 min, also in the r7 job), run
 `marc.eval_lane` one model at a time at default memory, a=0 first. Gate with `marc.blend_r3r7_report`.
+- **Rerun (founder-approved final attempt, $0.39, `hf-6b147541`): also stopped, by the agent's own check.** Archive
+  source fixed startup (13 s). a=0 reproduced every gated metric exactly, but the in-job check also required seeds
+  1-2. Those reuse the engine (warm prefix cache), and their outputs drift (EM 0.927/0.930), so the script exited.
+  That was stricter than the founder's rule (the gate reads seed 0). No blend scored, nothing uploaded. Blend total
+  spend $2.41. A working run needs a seed-0-only check, or `llm.reset_prefix_cache()` between steps: ~30 min, ~$2.5.
 
 ### Round 7 (2026-12-05): real-style asks distilled from two MIT teachers — r7 rejected, round 3 stays
 
