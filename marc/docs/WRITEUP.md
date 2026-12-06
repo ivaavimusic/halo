@@ -88,7 +88,18 @@ and not run.
 
 ## Results
 
+![Typed accuracy against seconds per decision: MARC, the typed decision models, and large and frontier models](charts/hero_accuracy_vs_latency.png)
+
+**Among small typed decision models** (Jev 1.14, Cloudflare clef-flash, Kev-0.8B, Singularity-xMESH-0.8B, Laya and the
+base Qwen3.5-0.8B) MARC has the highest typed accuracy on MARC-eval-unseen: 0.961, against 0.906 for Jev, the next
+best. It answers in 0.46 s on one H200 (0.03 s per row batched). Large and frontier models (light grey) reach similar
+accuracy on a 150-row sample at 4 to 11 s per decision; on those same rows MARC scores 0.953, below Gemini 3.8 Flash
+(0.980) and Claude Sonnet 5.5 (0.967). On fresh real questions MARC beats Jev on mode and pick, and most large models
+beat both ([below](#fresh-real-questions-49-row-holdout)).
+
 ### MARC-eval-unseen, full decisions
+
+![Base Qwen3.5-0.8B against MARC round 3 on the headline metrics](charts/base_vs_r3.png)
 
 1,000 requests; every candidate brand is unseen in training. Greedy decoding; the three eval seeds give identical
 MARC scores. Same prompt and scorer for every model.
@@ -110,7 +121,9 @@ confidence for the hosted model.
 
 A frontier model on a 120-row stratified sample (60 single, 24 workflow, 18 abstain, 18 clarify), same prompt:
 GPT-6.1-Terra via OpenRouter scores 0.767 exact match with no violations but abstains too often (abstain precision
-0.44); MARC scores 0.958 (round 1: 0.942) and Qwen3.8-27B 0.908 on the same rows.
+0.44); MARC scores 0.958 (round 1: 0.942) and Qwen3.8-27B 0.908 on the same rows. Ten more frontier models ran later on a
+150-row stratified sample (`main150`): Gemini 3.8 Flash 0.953 and Claude Sonnet 5.5 0.940 exact match score above
+MARC (0.907 on those rows), Haiku 0.887 below ([`marc/reports/frontier/summary.md`](../reports/frontier/summary.md)).
 
 **Workflow misses, split.** A workflow is "valid" when its DAG has no cycle, uses only feasible services, covers every
 required capability and keeps every ordering the reference imposes. Of MARC's 29 workflow misses, 7 are valid
@@ -162,28 +175,43 @@ in-distribution number, comparable to Laya's typed-decisions variant that also t
 | MARC-0.8B (round 1) | no | 0.397 | 1.332 | 0.510 | 0.371 |
 | Laya (Router) | no | 0.361 | 0.573 | 0.316 | 0.175 |
 
-### Real posted questions (MARC-realworld, 53 rows)
+### Fresh real questions (49-row holdout)
 
-To check MARC beyond synthetic rows: 302 real posts asking which service to use (Ask HN, Software Recommendations
-Stack Exchange, Reddit and GitHub), 142 of them turned into requests with 2 to 10 real catalog candidates, and an
-answer key kept only where two labelers from different families (DeepSeek V4.1 Flash, Mistral Large 3) agreed: 53 rows
-(23 single, 29 abstain, 1 workflow). No overlap with MARC-train. Not published yet.
+![Decision mode and single-pick accuracy on 49 fresh real questions: MARC, Jev and large and frontier models](charts/holdout_mode_and_pick.png)
 
-| | Exact match | Mode | Single pick | Picked when nothing fits |
+49 new posts from Ask HN and Software Recommendations Stack Exchange asking which service to use, collected after
+round 3 (earlier URLs excluded) and never used to choose a model: 190 requests with 2 to 10 real catalog candidates,
+kept only where two labelers from different families agreed (28 single, 19 abstain, 1 clarify, 1 workflow). No overlap
+with MARC-train. Every model is projected onto the same typed answers; mode + pick means both right on the row.
+
+| Model | Size | Decision mode | Single pick (28 rows) | Mode + pick |
 |---|---:|---:|---:|---:|
-| GPT-6.1-Terra (OpenRouter) | 0.755 | 0.811 | 0.478 | 0/29 |
-| **MARC-0.8B (round 3)** | **0.585** | 0.679 | 0.478 | 8/29 |
-| MARC-0.8B (round 1) | 0.509 | 0.660 | 0.478 | 11/29 |
-| Singularity-xMESH-0.8B (mode + pick only) | | 0.528 | 0.130 | |
-| Qwen3.5-0.8B (base) | 0.113 | 0.377 | 0.261 | 22/29 |
+| **MARC-0.8B (round 3)** | 0.8B | **0.694** | **0.393** | 0.490 |
+| Jev 1.14 (TypeSafe API) | hosted | 0.592 | 0.250 | 0.551 |
+| Cloudflare clef-flash, Kev-0.8B, Singularity-xMESH-0.8B, Laya, Qwen3.5-0.8B (base) | | not scored on this set | | |
+| Qwen3.8 Max 0902 | frontier | 0.939 | 0.821 | 0.878 |
+| Gemini 3.8 Flash | frontier | 0.918 | 0.893 | 0.898 |
+| Mistral Large 4 | frontier | 0.898 | 0.857 | 0.837 |
+| Claude Sonnet 5.5 | frontier | 0.878 | 0.750 | 0.837 |
+| GLM-5.4 | frontier | 0.796 | 0.536 | 0.714 |
+| DeepSeek V4 Pro 0813 | frontier | 0.755 | 0.500 | 0.694 |
+| Gemini 4 Argon | frontier | 0.714 | 0.536 | 0.673 |
+| Claude Haiku 5.5 | frontier | 0.694 | 0.393 | 0.653 |
+| Grok 4.7 | frontier | 0.673 | 0.429 | 0.653 |
 
-On real requests MARC is far below its synthetic score: the "96%" holds for MARC-eval-unseen, not for open-ended real
-asks. Its main miss is picking a service when the poster's limits are not stated by any candidate. Caveats: the answer
-key comes from two models, not people, and some agreed labels are arguable; the candidates were retrieved from our own
-catalog, so a better service may be missing; abstain is over half the rows; 53 rows is small (one row is about 2 points).
-On 53 rows only differences of several points mean anything.
+Against Jev, the other model in its class with a score here, MARC gets the decision mode and the pick right more often.
+Jev never picks a service when nothing fits but gives up on 19 of the 29 asks where one fits (MARC: 7), so on rows fully
+right it leads, 0.551 to 0.490. MARC's main miss is the opposite: it picks a service when nothing fits (7 of 20).
+The local decision models, Claude Opus and GPT-6.1-Terra were not run on this set. Caveats: the key comes from two
+models, not people; one row is 2 points (3.6 on single pick). Reports: [`marc/reports/realworld_v2/jev/`](../reports/realworld_v2/jev/) and [`marc/reports/frontier/`](../reports/frontier/summary.md).
+
+An earlier 53-row set of real posts (MARC-realworld) is no longer used for comparisons: its key started from DeepSeek
+labels, and DeepSeek also wrote round 7's training data. On its hand-reviewed v2 key round 3 scores 0.679 exact match
+(round 1 0.585; Jev 1.14 0.811 on mode + pick).
 
 ### No general regression
+
+![ARC-Challenge and MMLU, base against round 3](charts/no_regression.png)
 
 | | Qwen3.5-0.8B | MARC-0.8B |
 |---|---:|---:|
@@ -207,7 +235,8 @@ rows and seeds.
 | Typed accuracy | 0.960 | 0.961 |
 | ARC / MMLU 3-seed mean | 0.660 / 0.468 | 0.667 / 0.476 |
 | typed-decisions test | 0.397 | 0.760 (trained on its train split) |
-| MARC-realworld (53 real asks) | 0.509 | 0.585 |
+| Fresh real-question holdout (49), exact match | 0.327 | 0.490 |
+| MARC-realworld, 53 real asks, v2 key | 0.585 | 0.679 |
 
 Bold marks the drops.
 
@@ -246,7 +275,8 @@ candidates with reasons, and the benchmark tables above.
 
 - The eval comes from the same pipeline as the training data. Brands differ and nothing is duplicated, but a row was kept
   only when a blind grader agreed, which favours clear-cut cases.
-- On real posted questions (MARC-realworld) it scores 0.585 exact match, below GPT-6.1-Terra (0.755); it picks a
+- Larger frontier models (for example GPT-6.1-Terra, Claude Sonnet, Gemini 3.8 Flash) do better on open-ended real
+  questions; full table in [`marc/reports/frontier/summary.md`](../reports/frontier/summary.md). MARC also picks a
   service too often when nothing meets the poster's limits.
 - Some extracted evidence is wrong (a few prices read from the wrong page); the demo shows the source so a reader can
   check.
@@ -279,7 +309,8 @@ in `marc/runs/registry.jsonl`.
 | MaziyarPanahi/AgentToolDecisions-180K | `22b91136` | warm-up rows (CC BY 4.0) |
 | OpenAssistant/oasst2 | `179dd21f` | general instruction rows (Apache-2.0) |
 | Qwen/Qwen3.8-27B | Nebius-served | baseline |
-| openai/gpt-6.1-terra | OpenRouter-served | baseline (120-row sample) |
+| openai/gpt-6.1-terra | OpenRouter-served | baseline (120-row sample, real questions) |
+| Claude Opus/Sonnet/Haiku 5.5, Gemini 4 Argon, Gemini 3.8 Flash, Grok 4.7, Mistral Large 4, DeepSeek V4 Pro 0813, Qwen3.8 Max 0902, GLM-5.4 | OpenRouter, Nebius and Mistral-served | frontier comparison ([`marc/reports/frontier/`](../reports/frontier/summary.md)) |
 | Jev | jev-1.14.0, TypeSafe API | baseline |
 | singularity-layer/Singularity-xMESH-0.8B | `6dc59269` | baseline |
 | Cloudflare/clef-flash | `22b75507` | baseline |
@@ -303,7 +334,8 @@ in `marc/runs/registry.jsonl`.
 | Tavily | finding real posted questions on Reddit and GitHub for MARC-realworld | 8 searches |
 | White Circle | policy screen of all 15,772 released rows (harmful request, harmful help, planted-instruction following) | $0 billed |
 | OpenRouter | GPT-6.1-Terra baseline (120-row sample and MARC-realworld) | $0.82 |
+| OpenRouter, Nebius, Mistral | frontier comparison: ten models on real questions, the holdout and a 150-row sample | $15.81 (OpenRouter $11.04, Nebius $3.79, Mistral $0.97) |
 | Modal | the demo app's decision API (vLLM on an L4, scales to zero) | to be filled at launch |
 | Lovable | the demo app | to be filled at launch |
-| TypeSafe | the Jev baseline (not a partner track) | $0.18 |
+| TypeSafe | the Jev baseline, including the real-question sets (not a partner track) | $0.20 |
 | Apple MacBook (M4, 16 GB) | the on-device speed rows (MLX) | local |

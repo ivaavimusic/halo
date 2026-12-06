@@ -1,0 +1,13 @@
+{
+ "model": "MARC r3 (Hub main, ec819b0a), seed-0 eval outputs",
+ "rows": "main150_s0_ids.txt",
+ "typed": {
+  "rows": 150,
+  "typed_accuracy": 0.9533,
+  "decision_mode_accuracy": 0.9733,
+  "single_pick_accuracy": 0.9467,
+  "decision_ece": 0.1467,
+  "decision_brier": 0.0484
+ },
+ "how": "rescored locally from saved outputs with marc.typed_decisions.score_typed, $0, 2026-12-06"
+}

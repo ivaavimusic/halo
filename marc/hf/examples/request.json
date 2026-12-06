@@ -1,0 +1,479 @@
+{
+  "intent": "Push leads captured on our website form into a CRM that a three-person sales team will use.",
+  "natural_language_constraints": "Keep the CRM at or under $20 per user per month. It must connect with OAuth or an API key.",
+  "structured_constraints": [],
+  "max_total_budget_usd": null,
+  "context": {
+    "team_size": 3,
+    "region": "us"
+  },
+  "candidates": [
+    {
+      "service_id": "svc_fc4847",
+      "name": "Close",
+      "provider": "close",
+      "protocol": "saas_connector",
+      "endpoint_or_command": "http://developer.close.io/",
+      "description": "Close is a sales productivity platform built to help you close more deals. With built-in calling, SMS, and email—your team can communicate with prospects and customers all in one place. It’s an \"all-in-one\" platform which you can use standalone without needing any other sales emails tools or calling",
+      "categories": [
+        "CRM (Customer Relationship Management)"
+      ],
+      "capabilities": [
+        "saas_app",
+        "workflow_integration",
+        "crm (customer relationship management)"
+      ],
+      "auth": {
+        "type": "oauth_or_api_key",
+        "card_required": false
+      },
+      "pricing": {
+        "model": "freemium_or_standard",
+        "unit_cost_usd": null,
+        "unit": "unspecified"
+      },
+      "trust": {
+        "ratings": [
+          {
+            "source": "zapier_directory",
+            "score": 5.0,
+            "scale_max": 5.0,
+            "count": 4203,
+            "verified": true,
+            "freshness_days": 0
+          }
+        ],
+        "verified_identity": true,
+        "review_status": "missing_not_negative"
+      },
+      "real_world_profile": {
+        "evidence": {
+          "observed_at": "2026-12-03T20:19:13+00:00",
+          "pricing": {
+            "excerpt": "Close.io review (2026): pricing from $9 to $139, honest pros and cons, and ... # Close.io review (2026): pricing from $9 to $139, honest pros and cons, and when",
+            "free_tier": false,
+            "lowest_listed_price_usd": 9,
+            "billing_unit": "per user, per month",
+            "source_url": "https://www.lemlist.com/blog/close-io-review",
+            "source_type": "third_party",
+            "observed_at": "2026-12-03T20:19:13+00:00"
+          },
+          "reviews": [
+            {
+              "platform": "g2",
+              "score": 4.7,
+              "scale_max": 5.0,
+              "count": null,
+              "url": "https://www.g2.com/products/close/reviews",
+              "observed_at": "2026-12-03T20:19:13+00:00"
+            }
+          ],
+          "status_page": {
+            "page_url": "https://close.statuspage.io",
+            "indicator": "none",
+            "description": "All Systems Operational",
+            "components_total": 20,
+            "components_not_operational": [],
+            "open_incidents": 0,
+            "observed_at": "2026-12-03T20:19:14+00:00"
+          },
+          "community": {
+            "source": "hackernews_algolia",
+            "stories_linking_domain": 225,
+            "top_story_points": 193,
+            "top_story_url": "https://news.ycombinator.com/item?id=6369013",
+            "observed_at": "2026-12-03T20:19:15+00:00"
+          },
+          "reported_issues": [
+            {
+              "text": "Close is unreliable as a service company. They closed...",
+              "source_type": "forum"
+            },
+            {
+              "text": "paid $150 for leads, only to find out the next day that the company had canceled my purchase because they decided I couldn’t handle the volume of leads.",
+              "source_type": "review_platform"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "attributes": {
+        "is_premium": false,
+        "zap_usage_count": 4203,
+        "privacy": "cloud"
+      }
+    },
+    {
+      "service_id": "svc_3ad9dc",
+      "name": "Odoo CRM",
+      "provider": "odoo",
+      "protocol": "saas_connector",
+      "endpoint_or_command": "http://www.odoo.com/documentation/9.0/reference/orm.html#reference-orm-model",
+      "description": "Odoo is a powerful open source platform with dozens of apps to help you grow your business. Available apps range from CRM to eCommerce, and from accounting to manufacturing and project management. This Odoo CRM integration allows users to connect Odoo's CRM product to other apps. This integration wo",
+      "categories": [
+        "CRM (Customer Relationship Management)"
+      ],
+      "capabilities": [
+        "saas_app",
+        "workflow_integration",
+        "crm (customer relationship management)"
+      ],
+      "auth": {
+        "type": "oauth_or_api_key",
+        "card_required": false
+      },
+      "pricing": {
+        "model": "freemium_or_standard",
+        "unit_cost_usd": null,
+        "unit": "unspecified"
+      },
+      "trust": {
+        "ratings": [
+          {
+            "source": "zapier_directory",
+            "score": 5.0,
+            "scale_max": 5.0,
+            "count": 920,
+            "verified": true,
+            "freshness_days": 0
+          }
+        ],
+        "verified_identity": true,
+        "review_status": "missing_not_negative"
+      },
+      "real_world_profile": {
+        "evidence": {
+          "observed_at": "2026-12-03T21:01:48+00:00",
+          "pricing": {
+            "excerpt": "Odoo CRM Reviews November 2026: Details, Pricing, & Features # Odoo CRM Reviews & Product Details ## Pricing Pricing provided by Odoo CRM. ### Odoo CRM $24 per ",
+            "free_tier": false,
+            "lowest_listed_price_usd": 24,
+            "billing_unit": "per user per month",
+            "source_url": "https://www.g2.com/products/odoo-crm/reviews",
+            "source_type": "review_platform",
+            "observed_at": "2026-12-03T21:01:48+00:00"
+          },
+          "reviews": [
+            {
+              "platform": "g2",
+              "score": 4.4,
+              "scale_max": 5.0,
+              "count": 27604,
+              "url": "https://www.g2.com/products/odoo-crm/reviews",
+              "observed_at": "2026-12-03T21:01:48+00:00"
+            }
+          ],
+          "status_page": {
+            "page_url": "https://odoo.statuspage.io",
+            "indicator": "none",
+            "description": "All Systems Operational",
+            "components_total": 5,
+            "components_not_operational": [],
+            "open_incidents": 0,
+            "observed_at": "2026-12-03T21:01:50+00:00"
+          },
+          "community": {
+            "source": "hackernews_algolia",
+            "stories_linking_domain": 38,
+            "top_story_points": 44,
+            "top_story_url": "https://news.ycombinator.com/item?id=7750020",
+            "observed_at": "2026-12-03T21:01:54+00:00"
+          },
+          "reported_issues": [
+            {
+              "text": "Legacy version maintenance: Customers running a version older than those covered by standard support are subject to an additional annual fee of 25% of their annualized subscription price, calculated o",
+              "source_type": "review_platform"
+            },
+            {
+              "text": "Custom code maintenance: Calculated per 100 lines of code, this fee covers support, bug fixes and upgra",
+              "source_type": "review_platform"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "attributes": {
+        "is_premium": false,
+        "zap_usage_count": 920,
+        "privacy": "cloud"
+      }
+    },
+    {
+      "service_id": "svc_9dfbae",
+      "name": "Dubsado",
+      "provider": "dubsado",
+      "protocol": "saas_connector",
+      "endpoint_or_command": "https://www.dubsado.com",
+      "description": "Dubsado is a platform that streamlines your client flow. Create repeatable processes, send contracts, get paid... and so much more.",
+      "categories": [
+        "CRM (Customer Relationship Management)"
+      ],
+      "capabilities": [
+        "saas_app",
+        "workflow_integration",
+        "crm (customer relationship management)"
+      ],
+      "auth": {
+        "type": "oauth_or_api_key",
+        "card_required": false
+      },
+      "pricing": {
+        "model": "freemium_or_standard",
+        "unit_cost_usd": null,
+        "unit": "unspecified"
+      },
+      "trust": {
+        "ratings": [
+          {
+            "source": "zapier_directory",
+            "score": 5.0,
+            "scale_max": 5.0,
+            "count": 4351,
+            "verified": true,
+            "freshness_days": 0
+          }
+        ],
+        "verified_identity": true,
+        "review_status": "missing_not_negative"
+      },
+      "real_world_profile": {
+        "evidence": {
+          "observed_at": "2026-12-03T20:22:17+00:00",
+          "pricing": {
+            "excerpt": "Dubsado Software Pricing, Alternatives & More 2026 # ![Dubsado Logo](https://www.capterra.com/assets-bx-capterra/_next/image?url=https%3A%2F%2Fgdm-catalog-fmapi",
+            "free_tier": false,
+            "lowest_listed_price_usd": 20,
+            "billing_unit": "month",
+            "source_url": "https://www.capterra.com/p/206389/Dubsado/",
+            "source_type": "review_platform",
+            "observed_at": "2026-12-03T20:22:17+00:00"
+          },
+          "reviews": [
+            {
+              "platform": "g2",
+              "score": 4.2,
+              "scale_max": 5.0,
+              "count": 77,
+              "url": "https://www.g2.com/products/dubsado/reviews",
+              "observed_at": "2026-12-03T20:22:17+00:00"
+            }
+          ],
+          "status_page": {
+            "page_url": "https://dubsado.statuspage.io",
+            "indicator": "none",
+            "description": "All Systems Operational",
+            "components_total": 8,
+            "components_not_operational": [],
+            "open_incidents": 0,
+            "observed_at": "2026-12-03T20:22:18+00:00"
+          },
+          "community": {
+            "source": "hackernews_algolia",
+            "stories_linking_domain": 0,
+            "top_story_points": 0,
+            "top_story_url": null,
+            "observed_at": "2026-12-03T20:22:19+00:00"
+          },
+          "reported_issues": [
+            {
+              "text": "Dubsado tried to charge my client 100 more than what I issued invoice",
+              "source_type": "review_platform"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "attributes": {
+        "is_premium": false,
+        "zap_usage_count": 4351,
+        "privacy": "cloud"
+      }
+    },
+    {
+      "service_id": "svc_423db5",
+      "name": "17hats",
+      "provider": "17hats",
+      "protocol": "saas_connector",
+      "endpoint_or_command": "https://www.17hats.com/",
+      "description": "17hats is a premiere business platform that provides you with a suite of business solutions to help organize, systemize, and grow your business.",
+      "categories": [
+        "CRM (Customer Relationship Management)"
+      ],
+      "capabilities": [
+        "saas_app",
+        "workflow_integration",
+        "crm (customer relationship management)"
+      ],
+      "auth": {
+        "type": "oauth_or_api_key",
+        "card_required": false
+      },
+      "pricing": {
+        "model": "freemium_or_standard",
+        "unit_cost_usd": null,
+        "unit": "unspecified"
+      },
+      "trust": {
+        "ratings": [
+          {
+            "source": "zapier_directory",
+            "score": 5.0,
+            "scale_max": 5.0,
+            "count": 935,
+            "verified": true,
+            "freshness_days": 0
+          }
+        ],
+        "verified_identity": true,
+        "review_status": "missing_not_negative"
+      },
+      "real_world_profile": {
+        "evidence": {
+          "observed_at": "2026-12-03T20:14:43+00:00",
+          "pricing": {
+            "excerpt": "17hats Software Reviews, Demo & Pricing - 2026 17hats has three plans. Level One is $15.00/mo billed monthly. Level Two is $30.00/mo billed monthly. Level Three",
+            "free_tier": false,
+            "lowest_listed_price_usd": 15,
+            "billing_unit": "month",
+            "source_url": "https://www.softwareadvice.com/bpm/17hats-profile/",
+            "source_type": "review_platform",
+            "observed_at": "2026-12-03T20:14:43+00:00"
+          },
+          "reviews": [
+            {
+              "platform": "g2",
+              "score": 4.8,
+              "scale_max": 5.0,
+              "count": 22,
+              "url": "https://www.g2.com/products/17hats/reviews",
+              "observed_at": "2026-12-03T20:14:43+00:00"
+            }
+          ],
+          "status_page": {
+            "page_url": "https://17hats.statuspage.io",
+            "indicator": "none",
+            "description": "All Systems Operational",
+            "components_total": 5,
+            "components_not_operational": [],
+            "open_incidents": 0,
+            "observed_at": "2026-12-03T20:14:45+00:00"
+          },
+          "community": {
+            "source": "hackernews_algolia",
+            "stories_linking_domain": 37,
+            "top_story_points": 0,
+            "top_story_url": null,
+            "observed_at": "2026-12-03T20:14:45+00:00"
+          },
+          "reported_issues": [
+            {
+              "text": "17 Hats is the WORST CRM system.",
+              "source_type": "review_platform"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "attributes": {
+        "is_premium": false,
+        "zap_usage_count": 935,
+        "privacy": "cloud"
+      }
+    },
+    {
+      "service_id": "svc_0682b1",
+      "name": "NationBuilder",
+      "provider": "nationbuilder",
+      "protocol": "saas_connector",
+      "endpoint_or_command": "https://nationbuilder.com/api_documentation",
+      "description": "NationBuilder is designed to power your organizations, movements, and campaigns.",
+      "categories": [
+        "CRM (Customer Relationship Management)"
+      ],
+      "capabilities": [
+        "saas_app",
+        "workflow_integration",
+        "crm (customer relationship management)"
+      ],
+      "auth": {
+        "type": "oauth_or_api_key",
+        "card_required": false
+      },
+      "pricing": {
+        "model": "freemium_or_standard",
+        "unit_cost_usd": null,
+        "unit": "unspecified"
+      },
+      "trust": {
+        "ratings": [
+          {
+            "source": "zapier_directory",
+            "score": 5.0,
+            "scale_max": 5.0,
+            "count": 267,
+            "verified": true,
+            "freshness_days": 0
+          }
+        ],
+        "verified_identity": true,
+        "review_status": "missing_not_negative"
+      },
+      "real_world_profile": {
+        "evidence": {
+          "observed_at": "2026-12-03T21:00:54+00:00",
+          "pricing": {
+            "excerpt": "NationBuilder Review NationBuilder starts at $29 per month ($19 when billed annually) For $30 per month, you can up that to 10,000 people and 2,000 emailable ..",
+            "free_tier": false,
+            "lowest_listed_price_usd": 19,
+            "billing_unit": "month",
+            "source_url": "https://www.pcmag.com/reviews/nationbuilder",
+            "source_type": "third_party",
+            "observed_at": "2026-12-03T21:00:54+00:00"
+          },
+          "reviews": [
+            {
+              "platform": "g2",
+              "score": 4.2,
+              "scale_max": 5.0,
+              "count": null,
+              "url": "https://www.g2.com/products/nationbuilder/reviews",
+              "observed_at": "2026-12-03T21:00:54+00:00"
+            }
+          ],
+          "status_page": {
+            "page_url": "https://status.nationbuilder.com",
+            "indicator": "none",
+            "description": "All Systems Operational",
+            "components_total": 22,
+            "components_not_operational": [],
+            "open_incidents": 0,
+            "observed_at": "2026-12-03T21:00:55+00:00"
+          },
+          "community": {
+            "source": "hackernews_algolia",
+            "stories_linking_domain": 11,
+            "top_story_points": 109,
+            "top_story_url": "https://news.ycombinator.com/item?id=2417194",
+            "observed_at": "2026-12-03T21:00:58+00:00"
+          },
+          "reported_issues": [
+            {
+              "text": "The customer service has been appalling regarding resolving an issue we have had trouble shooting.",
+              "source_type": "review_platform"
+            },
+            {
+              "text": "Not user friendly and feels pretty raw when using it. I think they will make improvements but current data is a little confusing to get to and all lumped together in a strange way.",
+              "source_type": "review_platform"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "attributes": {
+        "is_premium": false,
+        "zap_usage_count": 267,
+        "privacy": "cloud"
+      }
+    }
+  ]
+}

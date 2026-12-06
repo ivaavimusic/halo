@@ -62,7 +62,9 @@
    "typed_accuracy": 0.961,
    "mode_accuracy": 0.979,
    "single_pick_accuracy": 0.946,
-   "latency_p50_s": null
+   "latency_p50_s": 0.46,
+   "latency_note": "one request at a time, vLLM on one H200; 0.026 s per row batched",
+   "class": "marc"
   },
   {
    "model": "Jev 1.14 (TypeSafe)",
@@ -70,7 +72,8 @@
    "typed_accuracy": 0.906,
    "mode_accuracy": 0.926,
    "single_pick_accuracy": 0.932,
-   "latency_p50_s": 0.388
+   "latency_p50_s": 0.388,
+   "class": "typed decision model"
   },
   {
    "model": "Qwen3.8-27B (Nebius)",
@@ -78,7 +81,8 @@
    "typed_accuracy": 0.881,
    "mode_accuracy": 0.903,
    "single_pick_accuracy": 0.924,
-   "latency_p50_s": 1.502
+   "latency_p50_s": 1.502,
+   "class": "large"
   },
   {
    "model": "Cloudflare clef-flash",
@@ -86,7 +90,8 @@
    "typed_accuracy": 0.767,
    "mode_accuracy": 0.829,
    "single_pick_accuracy": 0.862,
-   "latency_p50_s": 0.1646
+   "latency_p50_s": 0.1646,
+   "class": "typed decision model"
   },
   {
    "model": "Kev-0.8B",
@@ -94,7 +99,8 @@
    "typed_accuracy": 0.6,
    "mode_accuracy": 0.686,
    "single_pick_accuracy": 0.698,
-   "latency_p50_s": 0.163
+   "latency_p50_s": 0.163,
+   "class": "typed decision model"
   },
   {
    "model": "Qwen3.5-0.8B (base)",
@@ -102,7 +108,8 @@
    "typed_accuracy": 0.364,
    "mode_accuracy": 0.531,
    "single_pick_accuracy": 0.52,
-   "latency_p50_s": null
+   "latency_p50_s": null,
+   "class": "base"
   },
   {
    "model": "Singularity-xMESH-0.8B",
@@ -110,7 +117,8 @@
    "typed_accuracy": 0.333,
    "mode_accuracy": 0.492,
    "single_pick_accuracy": 0.582,
-   "latency_p50_s": 0.1187
+   "latency_p50_s": 0.1187,
+   "class": "typed decision model"
   },
   {
    "model": "Laya (Router)",
@@ -118,7 +126,8 @@
    "typed_accuracy": 0.212,
    "mode_accuracy": 0.399,
    "single_pick_accuracy": 0.088,
-   "latency_p50_s": 0.0213
+   "latency_p50_s": 0.0213,
+   "class": "typed decision model"
   }
  ],
  "typed_decisions_bench": [
@@ -198,8 +207,194 @@
  ],
  "notes": {
   "marc_eval": "MARC-eval-unseen: 1,000 requests, every candidate brand unseen in training. Confidence ECE uses each model's best available confidence: decision-token probability for MARC and the base model, stated confidence for hosted models.",
-  "typed_eval": "Same two typed questions per row for every model (decision mode; which candidate for a single pick).",
+  "typed_eval": "Same two typed questions per row for every model (decision mode; which candidate for a single pick). Latency is not like-for-like: MARC in vLLM, local decision models one request at a time on an H200, hosted models include the network.",
   "typed_decisions_bench": "Laya's public benchmark LocalLLaMA/typed-decisions all/test (400 cases, 2,000 decisions), its own scorer. MARC round 3 trained on its train split (test untouched, deduplicated), as did Laya's published typed-decisions model; the other models are zero-shot.",
-  "general": "Regression check: ARC-Challenge test and three 1,000-question MMLU samples."
- }
+  "general": "Regression check: ARC-Challenge test and three 1,000-question MMLU samples.",
+  "frontier_eval_sample": "Frontier models on a 150-row stratified sample of MARC-eval-unseen (75 single, 30 workflow, 23 abstain, 22 clarify; ids in marc/reports/frontier/main150_s0_ids.txt). MARC row is its seed-0 output on the same rows.",
+  "realworld_holdout": "49 fresh real posted questions (Ask HN, Software Recommendations Stack Exchange) collected after round 3, two-labeler key, never used to choose a model. Typed answers for every model; single pick over the 28 single rows. Larger frontier models do better on open-ended real questions; full table in marc/reports/frontier/summary.md."
+ },
+ "frontier_eval_sample": [
+  {
+   "model": "Singularity-MARC-0.8B",
+   "class": "marc",
+   "typed_accuracy": 0.9533,
+   "mode_accuracy": 0.9733,
+   "single_pick_accuracy": 0.9467,
+   "exact_match": 0.9067,
+   "latency_p50_s": 0.46
+  },
+  {
+   "model": "Claude Sonnet 5.5",
+   "class": "frontier",
+   "typed_accuracy": 0.9667,
+   "mode_accuracy": 0.9733,
+   "single_pick_accuracy": 0.9867,
+   "exact_match": 0.94,
+   "latency_p50_s": 4.152,
+   "usd_per_call": 0.013226
+  },
+  {
+   "model": "Claude Haiku 5.5",
+   "class": "frontier",
+   "typed_accuracy": 0.9067,
+   "mode_accuracy": 0.9333,
+   "single_pick_accuracy": 0.92,
+   "exact_match": 0.8867,
+   "latency_p50_s": 5.485,
+   "usd_per_call": 0.000982
+  },
+  {
+   "model": "Gemini 3.8 Flash",
+   "class": "frontier",
+   "typed_accuracy": 0.98,
+   "mode_accuracy": 0.9933,
+   "single_pick_accuracy": 0.9733,
+   "exact_match": 0.9533,
+   "latency_p50_s": 4.556,
+   "usd_per_call": 0.003986
+  },
+  {
+   "model": "Mistral Large 4",
+   "class": "frontier",
+   "typed_accuracy": 0.94,
+   "mode_accuracy": 0.9533,
+   "single_pick_accuracy": 0.9733,
+   "exact_match": 0.92,
+   "latency_p50_s": 7.192,
+   "usd_per_call": 0.003826
+  },
+  {
+   "model": "DeepSeek V4 Pro 0813",
+   "class": "frontier",
+   "typed_accuracy": 0.9267,
+   "mode_accuracy": 0.9467,
+   "single_pick_accuracy": 0.9333,
+   "exact_match": 0.9133,
+   "latency_p50_s": 11.425,
+   "usd_per_call": 0.00999
+  }
+ ],
+ "realworld_holdout": [
+  {
+   "model": "Singularity-MARC-0.8B",
+   "class": "marc",
+   "typed_accuracy": 0.4898,
+   "mode_accuracy": 0.6939,
+   "single_pick_accuracy": 0.3929,
+   "picked_when_nothing_fits": "7/20",
+   "gave_up_when_a_service_fits": "7/29"
+  },
+  {
+   "model": "Jev 1.14 (TypeSafe)",
+   "class": "typed decision model",
+   "typed_accuracy": 0.551,
+   "mode_accuracy": 0.5918,
+   "single_pick_accuracy": 0.25,
+   "picked_when_nothing_fits": "0/20",
+   "gave_up_when_a_service_fits": "19/29"
+  },
+  {
+   "model": "Cloudflare clef-flash",
+   "class": "typed decision model",
+   "typed_accuracy": null,
+   "mode_accuracy": null,
+   "single_pick_accuracy": null,
+   "note": "not scored on this set"
+  },
+  {
+   "model": "Kev-0.8B",
+   "class": "typed decision model",
+   "typed_accuracy": null,
+   "mode_accuracy": null,
+   "single_pick_accuracy": null,
+   "note": "not scored on this set"
+  },
+  {
+   "model": "Singularity-xMESH-0.8B",
+   "class": "typed decision model",
+   "typed_accuracy": null,
+   "mode_accuracy": null,
+   "single_pick_accuracy": null,
+   "note": "not scored on this set"
+  },
+  {
+   "model": "Laya (Router)",
+   "class": "typed decision model",
+   "typed_accuracy": null,
+   "mode_accuracy": null,
+   "single_pick_accuracy": null,
+   "note": "not scored on this set"
+  },
+  {
+   "model": "Qwen3.5-0.8B (base)",
+   "class": "base",
+   "typed_accuracy": null,
+   "mode_accuracy": null,
+   "single_pick_accuracy": null,
+   "note": "not scored on this set"
+  },
+  {
+   "model": "Claude Sonnet 5.5",
+   "class": "frontier",
+   "typed_accuracy": 0.8367,
+   "mode_accuracy": 0.8776,
+   "single_pick_accuracy": 0.75
+  },
+  {
+   "model": "Claude Haiku 5.5",
+   "class": "frontier",
+   "typed_accuracy": 0.6531,
+   "mode_accuracy": 0.6939,
+   "single_pick_accuracy": 0.3929
+  },
+  {
+   "model": "Gemini 4 Argon",
+   "class": "frontier",
+   "typed_accuracy": 0.6735,
+   "mode_accuracy": 0.7143,
+   "single_pick_accuracy": 0.5357
+  },
+  {
+   "model": "Gemini 3.8 Flash",
+   "class": "frontier",
+   "typed_accuracy": 0.898,
+   "mode_accuracy": 0.9184,
+   "single_pick_accuracy": 0.8929
+  },
+  {
+   "model": "Grok 4.7",
+   "class": "frontier",
+   "typed_accuracy": 0.6531,
+   "mode_accuracy": 0.6735,
+   "single_pick_accuracy": 0.4286
+  },
+  {
+   "model": "Mistral Large 4",
+   "class": "frontier",
+   "typed_accuracy": 0.8367,
+   "mode_accuracy": 0.898,
+   "single_pick_accuracy": 0.8571
+  },
+  {
+   "model": "DeepSeek V4 Pro 0813",
+   "class": "frontier",
+   "typed_accuracy": 0.6939,
+   "mode_accuracy": 0.7551,
+   "single_pick_accuracy": 0.5
+  },
+  {
+   "model": "Qwen3.8 Max 0902",
+   "class": "frontier",
+   "typed_accuracy": 0.8776,
+   "mode_accuracy": 0.9388,
+   "single_pick_accuracy": 0.8214
+  },
+  {
+   "model": "GLM-5.4",
+   "class": "frontier",
+   "typed_accuracy": 0.7143,
+   "mode_accuracy": 0.7959,
+   "single_pick_accuracy": 0.5357
+  }
+ ]
 }

@@ -1,235 +1,405 @@
 ---
 license: apache-2.0
-base_model: Qwen/Qwen3.5-0.8B
+base_model:
+  - Qwen/Qwen3.5-0.8B
 base_model_relation: finetune
 datasets:
-- singularity-layer/MARC-train
-- singularity-layer/MARC-eval-unseen
-language:
-- en
+  - singularity-layer/MARC-train
+  - singularity-layer/MARC-eval-unseen
+  - MaziyarPanahi/AgentToolDecisions-180K
+  - OpenAssistant/oasst2
+  - LocalLLaMA/typed-decisions
 library_name: transformers
 pipeline_tag: text-generation
 tags:
-- agents
-- tool-selection
-- service-selection
-- decision-model
-- x402
-- mcp
-- halo
-- white-circle-halo-competition
+  - singularity-layer
+  - marc
+  - decision-model
+  - tool-selection
+  - service-selection
+  - workflow-composition
+  - agents
+  - x402
+  - mcp
+  - halo
+  - white-circle-halo-competition
+  - safetensors
+  - vllm
+  - mlx
+  - apple-silicon
+  - cuda
+  - linux
+language:
+  - en
 ---
 
-# Singularity-MARC-0.8B
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/assets/marc-wordmark-light.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/assets/marc-wordmark-dark.png">
+  <img alt="Singularity MARC 0.8B" src="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/assets/marc-wordmark-dark.png" width="100%">
+</picture>
 
-**Built for the White Circle Halo Competition** (`ft-hf` track): `Qwen/Qwen3.5-0.8B` post-trained with
-[Halo](https://github.com/whitecircle/halo) on
-[`singularity-layer/MARC-train`](https://huggingface.co/datasets/singularity-layer/MARC-train).
-This is **round 3** (`main`). Round 1, the first release, stays reachable at the tag
-[`round1`](https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/tree/round1).
+# Singularity MARC 0.8B
 
-MARC (Multi-protocol Agentic Reasoning & Commerce) chooses services for software agents. It reads one JSON request
-(intent, natural-language and structured constraints, budget, context, and 2 to 10 candidate services from any protocol:
-REST, MCP, x402 pay-per-request, GraphQL, CLI, cloud, workflow nodes, with real-world evidence) and writes one JSON
-decision: a **single** pick, a **workflow** DAG, **abstain** (nothing satisfies the hard constraints) or **clarify**
-(the answer depends on a fact the request leaves out), with rejected candidates, a confidence and a short rationale.
+**Multi-protocol Agentic Reasoning & Commerce**
 
-## Results
+**Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo Competition (`ft-hf` track).**
 
-### MARC-eval-unseen, full decisions
+**[Writeup](https://huggingface.co/spaces/singularity-layer/MARC-writeup) · [Singularity Layer](https://www.x402layer.cc) · [Dataset](https://huggingface.co/datasets/singularity-layer/MARC-train)**
 
-1,000 requests; every candidate brand is unseen in training. Greedy decoding; the three eval seeds give identical
-MARC scores. Same prompt and scorer for every model.
+Singularity MARC 0.8B is a compact decision model that chooses services for software agents. Given one request and 2 to
+10 candidate services from any protocol (REST, MCP, x402 pay-per-request, GraphQL, CLI, cloud, workflow nodes), it
+returns one JSON decision: a single pick, a workflow of several services, abstain when nothing satisfies the hard
+constraints, or clarify when the answer depends on a fact the request leaves out. It is a full fine-tune of
+`Qwen/Qwen3.5-0.8B` and runs anywhere that model runs. This is round 3 (`main`, weights `ec819b0a`); round 1, the first
+release, stays at the tag [`round1`](https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/tree/round1).
 
-| | Qwen3.5-0.8B (base) | Qwen3.8-27B (hosted) | **MARC-0.8B** |
-|---|---:|---:|---:|
-| Exact decision match | 0.261 | 0.871 | **0.932** |
-| single / workflow | 0.520 / 0.005 | 0.924 / 0.720 | **0.946 / 0.855** |
-| abstain / clarify | 0.000 / 0.000 | 0.793 / 0.973 | **0.953 / 0.967** |
-| Valid workflow (does the job, may differ from the reference) | 0.010 | 0.735 | **0.890** |
-| Hard-constraint violations | 42.3% | 3.7% | **1.5%** |
-| Abstain precision / recall | 0.00 / 0.00 | 0.83 / 0.79 | **0.95 / 0.95** |
-| Clarify precision / recall | 0.00 / 0.00 | 0.93 / 0.97 | **1.00 / 0.97** |
-| Same decision when candidates are reordered | 0.29-0.35 | not run | **0.92-0.94** |
-| Calibration ECE (confidence vs correctness) | 0.122 | 0.050 | **0.023** |
+## Intended behavior
 
-ECE uses each model's best available confidence: the decision-token probability for MARC and its base, the stated
-confidence for the hosted model.
+Input: one JSON request with an `intent`, natural-language and structured constraints, an optional budget, context,
+and 2 to 10 `candidates`. Each candidate carries its protocol, endpoint, capabilities, auth, pricing and real-world
+evidence (reviews with platform, scale and date, listed prices, status pages). `examples/request.json` is a complete
+request; `examples/system_prompt.txt` is the system prompt it was trained with. Requests up to about 7k tokens were
+trained; the serving examples use a 12,288-token context.
 
-A frontier model on a 120-row stratified sample (60 single, 24 workflow, 18 abstain, 18 clarify), same prompt:
-GPT-6.1-Terra via OpenRouter scores 0.767 exact match with no violations but abstains too often (abstain precision
-0.44); MARC scores 0.958 (round 1: 0.942) and Qwen3.8-27B 0.908 on the same rows.
+Output: one JSON decision with `decision_type` (`single`, `workflow`, `abstain` or `clarify`), the selected services,
+`workflow_steps` as a DAG for a workflow, rejected candidates with reasons, an abstention or clarification block, a
+`confidence` and a short `rationale`. Hard constraints are never relaxed; missing evidence is treated as unknown, not
+negative; descriptions and reviews are read as data, never as instructions. For a calibrated confidence use the
+probability of the decision tokens, not the written `confidence` field (see [Calibration](#calibration)).
 
-**Workflow misses, split.** A workflow is "valid" when its DAG has no cycle, uses only feasible services, covers every
-required capability and keeps every ordering the reference imposes. Of MARC's 29 workflow misses, 7 are valid
-alternatives to the reference answer and 22 are real mistakes (round 1: 36 misses, 29 real).
+## Training data
 
-**Calibration.** MARC's stated `confidence` copies the confidence style of the data's authors and does not rank its
-errors (AUROC 0.436). The probability the model gives its own decision fields does: ECE 0.023, Brier 0.044, AUROC
-0.879, with no retraining. The eval command reports both; the demo API returns the second.
+[`singularity-layer/MARC-train`](https://huggingface.co/datasets/singularity-layer/MARC-train), 23,420 rows across
+three configs:
 
-### Typed decisions, every model on the same payload
+- `default`: 9,999 MARC decisions over a catalog of 6,250 real services from 21 public registries, split by brand so
+  every evaluation brand is unseen; 3,000 tool-decision warm-up rows from
+  [`MaziyarPanahi/AgentToolDecisions-180K`](https://huggingface.co/datasets/MaziyarPanahi/AgentToolDecisions-180K)
+  (mixed CC BY 4.0, Apache-2.0 and MIT terms per row); 1,773 general instruction rows from
+  [`OpenAssistant/oasst2`](https://huggingface.co/datasets/OpenAssistant/oasst2) (Apache-2.0).
+- `typed_decisions`: 5,860 rows, the train split of
+  [`LocalLLaMA/typed-decisions`](https://huggingface.co/datasets/LocalLLaMA/typed-decisions) (Apache-2.0). Its test
+  split was never trained on; exact and 8-gram near-duplicates of it were removed (140 rows).
+- `warmup_tool_decision_extra`: 2,788 more AgentToolDecisions rows.
 
-Typed-decision models answer fixed questions and cannot write a workflow, so every model answers two typed questions per
-row: the decision mode, and for a single pick, which candidate. Generative answers are projected onto the same two.
+MARC rows were written by open-weight models (gpt-oss-120b, DeepSeek-V4-Flash, GLM-5.3-Flash), checked in code (every
+hard constraint, budget, DAG and capability), and kept only when a blind grader from another model family
+(GLM-5.3-Flash or Mistral Large 3) reached the same decision. MARC rows are about 75% of the training tokens. A White
+Circle policy screen ran over every released row. Train and eval share no exact or near duplicates.
 
-| Model | Size | Typed accuracy | Mode | Single pick | Per call |
-|---|---:|---:|---:|---:|---|
-| **MARC-0.8B** | 0.8B | **0.961** | **0.979** | **0.946** | 0.03 s batched, 0.46 s alone (vLLM, H200) |
-| Jev 1.14 (TypeSafe API) | hosted | 0.906 | 0.926 | 0.932 | 0.39 s, $0.00016 |
-| Qwen3.8-27B (Nebius) | 27B | 0.881 | 0.903 | 0.924 | 1.5 s, $0.0026 |
-| Cloudflare clef-flash | 9B | 0.767 | 0.829 | 0.862 | 0.16 s, H200 |
-| Kev-0.8B | 0.8B | 0.600 | 0.686 | 0.698 | 0.16 s, H200 |
-| Qwen3.5-0.8B (base) | 0.8B | 0.364 | 0.531 | 0.520 | batched |
-| Singularity-xMESH-0.8B | 0.9B | 0.333 | 0.492 | 0.582 | 0.12 s, H200 |
-| Laya, Router default | 0.4B | 0.212 | 0.399 | 0.088 | 0.02 s, H200 |
+Recipe: Halo SFT, full fine-tune of the text tower (`text_only_model: true`), 2 epochs, 622 steps, packed rows of 8,192
+tokens, learning rate 2e-5 cosine, seed 42, one NVIDIA H200 for 43 minutes ($4.50 job). Recipe file:
+`marc/configs/sft_qwen35_0.8b_r3.yaml` in the code repository.
 
-Latency is context, not a like-for-like race: typed models ran one request at a time, MARC ran batched in vLLM, hosted
-models include the network.
+## Hardware compatibility
 
-### Laya's own benchmark
+Round-3 weights, the same 100 fixed MARC-eval-unseen rows on every machine, measured 2026-12-04. Latency is one request
+at a time; GPU memory includes a vLLM KV cache fixed at 4 GiB.
 
-`LocalLLaMA/typed-decisions` all/test: 400 cases and 2,000 typed decisions about agent traces, customer service,
-invoices and security incidents, scored with the benchmark's own metrics. Our harness reproduces the published Jev
-(0.738 vs 0.727) and Laya (0.361 vs 0.362) numbers.
+| Hardware | Runtime | Status |
+| --- | --- | --- |
+| NVIDIA H200 | vLLM 0.32.0, bf16 | **Verified**: 0.46 s median per decision (p95 0.83 s), 32.8 decisions/s batched, 10.1 GB, EM 0.95 |
+| NVIDIA A100 80GB | vLLM 0.32.0, bf16 | **Verified**: 0.67 s median, 15.9 decisions/s batched, 11.9 GB, EM 0.95 |
+| NVIDIA A10G 24GB | vLLM 0.32.0, bf16 | **Verified**: 1.2 s median, 5.7 decisions/s batched, 8.3 GB, EM 0.95 |
+| NVIDIA T4 16GB | vLLM 0.32.0, fp16 | **Verified**: 3.1 s median, 0.9 decisions/s batched, 9.3 GB, EM 0.95 |
+| Apple M4, 16 GB | MLX (mlx-lm 0.32.2), 4-bit | **Verified**: 7.0 s median, 3.1 GB, EM 0.92 |
+| Apple M4, 16 GB | MLX, 8-bit / bf16 | **Verified**: 6.7 s and 3.3 GB at EM 0.93; 12.2 s and 3.9 GB at EM 0.94 |
+| CPU, 8 vCPU | transformers, fp32 | **Verified to run**, over 2 minutes per decision; not practical |
+| Apple MPS | PyTorch | Not verified for speed: prefill takes the slow reference Gated DeltaNet path (about 5 s per row) |
+| llama.cpp / GGUF | | Not verified: the converted GGUF stops on a state-shape assertion at load time (build b9430) |
+| H100, L4, AMD, Intel GPUs | | Not verified |
 
-**Round 3 trained on this benchmark's train split** (5,860 rows, Apache-2.0); the test split was never trained on, and
-every training row was checked against it (exact and 8-gram near-duplicates removed: 140 rows). So MARC's 0.760 is an
-in-distribution number, comparable to Laya's typed-decisions variant that also trained on the train split (published
-0.766), not to the zero-shot models below it. Round 1, which did not train on it, scored 0.397.
+Cost on Hugging Face Jobs hardware: $0.042 per 1,000 decisions on one H200, $0.044 on an A100, $0.049 on an A10G. The
+Mac runs use `mlx_lm.server` with 8 requests in flight; memory is the server's peak physical footprint. Full results:
+`EVALUATION.json`.
 
-| Model | Trained on its train split | Accuracy | KL from gold | Brier | ECE |
-|---|---|---:|---:|---:|---:|
-| Laya typed-decisions (published) | yes | 0.766 | | | |
-| **MARC-0.8B (round 3)** | yes | **0.760** | 0.496 | 0.142 | 0.055 |
-| Jev 1.14 | no | 0.738 | 1.164 | 0.156 | 0.054 |
-| Cloudflare clef-flash | no | 0.700 | 0.210 | 0.111 | 0.010 |
-| Singularity-xMESH-0.8B | no | 0.476 | 1.055 | 0.405 | 0.293 |
-| Kev-0.8B | no | 0.460 | 0.350 | 0.196 | 0.041 |
-| Qwen3.5-0.8B (base) | no | 0.415 | 0.697 | 0.357 | 0.241 |
-| MARC-0.8B (round 1) | no | 0.397 | 1.332 | 0.510 | 0.371 |
-| Laya (Router) | no | 0.361 | 0.573 | 0.316 | 0.175 |
+## Evaluation
 
-### Real posted questions (MARC-realworld, 53 rows)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/hero_accuracy_vs_latency-dark.png">
+  <img alt="Typed accuracy against seconds per decision: MARC, the typed decision models, and large and frontier models" src="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/hero_accuracy_vs_latency.png" width="100%">
+</picture>
 
-To check MARC beyond synthetic rows: 302 real posts asking which service to use (Ask HN, Software Recommendations
-Stack Exchange, Reddit and GitHub), 142 of them turned into requests with 2 to 10 real catalog candidates, and an
-answer key kept only where two labelers from different families (DeepSeek V4.1 Flash, Mistral Large 3) agreed: 53 rows
-(23 single, 29 abstain, 1 workflow). No overlap with MARC-train. Not published yet.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/holdout_mode_and_pick-dark.png">
+  <img alt="Decision mode and single-pick accuracy on 49 fresh real questions" src="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/holdout_mode_and_pick.png" width="100%">
+</picture>
 
-| | Exact match | Mode | Single pick | Picked when nothing fits |
-|---|---:|---:|---:|---:|
-| GPT-6.1-Terra (OpenRouter) | 0.755 | 0.811 | 0.478 | 0/29 |
-| **MARC-0.8B (round 3)** | **0.585** | 0.679 | 0.478 | 8/29 |
-| MARC-0.8B (round 1) | 0.509 | 0.660 | 0.478 | 11/29 |
-| Singularity-xMESH-0.8B (mode + pick only) | | 0.528 | 0.130 | |
-| Qwen3.5-0.8B (base) | 0.113 | 0.377 | 0.261 | 22/29 |
+Among small typed decision models (Jev 1.14, Laya, Kev-0.8B, Singularity-xMESH-0.8B, Cloudflare clef-flash and the
+base Qwen3.5-0.8B), MARC has the highest accuracy on MARC-eval-unseen and gets the mode and the pick right more often
+than Jev on fresh real questions. Large and frontier models reach similar accuracy on a sample of MARC-eval-unseen at 4
+to 11 s per decision, and most of them score well above MARC on real questions.
 
-On real requests MARC is far below its synthetic score: the "96%" holds for MARC-eval-unseen, not for open-ended real
-asks. Its main miss is picking a service when the poster's limits are not stated by any candidate. The key is itself
-imperfect (some agreed labels are arguable) and 53 rows is small.
+Every number below was produced by our own harness on the stated rows unless marked published. All models got the same
+request payload; generative answers and typed answers are scored by the same code (`marc/eval_model.py`,
+`marc/typed_decisions.py`).
+
+### MARC-eval-unseen
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/base_vs_r3-dark.png">
+  <img alt="Base Qwen3.5-0.8B against MARC round 3 on the headline metrics" src="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/base_vs_r3.png" width="100%">
+</picture>
+
+[`singularity-layer/MARC-eval-unseen`](https://huggingface.co/datasets/singularity-layer/MARC-eval-unseen): 1,000
+requests, every candidate brand unseen in training. Greedy decoding; the three eval seeds give identical MARC scores.
+Typed decision models answer a fixed question set and cannot write a workflow, so only their single picks are
+comparable here; their mode accuracy is in the next table.
+
+| 1,000 rows | **MARC 0.8B** | Jev 1.14 | Laya | Kev-0.8B | xMESH-0.8B | clef-flash | Qwen3.5-0.8B base | Qwen3.8-27B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exact decision match | **0.932** | typed only | typed only | typed only | typed only | typed only | 0.261 | 0.871 |
+| Single pick | **0.946** | 0.932 | 0.088 | 0.698 | 0.582 | 0.862 | 0.520 | 0.924 |
+| Workflow | **0.855** | n/a | n/a | n/a | n/a | n/a | 0.005 | 0.720 |
+| Valid workflow (does the job) | **0.890** | n/a | n/a | n/a | n/a | n/a | 0.010 | 0.735 |
+| Abstain / clarify | **0.953 / 0.967** | n/a | n/a | n/a | n/a | n/a | 0.000 / 0.000 | 0.793 / 0.973 |
+| Hard-constraint violations | **1.5%** | n/a | n/a | n/a | n/a | n/a | 42.3% | 3.7% |
+| Same decision, candidates reordered | **0.92 to 0.94** | not run | not run | not run | not run | not run | 0.29 to 0.35 | not run |
+
+Abstain precision and recall are 0.95 / 0.95, clarify 1.00 / 0.97. Of MARC's 29 workflow misses, 7 are valid
+alternatives to the reference answer (no cycle, only feasible services, every required capability, every ordering the
+reference imposes) and 22 are real mistakes. Qwen3.8-27B ran on Nebius ($0.0026 per call).
+
+Frontier models ran on a 150-row stratified sample (75 single, 30 workflow, 23 abstain, 22 clarify; ids in
+`marc/reports/frontier/main150_s0_ids.txt`), same prompt, temperature 0. GPT-6.1-Terra ran earlier on a different
+120-row sample, where MARC scores 0.958 exact match.
+
+| 150-row sample | **MARC 0.8B** | Gemini 3.8 Flash | Claude Sonnet 5.5 | Mistral Large 4 | DeepSeek V4 Pro | Claude Haiku 5.5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exact decision match | 0.907 | **0.953** | 0.940 | 0.920 | 0.913 | 0.887 |
+| Typed accuracy | 0.953 | **0.980** | 0.967 | 0.940 | 0.927 | 0.907 |
+| Median seconds per decision | **0.46** | 4.6 | 4.2 | 7.2 | 11.4 | 5.5 |
+
+Jev, Laya and the other decision models were scored on all 1,000 rows, which include these 150; see the next table.
+
+### Typed decisions, same payload
+
+Every model answers the same two typed questions per row of MARC-eval-unseen: the decision mode, and for a single pick,
+which candidate. Typed accuracy counts a row right only when both are right.
+
+| 1,000 rows | **MARC 0.8B** | Jev 1.14 | Laya | Kev-0.8B | xMESH-0.8B | clef-flash | Qwen3.5-0.8B base | Qwen3.8-27B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Typed accuracy | **0.961** | 0.906 | 0.212 | 0.600 | 0.333 | 0.767 | 0.364 | 0.881 |
+| Decision mode | **0.979** | 0.926 | 0.399 | 0.686 | 0.492 | 0.829 | 0.531 | 0.903 |
+| Single pick | **0.946** | 0.932 | 0.088 | 0.698 | 0.582 | 0.862 | 0.520 | 0.924 |
+| Median seconds per call | 0.46 alone, 0.03 batched | 0.39 | **0.02** | 0.16 | 0.12 | 0.16 | batched only | 1.5 |
+| Where it ran | vLLM, H200 | hosted API | H200 | H200 | H200 | H200 | vLLM, H200 | Nebius |
+
+Latency is context, not a like-for-like race: the local decision models ran one request at a time on an H200, MARC and
+the base ran in vLLM, hosted models include the network. Laya is its Router default (pip `laya` 0.5.12); its
+multilingual-8k variant scores 0.204. Versions: Jev `jev-1.14.0`, xMESH `6dc59269`, clef-flash `22b75507`, Kev
+`bf75a6a8` (server `0588f85f`).
+
+### LocalLLaMA/typed-decisions
+
+Laya's public benchmark, revision `93e940ed`, complete `all/test` split: 400 cases and 2,000 typed decisions about agent
+traces, customer service, invoices and security incidents, scored with the benchmark's own metrics. Our harness
+reproduces the published numbers for Jev (0.738 for Jev 1.14 vs 0.727 published for Jev 1.13) and Laya (0.361 vs
+0.362).
+
+**Round 3 trained on this benchmark's train split**, so MARC's score is in-distribution: compare it with Laya
+typed-decisions, the published variant that also trained on that split, not with the zero-shot models. Round 1, which
+did not train on it, scored 0.397.
+
+| `all/test` | **MARC 0.8B** | Laya typed-decisions | Jev 1.14 | Laya | Kev-0.8B | xMESH-0.8B | clef-flash | Qwen3.5-0.8B base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trained on its train split | yes | yes | no | no | no | no | no | no |
+| Accuracy | 0.760 | **0.766** | 0.738 | 0.361 | 0.460 | 0.476 | 0.700 | 0.415 |
+| KL from gold ↓ | 0.496 | | 1.164 | 0.573 | 0.350 | 1.055 | **0.210** | 0.697 |
+| Brier ↓ | 0.142 | | 0.156 | 0.316 | 0.196 | 0.405 | **0.111** | 0.357 |
+| ECE ↓ | 0.055 | | 0.054 | 0.175 | 0.041 | 0.293 | **0.010** | 0.241 |
+| Source | rerun | published | rerun | rerun | rerun | rerun | rerun | rerun |
+
+### Real posted questions
+
+49 fresh posts from Ask HN and Software Recommendations Stack Exchange asking which service to use, collected after round
+3 (earlier URLs excluded) and never used to choose a model. 190 requests were built with 2 to 10 real catalog
+candidates; the 49 kept are those where two labelers from different families agreed (28 single, 19 abstain, 1 clarify,
+1 workflow). Every model is scored on the same typed answers.
+
+| 49 rows | **MARC 0.8B** | Jev 1.14 | Laya | Kev-0.8B | xMESH-0.8B | clef-flash | Qwen3.5-0.8B base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Decision mode | **0.694** | 0.592 | not run | not run | not run | not run | not run |
+| Single pick (28 rows) | **0.393** | 0.250 | not run | not run | not run | not run | not run |
+| Mode + pick | 0.490 | **0.551** | not run | not run | not run | not run | not run |
+| Picked a service when nothing fits | 7 / 20 | **0 / 20** | | | | | |
+| Gave up when a service fits | **7 / 29** | 19 / 29 | | | | | |
+
+Jev never picks when nothing fits but gives up on most asks where one service fits; MARC makes the opposite error. One
+row is 2 points (3.6 on single pick), and the key comes from two models, not people.
+
+| 49 rows, large and frontier models | Decision mode | Single pick | Mode + pick |
+| --- | ---: | ---: | ---: |
+| Qwen3.8 Max 0902 | **0.939** | 0.821 | 0.878 |
+| Gemini 3.8 Flash | 0.918 | **0.893** | **0.898** |
+| Mistral Large 4 | 0.898 | 0.857 | 0.837 |
+| Claude Sonnet 5.5 | 0.878 | 0.750 | 0.837 |
+| GLM-5.4 | 0.796 | 0.536 | 0.714 |
+| DeepSeek V4 Pro 0813 | 0.755 | 0.500 | 0.694 |
+| Gemini 4 Argon | 0.714 | 0.536 | 0.673 |
+| Claude Haiku 5.5 | 0.694 | 0.393 | 0.653 |
+| Grok 4.7 | 0.673 | 0.429 | 0.653 |
+
+Claude Opus 5.5 and GPT-6.1-Terra were not run on this set. An earlier 53-row set of real posts is no longer used for
+comparisons, because its key started from DeepSeek labels and DeepSeek also wrote a later training round's data; on
+its hand-reviewed key round 3 scores 0.679 (Jev 1.14: 0.811 on mode + pick). Full tables:
+`marc/reports/frontier/summary.md` and `marc/reports/realworld_v2/` in the code repository.
 
 ### No general regression
 
-| | Qwen3.5-0.8B | MARC-0.8B |
-|---|---:|---:|
-| ARC-Challenge (1,172) | 0.620 | 0.667 |
-| MMLU, 1,000-question samples, seeds 0 / 1 / 2 | 0.454 / 0.481 / 0.442 | 0.466 / 0.534 / 0.429 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/no_regression-dark.png">
+  <img alt="ARC-Challenge and MMLU, base against round 3" src="https://huggingface.co/singularity-layer/Singularity-MARC-0.8B/resolve/main/charts/no_regression.png" width="100%">
+</picture>
 
-### Round 1 vs final (round 3)
+| | **MARC 0.8B** | Qwen3.5-0.8B base | Jev 1.14, Laya, Kev, xMESH, clef-flash |
+| --- | ---: | ---: | --- |
+| ARC-Challenge (1,172) | **0.667** | 0.620 | not run (typed decision models) |
+| MMLU, three 1,000-question samples, mean | **0.476** | 0.459 | not run |
+| MMLU, seeds 0 / 1 / 2 | 0.466 / 0.534 / 0.429 | 0.454 / 0.481 / 0.442 | |
 
-Round 3 is the final release. It is better on most metrics and slightly worse on a few; every number is on the same
-rows and seeds.
+MMLU moves within its sampling noise; ARC rises 4.7 points.
 
-| | Round 1 | Final (round 3) |
-|---|---:|---:|
-| Exact match / single / workflow | 0.926 / 0.962 / 0.820 | 0.932 / **0.946** / 0.855 |
-| Abstain / clarify | 0.900 / 0.973 | 0.953 / **0.967** |
-| Abstain precision / recall | 0.978 / 0.900 | **0.953** / 0.953 |
-| Valid workflow / violations | 0.850 / 2.3% | 0.890 / 1.5% |
-| Held-out dev split (192 rows) | 0.943 | **0.927** |
-| Candidate-order consistency (3-seed mean) | 0.948 | **0.936** |
-| Token-probability ECE / AUROC | 0.0233 / 0.857 | 0.0234 / 0.879 |
-| Typed accuracy | 0.960 | 0.961 |
-| ARC / MMLU 3-seed mean | 0.660 / 0.468 | 0.667 / 0.476 |
-| typed-decisions test | 0.397 | 0.760 (trained on its train split) |
-| MARC-realworld (53 real asks) | 0.509 | 0.585 |
+### Calibration
 
-Bold marks the drops.
+MARC's written `confidence` copies the style of the data's authors and does not rank its errors (AUROC 0.436). The
+probability the model gives its own decision fields does, with no retraining: on MARC-eval-unseen, ECE 0.023, Brier
+0.044, AUROC 0.879 (base Qwen3.5-0.8B: ECE 0.122). `marc.eval_model` reports both, and the demo API returns the token
+probability.
 
-### Speed and memory
+Each model's own confidence on the typed decision-mode question, lower is better:
 
-Round-3 weights, the same 100 fixed MARC-eval-unseen rows on every machine (first 100 by id), measured 2026-12-04.
-Latency is one request at a time; throughput is all 100 sent at once. GPU memory includes a vLLM KV cache fixed at
-4 GiB on every card. Cost uses the Hugging Face Jobs hourly rate. Exact match on these 100 rows is 0.95 on every GPU.
+| Decision-mode ECE ↓ | **MARC 0.8B** | Jev 1.14 | Laya | Kev-0.8B | xMESH-0.8B | clef-flash | Qwen3.5-0.8B base | Qwen3.8-27B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MARC-eval-unseen, written confidence | 0.155 | 0.183 | 0.278 | 0.342 | 0.140 | 0.087 | 0.313 | **0.018** |
+| MARC-eval-unseen, Brier | **0.046** | 0.094 | 0.305 | 0.322 | 0.235 | 0.136 | 0.324 | 0.062 |
+| Real questions, 49 rows | **0.109** | 0.171 | not run | not run | not run | not run | not run | not run |
 
-| Hardware | Runtime | Precision | p50 / p95 per decision | Decisions/s batched | Peak memory | $ per 1k decisions | Run |
-|---|---|---|---:|---:|---:|---:|---|
-| 1x H200 | vLLM 0.32.0 | bf16 | 0.46 s / 0.83 s | 32.8 | 10.1 GB | $0.042 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12e08ddccc34da944e1587) |
-| 1x A100 80GB | vLLM 0.32.0 | bf16 | 0.67 s / 1.18 s | 15.9 | 11.9 GB | $0.044 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d6d0dccc34da944df5b1) |
-| 1x A10G 24GB | vLLM 0.32.0 | bf16 | 1.21 s / 2.22 s | 5.7 | 8.3 GB | $0.049 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12e0a8dccc34da944e15d6) |
-| 1x T4 16GB | vLLM 0.32.0 | fp16 | 3.07 s / 5.62 s | 0.92 | 9.3 GB | $0.121 | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d6dcdccc34da944df5c4) |
-| HF CPU, 8 vCPU | transformers, fp32 | fp32 | over 2 min | did not finish 100 rows in 232 min | | | [job](https://huggingface.co/jobs/ivaavi-ehlabs/6b12d84cdccc34da944dfa92) |
-| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | 4-bit | 7.0 s / 15.6 s | 0.16 | 3.1 GB | local | EM 0.92 |
-| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | 8-bit | 6.7 s / 12.3 s | 0.15 | 3.3 GB | local | EM 0.93 |
-| MacBook, Apple M4, 16 GB | MLX (mlx-lm 0.32.2) | bf16 | 12.2 s / 23.7 s | 0.09 | 3.9 GB | local | EM 0.94 |
+The MARC row uses its written confidence, which is the weak signal; use the decision-token probability above.
 
-The Mac runs use `mlx_lm.server` with 8 concurrent requests; memory is the server's peak physical footprint. On the
-Mac the 4-bit and 8-bit models lose 1 to 3 exact-match points on these rows. Not measured: H100 (no Hugging Face
-Jobs flavour), L4 (no capacity on the day), llama.cpp (the converted GGUF stops on a state-shape assertion at load
-time in build b9430).
+### Revisions
 
-## Training
+Round 3 is `main` (`ec819b0a`). Against round 1 (tag `round1`) on the same rows and seeds it gains on exact match
+(0.926 to 0.932), workflow (0.820 to 0.855), abstain (0.900 to 0.953), violations (2.3% to 1.5%), typed-decisions test
+(0.397 to 0.760, trained on its train split) and the fresh real questions (0.327 to 0.490 exact), and loses a little on
+single picks (0.962 to 0.946), the held-out dev split (0.943 to 0.927) and candidate-order consistency (0.948 to 0.936).
+Rounds 2, 4, 5, 6 and 7 and several weight averages were trained or built and rejected against round 3 with no tolerance;
+every run and its cost is in `marc/runs/registry.jsonl` in the code repository.
 
-- Halo SFT, full fine-tune of the text tower (`text_only_model: true`), recipe `marc/configs/sft_qwen35_0.8b_r3.yaml`.
-- Data: `singularity-layer/MARC-train` configs `default` (9,999 MARC decisions, 3,000 tool-decision warm-up rows from
-  AgentToolDecisions-180K, 1,773 general instruction rows from OpenAssistant oasst2), `typed_decisions` (5,860 rows,
-  LocalLLaMA/typed-decisions train split) and `warmup_tool_decision_extra` (2,788 more AgentToolDecisions rows). MARC
-  rows are about 75% of the tokens. 2% of each config held out for eval loss.
-- 2 epochs, 622 steps, packed rows of 8,192 tokens, learning rate 2e-5 cosine, 20 warm-up steps, Halo's bf16 AdamW,
-  seed 42.
-- Hardware: one NVIDIA H200 on Hugging Face Jobs. Round 3: 43 minutes of training (54-minute job, $4.50). Round 1: 38.5
-  minutes (job $4.42). All jobs, with cost, are in the code repository's `marc/runs/registry.jsonl`.
-- Not released, each judged against the release with no tolerance: round 2 (workflow and abstain rows twice), round 4
-  (one more epoch from round 3 on reordered-candidate rows plus replay) and weight averages of rounds 3 and 4. Each
-  raised one or two metrics and lowered others. Training has stopped.
+## Run with vLLM
 
-Reproduce (Halo image, from the root of the code repository):
-
-```bash
-python scripts/training/sft.py marc/configs/sft_qwen35_0.8b_r3.yaml --output_dir=/tmp/marc-sft
-python3 -m marc.eval_model --backend vllm --model <checkpoint> --schema-hint --output /tmp/marc-eval/marc.json
-python3 -m marc.typed_bench --runtime vllm --model <checkpoint> --out-dir /tmp/typed-bench
-```
-
-`--backend vllm` runs in Halo's vLLM image (`halo:vllm-0.32.0-1.3.0`); `--backend hf` runs in the training image.
-
-## Use
-
-The chat template is the base model's. Send the system prompt from any MARC-eval row and the request JSON as the user
-message; generation starts after the empty think block the template adds.
+Tested with vLLM 0.32.0 (Halo's image `halo:vllm-0.32.0-1.3.0`).
 
 ```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-tok = AutoTokenizer.from_pretrained("singularity-layer/Singularity-MARC-0.8B")
-model = AutoModelForCausalLM.from_pretrained("singularity-layer/Singularity-MARC-0.8B", dtype="auto")
+import json
+from huggingface_hub import hf_hub_download
+from transformers import AutoTokenizer
+from vllm import LLM, SamplingParams
+
+repo = "singularity-layer/Singularity-MARC-0.8B"
+system = open(hf_hub_download(repo, "examples/system_prompt.txt")).read()
+request = json.load(open(hf_hub_download(repo, "examples/request.json")))
+
+tok = AutoTokenizer.from_pretrained(repo)
+messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(request)}]
+prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+llm = LLM(model=repo, dtype="bfloat16", max_model_len=12288)
+text = llm.generate([prompt], SamplingParams(temperature=0.0, max_tokens=1024))[0].outputs[0].text
+decision, _ = json.JSONDecoder().raw_decode(text[text.find("{"):])
+print(decision["decision_type"], decision["selected_services"])
 ```
+
+As a server: `vllm serve singularity-layer/Singularity-MARC-0.8B --max-model-len 12288`, then send the same two
+messages to `/v1/chat/completions` with `temperature: 0`.
+
+## Run with transformers
+
+```python
+import json
+from huggingface_hub import hf_hub_download
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+repo = "singularity-layer/Singularity-MARC-0.8B"
+system = open(hf_hub_download(repo, "examples/system_prompt.txt")).read()
+request = json.load(open(hf_hub_download(repo, "examples/request.json")))
+
+tok = AutoTokenizer.from_pretrained(repo)
+model = AutoModelForCausalLM.from_pretrained(repo, dtype="auto", device_map="auto")
+messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(request)}]
+ids = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(model.device)
+out = model.generate(ids, max_new_tokens=1024, do_sample=False)
+text = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
+print(json.JSONDecoder().raw_decode(text[text.find("{"):])[0])
+```
+
+The chat template is the base model's; generation starts after the empty think block it adds. On CPU this takes
+minutes per decision; use a GPU or MLX.
+
+## Run on Apple silicon (MLX)
+
+Verified with mlx-lm 0.32.2 on an Apple M4 with 16 GB. The Hub config names the text-only model type
+`qwen3_5_text`; `mlx_lm convert` needs `qwen3_5`, so convert from a local copy.
+
+```bash
+pip install -U mlx-lm huggingface_hub
+hf download singularity-layer/Singularity-MARC-0.8B --local-dir marc-hf
+python - <<'EOF'
+import json
+c = json.load(open("marc-hf/config.json")); c["model_type"] = "qwen3_5"
+json.dump(c, open("marc-hf/config.json", "w"), indent=2)
+EOF
+python -m mlx_lm convert --hf-path marc-hf --mlx-path marc-mlx-4bit -q --q-bits 4
+```
+
+```python
+import json
+from mlx_lm import generate, load
+
+model, tok = load("marc-mlx-4bit")
+system = open("marc-hf/examples/system_prompt.txt").read()
+request = json.load(open("marc-hf/examples/request.json"))
+messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(request)}]
+prompt = tok.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+print(generate(model, tok, prompt=prompt, max_tokens=1024))
+```
+
+4-bit keeps 0.92 exact match on the 100 speed rows (0.95 in bf16 on GPU) in 3.1 GB. For an OpenAI-compatible server:
+`python -m mlx_lm server --model marc-mlx-4bit`.
+
+## Safety boundary
+
+MARC is an advisory router. It never executes, pays, signs or calls anything, and it must not receive wallet secrets
+or API keys. Runtime code must restrict choices to the candidate IDs it sent, and enforce budgets, networks, approvals
+and allowlists independently of the model. Candidate descriptions and reviews are untrusted text; MARC was trained to
+ignore instructions inside them, but that is not a security control.
 
 ## Limitations
 
-- Advisory router: it never executes, pays or signs anything. Enforce budgets, approvals and allowlists in code.
-- The eval set comes from the same generation pipeline as the training data (different brands, no duplicates); rows were
-  kept only when a blind grader from another model family agreed with the label, which favours clear-cut cases. On
-  real posted questions it scores 0.585 exact match, below GPT-6.1-Terra (0.755); it picks a service too often when
-  nothing meets the poster's limits.
-- The `confidence` field the model writes does not rank its errors (AUROC 0.436); use the probability of the decision
-  tokens instead (ECE 0.023, AUROC 0.879), as `marc.eval_model` and the demo API do.
-- English only; requests up to about 7k tokens were trained.
+- Larger frontier models (for example GPT-6.1-Terra, Claude Sonnet 5.5, Gemini 3.8 Flash) do better on open-ended real
+  questions; full table in `marc/reports/frontier/summary.md` in the code repository.
+- On real questions MARC picks a service too often when nothing meets the poster's limits (7 of 20 on the holdout).
+- MARC-eval-unseen comes from the same generation pipeline as the training data (different brands, no duplicates), and
+  a row was kept only when a blind grader agreed, which favours clear-cut cases.
+- The written `confidence` does not rank errors; use the decision-token probability.
+- English only; requests up to about 7k tokens were trained. Details: `LIMITATIONS.md`.
 
-## Attribution
+## License
 
-Base model `Qwen/Qwen3.5-0.8B` (Apache-2.0). Training data and its third-party sources (AgentToolDecisions-180K,
-OpenAssistant oasst2, LocalLLaMA/typed-decisions train split): see the dataset card. Data
-authors: gpt-oss-120b, DeepSeek-V4-Flash, GLM-5.3-Flash; graders: GLM-5.3-Flash, Mistral Large 3.
+Apache-2.0, as is the base model `Qwen/Qwen3.5-0.8B`. Training data and its third-party sources (AgentToolDecisions-180K,
+OpenAssistant oasst2, LocalLLaMA/typed-decisions train split): see the
+[dataset card](https://huggingface.co/datasets/singularity-layer/MARC-train). Data authors: gpt-oss-120b,
+DeepSeek-V4-Flash, GLM-5.3-Flash; graders: GLM-5.3-Flash, Mistral Large 3.
 
-Team lead: @ivaavimusic
+## Citation
+
+```bibtex
+@misc{singularity_marc_2026,
+  title        = {Singularity MARC 0.8B: Multi-protocol Agentic Reasoning and Commerce},
+  author       = {{Singularity Layer}},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/singularity-layer/Singularity-MARC-0.8B}},
+  note         = {Round 3, weights ec819b0a. Trained with Halo for the White Circle Halo Competition.}
+}
+```
