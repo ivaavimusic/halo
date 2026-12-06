@@ -1,0 +1,1127 @@
+{
+ "realworld_v2_53": {
+  "Jev 1.14": {
+   "v1_key_typed": {
+    "rows": 53,
+    "typed_accuracy": 0.7358,
+    "decision_mode_accuracy": 0.7736,
+    "single_pick_accuracy": 0.3913,
+    "decision_ece": 0.1245,
+    "decision_brier": 0.1197,
+    "picked_when_nothing_fits": "0/29",
+    "gave_up_when_a_service_fits": "10/24"
+   },
+   "v2_key_typed": {
+    "v2_right": "43/53",
+    "v1_exact_same_parse": 0.717,
+    "picked_when_only_abstain_fits": "0/25",
+    "gave_up_when_a_pick_is_required": "8/22",
+    "valid_pick_on_rows_with_a_valid_pick": "11/28",
+    "v2_mode_plus_pick": 0.8113,
+    "v2_clear_rows": "37/46",
+    "v2_mode_accuracy": 0.8113,
+    "v2_single_pick_on_rows_with_a_valid_pick": "11/28"
+   }
+  },
+  "MARC r3 (projected)": {
+   "v1_key_typed": {
+    "rows": 53,
+    "typed_accuracy": 0.5849,
+    "decision_mode_accuracy": 0.6792,
+    "single_pick_accuracy": 0.4783,
+    "decision_ece": 0.1489,
+    "decision_brier": 0.2304,
+    "picked_when_nothing_fits": "8/29",
+    "gave_up_when_a_service_fits": "6/24"
+   },
+   "v2_key_typed": {
+    "v2_right": "36/53",
+    "v1_exact_same_parse": 0.5849,
+    "picked_when_only_abstain_fits": "7/25",
+    "gave_up_when_a_pick_is_required": "5/22",
+    "valid_pick_on_rows_with_a_valid_pick": "15/28",
+    "v2_mode_plus_pick": 0.6792,
+    "v2_clear_rows": "30/46",
+    "v2_mode_accuracy": 0.7358,
+    "v2_single_pick_on_rows_with_a_valid_pick": "15/28"
+   }
+  },
+  "xMESH": {
+   "v1_key_typed": {
+    "rows": 53,
+    "typed_accuracy": 0.3396,
+    "decision_mode_accuracy": 0.5283,
+    "single_pick_accuracy": 0.1304,
+    "decision_ece": 0.1005,
+    "decision_brier": 0.256,
+    "picked_when_nothing_fits": "14/29",
+    "gave_up_when_a_service_fits": "10/24"
+   },
+   "v2_key_typed": {
+    "v2_right": "21/53",
+    "v1_exact_same_parse": 0.3396,
+    "picked_when_only_abstain_fits": "11/25",
+    "gave_up_when_a_pick_is_required": "8/22",
+    "valid_pick_on_rows_with_a_valid_pick": "5/28",
+    "v2_mode_plus_pick": 0.3962,
+    "v2_clear_rows": "19/46",
+    "v2_mode_accuracy": 0.6226,
+    "v2_single_pick_on_rows_with_a_valid_pick": "5/28"
+   }
+  }
+ },
+ "holdout_r5_49": {
+  "Jev 1.14": {
+   "rows": 49,
+   "typed_accuracy": 0.551,
+   "decision_mode_accuracy": 0.5918,
+   "single_pick_accuracy": 0.25,
+   "decision_ece": 0.1712,
+   "decision_brier": 0.2205,
+   "picked_when_nothing_fits": "0/20",
+   "gave_up_when_a_service_fits": "19/29"
+  },
+  "MARC r3 (projected)": {
+   "rows": 49,
+   "typed_accuracy": 0.4898,
+   "decision_mode_accuracy": 0.6939,
+   "single_pick_accuracy": 0.3929,
+   "decision_ece": 0.1086,
+   "decision_brier": 0.2191,
+   "picked_when_nothing_fits": "7/20",
+   "gave_up_when_a_service_fits": "7/29"
+  }
+ },
+ "per_row_v2": {
+  "rw-e4bac11acd": {
+   "Jev 1.14": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_13b35d"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_734d39"
+    ],
+    false
+   ]
+  },
+  "rw-d31c562d4d": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_714ee0"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-1a96ed4da4": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_7932a5"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b1e1e1"
+    ],
+    true
+   ]
+  },
+  "rw-d311d4beaa": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-02805ff2dd": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4c600e65e2": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_e72ca8"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_3c113a"
+    ],
+    false
+   ]
+  },
+  "rw-2927e865cb": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_eb6bcc"
+    ],
+    false
+   ]
+  },
+  "rw-175548d3b1": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_143cfc"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b2352d"
+    ],
+    false
+   ]
+  },
+  "rw-0a46a19b0e": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ]
+  },
+  "rw-1bbbe640d2": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_06124d"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_2d4525"
+    ],
+    false
+   ]
+  },
+  "rw-e3c58683ad": {
+   "Jev 1.14": [
+    "workflow",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_70962f"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_d0300c"
+    ],
+    false
+   ]
+  },
+  "rw-3003693f5d": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_515ef2"
+    ],
+    false
+   ]
+  },
+  "rw-69ddd847b4": {
+   "Jev 1.14": [
+    "workflow",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "workflow",
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-cd0f4574da": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_86b740"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b60373"
+    ],
+    false
+   ]
+  },
+  "rw-1e3b31c4dc": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_b60373"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_a5fb72"
+    ],
+    false
+   ]
+  },
+  "rw-b08cae813f": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_5e03a6"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    false
+   ]
+  },
+  "rw-404c58c0f5": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    false
+   ]
+  },
+  "rw-eeb287bc36": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_3f8690"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_fb51a0"
+    ],
+    true
+   ]
+  },
+  "rw-f53730ac8e": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_5a7228"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_5a7228"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-28d9f35ca8": {
+   "Jev 1.14": [
+    "workflow",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "clarify",
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-472667c748": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_7ec16d"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-0f2f49b198": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_276bea"
+    ],
+    true
+   ]
+  },
+  "rw-238a63b27d": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0289acbeba": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_86394b"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-b71b2982a5": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_450299"
+    ],
+    true
+   ]
+  },
+  "rw-192e816578": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_2b5957"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-c241c22dc9": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_d9ce1b"
+    ],
+    false
+   ]
+  },
+  "rw-b409d1bfce": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-3dbe5a6663": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-835e8e3ff6": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_f285d4"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_f285d4"
+    ],
+    true
+   ]
+  },
+  "rw-2c8761680e": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_8c1a36"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_7ad595"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_5aafeb"
+    ],
+    false
+   ]
+  },
+  "rw-551bd6acba": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-794d644b9d": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_47ea47"
+    ],
+    false
+   ]
+  },
+  "rw-3b895d931e": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-4de99c16f6": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b58ca5"
+    ],
+    false
+   ]
+  },
+  "rw-1ca97723f1": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-21086e4069": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_a17786"
+    ],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-fa12572e32": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-592b401461": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-3bce336625": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-58ec495c2f": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_557755"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    false
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-ee5f7399a5": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-e213499e19": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_74f566"
+    ],
+    false
+   ]
+  },
+  "rw-74a0505ae2": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-32ccced17b": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_7d2265"
+    ],
+    false
+   ]
+  },
+  "rw-e23cdf06d2": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_4417fa"
+    ],
+    false
+   ]
+  },
+  "rw-721fe3f14e": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_11a0a3"
+    ],
+    false
+   ]
+  },
+  "rw-437d08e645": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-0f02be6b4e": {
+   "Jev 1.14": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_901e03"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_41ec6f"
+    ],
+    false
+   ]
+  },
+  "rw-12d7308948": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "abstain",
+    [],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    true
+   ]
+  },
+  "rw-076e59eaee": {
+   "Jev 1.14": [
+    "clarify",
+    [],
+    false
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_1499ae"
+    ],
+    false
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_6a73a7"
+    ],
+    false
+   ]
+  },
+  "rw-67ed412658": {
+   "Jev 1.14": [
+    "clarify",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_258a28"
+    ],
+    true
+   ],
+   "xMESH": [
+    "abstain",
+    [],
+    false
+   ]
+  },
+  "rw-55da48588f": {
+   "Jev 1.14": [
+    "abstain",
+    [],
+    true
+   ],
+   "MARC r3 (projected)": [
+    "single",
+    [
+     "svc_8ebe20"
+    ],
+    true
+   ],
+   "xMESH": [
+    "single",
+    [
+     "svc_b809c1"
+    ],
+    false
+   ]
+  }
+ },
+ "holdout_dataset": "singularity-layer/MARC-realworld-holdout-r5@7cb63eb4528f0d520177a025ed23968d870627e5"
+}

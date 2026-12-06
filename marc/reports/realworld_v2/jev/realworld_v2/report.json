@@ -1,0 +1,15 @@
+{
+  "model": "jev-latest",
+  "api_url": "https://api.typesafe.ai/v1/systemone",
+  "typed": {
+    "rows": 53,
+    "typed_accuracy": 0.7358,
+    "decision_mode_accuracy": 0.7736,
+    "single_pick_accuracy": 0.3913,
+    "decision_ece": 0.1245,
+    "decision_brier": 0.1197
+  },
+  "errors": 0,
+  "latency_p50_s": 0.317,
+  "latency_p95_s": 0.442
+}
