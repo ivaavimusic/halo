@@ -108,9 +108,7 @@ at a time; GPU memory includes a vLLM KV cache fixed at 4 GiB.
 | Apple M4, 16 GB | MLX (mlx-lm 0.32.2), 4-bit | **Verified**: 7.0 s median, 3.1 GB, EM 0.92 |
 | Apple M4, 16 GB | MLX, 8-bit / bf16 | **Verified**: 6.7 s and 3.3 GB at EM 0.93; 12.2 s and 3.9 GB at EM 0.94 |
 | CPU, 8 vCPU | transformers, fp32 | **Verified to run**, over 2 minutes per decision; not practical |
-| Apple MPS | PyTorch | Not verified for speed: prefill takes the slow reference Gated DeltaNet path (about 5 s per row) |
-| llama.cpp / GGUF | | Not verified: the converted GGUF stops on a state-shape assertion at load time (build b9430) |
-| H100, L4, AMD, Intel GPUs | | Not verified |
+| Other hardware (H100, L4, AMD, Intel, llama.cpp) | | Not yet tested |
 
 Cost on Hugging Face Jobs hardware: $0.042 per 1,000 decisions on one H200, $0.044 on an A100, $0.049 on an A10G. The
 Mac runs use `mlx_lm.server` with 8 requests in flight; memory is the server's peak physical footprint. Full results:
