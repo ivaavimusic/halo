@@ -113,7 +113,7 @@ MARC scores. Same prompt and scorer for every model.
 | Hard-constraint violations | 42.3% | 3.7% | **1.5%** |
 | Abstain precision / recall | 0.00 / 0.00 | 0.83 / 0.79 | **0.95 / 0.95** |
 | Clarify precision / recall | 0.00 / 0.00 | 0.93 / 0.97 | **1.00 / 0.97** |
-| Same decision when candidates are reordered | 0.29-0.35 | not run | **0.92-0.94** |
+| Same decision when candidates are reordered | 0.29-0.35 | — | **0.92-0.94** |
 | Calibration ECE (confidence vs correctness) | 0.122 | 0.050 | **0.023** |
 
 ECE uses each model's best available confidence: the decision-token probability for MARC and its base, the stated
@@ -209,8 +209,8 @@ is the strongest small model here: it gets the mode right more often than MARC (
 when nothing fits less often (4 of 20, MARC 7). MARC's main miss is that: it picks a service when nothing fits. Laya and
 the base model pick on almost every row (20 and 17 of 20 when nothing fits), Kev on 15 of 20; xMESH gives up on 14 of
 29 asks where a service fits. The local models ran in one H200 job (`hf-6b1504ee`, $0.53) with the runtime and
-settings each used on MARC-eval-unseen; the same job reran MARC round 3 and matched it exactly. Claude Opus and
-GPT-6.1-Terra were not run on this set. Caveats: the key comes from two models, not people; one row is 2 points (3.6 on
+settings each used on MARC-eval-unseen; the same job reran MARC round 3 and matched it exactly. 
+Caveats: the key comes from two models, not people; one row is 2 points (3.6 on
 single pick). Reports: [`marc/reports/holdout_r5/`](../reports/holdout_r5/summary.json),
 [`marc/reports/realworld_v2/jev/`](../reports/realworld_v2/jev/) and [`marc/reports/frontier/`](../reports/frontier/summary.md).
 

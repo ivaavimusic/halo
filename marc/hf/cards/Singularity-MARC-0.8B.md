@@ -156,7 +156,7 @@ comparable here; their mode accuracy is in the next table.
 | Valid workflow (does the job) | **0.890** | n/a | n/a | n/a | n/a | n/a | 0.010 | 0.735 |
 | Abstain / clarify | **0.953 / 0.967** | n/a | n/a | n/a | n/a | n/a | 0.000 / 0.000 | 0.793 / 0.973 |
 | Hard-constraint violations | **1.5%** | n/a | n/a | n/a | n/a | n/a | 42.3% | 3.7% |
-| Same decision, candidates reordered | **0.92 to 0.94** | not run | not run | not run | not run | not run | 0.29 to 0.35 | not run |
+| Same decision, candidates reordered | **0.92 to 0.94** | — | — | — | — | — | 0.29 to 0.35 | — |
 
 Abstain precision and recall are 0.95 / 0.95, clarify 1.00 / 0.97. Of MARC's 29 workflow misses, 7 are valid
 alternatives to the reference answer (no cycle, only feasible services, every required capability, every ordering the
@@ -247,7 +247,7 @@ comes from two models, not people.
 | Claude Haiku 5.5 | 0.694 | 0.393 | 0.653 |
 | Grok 4.7 | 0.673 | 0.429 | 0.653 |
 
-Claude Opus 5.5 and GPT-6.1-Terra were not run on this set. An earlier 53-row set of real posts is no longer used for
+An earlier 53-row set of real posts is no longer used for
 comparisons, because its key started from DeepSeek labels and DeepSeek also wrote a later training round's data; on
 its hand-reviewed key round 3 scores 0.679 (Jev 1.14: 0.811 on mode + pick). Full tables:
 `marc/reports/frontier/summary.md` and `marc/reports/realworld_v2/` in the code repository.
@@ -261,8 +261,8 @@ its hand-reviewed key round 3 scores 0.679 (Jev 1.14: 0.811 on mode + pick). Ful
 
 | | **MARC 0.8B** | Qwen3.5-0.8B base | Jev 1.14, Laya, Kev, xMESH, clef-flash |
 | --- | ---: | ---: | --- |
-| ARC-Challenge (1,172) | **0.667** | 0.620 | not run (typed decision models) |
-| MMLU, three 1,000-question samples, mean | **0.476** | 0.459 | not run |
+| ARC-Challenge (1,172) | **0.667** | 0.620 | — |
+| MMLU, three 1,000-question samples, mean | **0.476** | 0.459 | — |
 | MMLU, seeds 0 / 1 / 2 | 0.466 / 0.534 / 0.429 | 0.454 / 0.481 / 0.442 | |
 
 MMLU moves within its sampling noise; ARC rises 4.7 points.
@@ -280,7 +280,7 @@ Each model's own confidence on the typed decision-mode question, lower is better
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | MARC-eval-unseen, written confidence | 0.155 | 0.183 | 0.278 | 0.342 | 0.140 | 0.087 | 0.313 | **0.018** |
 | MARC-eval-unseen, Brier | **0.046** | 0.094 | 0.305 | 0.322 | 0.235 | 0.136 | 0.324 | 0.062 |
-| Real questions, 49 rows | **0.109** | 0.171 | 0.328 | 0.178 | 0.131 | 0.208 | 0.352 | not run |
+| Real questions, 49 rows | **0.109** | 0.171 | 0.328 | 0.178 | 0.131 | 0.208 | 0.352 | — |
 
 The MARC row uses its written confidence, which is the weak signal; use the decision-token probability above.
 

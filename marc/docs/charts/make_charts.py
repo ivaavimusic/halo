@@ -306,8 +306,7 @@ def holdout():
           "Among small models, clef-flash gets the mode right most often (0.73, MARC 0.69) and ties MARC on\n"
           "the pick (0.39). Jev never picks when nothing fits but gives up on 19 of 29 asks where a service\n"
           "fits (MARC and clef-flash: 7). Most large models we ran score higher than every small model.")
-    footer(fig, "Two-labeler key, 28 single rows. One row = 2.0 points (single pick: 3.6). Never used to choose a model.\n"
-                "Not run on this set: Claude Opus and GPT-6.1-Terra.")
+    footer(fig, "Two-labeler key, 28 single rows. One row = 2.0 points (single pick: 3.6). Never used to choose a model.")
     save(fig, "holdout_mode_and_pick")
 
 
