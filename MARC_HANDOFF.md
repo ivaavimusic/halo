@@ -28,7 +28,7 @@ git push public work:work && git ls-remote public refs/heads/work   # must equal
 ```
 Base commit `f08583f6` is in upstream `competition` and an ancestor of `work` (81 commits on top). The branch history includes `MARC_HANDOFF.md` (local paths, no secrets).
 
-**(b) Writeup Space + releases:**
+**(b) Writeup Space + releases:** DONE 2026-12-06 except the visibility flip: `singularity-layer/MARC-writeup` exists, PRIVATE, built from WRITEUP.md by `marc/hf/writeup_space/build.py` (rebuild + re-upload after any WRITEUP.md edit). The card's Writeup link is committed but the card is NOT re-uploaded: upload it right after the Space goes public. Original steps:
 ```bash
 hf repos create singularity-layer/MARC-writeup --repo-type space --space-sdk static --private
 python3 -m markdown -x tables -x fenced_code marc/docs/WRITEUP.md > /tmp/index.html   # body; wrap in a minimal HTML page
@@ -44,7 +44,7 @@ Note: always `hf repos create --private` first; `hf upload` to a missing repo cr
 **(c) X post draft** (no em dashes; fill the handle and links):
 > We trained Singularity-MARC-0.8B with Halo from [White Circle handle]: a 0.8B model that picks which API, MCP server or x402 endpoint an agent should use, builds a workflow from several, or says nothing fits.
 > On 1,000 requests with unseen brands: 93.2% exact decisions (base Qwen3.5-0.8B: 26.1%), hard-constraint violations down from 42.3% to 1.5%.
-> On 53 real posted questions it gets 58.5% (GPT-6.1-Terra: 75.5%), so there is work left.
+> On 49 fresh real posted questions it gets the decision mode right 69.4% of the time, and frontier models do better, so there is work left.
 > 0.46 s per decision on one H200, and it runs in 3 GB on a 16 GB Mac.
 > Writeup: <url> Model: https://huggingface.co/singularity-layer/Singularity-MARC-0.8B
 

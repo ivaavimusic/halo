@@ -1,11 +1,11 @@
 ---
 title: Singularity-MARC-0.8B
 colorFrom: gray
-colorTo: indigo
+colorTo: gray
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: A 0.8B decision model for choosing agent services, trained with Halo
+short_description: A 0.8B model that picks services for agents
 ---
 
 # Singularity-MARC-0.8B: choosing services for agents with a 0.8B model
@@ -96,6 +96,9 @@ Supervised fine-tuning with Halo's own `scripts/training/sft.py`: a full fine-tu
 | 3 | `sft_qwen35_0.8b_r3.yaml` | round 1 + typed-decisions train split (5,860) + 2,788 more warm-up rows | 622 | 43 min | $4.50 | **release** |
 | 4 | `sft_qwen35_0.8b_r4.yaml` | from round 3, 1 epoch at 1e-5: reordered-candidate MARC rows + replay (12,131 rows) | 194 | 15 min | $2.42 | worse; not released |
 | blend | `marc/blend.py` | weight average of rounds 3 and 4 (alpha 0.3, 0.5, 0.7), no training | | | | worse; not released |
+| 5 | `sft_qwen35_0.8b_r5.yaml` | round 3 rows twice, the second pass with candidates reshuffled, sparse requests and near-miss pairs, 1 epoch | 607 | | $4.75 | worse; not released (a TIES merge of rounds 1 and 3 too) |
+| 6 | `sft_qwen35_0.8b_r6.yaml` | round 3 + 278 capability-gap rows | 634 | | $4.83 | worse; not released |
+| 7 | `sft_qwen35_0.8b_r7.yaml` | round 3 + 1,215 real posted asks labelled by two open-weight teachers | 664 | 46.5 min | $5.02 | better on real questions, worse on the rest; not released |
 
 Rounds 1 to 3: 2 epochs, packed rows of 8,192 tokens, learning rate 2e-5 cosine, Halo's bf16 AdamW. Round 3 adds the
 LocalLLaMA/typed-decisions train split; every added row was checked against that benchmark's test split and against
@@ -108,8 +111,13 @@ where the image's Triton miscompiles it.
 round 1 on most metrics and slightly worse on a few (table below); we release it. Round 4 tried to win back single
 picks, held-out accuracy and order consistency; it raised single picks (0.960) and order consistency (0.946) but
 lowered held-out accuracy (0.917), exact match, workflow, abstain and MMLU, so it was dropped. Averaging the round-3 and round-4 weights gave the same trade at every mix and was dropped
-too. Every candidate was judged by `marc/compare_rounds.py` against round 3 with no tolerance; reports are in
-`marc/reports/round4/` and `marc/reports/blend/`. Training then stopped. GRPO and a joint decision head were planned
+too. Rounds 5 to 7 aimed at real questions. Round 7 added 1,215 real posted asks (Ask HN and Software
+Recommendations Stack Exchange, earlier URLs excluded) whose answers DeepSeek V4.1 Flash and GLM-5.3-Flash agreed on:
+it lifted the 53 real asks from 0.679 to 0.906 and cut false picks from 7 to 1 of 25, but lowered exact match (0.918),
+workflow (0.795), abstain, MMLU and the 49-row holdout (0.469), so it was dropped too, as were rounds 5 and 6 and
+weight averages of rounds 3 and 7. Every candidate was judged by `marc/compare_rounds.py` against round 3 with no tolerance; reports are in
+`marc/reports/round4/` to `marc/reports/round7/`, `marc/reports/blend/` and `marc/reports/blend_r3r7/`. Training then
+stopped. GRPO and a joint decision head were planned
 and not run.
 
 ## Results
@@ -139,7 +147,7 @@ MARC scores. Same prompt and scorer for every model.
 | Hard-constraint violations | 42.3% | 3.7% | **1.5%** |
 | Abstain precision / recall | 0.00 / 0.00 | 0.83 / 0.79 | **0.95 / 0.95** |
 | Clarify precision / recall | 0.00 / 0.00 | 0.93 / 0.97 | **1.00 / 0.97** |
-| Same decision when candidates are reordered | 0.29-0.35 | — | **0.92-0.94** |
+| Same decision when candidates are reordered | 0.29-0.35 | n/a | **0.92-0.94** |
 | Calibration ECE (confidence vs correctness) | 0.122 | 0.050 | **0.023** |
 
 ECE uses each model's best available confidence: the decision-token probability for MARC and its base, the stated
@@ -360,15 +368,15 @@ in `marc/runs/registry.jsonl`.
 
 | Platform | What ran there | How much |
 |---|---|---|
-| Hugging Face Jobs | every training run (1x H200), every eval, the open-weight baselines and the GPU speed runs (H200, A100, A10G, T4, CPU) | $46.94 (per job in the run registry, matching the Hugging Face billing API) |
+| Hugging Face Jobs | every training run (1x H200), every eval, the open-weight baselines and the GPU speed runs (H200, A100, A10G, T4, CPU) | $73.53 (every job in the run registry, rejected rounds included) |
 | Hugging Face Hub | the model, both datasets, a private run bucket | |
 | Baseten | scenario authoring and grading (DeepSeek-V4-Flash, gpt-oss-120b) | $28.53 |
-| Nebius Token Factory | scenario authoring and grading (gpt-oss-120b, GLM-5.3-Flash), evidence extraction (Qwen3-30B-A3B), the Qwen3.8-27B baseline, MARC-realworld extraction and labeling (Qwen3-30B-A3B, DeepSeek V4.1 Flash) | $28.28 data + $2.61 baseline + $0.65 real-world |
-| Mistral | blind grading and the second MARC-realworld labeler (Mistral Large 3) | $5.65 + $0.33 |
+| Nebius Token Factory | scenario authoring and grading (gpt-oss-120b, GLM-5.3-Flash), evidence extraction (Qwen3-30B-A3B), the Qwen3.8-27B baseline, MARC-realworld extraction and labeling (Qwen3-30B-A3B, DeepSeek V4.1 Flash), the 49-row holdout's extraction, round 7's real-ask distillation (Qwen3-30B-A3B extraction, DeepSeek V4.1 Flash and GLM-5.3-Flash labels) | $28.28 data + $2.61 baseline + $0.65 real-world + $0.66 holdout + $13.20 round 7 distillation (+ $0.22 teacher check) |
+| Mistral | blind grading, the second MARC-realworld labeler (Mistral Large 3), the holdout's extraction and second labeler | $5.65 + $0.33 + $0.60 |
 | Firecrawl | web evidence for 2,028 services (search) | 2,698 credits |
-| Tavily | finding real posted questions on Reddit and GitHub for MARC-realworld | 8 searches |
+| Tavily | finding real posted questions for MARC-realworld and the 49-row holdout | 8 + 4 searches (competition credits) |
 | White Circle | policy screen of all 15,772 released rows (harmful request, harmful help, planted-instruction following) | $0 billed |
-| OpenRouter | GPT-6.1-Terra baseline (120-row sample and MARC-realworld) | $0.82 |
+| OpenRouter | GPT-6.1-Terra baseline (120-row sample and MARC-realworld) | $0.82 ($11.86 in all with the frontier comparison below) |
 | OpenRouter, Nebius, Mistral | frontier comparison: ten models on real questions, the holdout and a 150-row sample | $15.81 (OpenRouter $11.04, Nebius $3.79, Mistral $0.97) |
 | Modal | the demo app's decision API (vLLM on an L4, scales to zero) | to be filled at launch |
 | Lovable | the demo app | to be filled at launch |

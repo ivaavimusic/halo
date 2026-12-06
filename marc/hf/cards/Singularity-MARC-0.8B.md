@@ -45,7 +45,7 @@ language:
 
 **Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo Competition (`ft-hf` track).**
 
-**[Singularity Layer](https://www.x402layer.cc) · [Dataset](https://huggingface.co/datasets/singularity-layer/MARC-train)**
+**[Writeup](https://huggingface.co/spaces/singularity-layer/MARC-writeup) · [Singularity Layer](https://www.x402layer.cc) · [Dataset](https://huggingface.co/datasets/singularity-layer/MARC-train)**
 
 **Team lead:** Avi Gaba (Ivaavi), Singularity Layer · [GitHub @ivaavimusic](https://github.com/ivaavimusic) · [X](https://x.com/ivaavimusic) · [LinkedIn](https://linkedin.com/in/avigaba) · [ivaavi.xyz](https://ivaavi.xyz) · ivaavi@ehlabs.xyz
 
