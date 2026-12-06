@@ -70,7 +70,7 @@ def _validated(request: dict) -> dict:
     }
 
 
-@app.cls(gpu="L4", volumes={"/root/.cache/huggingface": hf_cache}, scaledown_window=300, timeout=120, max_containers=2)
+@app.cls(gpu="L4", volumes={"/root/.cache/huggingface": hf_cache}, scaledown_window=90, timeout=120, max_containers=2)
 @modal.concurrent(max_inputs=8)
 class MarcAPI:
     """One vLLM engine per container; a lock gives each decision the engine alone, so requests never share a batch."""
