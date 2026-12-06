@@ -18,6 +18,32 @@ Built for the White Circle Halo Competition, `ft-hf` track. Model:
 [MARC-eval-unseen](https://huggingface.co/datasets/singularity-layer/MARC-eval-unseen). Code: the `work` branch of
 our public Halo fork (link added at submission). Demo: (link added when the Lovable app is live).
 
+## Headline results
+
+![Typed accuracy, exact match, cost per 1,000 decisions and seconds per decision on MARC-eval-unseen: MARC 0.8B against frontier models on the same rows, and small decision models on all 1,000 rows](charts/headline_frontier.png)
+
+On our MARC-eval-unseen benchmark (service decisions where every candidate brand is unseen in training), the 0.8B MARC
+model, running locally, gets more decisions right than several frontier and large models, at $0.042 per 1,000
+decisions against $0.98 to $9.99 for those hosted models:
+
+| Same rows | Rows | **MARC 0.8B** typed / exact | Other model typed / exact | Other model $ per 1k decisions |
+| --- | ---: | ---: | ---: | ---: |
+| vs GPT-6.1-Terra | 120 | **0.983 / 0.958** | 0.783 / 0.767 | $4.80 |
+| vs Qwen3.8-27B | 1,000 | **0.961 / 0.932** | 0.881 / 0.871 | $2.57 |
+| vs Mistral Large 4 | 150 | **0.953** / 0.907 | 0.940 / **0.920** | $3.83 |
+| vs DeepSeek V4 Pro 0813 | 150 | **0.953** / 0.907 | 0.927 / **0.913** | $9.99 |
+| vs Claude Haiku 5.5 | 150 | **0.953 / 0.907** | 0.907 / 0.887 | $0.98 |
+
+MARC costs $0.042 per 1,000 decisions on one H200 and takes 0.46 s per decision (hosted models: 4 to 11 s). Typed
+accuracy is the decision mode plus the pick; exact match also checks the full decision, including the workflow DAG. On
+the 150-row sample Gemini 3.8 Flash (0.980 / 0.953) and Claude Sonnet 5.5 (0.967 / 0.940) score above MARC, and
+Mistral Large 4 and DeepSeek V4 Pro edge it on exact match. MARC breaks a hard constraint in 2.0% of those 150 answers
+(frontier models: 0 to 1.3%; all 1,000 rows: MARC 1.5%, Qwen3.8-27B 3.7%). On fresh real questions, frontier models do
+better than MARC (see Results below).
+
+Provenance: each comparison uses exactly the rows the other model saw, the same prompt and the same scorer, temperature
+0, rescored from saved outputs (`marc/headline_report.py`, `marc/reports/frontier/headline.json`).
+
 ## What it does
 
 An agent that can pay for and call services has to pick one: a REST API, an MCP server, an x402 pay-per-request

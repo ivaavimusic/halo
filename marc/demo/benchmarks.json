@@ -401,5 +401,125 @@
    "mode_accuracy": 0.7959,
    "single_pick_accuracy": 0.5357
   }
- ]
+ ],
+ "headline_same_rows": {
+  "how": "same rows per comparison, same prompt (schema hint), same parser and scorers, temperature 0; rescored from saved outputs with marc.headline_report, $0",
+  "groups": [
+   {
+    "label": "150-row frontier sample",
+    "models": [
+     {
+      "model": "Singularity-MARC-0.8B",
+      "class": "marc",
+      "rows": 150,
+      "typed_accuracy": 0.9533,
+      "exact_match": 0.9067,
+      "hard_violation_rate": 0.02,
+      "usd_per_1k_decisions": 0.042,
+      "latency_p50_s": 0.46
+     },
+     {
+      "model": "Gemini 3.8 Flash",
+      "class": "frontier",
+      "rows": 150,
+      "typed_accuracy": 0.98,
+      "exact_match": 0.9533,
+      "hard_violation_rate": 0.0,
+      "usd_per_1k_decisions": 3.986,
+      "latency_p50_s": 4.56
+     },
+     {
+      "model": "Claude Sonnet 5.5",
+      "class": "frontier",
+      "rows": 150,
+      "typed_accuracy": 0.9667,
+      "exact_match": 0.94,
+      "hard_violation_rate": 0.0133,
+      "usd_per_1k_decisions": 13.226,
+      "latency_p50_s": 4.15
+     },
+     {
+      "model": "Mistral Large 4",
+      "class": "frontier",
+      "rows": 150,
+      "typed_accuracy": 0.94,
+      "exact_match": 0.92,
+      "hard_violation_rate": 0.0133,
+      "usd_per_1k_decisions": 3.827,
+      "latency_p50_s": 7.19
+     },
+     {
+      "model": "DeepSeek V4 Pro 0813",
+      "class": "frontier",
+      "rows": 150,
+      "typed_accuracy": 0.9267,
+      "exact_match": 0.9133,
+      "hard_violation_rate": 0.0067,
+      "usd_per_1k_decisions": 9.99,
+      "latency_p50_s": 11.43
+     },
+     {
+      "model": "Claude Haiku 5.5",
+      "class": "frontier",
+      "rows": 150,
+      "typed_accuracy": 0.9067,
+      "exact_match": 0.8867,
+      "hard_violation_rate": 0.0,
+      "usd_per_1k_decisions": 0.982,
+      "latency_p50_s": 5.48
+     }
+    ]
+   },
+   {
+    "label": "GPT-6.1-Terra's 120 rows",
+    "models": [
+     {
+      "model": "Singularity-MARC-0.8B",
+      "class": "marc",
+      "rows": 120,
+      "typed_accuracy": 0.9833,
+      "exact_match": 0.9583,
+      "hard_violation_rate": 0.0167,
+      "usd_per_1k_decisions": 0.042,
+      "latency_p50_s": 0.46
+     },
+     {
+      "model": "GPT-6.1-Terra",
+      "class": "frontier",
+      "rows": 120,
+      "typed_accuracy": 0.7833,
+      "exact_match": 0.7667,
+      "hard_violation_rate": 0.0,
+      "usd_per_1k_decisions": 4.804,
+      "latency_p50_s": 7.01
+     }
+    ]
+   },
+   {
+    "label": "all 1,000 rows",
+    "models": [
+     {
+      "model": "Singularity-MARC-0.8B",
+      "class": "marc",
+      "rows": 1000,
+      "typed_accuracy": 0.961,
+      "exact_match": 0.932,
+      "hard_violation_rate": 0.015,
+      "usd_per_1k_decisions": 0.042,
+      "latency_p50_s": 0.46
+     },
+     {
+      "model": "Qwen3.8-27B",
+      "class": "frontier",
+      "rows": 1000,
+      "typed_accuracy": 0.881,
+      "exact_match": 0.871,
+      "hard_violation_rate": 0.037,
+      "usd_per_1k_decisions": 2.568,
+      "latency_p50_s": 1.5
+     }
+    ]
+   }
+  ]
+ }
 }

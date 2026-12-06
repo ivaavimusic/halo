@@ -417,10 +417,117 @@ def no_regression():
     save(fig, "no_regression")
 
 
+# ---------------------------------------------------------------- 0. headline: same-rows bars
+# Small decision models: typed only (no full decision), all 1,000 rows, model card typed table; latency = p50 per call.
+SMALL_1000 = [
+    (JEV, 0.906, 0.39),
+    ("clef-flash", 0.767, 0.16),
+    ("Kev-0.8B", 0.600, 0.16),
+    ("Qwen3.5-0.8B base", 0.364, None),  # generative: exact match 0.261, timed only batched
+    ("xMESH-0.8B", 0.333, 0.12),
+    ("Laya Router", 0.212, 0.02),
+]
+
+
+def headline():
+    h = load("frontier/headline.json")
+    groups = []
+    m150 = h["main150"]
+    rest = sorted(((k, v) for k, v in m150.items() if isinstance(v, dict) and k not in ("MARC-0.8B", "Qwen3.8-27B")),
+                  key=lambda kv: -kv[1]["typed_accuracy"])
+    g = [(k, v, "big") for k, v in rest]
+    g.insert(sum(v["typed_accuracy"] > m150["MARC-0.8B"]["typed_accuracy"] for _, v in rest), ("MARC-0.8B", m150["MARC-0.8B"], "marc"))
+    groups.append(("Frontier sample: the same 150 rows for every model", g))
+    g120 = h["gpt120"]
+    groups.append(("GPT-6.1-Terra's own 120 rows", [("MARC-0.8B", g120["MARC-0.8B"], "marc"),
+                                                    ("GPT-6.1-Terra", g120["GPT-6.1-Terra"], "big")]))
+    f = h["full1000"]
+    g = [("MARC-0.8B", f["MARC-0.8B"], "marc"), ("Qwen3.8-27B", f["Qwen3.8-27B"], "big")]
+    for name, acc, sec in SMALL_1000:
+        v = {"typed_accuracy": acc, "latency_p50_s": sec}
+        if name == "Qwen3.5-0.8B base":
+            v["exact_match"] = 0.261
+        g.append((name, v, "decision"))
+    g.sort(key=lambda r: -r[1]["typed_accuracy"])
+    groups.append(("All 1,000 rows", g))
+
+    n_rows = sum(len(x[1]) for x in groups)
+    row_h, gap = 0.36, 0.62
+    plot_h = n_rows * row_h + len(groups) * gap
+    top_in, bot_in = 1.95, 1.55
+    H = top_in + plot_h + bot_in
+    fig = plt.figure(figsize=(9, H))
+    ax = fig.add_axes([0.0, bot_in / H, 1.0, plot_h / H])
+    ax.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(plot_h, 0)
+    x0, x1 = 0.27, 0.60  # bar area, 0 to 1 typed accuracy
+    cols = {"Typed": 0.665, "Exact": 0.76, "$ / 1k": 0.86, "s": 0.955}
+    head_y = gap - 0.2
+    for lab, x in (("Typed acc.", cols["Typed"]), ("Exact match", cols["Exact"]),
+                   ("$ per 1k", cols["$ / 1k"]), ("s / decision", cols["s"])):
+        ax.text(x, head_y, lab, ha="right", va="center", size=9.5, color=GREY_DARK, weight="bold")
+    y = 0.0
+    for gname, items in groups:
+        y += gap
+        ax.text(0.06, y - 0.2, gname, ha="left", va="center", size=10.5, color=INK, weight="bold")
+        ax.plot([0.06, 0.955], [y - 0.02, y - 0.02], color=GRID, lw=0.9)
+        for name, v, kind in items:
+            yc = y + row_h / 2
+            acc = v["typed_accuracy"]
+            w = (x1 - x0) * acc
+            is_marc = kind == "marc"
+            if kind == "marc":
+                ax.add_patch(plt.Rectangle((x0, yc - 0.13), w, 0.26, color=INK))
+            elif kind == "decision":
+                ax.add_patch(plt.Rectangle((x0, yc - 0.12), w, 0.24, facecolor=PAPER, edgecolor=GREY_DARK, lw=1.3))
+            else:
+                ax.add_patch(plt.Rectangle((x0, yc - 0.13), w, 0.26, color=GREY_LIGHT))
+            col = INK if kind != "big" else GREY_DARK
+            wt = "bold" if is_marc else "normal"
+            ax.text(x0 - 0.012, yc, name, ha="right", va="center", size=10.5 if not is_marc else 11, color=col,
+                    weight=wt)
+            em = v.get("exact_match")
+            usd = v.get("usd_per_1k_decisions")
+            sec = v.get("latency_p50_s")
+            vals = {"Typed": f"{acc:.3f}", "Exact": f"{em:.3f}" if em is not None else "typed only",
+                    "$ / 1k": (f"${usd:.3f}" if usd < 0.1 else f"${usd:.2f}") if usd is not None else "",
+                    "s": f"{sec:.2f}" if sec is not None else ""}
+            for c, x in cols.items():
+                ax.text(x, yc, vals[c], ha="right", va="center", size=10 if vals[c] != "typed only" else 8.5,
+                        color=col if vals[c] != "typed only" else GREY, weight=wt)
+            y += row_h
+    # light gridlines for the bar area
+    for t in (0.5, 1.0):
+        ax.plot([x0 + (x1 - x0) * t] * 2, [gap - 0.02, plot_h], color=GRID, lw=0.7, zorder=0)
+        ax.text(x0 + (x1 - x0) * t, plot_h + 0.05, f"{t:g}", ha="center", va="top", size=8.5, color=GREY)
+    ax.text(x0, plot_h + 0.05, "0", ha="center", va="top", size=8.5, color=GREY)
+
+    lx = fig.add_axes([0.06, 1 - 1.75 / H, 0.9, 0.24 / H])
+    lx.axis("off")
+    lx.set_xlim(0, 1)
+    lx.set_ylim(0, 1)
+    lx.add_patch(plt.Rectangle((0.0, 0.15), 0.03, 0.7, color=INK))
+    lx.text(0.04, 0.5, "MARC-0.8B", va="center", size=10.5, weight="bold", color=INK)
+    lx.add_patch(plt.Rectangle((0.18, 0.15), 0.03, 0.7, color=GREY_LIGHT))
+    lx.text(0.22, 0.5, "frontier and large models", va="center", size=10.5, color=INK)
+    lx.add_patch(plt.Rectangle((0.52, 0.15), 0.03, 0.7, facecolor=PAPER, edgecolor=GREY_DARK, linewidth=1.3))
+    lx.text(0.56, 0.5, "small decision models (all 1,000 rows)", va="center", size=10.5, color=INK)
+    title(fig, "Service decisions on unseen brands",
+          "MARC-eval-unseen. MARC is a 0.8B model that runs locally, on one GPU or a Mac.\n"
+          "Bars: typed accuracy (decision mode + pick). Each group compares models on the same rows.")
+    footer(fig, "Same prompt and scorer, temperature 0. Exact match also checks the full decision, including the workflow DAG.\n"
+                "MARC: one H200 at 32.8 decisions/s batched; hosted cost = API spend on these rows; latency is one request\n"
+                "at a time and includes the network for hosted models.")
+    save(fig, "headline_frontier")
+
+
 if __name__ == "__main__":
+    import sys
+
+    only = set(sys.argv[1:])
     for theme in ("light", "dark"):
         set_theme(theme)
-        hero()
-        holdout()
-        before_after()
-        no_regression()
+        for fn in (headline, hero, holdout, before_after, no_regression):
+            if not only or fn.__name__ in only:
+                fn()

@@ -89,6 +89,8 @@ def main() -> None:
             m150[name] = {"source": src(f"frontier/runs/{d}/main/report.json"), "full_decisions": x["marc"],
                           "typed": x["typed"], "latency_p50_s": x["latency_p50_s"], "usd_per_call": x.get("usd_per_call")}
     ev["marc_eval_unseen_frontier_sample"] = m150
+    hl = load("frontier/headline.json")
+    ev["headline_same_rows"] = {"source": src("frontier/headline.json") + " (marc/headline_report.py)", **hl}
 
     jv = load("realworld_v2/jev/jev_vs_r3.json")["holdout_r5_49"]
     ho = {"rows": "49 fresh real posts (Ask HN, Software Recommendations SE), collected after round 3, two-labeler key, "

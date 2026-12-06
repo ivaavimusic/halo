@@ -425,6 +425,148 @@
    "usd_per_call": 0.00999
   }
  },
+ "headline_same_rows": {
+  "source": "marc/reports/frontier/headline.json (marc/headline_report.py)",
+  "how": "same rows per comparison, same prompt (schema hint), same parser and scorers, temperature 0; rescored from saved outputs with marc.headline_report, $0",
+  "marc_outputs": "round 3 (Hub main ec819b0a) seed-0 eval outputs, round3/eval/trained_hint_s0.outputs.jsonl",
+  "cost_note": "MARC: one H200 on Hugging Face Jobs at 32.8 decisions/s batched. Hosted models: API spend on these rows / rows x 1,000. Latency: median seconds per decision, one request at a time; hosted models include the network.",
+  "main150": {
+   "rows": "150-row seed-0 stratified sample (75 single / 30 workflow / 23 abstain / 22 clarify), ids in marc/reports/frontier/main150_s0_ids.txt",
+   "MARC-0.8B": {
+    "rows": 150,
+    "typed_accuracy": 0.9533,
+    "decision_mode_accuracy": 0.9733,
+    "single_pick_accuracy": 0.9467,
+    "exact_match": 0.9067,
+    "hard_violation_rate": 0.02,
+    "valid_json_rate": 0.9933,
+    "usd_per_1k_decisions": 0.042,
+    "latency_p50_s": 0.46
+   },
+   "Gemini 3.8 Flash": {
+    "rows": 150,
+    "typed_accuracy": 0.98,
+    "decision_mode_accuracy": 0.9933,
+    "single_pick_accuracy": 0.9733,
+    "exact_match": 0.9533,
+    "hard_violation_rate": 0.0,
+    "valid_json_rate": 1.0,
+    "model_route": "openrouter:google/gemini-3.8-flash",
+    "usd_per_1k_decisions": 3.986,
+    "latency_p50_s": 4.56
+   },
+   "Claude Sonnet 5.5": {
+    "rows": 150,
+    "typed_accuracy": 0.9667,
+    "decision_mode_accuracy": 0.9733,
+    "single_pick_accuracy": 0.9867,
+    "exact_match": 0.94,
+    "hard_violation_rate": 0.0133,
+    "valid_json_rate": 1.0,
+    "model_route": "openrouter:anthropic/claude-sonnet-5.5",
+    "usd_per_1k_decisions": 13.226,
+    "latency_p50_s": 4.15
+   },
+   "Mistral Large 4": {
+    "rows": 150,
+    "typed_accuracy": 0.94,
+    "decision_mode_accuracy": 0.9533,
+    "single_pick_accuracy": 0.9733,
+    "exact_match": 0.92,
+    "hard_violation_rate": 0.0133,
+    "valid_json_rate": 1.0,
+    "model_route": "mistral:mistral-large-4-0",
+    "usd_per_1k_decisions": 3.827,
+    "latency_p50_s": 7.19
+   },
+   "DeepSeek V4 Pro 0813": {
+    "rows": 150,
+    "typed_accuracy": 0.9267,
+    "decision_mode_accuracy": 0.9467,
+    "single_pick_accuracy": 0.9333,
+    "exact_match": 0.9133,
+    "hard_violation_rate": 0.0067,
+    "valid_json_rate": 0.9867,
+    "model_route": "nebius:deepseek-ai/DeepSeek-V4-Pro-0813",
+    "usd_per_1k_decisions": 9.99,
+    "latency_p50_s": 11.43
+   },
+   "Claude Haiku 5.5": {
+    "rows": 150,
+    "typed_accuracy": 0.9067,
+    "decision_mode_accuracy": 0.9333,
+    "single_pick_accuracy": 0.92,
+    "exact_match": 0.8867,
+    "hard_violation_rate": 0.0,
+    "valid_json_rate": 1.0,
+    "model_route": "openrouter:anthropic/claude-haiku-5.5",
+    "usd_per_1k_decisions": 0.982,
+    "latency_p50_s": 5.48
+   },
+   "Qwen3.8-27B": {
+    "rows": 150,
+    "typed_accuracy": 0.9,
+    "decision_mode_accuracy": 0.9133,
+    "single_pick_accuracy": 0.92,
+    "exact_match": 0.88,
+    "hard_violation_rate": 0.0267,
+    "valid_json_rate": 0.98,
+    "note": "cut from its 1,000-row run"
+   }
+  },
+  "gpt120": {
+   "rows": "GPT-6.1-Terra's own 120-row seed-0 stratified sample (60/24/18/18), registry openrouter-gpt-6.1-terra-s120",
+   "MARC-0.8B": {
+    "rows": 120,
+    "typed_accuracy": 0.9833,
+    "decision_mode_accuracy": 0.9917,
+    "single_pick_accuracy": 0.9667,
+    "exact_match": 0.9583,
+    "hard_violation_rate": 0.0167,
+    "valid_json_rate": 1.0,
+    "usd_per_1k_decisions": 0.042,
+    "latency_p50_s": 0.46
+   },
+   "GPT-6.1-Terra": {
+    "rows": 120,
+    "typed_accuracy": 0.7833,
+    "decision_mode_accuracy": 0.7917,
+    "single_pick_accuracy": 0.75,
+    "exact_match": 0.7667,
+    "hard_violation_rate": 0.0,
+    "valid_json_rate": 0.9917,
+    "model_route": "openrouter:openai/gpt-6.1-terra",
+    "usd_per_1k_decisions": 4.804,
+    "latency_p50_s": 7.01
+   }
+  },
+  "full1000": {
+   "rows": "all 1,000 rows of MARC-eval-unseen",
+   "MARC-0.8B": {
+    "rows": 1000,
+    "typed_accuracy": 0.961,
+    "decision_mode_accuracy": 0.979,
+    "single_pick_accuracy": 0.946,
+    "exact_match": 0.932,
+    "hard_violation_rate": 0.015,
+    "valid_json_rate": 0.995,
+    "usd_per_1k_decisions": 0.042,
+    "latency_p50_s": 0.46
+   },
+   "Qwen3.8-27B": {
+    "rows": 1000,
+    "typed_accuracy": 0.881,
+    "decision_mode_accuracy": 0.903,
+    "single_pick_accuracy": 0.924,
+    "exact_match": 0.871,
+    "hard_violation_rate": 0.037,
+    "valid_json_rate": 0.97,
+    "model_route": "nebius:Qwen/Qwen3.8-27B",
+    "usd_per_1k_decisions": 2.568,
+    "latency_p50_s": 1.5
+   }
+  }
+ },
  "real_questions_holdout_49": {
   "rows": "49 fresh real posts (Ask HN, Software Recommendations SE), collected after round 3, two-labeler key, 28 single / 19 abstain / 1 clarify / 1 workflow; never used to choose a model",
   "MARC-0.8B round 3": {
