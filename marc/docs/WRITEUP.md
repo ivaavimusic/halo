@@ -10,7 +10,7 @@ short_description: A 0.8B decision model for choosing agent services, trained wi
 
 # Singularity-MARC-0.8B: choosing services for agents with a 0.8B model
 
-Team lead: @ivaavimusic
+Team lead: @ivaavimusic (Avi Gaba, aka Ivaavi, Singularity Layer) · [X](https://x.com/ivaavimusic) · [LinkedIn](https://linkedin.com/in/avigaba) · [ivaavi.xyz](https://ivaavi.xyz) · ivaavi@ehlabs.xyz
 
 Built for the White Circle Halo Competition, `ft-hf` track. Model:
 [singularity-layer/Singularity-MARC-0.8B](https://huggingface.co/singularity-layer/Singularity-MARC-0.8B). Data:
