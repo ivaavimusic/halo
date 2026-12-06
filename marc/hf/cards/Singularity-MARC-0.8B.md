@@ -127,8 +127,9 @@ Mac runs use `mlx_lm.server` with 8 requests in flight; memory is the server's p
 </picture>
 
 Among small typed decision models (Jev 1.14, Laya, Kev-0.8B, Singularity-xMESH-0.8B, Cloudflare clef-flash and the
-base Qwen3.5-0.8B), MARC has the highest accuracy on MARC-eval-unseen and gets the mode and the pick right more often
-than Jev on fresh real questions. Large and frontier models reach similar accuracy on a sample of MARC-eval-unseen at 4
+base Qwen3.5-0.8B), MARC has the highest accuracy on MARC-eval-unseen. On fresh real questions it gets the mode and the
+pick right more often than Jev, while Cloudflare clef-flash gets the mode right more often than MARC and ties it on the
+pick. Large and frontier models reach similar accuracy on a sample of MARC-eval-unseen at 4
 to 11 s per decision, and most of them score well above MARC on real questions.
 
 Every number below was produced by our own harness on the stated rows unless marked published. All models got the same
@@ -220,14 +221,19 @@ candidates; the 49 kept are those where two labelers from different families agr
 
 | 49 rows | **MARC 0.8B** | Jev 1.14 | Laya | Kev-0.8B | xMESH-0.8B | clef-flash | Qwen3.5-0.8B base |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Decision mode | **0.694** | 0.592 | not run | not run | not run | not run | not run |
-| Single pick (28 rows) | **0.393** | 0.250 | not run | not run | not run | not run | not run |
-| Mode + pick | 0.490 | **0.551** | not run | not run | not run | not run | not run |
-| Picked a service when nothing fits | 7 / 20 | **0 / 20** | | | | | |
-| Gave up when a service fits | **7 / 29** | 19 / 29 | | | | | |
+| Decision mode | 0.694 | 0.592 | 0.429 | 0.490 | 0.551 | **0.735** | 0.510 |
+| Single pick (28 rows) | **0.393** | 0.250 | 0.179 | 0.214 | 0.143 | **0.393** | 0.179 |
+| Mode + pick (rows fully right) | 0.490 (24) | **0.551 (27)** | 0.122 (6) | 0.204 (10) | 0.327 (16) | **0.551 (27)** | 0.102 (5) |
+| Picked a service when nothing fits | 7 / 20 | **0 / 20** | 20 / 20 | 15 / 20 | 7 / 20 | 4 / 20 | 17 / 20 |
+| Gave up when a service fits | 7 / 29 | 19 / 29 | **0 / 29** | 7 / 29 | 14 / 29 | 7 / 29 | **0 / 29** |
 
-Jev never picks when nothing fits but gives up on most asks where one service fits; MARC makes the opposite error. One
-row is 2 points (3.6 on single pick), and the key comes from two models, not people.
+Every small model ran on one H200 in one job (`hf-6b1504ee`), with the runtime and settings it used on MARC-eval-unseen:
+Laya's `Router` (pip `laya` 0.5.12), Kev's own server, xMESH and clef-flash through the `joint_schema_model.py` each
+release ships, and base Qwen3.5-0.8B through the same vLLM eval as MARC (5 of its 49 answers hold no parseable
+decision). The same job reran MARC round 3 and matched its earlier holdout numbers. Cloudflare clef-flash gets the mode
+right more often than MARC and ties it on the pick; Jev never picks when nothing fits but gives up on most asks where
+one service fits; Laya and the base model almost always pick. One row is 2 points (3.6 on single pick), and the key
+comes from two models, not people.
 
 | 49 rows, large and frontier models | Decision mode | Single pick | Mode + pick |
 | --- | ---: | ---: | ---: |
@@ -274,7 +280,7 @@ Each model's own confidence on the typed decision-mode question, lower is better
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | MARC-eval-unseen, written confidence | 0.155 | 0.183 | 0.278 | 0.342 | 0.140 | 0.087 | 0.313 | **0.018** |
 | MARC-eval-unseen, Brier | **0.046** | 0.094 | 0.305 | 0.322 | 0.235 | 0.136 | 0.324 | 0.062 |
-| Real questions, 49 rows | **0.109** | 0.171 | not run | not run | not run | not run | not run | not run |
+| Real questions, 49 rows | **0.109** | 0.171 | 0.328 | 0.178 | 0.131 | 0.208 | 0.352 | not run |
 
 The MARC row uses its written confidence, which is the weak signal; use the decision-token probability above.
 

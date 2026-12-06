@@ -94,8 +94,8 @@ and not run.
 base Qwen3.5-0.8B) MARC has the highest typed accuracy on MARC-eval-unseen: 0.961, against 0.906 for Jev, the next
 best. It answers in 0.46 s on one H200 (0.03 s per row batched). Large and frontier models (light grey) reach similar
 accuracy on a 150-row sample at 4 to 11 s per decision; on those same rows MARC scores 0.953, below Gemini 3.8 Flash
-(0.980) and Claude Sonnet 5.5 (0.967). On fresh real questions MARC beats Jev on mode and pick, and most large models
-beat both ([below](#fresh-real-questions-49-row-holdout)).
+(0.980) and Claude Sonnet 5.5 (0.967). On fresh real questions MARC beats Jev on mode and pick, clef-flash beats MARC on
+mode and ties it on pick, and most large models beat all of them ([below](#fresh-real-questions-49-row-holdout)).
 
 ### MARC-eval-unseen, full decisions
 
@@ -186,9 +186,13 @@ with MARC-train. Every model is projected onto the same typed answers; mode + pi
 
 | Model | Size | Decision mode | Single pick (28 rows) | Mode + pick |
 |---|---:|---:|---:|---:|
-| **MARC-0.8B (round 3)** | 0.8B | **0.694** | **0.393** | 0.490 |
-| Jev 1.14 (TypeSafe API) | hosted | 0.592 | 0.250 | 0.551 |
-| Cloudflare clef-flash, Kev-0.8B, Singularity-xMESH-0.8B, Laya, Qwen3.5-0.8B (base) | | not scored on this set | | |
+| **MARC-0.8B (round 3)** | 0.8B | 0.694 | **0.393** | 0.490 |
+| Jev 1.14 (TypeSafe API) | hosted | 0.592 | 0.250 | **0.551** |
+| Cloudflare clef-flash | 9B | **0.735** | **0.393** | **0.551** |
+| Singularity-xMESH-0.8B | 0.9B | 0.551 | 0.143 | 0.327 |
+| Qwen3.5-0.8B (base) | 0.8B | 0.510 | 0.179 | 0.102 |
+| Kev-0.8B | 0.8B | 0.490 | 0.214 | 0.204 |
+| Laya (Router) | 0.4B | 0.429 | 0.179 | 0.122 |
 | Qwen3.8 Max 0902 | frontier | 0.939 | 0.821 | 0.878 |
 | Gemini 3.8 Flash | frontier | 0.918 | 0.893 | 0.898 |
 | Mistral Large 4 | frontier | 0.898 | 0.857 | 0.837 |
@@ -199,11 +203,16 @@ with MARC-train. Every model is projected onto the same typed answers; mode + pi
 | Claude Haiku 5.5 | frontier | 0.694 | 0.393 | 0.653 |
 | Grok 4.7 | frontier | 0.673 | 0.429 | 0.653 |
 
-Against Jev, the other model in its class with a score here, MARC gets the decision mode and the pick right more often.
-Jev never picks a service when nothing fits but gives up on 19 of the 29 asks where one fits (MARC: 7), so on rows fully
-right it leads, 0.551 to 0.490. MARC's main miss is the opposite: it picks a service when nothing fits (7 of 20).
-The local decision models, Claude Opus and GPT-6.1-Terra were not run on this set. Caveats: the key comes from two
-models, not people; one row is 2 points (3.6 on single pick). Reports: [`marc/reports/realworld_v2/jev/`](../reports/realworld_v2/jev/) and [`marc/reports/frontier/`](../reports/frontier/summary.md).
+Against Jev, MARC gets the decision mode and the pick right more often. Jev never picks a service when nothing fits but
+gives up on 19 of the 29 asks where one fits (MARC: 7), so on rows fully right it leads, 27 to 24. Cloudflare clef-flash
+is the strongest small model here: it gets the mode right more often than MARC (0.735), ties it on the pick, and picks
+when nothing fits less often (4 of 20, MARC 7). MARC's main miss is that: it picks a service when nothing fits. Laya and
+the base model pick on almost every row (20 and 17 of 20 when nothing fits), Kev on 15 of 20; xMESH gives up on 14 of
+29 asks where a service fits. The local models ran in one H200 job (`hf-6b1504ee`, $0.53) with the runtime and
+settings each used on MARC-eval-unseen; the same job reran MARC round 3 and matched it exactly. Claude Opus and
+GPT-6.1-Terra were not run on this set. Caveats: the key comes from two models, not people; one row is 2 points (3.6 on
+single pick). Reports: [`marc/reports/holdout_r5/`](../reports/holdout_r5/summary.json),
+[`marc/reports/realworld_v2/jev/`](../reports/realworld_v2/jev/) and [`marc/reports/frontier/`](../reports/frontier/summary.md).
 
 An earlier 53-row set of real posts (MARC-realworld) is no longer used for comparisons: its key started from DeepSeek
 labels, and DeepSeek also wrote round 7's training data. On its hand-reviewed v2 key round 3 scores 0.679 exact match

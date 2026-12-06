@@ -1,0 +1,15 @@
+{
+  "model": "kev-latest",
+  "api_url": "http://127.0.0.1:8008/v1/systemone",
+  "typed": {
+    "rows": 49,
+    "typed_accuracy": 0.2041,
+    "decision_mode_accuracy": 0.4898,
+    "single_pick_accuracy": 0.2143,
+    "decision_ece": 0.1782,
+    "decision_brier": 0.2822
+  },
+  "errors": 0,
+  "latency_p50_s": 0.168,
+  "latency_p95_s": 0.291
+}

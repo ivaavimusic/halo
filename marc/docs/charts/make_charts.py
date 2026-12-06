@@ -132,7 +132,10 @@ FRONTIER_DIRS = {
     "Qwen3.8 Max": "qwen-max",
     "GLM-5.4": "glm",
 }
-NOT_ON_HOLDOUT = ["clef-flash", "Kev-0.8B", "xMESH-0.8B", "Laya Router", "Qwen3.5-0.8B base"]
+# Small models on the holdout (job hf-6b1504ee, marc/reports/holdout_r5/summary.json): chart name -> summary name
+HOLDOUT_SMALL = {"clef-flash": ("Cloudflare clef-flash", "decision"), "Kev-0.8B": ("Kev-0.8B", "decision"),
+                 "xMESH-0.8B": ("Singularity-xMESH-0.8B", "decision"), "Laya Router": ("Laya (Router)", "decision"),
+                 "Qwen3.5-0.8B base": ("Qwen3.5-0.8B base", "base")}
 
 
 def big_models_eval():
@@ -158,6 +161,10 @@ def holdout_rows():
         (MARC, m["typed_accuracy"], m["decision_mode_accuracy"], m["single_pick_accuracy"], "marc"),
         (JEV, j["typed_accuracy"], j["decision_mode_accuracy"], j["single_pick_accuracy"], "decision"),
     ]
+    small = load("holdout_r5/summary.json")["models"]
+    for name, (key, group) in HOLDOUT_SMALL.items():
+        t = small[key]
+        rows.append((name, t["typed_accuracy"], t["decision_mode_accuracy"], t["single_pick_accuracy"], group))
     for name, d in FRONTIER_DIRS.items():
         p = REPORTS / f"frontier/runs/{d}/ho/report.json"
         if p.exists():
@@ -251,8 +258,7 @@ def hero():
 # ---------------------------------------------------------------- 2. fresh real-question holdout
 def holdout():
     rows = sorted(holdout_rows(), key=lambda r: r[2])
-    missing = NOT_ON_HOLDOUT
-    n = len(rows) + len(missing)
+    n = len(rows)
     H = 11.0
     fig = plt.figure(figsize=(8, H))
     bottom, top = 1.75 / H, 1 - 3.0 / H
@@ -270,12 +276,8 @@ def holdout():
         a.set_xticklabels(["0", "0.5", "1"])
         a.tick_params(axis="x", length=0)
         a.text(0, n - 0.1, lab, size=11, weight="bold", color=INK, va="bottom")
-    colour = {"marc": INK, "decision": GREY_DARK, "big": GREY_LIGHT}  # noqa: F841
+    colour = {"marc": INK, "decision": GREY_DARK, "big": GREY_LIGHT, "base": GREY}  # noqa: F841
     i = 0
-    for name in missing:
-        axm.text(-0.06, i, name, ha="right", va="center", size=10.5, color=INK)
-        axm.text(0.0, i, "not scored on this set", ha="left", va="center", size=9.5, color=GREY_DARK, style="italic")
-        i += 1
     for name, typed, mode, pick, g in rows:
         is_marc = g == "marc"
         w = "bold" if is_marc else "normal"
@@ -301,11 +303,11 @@ def holdout():
     lx.text(0.57, 0.5, "large and frontier models", va="center", size=10.5, color=INK)
     title(fig, "Fresh real questions",
           "49 new posts from Ask HN and Software Recommendations Stack Exchange\nasking which service to use, collected after round 3",
-          "Against Jev, MARC gets the mode (0.69 vs 0.59) and the pick (0.39 vs 0.25) right more often.\n"
-          "Jev never picks when nothing fits, but gives up on 19 of 29 asks where a service fits (MARC: 7),\n"
-          "so on rows fully right it leads, 0.551 to 0.490. Most large models we ran score higher than both.")
+          "Among small models, clef-flash gets the mode right most often (0.73, MARC 0.69) and ties MARC on\n"
+          "the pick (0.39). Jev never picks when nothing fits but gives up on 19 of 29 asks where a service\n"
+          "fits (MARC and clef-flash: 7). Most large models we ran score higher than every small model.")
     footer(fig, "Two-labeler key, 28 single rows. One row = 2.0 points (single pick: 3.6). Never used to choose a model.\n"
-                "Not run on this set: Claude Opus, GPT-6.1-Terra and the local decision models.")
+                "Not run on this set: Claude Opus and GPT-6.1-Terra.")
     save(fig, "holdout_mode_and_pick")
 
 

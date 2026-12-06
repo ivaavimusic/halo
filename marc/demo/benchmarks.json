@@ -296,42 +296,47 @@
   {
    "model": "Cloudflare clef-flash",
    "class": "typed decision model",
-   "typed_accuracy": null,
-   "mode_accuracy": null,
-   "single_pick_accuracy": null,
-   "note": "not scored on this set"
+   "typed_accuracy": 0.551,
+   "mode_accuracy": 0.7347,
+   "single_pick_accuracy": 0.3929,
+   "picked_when_nothing_fits": "4/20",
+   "gave_up_when_a_service_fits": "7/29"
   },
   {
    "model": "Kev-0.8B",
    "class": "typed decision model",
-   "typed_accuracy": null,
-   "mode_accuracy": null,
-   "single_pick_accuracy": null,
-   "note": "not scored on this set"
+   "typed_accuracy": 0.2041,
+   "mode_accuracy": 0.4898,
+   "single_pick_accuracy": 0.2143,
+   "picked_when_nothing_fits": "15/20",
+   "gave_up_when_a_service_fits": "7/29"
   },
   {
    "model": "Singularity-xMESH-0.8B",
    "class": "typed decision model",
-   "typed_accuracy": null,
-   "mode_accuracy": null,
-   "single_pick_accuracy": null,
-   "note": "not scored on this set"
+   "typed_accuracy": 0.3265,
+   "mode_accuracy": 0.551,
+   "single_pick_accuracy": 0.1429,
+   "picked_when_nothing_fits": "7/20",
+   "gave_up_when_a_service_fits": "14/29"
   },
   {
    "model": "Laya (Router)",
    "class": "typed decision model",
-   "typed_accuracy": null,
-   "mode_accuracy": null,
-   "single_pick_accuracy": null,
-   "note": "not scored on this set"
+   "typed_accuracy": 0.1224,
+   "mode_accuracy": 0.4286,
+   "single_pick_accuracy": 0.1786,
+   "picked_when_nothing_fits": "20/20",
+   "gave_up_when_a_service_fits": "0/29"
   },
   {
    "model": "Qwen3.5-0.8B (base)",
    "class": "base",
-   "typed_accuracy": null,
-   "mode_accuracy": null,
-   "single_pick_accuracy": null,
-   "note": "not scored on this set"
+   "typed_accuracy": 0.102,
+   "mode_accuracy": 0.5102,
+   "single_pick_accuracy": 0.1786,
+   "picked_when_nothing_fits": "17/20",
+   "gave_up_when_a_service_fits": "0/29"
   },
   {
    "model": "Claude Sonnet 5.5",

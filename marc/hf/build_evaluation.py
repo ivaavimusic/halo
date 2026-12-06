@@ -98,8 +98,15 @@ def main() -> None:
           "Jev 1.14": {"source": src("realworld_v2/jev/jev_vs_r3.json"), **jv["Jev 1.14"],
                        "latency_p50_s": load("realworld_v2/jev/holdout/report.json")["latency_p50_s"]},
           "MARC-0.8B round 1": {"source": src("round5/holdout/r1.json"), "exact_match": 0.327},
-          "not run": ["Laya", "Kev-0.8B", "Singularity-xMESH-0.8B", "Cloudflare clef-flash", "Qwen3.5-0.8B base",
-                      "Claude Opus 5.5", "GPT-6.1-Terra"]}
+          "not run": ["Claude Opus 5.5", "GPT-6.1-Terra"]}
+    small = load("holdout_r5/summary.json")
+    runtimes = {"Laya (Router)": "pip laya 0.5.12, Router default", "Kev-0.8B": "kev.serve 0588f85f, kev-0.8b bf75a6a8",
+                "Singularity-xMESH-0.8B": "own joint_schema_model.py, max_length 8192",
+                "Cloudflare clef-flash": "own joint_schema_model.py, max_length 16384",
+                "Qwen3.5-0.8B base": "marc.eval_model vLLM, schema hint (as MARC)"}
+    for name, runtime in runtimes.items():
+        ho[name] = {"source": src("holdout_r5/summary.json"), "job": small["job"], "runtime": runtime,
+                    **small["models"][name]}
     for name, d in FRONTIER.items():
         p = REP / f"frontier/runs/{d}/ho/report.json"
         if p.exists():

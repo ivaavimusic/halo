@@ -1,0 +1,16 @@
+{
+  "model": "Cloudflare/clef-flash",
+  "max_length": 16384,
+  "rows_truncated": 0,
+  "typed": {
+    "rows": 49,
+    "typed_accuracy": 0.551,
+    "decision_mode_accuracy": 0.7347,
+    "single_pick_accuracy": 0.3929,
+    "decision_ece": 0.2076,
+    "decision_brier": 0.1991
+  },
+  "latency_p50_s": 0.2762,
+  "latency_p95_s": 0.3966,
+  "gpu": "NVIDIA H200"
+}

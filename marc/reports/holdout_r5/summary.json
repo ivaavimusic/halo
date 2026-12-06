@@ -1,0 +1,90 @@
+{
+ "holdout_dataset": "singularity-layer/MARC-realworld-holdout-r5@7cb63eb4528f0d520177a025ed23968d870627e5",
+ "job": "https://huggingface.co/jobs/ivaavi-ehlabs/6b1504ee5f905d98005f279e",
+ "models": {
+  "Qwen3.5-0.8B base": {
+   "rows": 49,
+   "typed_accuracy": 0.102,
+   "decision_mode_accuracy": 0.5102,
+   "single_pick_accuracy": 0.1786,
+   "decision_ece": 0.352,
+   "decision_brier": 0.3634,
+   "picked_when_nothing_fits": "17/20",
+   "gave_up_when_a_service_fits": "0/29",
+   "rows_fully_right": "5/49",
+   "answered_rows": 44
+  },
+  "MARC r3 (reproduced in this job)": {
+   "rows": 49,
+   "typed_accuracy": 0.4898,
+   "decision_mode_accuracy": 0.6939,
+   "single_pick_accuracy": 0.3929,
+   "decision_ece": 0.1161,
+   "decision_brier": 0.2193,
+   "picked_when_nothing_fits": "7/20",
+   "gave_up_when_a_service_fits": "7/29",
+   "rows_fully_right": "24/49",
+   "answered_rows": 49
+  },
+  "Singularity-xMESH-0.8B": {
+   "rows": 49,
+   "typed_accuracy": 0.3265,
+   "decision_mode_accuracy": 0.551,
+   "single_pick_accuracy": 0.1429,
+   "decision_ece": 0.1306,
+   "decision_brier": 0.2517,
+   "picked_when_nothing_fits": "7/20",
+   "gave_up_when_a_service_fits": "14/29",
+   "rows_fully_right": "16/49",
+   "answered_rows": 49
+  },
+  "Cloudflare clef-flash": {
+   "rows": 49,
+   "typed_accuracy": 0.551,
+   "decision_mode_accuracy": 0.7347,
+   "single_pick_accuracy": 0.3929,
+   "decision_ece": 0.2076,
+   "decision_brier": 0.1991,
+   "picked_when_nothing_fits": "4/20",
+   "gave_up_when_a_service_fits": "7/29",
+   "rows_fully_right": "27/49",
+   "answered_rows": 49
+  },
+  "Laya (Router)": {
+   "rows": 49,
+   "typed_accuracy": 0.1224,
+   "decision_mode_accuracy": 0.4286,
+   "single_pick_accuracy": 0.1786,
+   "decision_ece": 0.3275,
+   "decision_brier": 0.363,
+   "picked_when_nothing_fits": "20/20",
+   "gave_up_when_a_service_fits": "0/29",
+   "rows_fully_right": "6/49",
+   "answered_rows": 49
+  },
+  "Laya (multilingual, max_len 8192)": {
+   "rows": 49,
+   "typed_accuracy": 0.102,
+   "decision_mode_accuracy": 0.449,
+   "single_pick_accuracy": 0.0714,
+   "decision_ece": 0.281,
+   "decision_brier": 0.3166,
+   "picked_when_nothing_fits": "17/20",
+   "gave_up_when_a_service_fits": "4/29",
+   "rows_fully_right": "5/49",
+   "answered_rows": 49
+  },
+  "Kev-0.8B": {
+   "rows": 49,
+   "typed_accuracy": 0.2041,
+   "decision_mode_accuracy": 0.4898,
+   "single_pick_accuracy": 0.2143,
+   "decision_ece": 0.1782,
+   "decision_brier": 0.2822,
+   "picked_when_nothing_fits": "15/20",
+   "gave_up_when_a_service_fits": "7/29",
+   "rows_fully_right": "10/49",
+   "answered_rows": 49
+  }
+ }
+}
