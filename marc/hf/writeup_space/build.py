@@ -83,7 +83,7 @@ page = f"""<!DOCTYPE html>
   <div class="wrap">
     <picture class="wordmark">
       <source media="(prefers-color-scheme: dark)" srcset="assets/marc-wordmark-light.png">
-      <img src="assets/marc-wordmark-dark.png" alt="Singularity MARC 0.8B" width="2400" height="600">
+      <img src="assets/marc-wordmark-dark.png" alt="Singularity MARC 0.8B" width="2172" height="724">
     </picture>
     <p class="kicker">Writeup · White Circle Halo Competition · <code>ft-hf</code> track</p>
     <h1>{title_html}</h1>
