@@ -90,6 +90,12 @@ page = f"""<!DOCTYPE html>
     </picture>
     <p class="kicker">Writeup · White Circle Halo Competition · <code>ft-hf</code> track</p>
     <h1>{title_html}</h1>
+    <dl class="stats">
+      <div><dt>Exact decision match</dt><dd><s>0.261</s> 0.932</dd></div>
+      <div><dt>Hard-constraint violations</dt><dd><s>42.3%</s> 1.5%</dd></div>
+      <div><dt>Cost per 1,000 decisions</dt><dd>$0.042</dd></div>
+      <div><dt>Seconds per decision</dt><dd>0.46</dd></div>
+    </dl>
     <div class="meta">
       {lead_p}
       {links_p}

@@ -1,6 +1,6 @@
 """Benchmark charts for Singularity-MARC-0.8B (round 3, weights ec819b0a).
 
-Monochrome on purpose: MARC is a solid black dot or bar, every other model is grey.
+One accent on purpose: MARC is the solid orange dot or bar, every other model is grey.
 Numbers come from the saved reports under marc/reports/ (no model or API calls);
 the typed-eval table and the base-vs-r3 headline numbers are the model card's tables.
 
@@ -27,12 +27,12 @@ REPORTS = ROOT / "marc" / "reports"
 # ---------------------------------------------------------------- style
 # Two themes from the same greys. Light: ink on white. Dark: the same roles stepped for a near-black page.
 THEMES = {
-    "light": {"INK": "#0c0c0e", "GREY": "#8e9098", "GREY_DARK": "#5d5f68", "GREY_LIGHT": "#c4c5ca",
+    "light": {"INK": "#0c0c0e", "ACCENT": "#e8590c", "GREY": "#8e9098", "GREY_DARK": "#5d5f68", "GREY_LIGHT": "#c4c5ca",
               "GRID": "#ebebed", "PAPER": "#ffffff", "SUFFIX": ""},
-    "dark": {"INK": "#f2f2f3", "GREY": "#7c7e86", "GREY_DARK": "#a3a5ad", "GREY_LIGHT": "#4b4d55",
+    "dark": {"INK": "#f2f2f3", "ACCENT": "#ff7a30", "GREY": "#7c7e86", "GREY_DARK": "#a3a5ad", "GREY_LIGHT": "#4b4d55",
              "GRID": "#232428", "PAPER": "#0c0c0e", "SUFFIX": "-dark"},
 }
-INK = GREY = GREY_DARK = GREY_LIGHT = GRID = PAPER = SUFFIX = ""
+INK = ACCENT = GREY = GREY_DARK = GREY_LIGHT = GRID = PAPER = SUFFIX = ""
 
 
 def set_theme(name: str) -> None:
@@ -175,7 +175,7 @@ def holdout_rows():
 
 def dot(ax, x, y, group, size=None):
     if group == "marc":
-        ax.scatter(x, y, s=size or 170, facecolor=INK, edgecolor=INK, linewidth=0, zorder=5)
+        ax.scatter(x, y, s=size or 170, facecolor=ACCENT, edgecolor=ACCENT, linewidth=0, zorder=5)
     elif group == "decision":
         ax.scatter(x, y, s=size or 100, facecolor=PAPER, edgecolor=GREY_DARK, linewidth=1.9, zorder=4)
     else:
@@ -232,8 +232,8 @@ def hero():
     dot(ax, MARC_P50, MARC_TYPED, "marc")
     ax.annotate(f"MARC-0.8B  {MARC_TYPED:.3f}", (MARC_P50, MARC_TYPED), xytext=(0, 13), textcoords="offset points",
                 ha="center", va="bottom", size=12, weight="bold", color=INK)
-    ax.scatter(MARC_BATCHED, MARC_TYPED, s=70, facecolor=PAPER, edgecolor=INK, linewidth=1.5, zorder=4)
-    ax.plot([MARC_BATCHED * 1.15, MARC_P50 / 1.15], [MARC_TYPED, MARC_TYPED], color=INK, lw=0.8, ls=(0, (1, 2)), zorder=2)
+    ax.scatter(MARC_BATCHED, MARC_TYPED, s=70, facecolor=PAPER, edgecolor=ACCENT, linewidth=1.5, zorder=4)
+    ax.plot([MARC_BATCHED * 1.15, MARC_P50 / 1.15], [MARC_TYPED, MARC_TYPED], color=ACCENT, lw=0.8, ls=(0, (1, 2)), zorder=2)
     ax.annotate("MARC batched,\n0.03 s per row", (MARC_BATCHED, MARC_TYPED), xytext=(0, -13), textcoords="offset points",
                 ha="center", va="top", size=9.5, color=GREY_DARK)
 
@@ -276,7 +276,7 @@ def holdout():
         a.set_xticklabels(["0", "0.5", "1"])
         a.tick_params(axis="x", length=0)
         a.text(0, n - 0.1, lab, size=11, weight="bold", color=INK, va="bottom")
-    colour = {"marc": INK, "decision": GREY_DARK, "big": GREY_LIGHT, "base": GREY}  # noqa: F841
+    colour = {"marc": ACCENT, "decision": GREY_DARK, "big": GREY_LIGHT, "base": GREY}  # noqa: F841
     i = 0
     for name, typed, mode, pick, g in rows:
         is_marc = g == "marc"
@@ -295,7 +295,7 @@ def holdout():
     lx.axis("off")
     lx.set_xlim(0, 1)
     lx.set_ylim(0, 1)
-    lx.add_patch(plt.Rectangle((0.0, 0.15), 0.03, 0.7, color=INK))
+    lx.add_patch(plt.Rectangle((0.0, 0.15), 0.03, 0.7, color=ACCENT))
     lx.text(0.04, 0.5, "MARC-0.8B", va="center", size=10.5, weight="bold", color=INK)
     lx.add_patch(plt.Rectangle((0.2, 0.15), 0.03, 0.7, facecolor=PAPER, edgecolor=GREY_DARK, linewidth=1.4))
     lx.text(0.24, 0.5, "typed decision models", va="center", size=10.5, color=INK)
@@ -343,7 +343,7 @@ def before_after():
             a.text(-0.03 * xmax, i, name, ha="right", va="center", size=11, color=INK)
             a.plot([b, r], [i, i], color=GREY, lw=2, zorder=1, solid_capstyle="round")
             a.scatter(b, i, s=80, facecolor=PAPER, edgecolor=GREY, linewidth=1.8, zorder=3)
-            a.scatter(r, i, s=110, facecolor=INK, edgecolor=INK, zorder=4)
+            a.scatter(r, i, s=110, facecolor=ACCENT, edgecolor=ACCENT, zorder=4)
             fmt = (lambda x: f"{x * 100:.1f}%") if name.startswith("Hard") else (lambda x: f"{x:.3f}")
             left, right = (b, r) if r >= b else (r, b)
             a.text(left - 0.012 * xmax, i + 0.36, fmt(left), ha="right", va="center", size=9.5,
@@ -363,7 +363,7 @@ def before_after():
     lx.set_ylim(0, 1)
     lx.scatter(0.02, 0.5, s=80, facecolor=PAPER, edgecolor=GREY, linewidth=1.8)
     lx.text(0.05, 0.5, "Qwen3.5-0.8B base", va="center", size=11, color=GREY_DARK)
-    lx.scatter(0.42, 0.5, s=110, facecolor=INK)
+    lx.scatter(0.42, 0.5, s=110, facecolor=ACCENT)
     lx.text(0.45, 0.5, "MARC-0.8B (round 3)", va="center", size=11, color=INK, weight="bold")
     title(fig, "Same 0.8B model, before and after", "MARC-eval-unseen, 1,000 requests with unseen brands")
     footer(fig, "Reorder consistency: base 0.29 to 0.35 across seeds (midpoint shown), MARC 3-seed mean.\n"
@@ -387,7 +387,7 @@ def no_regression():
     w = 0.32
     for i, (name, b, r, bs, rs) in enumerate(data):
         ax.bar(i - w / 2 - 0.02, b, width=w, color=GREY)
-        ax.bar(i + w / 2 + 0.02, r, width=w, color=INK)
+        ax.bar(i + w / 2 + 0.02, r, width=w, color=ACCENT)
         top_b = max([b] + (bs or []))
         top_r = max([r] + (rs or []))
         ax.text(i - w / 2 - 0.02, top_b + 0.015, f"{b:.3f}", ha="center", va="bottom", size=11, color=GREY_DARK)
@@ -407,7 +407,7 @@ def no_regression():
     lx.set_ylim(0, 1)
     lx.add_patch(plt.Rectangle((0.0, 0.2), 0.025, 0.6, color=GREY))
     lx.text(0.035, 0.5, "Qwen3.5-0.8B base", va="center", size=11, color=GREY_DARK)
-    lx.add_patch(plt.Rectangle((0.32, 0.2), 0.025, 0.6, color=INK))
+    lx.add_patch(plt.Rectangle((0.32, 0.2), 0.025, 0.6, color=ACCENT))
     lx.text(0.355, 0.5, "MARC-0.8B (round 3)", va="center", size=11, color=INK, weight="bold")
     lx.scatter(0.67, 0.5, s=22, facecolor=PAPER, edgecolor=INK, linewidth=1)
     lx.text(0.685, 0.5, "one MMLU sample", va="center", size=11, color=GREY_DARK)
@@ -478,7 +478,7 @@ def headline():
             w = (x1 - x0) * acc
             is_marc = kind == "marc"
             if kind == "marc":
-                ax.add_patch(plt.Rectangle((x0, yc - 0.13), w, 0.26, color=INK))
+                ax.add_patch(plt.Rectangle((x0, yc - 0.13), w, 0.26, color=ACCENT))
             elif kind == "decision":
                 ax.add_patch(plt.Rectangle((x0, yc - 0.12), w, 0.24, facecolor=PAPER, edgecolor=GREY_DARK, lw=1.3))
             else:
@@ -507,7 +507,7 @@ def headline():
     lx.axis("off")
     lx.set_xlim(0, 1)
     lx.set_ylim(0, 1)
-    lx.add_patch(plt.Rectangle((0.0, 0.15), 0.03, 0.7, color=INK))
+    lx.add_patch(plt.Rectangle((0.0, 0.15), 0.03, 0.7, color=ACCENT))
     lx.text(0.04, 0.5, "MARC-0.8B", va="center", size=10.5, weight="bold", color=INK)
     lx.add_patch(plt.Rectangle((0.18, 0.15), 0.03, 0.7, color=GREY_LIGHT))
     lx.text(0.22, 0.5, "frontier and large models", va="center", size=10.5, color=INK)

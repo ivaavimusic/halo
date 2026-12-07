@@ -5,6 +5,7 @@
   --line: #e3e3e6;
   --wash: #f6f6f7;
   --paper: #ffffff;
+  --accent: #e8590c;
   --serif: "New York", "Iowan Old Style", "Charter", Georgia, "Times New Roman", serif;
   --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -18,6 +19,7 @@
     --line: #26272b;
     --wash: #151518;
     --paper: #0c0c0e;
+    --accent: #ff7a30;
   }
 }
 
@@ -36,7 +38,7 @@ body {
 .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
 
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--mute); text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--ink); }
+a:hover { text-decoration-color: var(--accent); }
 
 /* Masthead */
 .masthead { border-bottom: 1px solid var(--line); padding: 56px 0 36px; }
@@ -120,4 +122,23 @@ td code, th code { font-size: 12px; }
   table { font-size: 13px; }
   th, td { padding: 8px 10px; }
   figure.chart { margin: 20px -4px; }
+}
+
+/* Brand accent: one orange, from the mark */
+.kicker { color: var(--accent); }
+.toc a:hover { color: var(--accent); border-color: var(--accent); }
+main h2::before { content: ""; display: block; width: 28px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 14px; }
+
+/* Headline numbers */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 8px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stats div { padding: 16px 18px; }
+.stats div + div { border-left: 1px solid var(--line); }
+.stats dt { font-size: 12.5px; color: var(--soft); line-height: 1.35; }
+.stats dd { margin: 6px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; }
+.stats dd s { font-size: 15px; font-weight: 400; color: var(--mute); margin-right: 6px; text-decoration-thickness: 1px; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .stats dd { font-size: 24px; }
 }
