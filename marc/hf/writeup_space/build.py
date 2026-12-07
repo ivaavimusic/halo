@@ -76,6 +76,9 @@ page = f"""<!DOCTYPE html>
 <meta property="og:title" content="Singularity-MARC-0.8B">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="assets/marc-wordmark-dark.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -116,6 +119,8 @@ for name in re.findall(r'charts/([a-z0-9_\-]+\.png)', page):
     shutil.copy(repo / "marc/docs/charts" / name, out / "charts" / name)
 for name in ("marc-wordmark-dark.png", "marc-wordmark-light.png"):
     shutil.copy(repo / "marc/hf/assets" / name, out / "assets" / name)
+for name in ("favicon.ico", "icon-192.png", "icon-180.png"):
+    shutil.copy(repo / "marc/hf/assets/brand" / name, out / "assets" / name)
 
 readme = f"""---
 {front}
