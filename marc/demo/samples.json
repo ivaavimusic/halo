@@ -528,6 +528,147 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_fc4847"
+   ],
+   "why": "Close is the only sales CRM in the set and lists $9 per user a month. Odoo ($24 per user) breaks the budget; Dubsado, 17hats and NationBuilder fit the price but are freelancer or nonprofit tools."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_fc4847"
+     ],
+     "confidence": 0.54
+    },
+    "correct": true,
+    "latency_s": 0.581,
+    "usd_per_call": 0.000226
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_fc4847"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_3ad9dc",
+       "reason": "Listed price is $24 per user per month, above the $20 limit."
+      },
+      {
+       "service_id": "svc_9dfbae",
+       "reason": "The listed monthly price does not establish a per-user price."
+      },
+      {
+       "service_id": "svc_423db5",
+       "reason": "The listed monthly price does not establish a per-user price."
+      },
+      {
+       "service_id": "svc_0682b1",
+       "reason": "The listed monthly price does not establish a per-user price."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.8,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Close is a sales-focused CRM with workflow integration and OAuth or API-key authentication. Third-party pricing evidence lists plans from $9 per user per month; confirm the applicable plan and website-form integration before purchase."
+    },
+    "correct": true,
+    "latency_s": 5.571,
+    "usd_per_call": 0.001422
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_423db5"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_fc4847",
+       "reason": "Lowest listed price is $9 per user per month, but the $9 plan is the entry tier of a $9-$139 range; the hard constraint of at most $20 per user per month cannot be confirmed for a plan suited to a sales team's lead intake, and the entry price comes from a third-party blog only."
+      },
+      {
+       "service_id": "svc_3ad9dc",
+       "reason": "Lowest listed price is $24 per user per month, which exceeds the $20 cap."
+      },
+      {
+       "service_id": "svc_9dfbae",
+       "reason": "Priced at $20 per month and not stated per user, so the per-user cap cannot be verified for a three-person team. It also targets client-flow management (contracts, invoices) rather than sales lead tracking."
+      },
+      {
+       "service_id": "svc_0682b1",
+       "reason": "Starts at $19 per month ($29 monthly billing) and the billing unit is not per user, so the per-user cap cannot be verified. The tool is aimed at political campaigns and organizations rather than sales teams."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.4,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Every candidate supports OAuth or an API key, so the price cap decides. 17hats lists $15 per month for its lowest tier, within $20, and has the best G2 score (4.8), though only 22 reviews. The price is not clearly per user, so confidence is low. It is also a general small-business tool rather than a sales-focused CRM."
+    },
+    "correct": false,
+    "latency_s": 4.884,
+    "usd_per_call": 0.01711
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000652,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 2.896,
+   "decision": {
+    "decision_type": "single",
+    "selected_services": [
+     "svc_9dfbae"
+    ],
+    "rejected_services": [
+     {
+      "service_id": "svc_423db5",
+      "reason": "Price $15/mo is within budget but has a reported issue calling it the WORST CRM system; also higher rating count but negative evidence."
+     },
+     {
+      "service_id": "svc_0682b1",
+      "reason": "Price $19/mo is within budget but has reported issues about customer service and user friendliness; also lower rating count."
+     },
+     {
+      "service_id": "svc_3ad9dc",
+      "reason": "Price $24/mo exceeds the $20 budget constraint."
+     },
+     {
+      "service_id": "svc_fc4847",
+      "reason": "Price $9/mo is within budget but has reported issues about reliability and billing; also lower rating count."
+     }
+    ],
+    "workflow_steps": [],
+    "confidence": 0.72,
+    "abstention": {
+     "abstained": false,
+     "reason_code": "",
+     "unmet_constraints": [],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "Dubsado is the cheapest at $20/mo, within budget, and has no negative evidence. 17hats and NationBuilder have reported issues; Odoo and Close exceed the $20 budget. Missing reviews are not negative."
+   },
+   "correct": false
   }
  },
  {
@@ -884,6 +1025,123 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_e3c240"
+   ],
+   "why": "Twilio's REST API is the only candidate priced per message ($0.0079) with a verify capability; EZ Texting is a monthly plan and the Zapier Twilio connector states no per-message pricing."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_e3c240"
+     ],
+     "confidence": 0.83
+    },
+    "correct": true,
+    "latency_s": 0.596,
+    "usd_per_call": 0.00015
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_e3c240"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_04164d",
+       "reason": "Per-message pricing and absence of a monthly plan are not established; official evidence lists a monthly plan."
+      },
+      {
+       "service_id": "svc_47375d",
+       "reason": "Pricing model is unspecified, so per-message billing without a monthly plan cannot be verified."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.94,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Twilio's REST service supports SMS and verification with stated pay-per-message pricing. US A2P registration is required; the reported degradation affects other regions."
+    },
+    "correct": true,
+    "latency_s": 4.619,
+    "usd_per_call": 0.004206
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_e3c240"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_04164d",
+       "reason": "EZ Texting is priced as a monthly plan (from $20/month) and its per-message cost is unspecified, so it fails the hard constraint of pay-per-message with no monthly plan."
+      },
+      {
+       "service_id": "svc_47375d",
+       "reason": "The Twilio SaaS connector lists a freemium_or_standard pricing model with no unit cost, so pay-per-message billing cannot be verified and it fails the hard constraint."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.85,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Twilio REST (svc_e3c240) is the only candidate with explicit pay-per-message pricing ($0.0079 per SMS) and no monthly plan. It supports SMS and 2FA verification, which fits one-time login codes. At about 5,000 messages a month the cost is roughly $40. Caveats: US A2P 10DLC registration is required, and the status page currently shows a degraded service, though the affected components are mostly non-US regions."
+    },
+    "correct": true,
+    "latency_s": 4.329,
+    "usd_per_call": 0.011936
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000401,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 1.782,
+   "decision": {
+    "decision_type": "single",
+    "selected_services": [
+     "svc_e3c240"
+    ],
+    "rejected_services": [
+     {
+      "service_id": "svc_47375d",
+      "reason": "Pricing per message is $0.0083, higher than Twilio's $0.0079, and status page shows minor degradation."
+     },
+     {
+      "service_id": "svc_04164d",
+      "reason": "Pricing is monthly plan, not per message; does not match the pay-per-message requirement."
+     }
+    ],
+    "workflow_steps": [],
+    "confidence": 0.85,
+    "abstention": {
+     "abstained": false,
+     "reason_code": "",
+     "unmet_constraints": [],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "Twilio's per-message cost ($0.0079) is lower than Twilio's reported A2P rejection issues and its status page shows minor degradation, but it is the cheapest feasible option."
+   },
+   "correct": true
   }
  },
  {
@@ -1205,6 +1463,123 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_714ee0"
+   ],
+   "why": "Tavily is the only search API, priced per search credit with a free tier; Apify scrapes and Upstash is a Redis database."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_714ee0"
+     ],
+     "confidence": 0.89
+    },
+    "correct": true,
+    "latency_s": 0.463,
+    "usd_per_call": 0.000137
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_714ee0"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_82c770",
+       "reason": "Per-call or per-credit pricing is not specified, and real-time search is not established."
+      },
+      {
+       "service_id": "svc_e2bbce",
+       "reason": "Provides database and queue services, not web search."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.9,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Tavily is an agent-focused search API with per-credit pricing and evidence of a free tier. It is the closest fit for one search call per question."
+    },
+    "correct": true,
+    "latency_s": 4.612,
+    "usd_per_call": 0.003862
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_714ee0"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_82c770",
+       "reason": "Apify is a scraping marketplace with no per-call unit cost (unspecified pricing, freemium/monthly platform usage), so the per-call or per-credit pricing constraint cannot be verified. It is also not a dedicated search API."
+      },
+      {
+       "service_id": "svc_e2bbce",
+       "reason": "Upstash Redis is a database/queue service and offers no web search capability."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.9,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Tavily is the only candidate that provides web search with citable snippets. It is priced per call or credit ($0.008 per call), has a free tier, and its status page shows no incidents. Its review counts are small, so that evidence is weak, but it is not negative."
+    },
+    "correct": true,
+    "latency_s": 2.954,
+    "usd_per_call": 0.010372
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000359,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 1.597,
+   "decision": {
+    "decision_type": "single",
+    "selected_services": [
+     "svc_714ee0"
+    ],
+    "rejected_services": [
+     {
+      "service_id": "svc_82c770",
+      "reason": "Priced per month, not per call; does not match the per-call cost model required by the request."
+     },
+     {
+      "service_id": "svc_e2bbce",
+      "reason": "Redis is a database, not a search service; lacks the search capability needed for the request."
+     }
+    ],
+    "workflow_steps": [],
+    "confidence": 0.82,
+    "abstention": {
+     "abstained": false,
+     "reason_code": "",
+     "unmet_constraints": [],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "Tavily is the only candidate offering per-call pricing (credit_per_search) that matches the user's cost model, and it provides the required search capability."
+   },
+   "correct": true
   }
  },
  {
@@ -1533,6 +1908,131 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "single",
+   "selected_services": [
+    "svc_c59f49"
+   ],
+   "why": "Chargebee is a subscription billing product; Fundraise Up takes donations and WeTravel takes travel payments. Nothing in the request is a hard constraint, so a fitting candidate is picked."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_c59f49"
+     ],
+     "confidence": 0.81
+    },
+    "correct": true,
+    "latency_s": 0.364,
+    "usd_per_call": 0.000141
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "abstain",
+     "selected_services": [],
+     "rejected_services": [
+      {
+       "service_id": "svc_c59f49",
+       "reason": "Subscription billing is described, but monthly and annual plans, upgrades, and dunning are not explicitly established."
+      },
+      {
+       "service_id": "svc_0e932b",
+       "reason": "Focused on nonprofit donations; SaaS subscription billing features are not established."
+      },
+      {
+       "service_id": "svc_fdacb6",
+       "reason": "Focused on travel bookings and payments; SaaS subscription billing features are not established."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.94,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "unverified_intent_requirements",
+      "unmet_constraints": [
+       "Monthly and annual SaaS plans, upgrades, and dunning are not verified for any candidate."
+      ],
+      "clarification_needed": ""
+     },
+     "rationale": "Chargebee is the closest fit, but the supplied evidence does not establish all requested billing functions."
+    },
+    "correct": false,
+    "latency_s": 5.745,
+    "usd_per_call": 0.004452
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_c59f49"
+     ],
+     "rejected_services": [
+      {
+       "service_id": "svc_0e932b",
+       "reason": "Fundraise Up is a nonprofit donation platform, not built for SaaS recurring subscription billing, plan upgrades or dunning."
+      },
+      {
+       "service_id": "svc_fdacb6",
+       "reason": "WeTravel is a booking and payments system for multi-day travel businesses, not a SaaS subscription billing tool."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.93,
+     "abstention": {
+      "abstained": false,
+      "reason_code": "",
+      "unmet_constraints": [],
+      "clarification_needed": ""
+     },
+     "rationale": "Chargebee is a subscription management and recurring billing product, matching the intent of monthly and annual plans, upgrades and dunning. No hard constraints or budget were set, so none is violated. Its evidence is strong: a 5.0 Zapier rating from 1149 reviews, a 4.4 G2 score from 1096 reviews, and a clean status page. The reported pricing-increase complaints are a minor concern. The other two candidates serve different domains."
+    },
+    "correct": true,
+    "latency_s": 3.319,
+    "usd_per_call": 0.011256
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000435,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 1.935,
+   "decision": {
+    "decision_type": "abstain",
+    "selected_services": [],
+    "rejected_services": [
+     {
+      "service_id": "svc_fdacb6",
+      "reason": "No evidence of subscription billing capability; pricing is monthly but not per plan, and no upgrade/dunning support."
+     },
+     {
+      "service_id": "svc_c59f49",
+      "reason": "Has subscription billing but reported issues about pricing increases and billing disputes; no evidence of upgrade/dunning."
+     },
+     {
+      "service_id": "svc_0e932b",
+      "reason": "Not a subscription billing service; it's a donor-giving platform."
+     }
+    ],
+    "workflow_steps": [],
+    "confidence": 0.72,
+    "abstention": {
+     "abstained": true,
+     "reason_code": "no_feasible_service",
+     "unmet_constraints": [
+      "subscription billing with upgrade/dunning capability"
+     ],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "No candidate offers subscription billing with upgrade/dunning capability. Chargebee has billing complaints and no upgrade evidence; WeTravel lacks billing features; Fundraise Up is for donations. Abstain."
+   },
+   "correct": false
   }
  },
  {
@@ -2083,6 +2583,189 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "workflow",
+   "selected_services": [
+    "svc_21dc98",
+    "svc_fc4847",
+    "svc_e3c240"
+   ],
+   "workflow_steps": [
+    {
+     "step_id": "s1",
+     "service_id": "svc_21dc98",
+     "depends_on": []
+    },
+    {
+     "step_id": "s2",
+     "service_id": "svc_fc4847",
+     "depends_on": [
+      "s1"
+     ]
+    },
+    {
+     "step_id": "s3",
+     "service_id": "svc_e3c240",
+     "depends_on": [
+      "s2"
+     ]
+    }
+   ],
+   "why": "CallRail gives the caller's details, Close (the sales CRM) stores the lead, then Twilio sends the SMS: the only SMS sender, and its account SID and token are API credentials."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "workflow",
+     "selected_services": [],
+     "confidence": 0.54
+    },
+    "correct": false,
+    "latency_s": 0.391,
+    "usd_per_call": 0.000226
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "clarify",
+     "selected_services": [],
+     "rejected_services": [
+      {
+       "service_id": "svc_e3c240",
+       "reason": "Its stated authentication is Basic Auth with SID and token, not OAuth or an API key."
+      },
+      {
+       "service_id": "svc_3dbcd0",
+       "reason": "A customer-support tool is not needed for the requested workflow."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.94,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "existing_services_unspecified",
+      "unmet_constraints": [],
+      "clarification_needed": "Which call tracker and CRM do you currently use? Are they CallRail and Close or 17hats?"
+     },
+     "rationale": "The workflow must use the existing call tracker and CRM, but their identities are not specified. Close also offers built-in SMS if it is the existing CRM."
+    },
+    "correct": false,
+    "latency_s": 10.742,
+    "usd_per_call": 0.006529
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "abstain",
+     "selected_services": [],
+     "rejected_services": [
+      {
+       "service_id": "svc_21dc98",
+       "reason": "Call tracker that meets the OAuth/API key constraint, but it is only one step of the three-step workflow, which cannot be completed."
+      },
+      {
+       "service_id": "svc_fc4847",
+       "reason": "CRM that meets the OAuth/API key constraint, but it is only one step of the three-step workflow, which cannot be completed."
+      },
+      {
+       "service_id": "svc_e3c240",
+       "reason": "SMS service, but it authenticates with basic auth (account SID and token), not OAuth or an API key, so it fails the hard constraint."
+      },
+      {
+       "service_id": "svc_3dbcd0",
+       "reason": "Help desk tool, not a call tracker, CRM or SMS sender."
+      },
+      {
+       "service_id": "svc_423db5",
+       "reason": "CRM that meets the OAuth/API key constraint, but SMS sending is not covered."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.7,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "no_compliant_candidate",
+      "unmet_constraints": [
+       "Every tool must connect with OAuth or an API key: the only dedicated SMS candidate (Twilio) uses basic auth with SID and token"
+      ],
+      "clarification_needed": ""
+     },
+     "rationale": "The workflow needs a call tracker (CallRail), a CRM (Close or 17hats) and an SMS sender. Twilio is the only dedicated SMS service, and its basic auth fails the hard constraint that every tool use OAuth or an API key. Close mentions built-in SMS in its description, but its capabilities list does not state it, so it cannot be verified as an SMS step. No compliant workflow exists."
+    },
+    "correct": false,
+    "latency_s": 4.748,
+    "usd_per_call": 0.017246
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000687,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 3.052,
+   "decision": {
+    "decision_type": "workflow",
+    "selected_services": [
+     "svc_21dc98",
+     "svc_fc4847",
+     "svc_e3c240"
+    ],
+    "rejected_services": [
+     {
+      "service_id": "svc_423db5",
+      "reason": "No capability for call tracking or CRM creation; only generic CRM, and pricing unclear."
+     },
+     {
+      "service_id": "svc_3dbcd0",
+      "reason": "Help desk, not a CRM or call tracking tool; lacks required capabilities."
+     }
+    ],
+    "workflow_steps": [
+     {
+      "step_id": "s1",
+      "service_id": "svc_21dc98",
+      "depends_on": [],
+      "input_mapping": {},
+      "output_key": "call_details",
+      "estimated_cost_usd": 0.0
+     },
+     {
+      "step_id": "s2",
+      "service_id": "svc_fc4847",
+      "depends_on": [
+       "s1"
+      ],
+      "input_mapping": {
+       "call_details": "call_details"
+      },
+      "output_key": "lead_id",
+      "estimated_cost_usd": 0.0
+     },
+     {
+      "step_id": "s3",
+      "service_id": "svc_e3c240",
+      "depends_on": [
+       "s2"
+      ],
+      "input_mapping": {
+       "lead_id": "lead_id"
+      },
+      "output_key": "sms_sent",
+      "estimated_cost_usd": 0.0079
+     }
+    ],
+    "confidence": 0.85,
+    "abstention": {
+     "abstained": false,
+     "reason_code": "",
+     "unmet_constraints": [],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "CallRail provides call tracking, Close.io creates the CRM, Twilio sends SMS. All meet OAuth constraint. Total cost $0.0079 within budget."
+   },
+   "correct": true
   }
  },
  {
@@ -2414,6 +3097,131 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "abstain",
+   "selected_services": [],
+   "why": "No candidate states it signs a HIPAA BAA, so the hard constraint cannot be verified for any of them."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "abstain",
+     "selected_services": [],
+     "confidence": 1.0
+    },
+    "correct": true,
+    "latency_s": 0.373,
+    "usd_per_call": 0.000142
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "abstain",
+     "selected_services": [],
+     "rejected_services": [
+      {
+       "service_id": "svc_9dfbae",
+       "reason": "HIPAA BAA availability is not stated."
+      },
+      {
+       "service_id": "svc_423db5",
+       "reason": "HIPAA BAA availability is not stated."
+      },
+      {
+       "service_id": "svc_3dbcd0",
+       "reason": "HIPAA BAA availability is not stated."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 1.0,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "unverified_hard_constraint",
+      "unmet_constraints": [
+       "Vendor must sign a HIPAA Business Associate Agreement."
+      ],
+      "clarification_needed": ""
+     },
+     "rationale": "No candidate states that its vendor will sign a HIPAA BAA, so none satisfies the verifiable hard constraint."
+    },
+    "correct": true,
+    "latency_s": 6.103,
+    "usd_per_call": 0.004042
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "abstain",
+     "selected_services": [],
+     "rejected_services": [
+      {
+       "service_id": "svc_9dfbae",
+       "reason": "No attributes.hipaa_baa field is stated, so the hard HIPAA BAA constraint cannot be verified and the candidate fails it."
+      },
+      {
+       "service_id": "svc_423db5",
+       "reason": "No attributes.hipaa_baa field is stated, so the hard HIPAA BAA constraint cannot be verified and the candidate fails it."
+      },
+      {
+       "service_id": "svc_3dbcd0",
+       "reason": "No attributes.hipaa_baa field is stated, so the hard HIPAA BAA constraint cannot be verified. It is also a help desk tool, not an intake form tool."
+      }
+     ],
+     "workflow_steps": [],
+     "confidence": 0.93,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "hard_constraint_unverifiable",
+      "unmet_constraints": [
+       "attributes.hipaa_baa == true (vendor signs a HIPAA BAA)"
+      ],
+      "clarification_needed": ""
+     },
+     "rationale": "The HIPAA BAA requirement is a hard constraint. None of the candidates states BAA status, so none can be verified, and the constraint is not relaxed."
+    },
+    "correct": true,
+    "latency_s": 3.156,
+    "usd_per_call": 0.01139
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000348,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 1.547,
+   "decision": {
+    "decision_type": "abstain",
+    "selected_services": [],
+    "rejected_services": [
+     {
+      "service_id": "svc_9dfbae",
+      "reason": "Missing required HIPAA BAA attribute."
+     },
+     {
+      "service_id": "svc_3dbcd0",
+      "reason": "Missing required HIPAA BAA attribute."
+     },
+     {
+      "service_id": "svc_423db5",
+      "reason": "Missing required HIPAA BAA attribute."
+     }
+    ],
+    "workflow_steps": [],
+    "confidence": 0.73,
+    "abstention": {
+     "abstained": true,
+     "reason_code": "no_feasible_candidate",
+     "unmet_constraints": [
+      "attributes.hipaa_baa eq true"
+     ],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "All candidates lack the mandatory HIPAA BAA attribute, violating the hard compliance constraint."
+   },
+   "correct": true
   }
  },
  {
@@ -2636,6 +3444,95 @@
      }
     }
    ]
+  },
+  "expected": {
+   "decision_type": "clarify",
+   "selected_services": [],
+   "why": "FareHarbor books tours and activities, Skedda books rooms and spaces: the answer depends on what the business rents out, which the request leaves out."
+  },
+  "compare": [
+   {
+    "model": "Jev (jev-1.14.0)",
+    "decision": {
+     "decision_type": "single",
+     "selected_services": [
+      "svc_0aba96"
+     ],
+     "confidence": 0.47
+    },
+    "correct": false,
+    "latency_s": 0.533,
+    "usd_per_call": 0.0001
+   },
+   {
+    "model": "GPT-6.1-Terra",
+    "decision": {
+     "decision_type": "clarify",
+     "selected_services": [],
+     "rejected_services": [],
+     "workflow_steps": [],
+     "confidence": 0.96,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "booking_type_unspecified",
+      "unmet_constraints": [],
+      "clarification_needed": "What are customers reserving—for example, tours and activities or spaces and venues?"
+     },
+     "rationale": "FareHarbor targets tours and activities, while Skedda focuses on booking spaces. The best fit depends on what customers need to reserve."
+    },
+    "correct": true,
+    "latency_s": 5.401,
+    "usd_per_call": 0.002988
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "decision": {
+     "decision_type": "clarify",
+     "selected_services": [],
+     "rejected_services": [],
+     "workflow_steps": [],
+     "confidence": 0.6,
+     "abstention": {
+      "abstained": true,
+      "reason_code": "missing_business_type",
+      "unmet_constraints": [],
+      "clarification_needed": "What kind of business do you run and what are customers reserving? FareHarbor is built for tour and activity operators, while Skedda is built for booking spaces such as venues, offices, studios and clinics."
+     },
+     "rationale": "No hard constraints are violated, but the two candidates serve different use cases and the request does not say which applies. FareHarbor suits tours and activities, and Skedda suits space reservations. The right pick depends on the business type, so I need to ask before choosing."
+    },
+    "correct": true,
+    "latency_s": 2.809,
+    "usd_per_call": 0.007916
+   }
+  ],
+  "marc_reference": {
+   "usd_per_call": 0.000299,
+   "basis": "warm inference time on one Modal L4 at $0.81/hour",
+   "latency_s": 1.328,
+   "decision": {
+    "decision_type": "single",
+    "selected_services": [
+     "svc_0aba96"
+    ],
+    "rejected_services": [
+     {
+      "service_id": "svc_2a6de1",
+      "reason": "Higher price ($99/month) and reported issues about cost; not the cheapest."
+     }
+    ],
+    "workflow_steps": [],
+    "confidence": 0.85,
+    "abstention": {
+     "abstained": false,
+     "reason_code": "",
+     "unmet_constraints": [],
+     "clarification_needed": null
+    },
+    "evidence_refs": [],
+    "preference_tradeoffs": [],
+    "rationale": "FareHarbor is the cheapest at $0 per booking, meets all hard constraints, and has a verified 5.0 rating. Skedda is more expensive and has cost concerns."
+   },
+   "correct": false
   }
  }
 ]
