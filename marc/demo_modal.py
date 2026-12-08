@@ -4,7 +4,9 @@
     modal run marc/demo_modal.py::latency --gpu-rows 200   # batch-1 latency on an H100, writes a JSON report
     modal run marc/demo_modal.py::parity --url <api url>  # deployed answers against eval_model.py's vLLM settings
 
-Both run Halo's own vLLM image. The API runs on one L4 and scales to zero (no container, no cost, when idle). A cold
+The public API (``web``) is a small CPU container: it answers /health, /samples, /benchmarks and CORS preflights
+itself, validates and rate-limits each POST /decide, and only then calls the GPU class. Both scale to zero.
+The GPU side runs Halo's own vLLM image on one L4 (no container, no cost, when idle). A cold
 start restores a CPU + GPU memory snapshot of an engine that has already loaded, compiled and warmed up, so it skips
 the model load: about 16 s to a ready container (measured 2026-12-08). Modal takes that snapshot on the first two or
 three starts after each deploy, which load from scratch and take one to two minutes.
@@ -132,7 +134,6 @@ class MarcAPI:
         self.params = SamplingParams(temperature=0.0, max_tokens=1024, stop=["<|im_end|>"], logprobs=0)
         self.system = Path("/srv/system_prompt.txt").read_text()
         self.samples = json.loads(Path("/srv/samples.json").read_text())
-        self.benchmarks = json.loads(Path("/srv/benchmarks.json").read_text())
         for sample in self.samples[:2]:  # real-length requests, so the first visitor pays no compile
             self.llm.generate([self.prompt(_validated(sample["request"]))], self.params, use_tqdm=False)
         self.llm.sleep(level=1)
@@ -142,10 +143,6 @@ class MarcAPI:
         self.llm.wake_up()
         self.llm.reset_prefix_cache()
         self.engine_lock = threading.Lock()
-        self.rate_lock = threading.Lock()
-        self.by_client: dict[str, deque] = {}
-        self.all_calls: deque = deque()
-        self.logged_first_caller = False
 
     def prompt(self, req: dict) -> str:
         messages = [
@@ -154,8 +151,9 @@ class MarcAPI:
         ]
         return self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
+    @modal.method()
     def decide(self, req: dict) -> dict:
-        """Inference on a request ``_validated`` already accepted."""
+        """Inference on a request ``_validated`` already accepted (by ``web``, which also rate-limits)."""
         prompt = self.prompt(req)
         started = time.time()
         with self.engine_lock:
@@ -175,11 +173,20 @@ class MarcAPI:
             "latency_s": round(time.time() - started, 3),
         }
 
-    def check_rate(self, client: str) -> str | None:
-        """None when a valid request may run inference, else why not. The client's window is checked first and the
-        global window is charged only for a call that will run, so refused or malformed requests cost nobody else."""
+
+class RateLimiter:
+    """Per-caller and global decisions a minute. A caller's window is checked first and the global window is charged
+    only for a call that will run, so refused or malformed requests cost nobody else."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.by_client: dict[str, deque] = {}
+        self.all_calls: deque = deque()
+
+    def check(self, client: str) -> str | None:
+        """None when a valid request may run inference, else why not."""
         now = time.time()
-        with self.rate_lock:
+        with self.lock:
             while self.all_calls and now - self.all_calls[0] > 60:
                 self.all_calls.popleft()
             # Read the caller's window without inserting: a refused caller stores nothing.
@@ -199,52 +206,83 @@ class MarcAPI:
             self.all_calls.append(now)
         return None
 
-    @modal.asgi_app()
-    def web(self):
-        from fastapi import FastAPI, HTTPException, Request  # noqa: PLC0415 - exists only in the container image
-        from fastapi.middleware.cors import CORSMiddleware  # noqa: PLC0415 - exists only in the container image
 
-        api = FastAPI(title="MARC decision API")
-        api.add_middleware(
-            CORSMiddleware,
-            allow_origin_regex=CORS_ORIGINS,
-            allow_methods=["GET", "POST"],
-            allow_headers=["Content-Type"],
-        )
+def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict):
+    """The public API. ``decide`` runs inference on a request ``_validated`` accepted; everything else answers here,
+    on the CPU, so only an accepted POST /decide ever wakes the GPU."""
+    from fastapi import FastAPI, HTTPException, Request  # noqa: PLC0415 - exists only in the container image
+    from fastapi.middleware.cors import CORSMiddleware  # noqa: PLC0415 - exists only in the container image
 
-        @api.get("/health")
-        def health() -> dict:
-            return {"ok": True, "model": MODEL}
+    api = FastAPI(title="MARC decision API")
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origin_regex=CORS_ORIGINS,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
+    logged_first_caller = threading.Event()
 
-        @api.get("/samples")
-        def samples() -> list:
-            return self.samples
+    @api.get("/health")
+    def health() -> dict:
+        return {"ok": True, "model": MODEL}
 
-        @api.get("/benchmarks")
-        def benchmarks() -> dict:
-            return self.benchmarks
+    @api.get("/samples")
+    def get_samples() -> list:
+        return samples
 
-        @api.post("/decide")
-        def decide(request: dict, http: Request) -> dict:
-            # Order matters: a refused request must not use the global budget that valid callers share.
-            if len(json.dumps(request)) > 200_000:
-                raise HTTPException(413, "request too large")
-            try:
-                req = _validated(request)
-            except ValueError as exc:
-                raise HTTPException(400, str(exc)) from exc
-            # Modal documents request.client.host as the caller's address. The first call of a container logs it with the
-            # forwarded headers once, to confirm on a live deploy which address the limit keys on.
-            caller = http.client.host if http.client else "unknown"
-            if not self.logged_first_caller:
-                self.logged_first_caller = True
-                print(f"first caller: client.host={caller} x-forwarded-for={http.headers.get('x-forwarded-for')}")  # noqa: T201
-            refused = self.check_rate(caller)
-            if refused:
-                raise HTTPException(429, refused)
-            return self.decide(req)
+    @api.get("/benchmarks")
+    def get_benchmarks() -> dict:
+        return benchmarks
 
-        return api
+    @api.post("/decide")
+    def post_decide(request: dict, http: Request) -> dict:
+        # Order matters: a refused request must not use the global budget that valid callers share.
+        if len(json.dumps(request)) > 200_000:
+            raise HTTPException(413, "request too large")
+        try:
+            req = _validated(request)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        # Modal documents request.client.host as the caller's address (confirmed live). The first call of a
+        # container logs it with the forwarded header once.
+        caller = http.client.host if http.client else "unknown"
+        if not logged_first_caller.is_set():
+            logged_first_caller.set()
+            print(f"first caller: client.host={caller} x-forwarded-for={http.headers.get('x-forwarded-for')}")  # noqa: T201
+        refused = limiter.check(caller)
+        if refused:
+            raise HTTPException(429, refused)
+        return decide(req)
+
+    return api
+
+
+web_image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .uv_pip_install("fastapi[standard]==0.115.12")
+    .add_local_file(HERE / "samples.json", "/srv/samples.json")
+    .add_local_file(HERE / "benchmarks.json", "/srv/benchmarks.json")
+)
+
+
+@app.function(
+    image=web_image,
+    min_containers=0,
+    max_containers=1,  # one limiter sees every caller
+    scaledown_window=300,  # a CPU container costs about a cent an hour; staying up keeps the limiter's windows
+    timeout=300,
+)
+@modal.concurrent(max_inputs=64)
+@modal.asgi_app(label="marc-decision-api")
+def web():
+    """Public entry on a CPU container: /health, /samples, /benchmarks and CORS preflights never wake the GPU."""
+    gpu = MarcAPI()
+    return make_api(
+        RateLimiter(),
+        lambda req: gpu.decide.remote(req),
+        json.loads(Path("/srv/samples.json").read_text()),
+        json.loads(Path("/srv/benchmarks.json").read_text()),
+    )
 
 
 @app.function(gpu="H100", volumes=VOLUMES, timeout=3600)

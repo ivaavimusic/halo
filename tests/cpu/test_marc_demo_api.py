@@ -1,9 +1,6 @@
 """The MARC demo API's rate limit: keyed on the caller Modal reports, never on a client-supplied header, and refused
 or malformed requests use none of the shared budget."""
 
-import threading
-from collections import deque
-
 import pytest
 
 pytest.importorskip("modal")
@@ -18,27 +15,45 @@ GOOD = {"intent": "pick one", "candidates": [{"service_id": "a"}, {"service_id":
 
 
 def _app():
-    cls = demo.MarcAPI._get_user_cls()
-    api = object.__new__(cls)
-    api.rate_lock, api.by_client, api.all_calls = threading.Lock(), {}, deque()
-    api.samples, api.benchmarks, api.logged_first_caller = [], {}, True
-    api.decide = lambda req: {"decision": None}
-    return api, TestClient(cls.__dict__["web"]._get_raw_f()(api))
+    limiter = demo.RateLimiter()
+    calls = []
+    api = demo.make_api(limiter, lambda req: calls.append(req) or {"decision": None}, [], {})
+    return limiter, calls, TestClient(api)
 
 
 def test_spoofed_forwarded_for_does_not_change_the_rate_key():
-    api, client = _app()
+    limiter, _, client = _app()
     for i in range(demo.RATE_PER_MINUTE):
         assert client.post("/decide", json=GOOD, headers={"x-forwarded-for": f"10.0.0.{i}"}).status_code == 200
     refused = client.post("/decide", json=GOOD, headers={"x-forwarded-for": "10.9.9.9"})
     assert refused.status_code == 429
-    assert list(api.by_client) == ["testclient"]
+    assert list(limiter.by_client) == ["testclient"]
 
 
 def test_invalid_and_oversized_requests_use_no_global_budget():
-    api, client = _app()
+    limiter, calls, client = _app()
     for _ in range(3 * demo.GLOBAL_RATE_PER_MINUTE):
         assert client.post("/decide", json={"intent": "x"}).status_code == 400
     assert client.post("/decide", json={"intent": "x" * 300_000, "candidates": []}).status_code == 413
-    assert len(api.all_calls) == 0
+    assert len(limiter.all_calls) == 0
+    assert calls == []  # nothing refused ever reached the GPU
     assert client.post("/decide", json=GOOD).status_code == 200
+    assert len(calls) == 1
+
+
+def test_read_routes_and_preflight_never_call_the_gpu():
+    _, calls, client = _app()
+    assert client.get("/health").json()["ok"] is True
+    assert client.get("/samples").status_code == 200
+    assert client.get("/benchmarks").status_code == 200
+    pre = client.options(
+        "/decide",
+        headers={"Origin": "https://studio.x402layer.cc", "Access-Control-Request-Method": "POST",
+                 "Access-Control-Request-Headers": "content-type"},
+    )
+    assert pre.headers["access-control-allow-origin"] == "https://studio.x402layer.cc"
+    evil = client.options(
+        "/decide", headers={"Origin": "https://x402layer.cc.evil.example", "Access-Control-Request-Method": "POST"}
+    )
+    assert "access-control-allow-origin" not in evil.headers
+    assert calls == []
