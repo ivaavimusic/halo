@@ -15,6 +15,17 @@ const ROUTES: Record<string, string[]> = {
   "/decide": ["POST", "OPTIONS"],
 };
 
+// One visitor usually holds a whole IPv6 /64, so an IPv6 address is keyed by its /64: rotating the low bits
+// would otherwise give a fresh rate-limit window per address.
+function clientKey(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const [head, tail = ""] = ip.split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = ip.includes("::") ? [...left, ...Array(8 - left.length - right.length).fill("0"), ...right] : left;
+  return groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
 function error(status: number, detail: string): Response {
   return new Response(JSON.stringify({ detail }), { status, headers: { "content-type": "application/json" } });
 }
@@ -26,7 +37,7 @@ export default {
     if (!allowed) return error(404, "not found");
     if (!allowed.includes(request.method)) return error(405, "method not allowed");
 
-    const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+    const ip = clientKey(request.headers.get("cf-connecting-ip") ?? "unknown");
     const headers = new Headers();
     for (const [name, value] of request.headers) {
       const n = name.toLowerCase();
