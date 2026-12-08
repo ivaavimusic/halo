@@ -2,10 +2,14 @@
 
     modal deploy marc/demo_modal.py                      # web API: POST /decide, GET /samples, /benchmarks, /health
     modal run marc/demo_modal.py::latency --gpu-rows 200   # batch-1 latency on an H100, writes a JSON report
+    modal run marc/demo_modal.py::parity --url <api url>  # deployed answers against eval_model.py's vLLM settings
 
-Both run Halo's own vLLM image. The API scales to zero; a cold start loads the model in about a minute.
-The rate limit keys on ``request.client.host``, the caller address Modal's web-endpoint guide documents; at the first
-deploy, confirm with one request that it is the caller's address and not the proxy's.
+Both run Halo's own vLLM image. The API runs on one L4 and scales to zero (no container, no cost, when idle). A cold
+start restores a CPU + GPU memory snapshot of an engine that has already loaded, compiled and warmed up, so it skips
+the model load: about 16 s to a ready container (measured 2026-12-08). Modal takes that snapshot on the first two or
+three starts after each deploy, which load from scratch and take one to two minutes.
+The rate limit keys on ``request.client.host``, the caller address Modal's web-endpoint guide documents (confirmed on
+the live deploy: it is the caller's public address, not a proxy's).
 """
 
 import json
@@ -21,8 +25,17 @@ import modal
 MODEL = "singularity-layer/Singularity-MARC-0.8B"
 MODEL_REVISION = "ec819b0ac1deeed535f3aa8f929b0c29d8c12c6f"  # round-3 weights (round 1 is at tag round1)
 HERE = Path(__file__).parent / "demo"
-# Browser origins allowed to call the API: the Lovable app (preview and published) and local development.
-CORS_ORIGINS = r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)|http://localhost(:\d+)?"
+# Browser origins allowed to call the API: the Lovable app (preview and published), Singularity Layer's sites
+# (x402layer.cc and every subdomain, Singularity Studio at studio.x402layer.cc among them) and local development.
+# Starlette matches the whole origin, so a look-alike such as x402layer.cc.evil.example is refused.
+CORS_ORIGINS = (
+    r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev|x402layer\.cc)"
+    r"|http://localhost(:\d+)?"
+)
+# Measured warm, one decision at a time (2026-12-08): L4 1.6 to 3.0 s, A10G 1.1 to 2.6 s (longer answers take longer).
+# The A10G is about 20% faster for 34% more an hour, so the L4 is the cheaper per decision and per idle minute.
+GPU = "L4"
+SCALEDOWN_SECONDS = 60  # idle time before the container stops and billing ends
 RATE_PER_MINUTE = 6  # per client address, per container: at least 10 addresses are needed to fill the global window
 GLOBAL_RATE_PER_MINUTE = 60  # every caller together, per container: this is a public GPU endpoint
 MAX_TRACKED_CLIENTS = 10_000
@@ -31,11 +44,23 @@ DECISION_RE = re.compile(r'"decision_type"\s*:\s*"[^"]*"|"selected_services"\s*:
 image = (
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0", add_python=None)
     .entrypoint([])
+    # Halo's sitecustomize shadows Modal's, so the client must be installed in the image (human-docs/modal.md).
+    # Modal reads the image's Python version from `python`, and the image has only `python3`.
+    .run_commands(
+        f"python3 -m pip install --no-cache-dir 'modal=={modal.__version__}'",
+        "ln -sf /usr/bin/python3 /usr/local/bin/python",
+    )
+    # The image already fills /root/.cache/huggingface, and Modal mounts a Volume only on an empty path.
+    # The engine runs in the API's own process (no EngineCore subprocess), which a GPU snapshot restores more simply.
+    .env({"HF_HOME": "/cache/hf", "VLLM_CACHE_ROOT": "/cache/vllm", "HF_XET_HIGH_PERFORMANCE": "1",
+          "TORCHINDUCTOR_COMPILE_THREADS": "1", "VLLM_ENABLE_V1_MULTIPROCESSING": "0"})
     .add_local_file(HERE / "system_prompt.txt", "/srv/system_prompt.txt")
     .add_local_file(HERE / "samples.json", "/srv/samples.json")
     .add_local_file(HERE / "benchmarks.json", "/srv/benchmarks.json")
 )
 hf_cache = modal.Volume.from_name("marc-hf-cache", create_if_missing=True)
+vllm_cache = modal.Volume.from_name("marc-vllm-cache", create_if_missing=True)  # torch.compile output, reused
+VOLUMES = {"/cache/hf": hf_cache, "/cache/vllm": vllm_cache}
 app = modal.App("marc-decision-api", image=image)
 
 
@@ -70,13 +95,26 @@ def _validated(request: dict) -> dict:
     }
 
 
-@app.cls(gpu="L4", volumes={"/root/.cache/huggingface": hf_cache}, scaledown_window=90, timeout=120, max_containers=2)
+@app.cls(
+    gpu=GPU,
+    volumes=VOLUMES,
+    min_containers=0,  # scale to zero: nothing runs, nothing is billed, between visits
+    max_containers=1,  # one engine at most: a burst queues instead of renting a second GPU
+    buffer_containers=0,
+    scaledown_window=SCALEDOWN_SECONDS,
+    timeout=120,
+    startup_timeout=600,  # a start that takes the snapshot loads and compiles from scratch
+    enable_memory_snapshot=True,
+    experimental_options={"enable_gpu_snapshot": True},
+)
 @modal.concurrent(max_inputs=8)
 class MarcAPI:
     """One vLLM engine per container; a lock gives each decision the engine alone, so requests never share a batch."""
 
-    @modal.enter()
+    @modal.enter(snap=True)
     def load(self) -> None:
+        """Runs once per snapshot: load, compile and warm the engine, then sleep it (weights to CPU memory, KV cache
+        freed) so the snapshot is small. Restores skip all of this."""
         from transformers import AutoTokenizer  # noqa: PLC0415 - exists only in the container image
         from vllm import LLM, SamplingParams  # noqa: PLC0415 - exists only in the container image
 
@@ -86,26 +124,39 @@ class MarcAPI:
             revision=MODEL_REVISION,
             dtype="bfloat16",
             max_model_len=12288,
-            gpu_memory_utilization=0.85,
+            gpu_memory_utilization=0.6,  # one decision at a time needs a small KV cache; less to allocate on wake
+            max_num_seqs=4,  # fewer CUDA graphs to capture; the engine lock runs one request at a time anyway
+            enable_sleep_mode=True,
             seed=0,
         )
         self.params = SamplingParams(temperature=0.0, max_tokens=1024, stop=["<|im_end|>"], logprobs=0)
         self.system = Path("/srv/system_prompt.txt").read_text()
         self.samples = json.loads(Path("/srv/samples.json").read_text())
         self.benchmarks = json.loads(Path("/srv/benchmarks.json").read_text())
+        for sample in self.samples[:2]:  # real-length requests, so the first visitor pays no compile
+            self.llm.generate([self.prompt(_validated(sample["request"]))], self.params, use_tqdm=False)
+        self.llm.sleep(level=1)
+
+    @modal.enter(snap=False)
+    def wake(self) -> None:
+        self.llm.wake_up()
+        self.llm.reset_prefix_cache()
         self.engine_lock = threading.Lock()
         self.rate_lock = threading.Lock()
         self.by_client: dict[str, deque] = {}
         self.all_calls: deque = deque()
         self.logged_first_caller = False
 
-    def decide(self, req: dict) -> dict:
-        """Inference on a request ``_validated`` already accepted."""
+    def prompt(self, req: dict) -> str:
         messages = [
             {"role": "system", "content": self.system},
             {"role": "user", "content": json.dumps(req, ensure_ascii=False)},
         ]
-        prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        return self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+    def decide(self, req: dict) -> dict:
+        """Inference on a request ``_validated`` already accepted."""
+        prompt = self.prompt(req)
         started = time.time()
         with self.engine_lock:
             gen = self.llm.generate([prompt], self.params, use_tqdm=False)[0].outputs[0]
@@ -196,7 +247,7 @@ class MarcAPI:
         return api
 
 
-@app.function(gpu="H100", volumes={"/root/.cache/huggingface": hf_cache}, timeout=3600)
+@app.function(gpu="H100", volumes=VOLUMES, timeout=3600)
 def latency_rows(model: str, rows: list[dict]) -> dict:
     """Batch-1 latency (one request at a time) and batched throughput of one model on an H100."""
     import statistics  # noqa: PLC0415 - exists only in the container image
@@ -242,3 +293,70 @@ def latency(gpu_rows: int = 200, out: str = "") -> None:
     print(report)  # noqa: T201 - the entrypoint's result
     if out:
         Path(out).write_text(report)
+
+
+@app.function(gpu=GPU, volumes=VOLUMES, timeout=900)
+def reference_decisions(requests: list[dict]) -> dict[str, list[str]]:
+    """Greedy texts for the API's requests with eval_model.py's vLLM settings (``VLLMBackend``) and no snapshot:
+    all requests in one batch as eval_model.py sends them, and one at a time as the API does."""
+    from transformers import AutoTokenizer  # noqa: PLC0415 - exists only in the container image
+    from vllm import LLM, SamplingParams  # noqa: PLC0415 - exists only in the container image
+
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION)
+    llm = LLM(model=MODEL, revision=MODEL_REVISION, dtype="bfloat16", max_model_len=12288, seed=0,
+              enable_prefix_caching=True)
+    system = Path("/srv/system_prompt.txt").read_text()
+    prompts = [
+        tok.apply_chat_template(
+            [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(r, ensure_ascii=False)}],
+            tokenize=False, add_generation_prompt=True,
+        )
+        for r in requests
+    ]
+    params = SamplingParams(temperature=0.0, max_tokens=1024, stop=["<|im_end|>"], logprobs=0)
+    return {
+        "batched": [o.outputs[0].text for o in llm.generate(prompts, params, use_tqdm=False)],
+        "one_at_a_time": [llm.generate([p], params, use_tqdm=False)[0].outputs[0].text for p in prompts],
+    }
+
+
+def _decision(text: str) -> dict | None:
+    start = text.find("{")
+    try:
+        return json.JSONDecoder().raw_decode(text[start:])[0] if start >= 0 else None
+    except json.JSONDecodeError:
+        return None
+
+
+@app.local_entrypoint()
+def parity(url: str, n: int = 5) -> None:
+    """Calls the deployed /decide on the first ``n`` demo samples (keep n within the rate limit) and compares each
+    answer with ``reference_decisions``: the choice (decision type and selected services) and the whole JSON. bf16
+    greedy decoding can word a rationale differently when the batch differs, so the choice is the check that
+    matters."""
+    import urllib.request  # noqa: PLC0415
+
+    samples = json.loads((HERE / "samples.json").read_text())[:n]
+    live = []
+    for s in samples:
+        body = json.dumps(s["request"]).encode()
+        req = urllib.request.Request(f"{url}/decide", body, {"Content-Type": "application/json"})
+        t = time.time()
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            live.append(json.loads(resp.read()))
+        print(f"{s['id']}: {time.time() - t:.2f}s round trip, {live[-1]['latency_s']}s inference")  # noqa: T201
+    refs = reference_decisions.remote([_validated(s["request"]) for s in samples])
+
+    def choice(d: dict | None) -> tuple | None:
+        return (d.get("decision_type"), d.get("selected_services")) if isinstance(d, dict) else None
+
+    for mode, texts in refs.items():
+        wants = [_decision(t) for t in texts]
+        same_choice = sum(choice(g["decision"]) == choice(w) for g, w in zip(live, wants, strict=True))
+        same_json = sum(g["decision"] == w for g, w in zip(live, wants, strict=True))
+        n_rows = len(samples)
+        line = f"{mode}: choice identical {same_choice}/{n_rows}, whole JSON identical {same_json}/{n_rows}"
+        print(line)  # noqa: T201
+        for s, g, w in zip(samples, live, wants, strict=True):
+            if choice(g["decision"]) != choice(w):
+                print(f"  {s['id']} live={choice(g['decision'])} ref={choice(w)}")  # noqa: T201
