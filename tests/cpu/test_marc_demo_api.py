@@ -73,3 +73,20 @@ def test_no_configured_key_ignores_forwarded_headers():
     limiter, _, client = _app(proxy_key="")
     client.post("/decide", json=GOOD, headers={"x-marc-client-ip": "3.3.3.3", "x-marc-proxy-key": ""})
     assert list(limiter.by_client) == ["testclient"]
+
+
+@pytest.mark.parametrize(
+    ("origin", "allowed"),
+    [
+        ("https://marc.singularitylayer.cc", True),
+        ("https://singularitylayer.cc", True),
+        ("https://studio.x402layer.cc", True),
+        ("https://marc.singularitylayer.cc.evil.example", False),
+        ("https://evilsingularitylayer.cc", False),
+        ("http://marc.singularitylayer.cc", False),
+    ],
+)
+def test_cors_origins(origin, allowed):
+    _, _, client = _app()
+    pre = client.options("/decide", headers={"Origin": origin, "Access-Control-Request-Method": "POST"})
+    assert (pre.headers.get("access-control-allow-origin") == origin) is allowed

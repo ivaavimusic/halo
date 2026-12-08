@@ -30,10 +30,11 @@ MODEL = "singularity-layer/Singularity-MARC-0.8B"
 MODEL_REVISION = "ec819b0ac1deeed535f3aa8f929b0c29d8c12c6f"  # round-3 weights (round 1 is at tag round1)
 HERE = Path(__file__).parent / "demo"
 # Browser origins allowed to call the API: the Lovable app (preview and published), Singularity Layer's sites
-# (x402layer.cc and every subdomain, Singularity Studio at studio.x402layer.cc among them) and local development.
+# (x402layer.cc and singularitylayer.cc with every subdomain: Singularity Studio at studio.x402layer.cc, the demo at
+# marc.singularitylayer.cc) and local development.
 # Starlette matches the whole origin, so a look-alike such as x402layer.cc.evil.example is refused.
 CORS_ORIGINS = (
-    r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev|x402layer\.cc)"
+    r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev|x402layer\.cc|singularitylayer\.cc)"
     r"|http://localhost(:\d+)?"
 )
 # Measured warm, one decision at a time (2026-12-08): L4 1.6 to 3.0 s, A10G 1.1 to 2.6 s (longer answers take longer).
