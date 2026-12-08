@@ -16,7 +16,8 @@ Built for the White Circle Halo Competition, `ft-hf` track. Model:
 [singularity-layer/Singularity-MARC-0.8B](https://huggingface.co/singularity-layer/Singularity-MARC-0.8B). Data:
 [MARC-train](https://huggingface.co/datasets/singularity-layer/MARC-train),
 [MARC-eval-unseen](https://huggingface.co/datasets/singularity-layer/MARC-eval-unseen). Code: the `work` branch of
-our public Halo fork (link added at submission). Demo: (link added when the Lovable app is live).
+our public Halo fork, [github.com/ivaavimusic/halo](https://github.com/ivaavimusic/halo/tree/work). Demo:
+[marc.singularitylayer.cc](https://marc.singularitylayer.cc).
 
 ## Headline results
 
@@ -309,10 +310,15 @@ Training ran on one H200 on Hugging Face Jobs: round 1 38.5 min of training ($4.
 
 ## Demo
 
-The demo app (built in Lovable) runs only on real services: seven scenarios built from catalog entries with their
-grounded evidence (listed prices, dated review scores with platform, status pages), each shown with its source links.
-Nothing in the demo is invented. It calls MARC on Modal and shows the decision, the workflow graph, the rejected
-candidates with reasons, and the benchmark tables above.
+[marc.singularitylayer.cc](https://marc.singularitylayer.cc), built in Lovable. Pick a task and MARC answers live (vLLM
+on an L4 on Modal, scales to zero, so the first answer after a quiet spell takes about 10 seconds). Next to it are the
+recorded answers of Jev, GPT-6.1-Terra and Claude Sonnet 5.5 on the same task, same services and same rules.
+
+The eight tasks are MARC-eval-unseen rows chosen to show where MARC wins: two per decision type (single pick,
+workflow, abstain, clarify), each one where MARC is exactly right and at least one other model is wrong. They are not
+a random sample, and the page says so. On those eight MARC gets 8, Claude Sonnet 5.5 5, Jev 4 and GPT-6.1-Terra 3.
+The page also shows each model's overall score from the tables above, where Claude Sonnet 5.5 scores above MARC on
+its 150-row sample. Every answer shown is a real model reply, unedited.
 
 ## Limits
 
