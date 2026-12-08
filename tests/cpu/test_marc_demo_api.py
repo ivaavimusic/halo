@@ -14,10 +14,10 @@ pytestmark = pytest.mark.cpu
 GOOD = {"intent": "pick one", "candidates": [{"service_id": "a"}, {"service_id": "b"}]}
 
 
-def _app():
+def _app(proxy_key=""):
     limiter = demo.RateLimiter()
     calls = []
-    api = demo.make_api(limiter, lambda req: calls.append(req) or {"decision": None}, [], {})
+    api = demo.make_api(limiter, lambda req: calls.append(req) or {"decision": None}, [], {}, proxy_key)
     return limiter, calls, TestClient(api)
 
 
@@ -57,3 +57,19 @@ def test_read_routes_and_preflight_never_call_the_gpu():
     )
     assert "access-control-allow-origin" not in evil.headers
     assert calls == []
+
+
+def test_forwarded_client_ip_counts_only_with_the_proxy_key():
+    limiter, _, client = _app(proxy_key="k" * 64)
+    assert client.post("/decide", json=GOOD, headers={"x-marc-client-ip": "1.1.1.1"}).status_code == 200
+    assert client.post("/decide", json=GOOD, headers={"x-marc-client-ip": "2.2.2.2",
+                                                     "x-marc-proxy-key": "wrong"}).status_code == 200
+    assert client.post("/decide", json=GOOD, headers={"x-marc-client-ip": "3.3.3.3",
+                                                     "x-marc-proxy-key": "k" * 64}).status_code == 200
+    assert sorted(limiter.by_client) == ["3.3.3.3", "testclient"]
+
+
+def test_no_configured_key_ignores_forwarded_headers():
+    limiter, _, client = _app(proxy_key="")
+    client.post("/decide", json=GOOD, headers={"x-marc-client-ip": "3.3.3.3", "x-marc-proxy-key": ""})
+    assert list(limiter.by_client) == ["testclient"]

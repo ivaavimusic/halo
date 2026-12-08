@@ -14,8 +14,10 @@ The rate limit keys on ``request.client.host``, the caller address Modal's web-e
 the live deploy: it is the caller's public address, not a proxy's).
 """
 
+import hmac
 import json
 import math
+import os
 import re
 import threading
 import time
@@ -207,7 +209,18 @@ class RateLimiter:
         return None
 
 
-def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict):
+def caller_address(http, proxy_key: str) -> str:
+    """The address the rate limit keys on. Behind the marc-api.x402layer.cc Worker every request comes from Cloudflare,
+    so the Worker sends the visitor's address in x-marc-client-ip with the shared key in x-marc-proxy-key; that address
+    is used only when the key matches (constant-time compare). Anyone else gets the address Modal reports."""
+    sent_key = http.headers.get("x-marc-proxy-key", "")
+    forwarded = http.headers.get("x-marc-client-ip", "").strip()
+    if proxy_key and forwarded and hmac.compare_digest(sent_key.encode(), proxy_key.encode()):
+        return forwarded
+    return http.client.host if http.client else "unknown"
+
+
+def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, proxy_key: str = ""):
     """The public API. ``decide`` runs inference on a request ``_validated`` accepted; everything else answers here,
     on the CPU, so only an accepted POST /decide ever wakes the GPU."""
     from fastapi import FastAPI, HTTPException, Request  # noqa: PLC0415 - exists only in the container image
@@ -243,12 +256,10 @@ def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict):
             req = _validated(request)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
-        # Modal documents request.client.host as the caller's address (confirmed live). The first call of a
-        # container logs it with the forwarded header once.
-        caller = http.client.host if http.client else "unknown"
+        caller = caller_address(http, proxy_key)
         if not logged_first_caller.is_set():
             logged_first_caller.set()
-            print(f"first caller: client.host={caller} x-forwarded-for={http.headers.get('x-forwarded-for')}")  # noqa: T201
+            print(f"first caller: key={caller} client.host={http.client.host if http.client else None}")  # noqa: T201
         refused = limiter.check(caller)
         if refused:
             raise HTTPException(429, refused)
@@ -271,17 +282,20 @@ web_image = (
     max_containers=1,  # one limiter sees every caller
     scaledown_window=300,  # a CPU container costs about a cent an hour; staying up keeps the limiter's windows
     timeout=300,
+    secrets=[modal.Secret.from_name("marc-proxy-key")],  # MARC_PROXY_KEY, shared with the marc-api Worker
 )
 @modal.concurrent(max_inputs=64)
 @modal.asgi_app(label="marc-decision-api")
 def web():
-    """Public entry on a CPU container: /health, /samples, /benchmarks and CORS preflights never wake the GPU."""
+    """Public entry on a CPU container: /health, /samples, /benchmarks and CORS preflights never wake the GPU.
+    Served at https://marc-api.x402layer.cc (the marc/api-proxy Worker) and at its own modal.run URL."""
     gpu = MarcAPI()
     return make_api(
         RateLimiter(),
         lambda req: gpu.decide.remote(req),
         json.loads(Path("/srv/samples.json").read_text()),
         json.loads(Path("/srv/benchmarks.json").read_text()),
+        os.environ.get("MARC_PROXY_KEY", ""),
     )
 
 

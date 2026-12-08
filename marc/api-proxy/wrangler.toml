@@ -1,0 +1,20 @@
+# marc-api: Cloudflare Worker in front of the MARC decision API on Modal.
+#   npx wrangler@4 deploy                         (from this directory)
+#   npx wrangler@4 secret put MARC_PROXY_KEY      (the same value as the Modal Secret "marc-proxy-key")
+name = "marc-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Custom domain for this one hostname only; no other route or Worker is touched.
+routes = [{ pattern = "marc-api.x402layer.cc", custom_domain = true }]
+
+[vars]
+UPSTREAM = "https://ivaavimusic--marc-decision-api.us-east.modal.run"
+
+# Cheap edge limit on POST /decide per visitor address, above the API's own 6 a minute: it stops floods before they
+# reach Modal. The API still enforces the exact limit.
+[[ratelimits]]
+name = "DECIDE_LIMIT"
+namespace_id = "7402"
+simple = { limit = 10, period = 60 }
