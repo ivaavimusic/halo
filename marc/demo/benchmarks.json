@@ -521,5 +521,43 @@
     ]
    }
   ]
+ },
+ "overall": {
+  "dataset": "singularity-layer/MARC-eval-unseen, test split, 1,000 rows (revision 7ac95681)",
+  "note": "The demo samples are a showcase: rows where MARC is right and at least one other model is wrong. They are not representative. These are the scores on the full set, or on the largest sample each model was run on; only MARC and Jev were run on all 1,000 rows. On its 150-row sample Claude Sonnet 5.5 scores higher than MARC.",
+  "rows": [
+   {
+    "model": "Singularity-MARC-0.8B (round 3, served)",
+    "metric": "exact_match",
+    "value": 0.932,
+    "rows": 1000,
+    "source": "marc/reports/round3/trained_hint_s0.json"
+   },
+   {
+    "model": "Jev 1.14 (TypeSafe)",
+    "metric": "typed_accuracy",
+    "value": 0.906,
+    "rows": 1000,
+    "marc_same_rows": 0.961,
+    "metric_note": "decision mode plus the single pick; Jev answers typed questions and cannot write a workflow, so it has no exact-match score",
+    "source": "marc/runs/registry.jsonl (run_id typesafe-jev-1.14); MARC's typed score: marc/docs/WRITEUP.md, Typed decisions"
+   },
+   {
+    "model": "GPT-6.1-Terra (OpenRouter)",
+    "metric": "exact_match",
+    "value": 0.7667,
+    "rows": 120,
+    "marc_same_rows": 0.9583,
+    "source": "marc/reports/round1/baseline_gpt-6.1-terra_sample120.json (stratified 120-row sample, seed 0); MARC on the same rows from its round-3 seed-0 outputs"
+   },
+   {
+    "model": "Claude Sonnet 5.5 (OpenRouter)",
+    "metric": "exact_match",
+    "value": 0.94,
+    "rows": 150,
+    "marc_same_rows": 0.9067,
+    "source": "marc/reports/frontier/summary.json (main150_em; ids in marc/reports/frontier/main150_s0_ids.txt)"
+   }
+  ]
  }
 }
