@@ -116,3 +116,10 @@ def test_cors_origins(origin, allowed):
     _, _, client = _app()
     pre = client.options("/decide", headers={"Origin": origin, "Access-Control-Request-Method": "POST"})
     assert (pre.headers.get("access-control-allow-origin") == origin) is allowed
+
+
+def test_paid_calls_have_a_global_ceiling(monkeypatch):
+    monkeypatch.setattr(demo, "PAID_GLOBAL_PER_MINUTE", 3)
+    _, _, client = _app(proxy_key="k" * 64, require_proxy=True)
+    paid = {"x-marc-proxy-key": "k" * 64, "x-marc-paid": "1"}
+    assert [client.post("/decide", json=GOOD, headers=paid).status_code for _ in range(4)] == [200, 200, 200, 429]

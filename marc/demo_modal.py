@@ -221,6 +221,9 @@ def caller_address(http, proxy_key: str) -> str:
     return http.client.host if http.client else "unknown"
 
 
+PAID_GLOBAL_PER_MINUTE = 120  # paid decisions a minute across all payers (one GPU container serves them)
+
+
 def from_proxy(http, proxy_key: str) -> bool:
     """True when the request carries the shared key only the marc-api Worker holds (constant-time compare)."""
     sent_key = http.headers.get("x-marc-proxy-key", "")
@@ -245,6 +248,8 @@ def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, prox
         allow_headers=["Content-Type"],
     )
     logged_first_caller = threading.Event()
+    paid_calls: deque = deque()  # time of each paid decision in the last minute: a ceiling over ALL payers
+    paid_lock = threading.Lock()
 
     @api.get("/health")
     def health() -> dict:
@@ -271,7 +276,16 @@ def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, prox
         if require_proxy and not via_proxy:
             raise HTTPException(403, "use https://marc-api.x402layer.cc")
         if via_proxy and http.headers.get("x-marc-paid") == "1":
-            return decide(req)  # paid by the caller: priced per call, not limited like the free demo
+            # Paid by the caller: priced per call (payers are limited upstream), but one ceiling bounds the GPU bill
+            # whatever happens upstream.
+            now = time.monotonic()
+            with paid_lock:
+                while paid_calls and now - paid_calls[0] > 60:
+                    paid_calls.popleft()
+                if len(paid_calls) >= PAID_GLOBAL_PER_MINUTE:
+                    raise HTTPException(429, "busy: try again shortly")
+                paid_calls.append(now)
+            return decide(req)
         caller = caller_address(http, proxy_key)
         if not logged_first_caller.is_set():
             logged_first_caller.set()

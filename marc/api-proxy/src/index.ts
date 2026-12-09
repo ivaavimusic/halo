@@ -6,6 +6,8 @@ interface Env {
   MARC_PROXY_KEY: string;
   /** hex of HMAC(SUPABASE_SERVICE_ROLE_KEY, "sgl.marc-direct.v1"): the key sgl-compute signs paid calls with (never the root secret). */
   MARC_DIRECT_KEY?: string;
+  /** One use per nonce per 60 s: a replayed signed call is refused (the signature window is shorter than 60 s). */
+  NONCE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
   DECIDE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
@@ -28,21 +30,28 @@ function clientKey(ip: string): string {
   return groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, "")).join(":") + "::/64";
 }
 
-const DIRECT_LABEL = "sgl.marc-direct.v1";
-const DIRECT_WINDOW_S = 120;
+const DIRECT_LABEL = "sgl.marc-direct.v2";
+const DIRECT_WINDOW_S = 30;
+const DIRECT_FUTURE_SKEW_S = 5;
 const enc = new TextEncoder();
 const toHex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 const fromHex = (h: string) => new Uint8Array((h.match(/../g) ?? []).map((x) => parseInt(x, 16)));
 
 /** A paid call from sgl-compute (/compute/marc/decide): signed over the timestamp and the exact body. */
-async function signedByCompute(request: Request, body: ArrayBuffer, keyHex: string | undefined): Promise<boolean> {
+async function signedByCompute(request: Request, path: string, body: ArrayBuffer, env: Env): Promise<boolean> {
+  const keyHex = env.MARC_DIRECT_KEY;
+  const nonce = request.headers.get("x-marc-direct-nonce") ?? "";
   const ts = request.headers.get("x-marc-direct-ts") ?? "";
   const sig = (request.headers.get("x-marc-direct-sig") ?? "").toLowerCase();
-  if (!keyHex || !/^[0-9a-f]{64}$/.test(keyHex) || !/^\d{10}$/.test(ts) || !/^[0-9a-f]{64}$/.test(sig)) return false;
-  if (Math.abs(Date.now() / 1000 - Number(ts)) > DIRECT_WINDOW_S) return false;
+  if (!keyHex || !/^[0-9a-f]{64}$/.test(keyHex) || !/^\d{10}$/.test(ts) || !/^[0-9a-f]{32}$/.test(nonce) || !/^[0-9a-f]{64}$/.test(sig)) return false;
+  const age = Date.now() / 1000 - Number(ts);
+  if (age > DIRECT_WINDOW_S || age < -DIRECT_FUTURE_SKEW_S) return false;
   const bodyHash = toHex(await crypto.subtle.digest("SHA-256", body));
   const key = await crypto.subtle.importKey("raw", fromHex(keyHex), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-  return crypto.subtle.verify("HMAC", key, fromHex(sig), enc.encode(`${DIRECT_LABEL}\n${ts}\n${bodyHash}`));
+  const ok = await crypto.subtle.verify("HMAC", key, fromHex(sig), enc.encode(`${DIRECT_LABEL}\n${request.method}\n${path}\n${ts}\n${nonce}\n${bodyHash}`));
+  if (!ok) return false;
+  // Only a correctly signed nonce is spent, so garbage can not burn real ones.
+  return (await env.NONCE_LIMIT.limit({ key: nonce })).success;
 }
 
 function error(status: number, detail: string): Response {
@@ -64,7 +73,7 @@ export default {
       if (n.startsWith("x-marc-") || n.startsWith("cf-") || n === "host" || n === "x-forwarded-for") continue;
       headers.set(name, value);
     }
-    const signedHeaders = request.headers.has("x-marc-direct-sig") || request.headers.has("x-marc-direct-ts");
+    const signedHeaders = request.headers.has("x-marc-direct-sig") || request.headers.has("x-marc-direct-ts") || request.headers.has("x-marc-direct-nonce");
     headers.set("x-marc-client-ip", ip);
     if (env.MARC_PROXY_KEY) headers.set("x-marc-proxy-key", env.MARC_PROXY_KEY);
 
@@ -77,7 +86,7 @@ export default {
       if (signedHeaders) {
         // A paid call: priced and limited per payer by sgl-compute, so the demo's per-address limit does not apply.
         // Anything that claims to be signed and is not is refused, never downgraded to the free path.
-        if (!(await signedByCompute(request, body, env.MARC_DIRECT_KEY))) return error(401, "bad signature");
+        if (!(await signedByCompute(request, url.pathname, body, env))) return error(401, "bad signature");
         headers.set("x-marc-paid", "1");
         paid = true;
       } else {

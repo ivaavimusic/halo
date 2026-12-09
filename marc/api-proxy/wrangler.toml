@@ -19,3 +19,9 @@ UPSTREAM = "https://ivaavimusic--marc-decision-api.us-east.modal.run"
 name = "DECIDE_LIMIT"
 namespace_id = "7402"
 simple = { limit = 10, period = 60 }
+
+# Replay guard for signed paid calls: one use per nonce per 60 s (the signature window is 30 s).
+[[ratelimits]]
+name = "NONCE_LIMIT"
+namespace_id = "7403"
+simple = { limit = 1, period = 60 }
