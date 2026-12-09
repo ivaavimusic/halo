@@ -43,7 +43,7 @@ configs:
 `Qwen/Qwen3.5-0.8B` with [Halo](https://github.com/whitecircle/halo). Held-out evaluation set:
 [`singularity-layer/MARC-eval-unseen`](https://huggingface.co/datasets/singularity-layer/MARC-eval-unseen).
 
-MARC is a fast decision model for software agents. Given a request (intent, natural-language and structured
+MARC is a fast service routing model for software agents. Given a request (intent, natural-language and structured
 constraints, budget, context) and a set of candidate services from any protocol (REST, MCP, x402 pay-per-request,
 GraphQL, CLI, cloud, workflow nodes) with real-world evidence, it returns one JSON decision: a **single** pick, a
 **workflow** DAG, **abstain** (nothing satisfies the hard constraints) or **clarify** (the answer depends on a fact the

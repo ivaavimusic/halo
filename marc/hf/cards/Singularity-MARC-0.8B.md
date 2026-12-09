@@ -49,7 +49,7 @@ language:
 
 **Team lead:** Avi Gaba (Ivaavi), Singularity Layer · [GitHub @ivaavimusic](https://github.com/ivaavimusic) · [X](https://x.com/ivaavimusic) · [LinkedIn](https://linkedin.com/in/avigaba) · [ivaavi.xyz](https://ivaavi.xyz) · ivaavi@ehlabs.xyz
 
-Singularity MARC 0.8B is a compact decision model that chooses services for software agents. Given one request and 2 to
+Singularity MARC 0.8B is a compact service routing model: it chooses services for software agents. Given one request and 2 to
 10 candidate services from any protocol (REST, MCP, x402 pay-per-request, GraphQL, CLI, cloud, workflow nodes), it
 returns one JSON decision: a single pick, a workflow of several services, abstain when nothing satisfies the hard
 constraints, or clarify when the answer depends on a fact the request leaves out. It is a full fine-tune of
@@ -201,7 +201,7 @@ Frontier models ran on a 150-row stratified sample (75 single, 30 workflow, 23 a
 | Typed accuracy | 0.953 | **0.980** | 0.967 | 0.940 | 0.927 | 0.907 |
 | Median seconds per decision | **0.46** | 4.6 | 4.2 | 7.2 | 11.4 | 5.5 |
 
-Jev, Laya and the other decision models were scored on all 1,000 rows, which include these 150; see the next table.
+Jev, Laya and the typed decision models were scored on all 1,000 rows, which include these 150; see the next table.
 
 ### Typed decisions, same payload
 

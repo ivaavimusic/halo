@@ -38,7 +38,7 @@ partner_tracks:
   - openrouter
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "MARC: Multi-protocol Agentic Reasoning & Commerce decision model"
+title: "MARC: Multi-protocol Agentic Reasoning & Commerce, a service routing model for agents"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: "Halo SFT (full fine-tune of the text tower) of Qwen3.5-0.8B on MARC-train, a code-validated, cross-family-graded set of 9,999 multi-protocol service decisions (single pick, workflow DAG, abstain, clarify) plus tool-decision warm-up and general instruction rows. The released round also trains on the LocalLLaMA/typed-decisions train split (its test split untouched). On 1,000 unseen-brand eval rows exact decision match goes from 0.261 to 0.932 and hard-constraint violations from 42.3% to 1.5%, with no loss on ARC-Challenge or MMLU."

@@ -63,7 +63,7 @@ toc = "\n".join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in toc_to
     if toc_tokens and toc_tokens[0]["level"] == 1 else \
     "\n".join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in toc_tokens)
 
-desc = "Singularity-MARC-0.8B: a 0.8B decision model that chooses services for software agents, trained with Halo."
+desc = "Singularity-MARC-0.8B: a 0.8B service routing model that chooses services for software agents, trained with Halo."
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -144,7 +144,7 @@ readme = f"""---
 # Singularity-MARC-0.8B: writeup
 
 The writeup for [Singularity-MARC-0.8B](https://huggingface.co/singularity-layer/Singularity-MARC-0.8B), a 0.8B
-decision model for choosing agent services, trained with Halo for the White Circle Halo Competition (`ft-hf` track).
+service routing model for software agents, trained with Halo for the White Circle Halo Competition (`ft-hf` track).
 Open the Space to read it; the source is `marc/docs/WRITEUP.md` in the code repository.
 """
 (out / "README.md").write_text(readme)
