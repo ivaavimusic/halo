@@ -2,7 +2,6 @@
 #   npx wrangler@4 deploy                         (from this directory)
 #   npx wrangler@4 secret put MARC_PROXY_KEY      (the same value as the Modal Secret "marc-proxy-key")
 #   npx wrangler@4 secret put MARC_INTERNAL_KEY   (random 48+ chars; the same value is a secret on studio-x402-web)
-#   npx wrangler@4 secret put MARC_DIRECT_KEY     (hex HMAC-SHA256 of the sgl-compute SUPABASE_SERVICE_ROLE_KEY, message "sgl.marc-direct.v1")
 name = "marc-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
@@ -21,11 +20,6 @@ name = "DECIDE_LIMIT"
 namespace_id = "7402"
 simple = { limit = 10, period = 60 }
 
-# Replay guard for signed paid calls: one use per nonce per 60 s (the signature window is 30 s).
-[[ratelimits]]
-name = "NONCE_LIMIT"
-namespace_id = "7403"
-simple = { limit = 1, period = 60 }
 
 # Ceiling for our own server-side callers (Studio planner), all together: above the public limit, far below a flood.
 [[ratelimits]]

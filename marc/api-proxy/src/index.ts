@@ -4,13 +4,6 @@
 interface Env {
   UPSTREAM: string;
   MARC_PROXY_KEY: string;
-  /** hex of HMAC(SUPABASE_SERVICE_ROLE_KEY, "sgl.marc-direct.v1"): the key sgl-compute signs paid calls with (never the root secret). */
-  MARC_DIRECT_KEY?: string;
-  /** One use per nonce per 60 s: a replayed signed call is refused (the signature window is shorter than 60 s). */
-  /** Our own server-side callers (Studio planner): skips the public demo limit, has its own ceiling. */
-  MARC_INTERNAL_KEY?: string;
-  INTERNAL_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
-  NONCE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
   DECIDE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
@@ -31,30 +24,6 @@ function clientKey(ip: string): string {
   const right = tail ? tail.split(":") : [];
   const groups = ip.includes("::") ? [...left, ...Array(8 - left.length - right.length).fill("0"), ...right] : left;
   return groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, "")).join(":") + "::/64";
-}
-
-const DIRECT_LABEL = "sgl.marc-direct.v2";
-const DIRECT_WINDOW_S = 30;
-const DIRECT_FUTURE_SKEW_S = 5;
-const enc = new TextEncoder();
-const toHex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-const fromHex = (h: string) => new Uint8Array((h.match(/../g) ?? []).map((x) => parseInt(x, 16)));
-
-/** A paid call from sgl-compute (/compute/marc/decide): signed over the timestamp and the exact body. */
-async function signedByCompute(request: Request, path: string, body: ArrayBuffer, env: Env): Promise<boolean> {
-  const keyHex = env.MARC_DIRECT_KEY;
-  const nonce = request.headers.get("x-marc-direct-nonce") ?? "";
-  const ts = request.headers.get("x-marc-direct-ts") ?? "";
-  const sig = (request.headers.get("x-marc-direct-sig") ?? "").toLowerCase();
-  if (!keyHex || !/^[0-9a-f]{64}$/.test(keyHex) || !/^\d{10}$/.test(ts) || !/^[0-9a-f]{32}$/.test(nonce) || !/^[0-9a-f]{64}$/.test(sig)) return false;
-  const age = Date.now() / 1000 - Number(ts);
-  if (age > DIRECT_WINDOW_S || age < -DIRECT_FUTURE_SKEW_S) return false;
-  const bodyHash = toHex(await crypto.subtle.digest("SHA-256", body));
-  const key = await crypto.subtle.importKey("raw", fromHex(keyHex), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify("HMAC", key, fromHex(sig), enc.encode(`${DIRECT_LABEL}\n${request.method}\n${path}\n${ts}\n${nonce}\n${bodyHash}`));
-  if (!ok) return false;
-  // Only a correctly signed nonce is spent, so garbage can not burn real ones.
-  return (await env.NONCE_LIMIT.limit({ key: nonce })).success;
 }
 
 function sameSecret(sent: string, want: string | undefined): boolean {
@@ -84,7 +53,6 @@ export default {
       headers.set(name, value);
     }
     const internalSent = request.headers.get("x-marc-internal-key");
-    const signedHeaders = request.headers.has("x-marc-direct-sig") || request.headers.has("x-marc-direct-ts") || request.headers.has("x-marc-direct-nonce");
     headers.set("x-marc-client-ip", ip);
     if (env.MARC_PROXY_KEY) headers.set("x-marc-proxy-key", env.MARC_PROXY_KEY);
 
@@ -101,12 +69,6 @@ export default {
         if (!success) return error(429, "rate limit: internal ceiling reached");
         headers.set("x-marc-paid", "1");
         paid = true;
-      } else if (signedHeaders) {
-        // A paid call: priced and limited per payer by sgl-compute, so the demo's per-address limit does not apply.
-        // Anything that claims to be signed and is not is refused, never downgraded to the free path.
-        if (!(await signedByCompute(request, url.pathname, body, env))) return error(401, "bad signature");
-        headers.set("x-marc-paid", "1");
-        paid = true;
       } else {
         const { success } = await env.DECIDE_LIMIT.limit({ key: ip });
         if (!success) return error(429, "rate limit: too many decisions from this address");
@@ -115,8 +77,8 @@ export default {
 
     const started = Date.now();
     const upstream = await fetch(env.UPSTREAM + url.pathname, { method: request.method, headers, body });
-    // Metering: one line per paid decision (Workers Logs), to set against the Modal bill.
-    if (paid) console.log(JSON.stringify({ event: "marc_paid_decision", status: upstream.status, ms: Date.now() - started, bytes: body?.byteLength ?? 0 }));
+    // Metering: one line per internal decision (Workers Logs), to set against the Modal bill.
+    if (paid) console.log(JSON.stringify({ event: "marc_internal_decision", status: upstream.status, ms: Date.now() - started, bytes: body?.byteLength ?? 0 }));
     // Modal's CORS headers pass through unchanged, so the allowed origins live in one place (demo_modal.py).
     return new Response(upstream.body, { status: upstream.status, headers: upstream.headers });
   },
