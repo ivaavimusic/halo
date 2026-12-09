@@ -100,6 +100,10 @@ page = f"""<!DOCTYPE html>
       {lead_p}
       {links_p}
     </div>
+    <div class="videos">
+      <figure><video src="media/marc-film.mp4" poster="media/marc-film.jpg" controls playsinline preload="none"></video><figcaption>Launch film</figcaption></figure>
+      <figure><video src="media/marc-demo.mp4" poster="media/marc-demo.jpg" controls playsinline preload="none" muted></video><figcaption>Live demo at <a href="https://marc.singularitylayer.cc">marc.singularitylayer.cc</a>: MARC next to Jev, GPT-6.1-Terra and Claude Sonnet 5.5 on the same task</figcaption></figure>
+    </div>
     <nav class="toc" aria-label="Contents"><ol>
 {toc}
     </ol></nav>
@@ -125,6 +129,12 @@ for name in re.findall(r'charts/([a-z0-9_\-]+\.png)', page):
     shutil.copy(repo / "marc/docs/charts" / name, out / "charts" / name)
 for name in ("marc-wordmark-dark.png", "marc-wordmark-light.png"):
     shutil.copy(repo / "marc/hf/assets" / name, out / "assets" / name)
+# Videos are large and stay out of git: drop them in marc/hf/assets/video/ before building.
+(out / "media").mkdir(exist_ok=True)
+for name in ("marc-film.mp4", "marc-film.jpg", "marc-demo.mp4", "marc-demo.jpg"):
+    src = repo / "marc/hf/assets/video" / name
+    assert src.exists(), f"missing {src}"
+    shutil.copy(src, out / "media" / name)
 for name in ("favicon.ico", "icon-192.png", "icon-180.png"):
     shutil.copy(repo / "marc/hf/assets/brand" / name, out / "assets" / name)
 
