@@ -7,6 +7,9 @@ interface Env {
   /** hex of HMAC(SUPABASE_SERVICE_ROLE_KEY, "sgl.marc-direct.v1"): the key sgl-compute signs paid calls with (never the root secret). */
   MARC_DIRECT_KEY?: string;
   /** One use per nonce per 60 s: a replayed signed call is refused (the signature window is shorter than 60 s). */
+  /** Our own server-side callers (Studio planner): skips the public demo limit, has its own ceiling. */
+  MARC_INTERNAL_KEY?: string;
+  INTERNAL_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
   NONCE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
   DECIDE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
@@ -54,6 +57,13 @@ async function signedByCompute(request: Request, path: string, body: ArrayBuffer
   return (await env.NONCE_LIMIT.limit({ key: nonce })).success;
 }
 
+function sameSecret(sent: string, want: string | undefined): boolean {
+  if (!want || want.length < 32 || sent.length !== want.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= sent.charCodeAt(i) ^ want.charCodeAt(i);
+  return diff === 0;
+}
+
 function error(status: number, detail: string): Response {
   return new Response(JSON.stringify({ detail }), { status, headers: { "content-type": "application/json" } });
 }
@@ -73,6 +83,7 @@ export default {
       if (n.startsWith("x-marc-") || n.startsWith("cf-") || n === "host" || n === "x-forwarded-for") continue;
       headers.set(name, value);
     }
+    const internalSent = request.headers.get("x-marc-internal-key");
     const signedHeaders = request.headers.has("x-marc-direct-sig") || request.headers.has("x-marc-direct-ts") || request.headers.has("x-marc-direct-nonce");
     headers.set("x-marc-client-ip", ip);
     if (env.MARC_PROXY_KEY) headers.set("x-marc-proxy-key", env.MARC_PROXY_KEY);
@@ -83,7 +94,14 @@ export default {
       if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return error(413, "request too large");
       body = await request.arrayBuffer();
       if (body.byteLength > MAX_BODY) return error(413, "request too large");
-      if (signedHeaders) {
+      if (internalSent !== null) {
+        // Our own server (the Studio planner). A wrong key is refused, never downgraded to the free path.
+        if (!sameSecret(internalSent, env.MARC_INTERNAL_KEY)) return error(401, "bad internal key");
+        const { success } = await env.INTERNAL_LIMIT.limit({ key: "internal" });
+        if (!success) return error(429, "rate limit: internal ceiling reached");
+        headers.set("x-marc-paid", "1");
+        paid = true;
+      } else if (signedHeaders) {
         // A paid call: priced and limited per payer by sgl-compute, so the demo's per-address limit does not apply.
         // Anything that claims to be signed and is not is refused, never downgraded to the free path.
         if (!(await signedByCompute(request, url.pathname, body, env))) return error(401, "bad signature");
