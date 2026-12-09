@@ -39,6 +39,7 @@ CORS_ORIGINS = (
 )
 # Measured warm, one decision at a time (2026-12-08): L4 1.6 to 3.0 s, A10G 1.1 to 2.6 s (longer answers take longer).
 # The A10G is about 20% faster for 34% more an hour, so the L4 is the cheaper per decision and per idle minute.
+MAX_MODEL_LEN = 12288
 GPU = "L4"
 SCALEDOWN_SECONDS = 60  # idle time before the container stops and billing ends
 RATE_PER_MINUTE = 6  # per client address, per container: at least 10 addresses are needed to fill the global window
@@ -128,7 +129,7 @@ class MarcAPI:
             model=MODEL,
             revision=MODEL_REVISION,
             dtype="bfloat16",
-            max_model_len=12288,
+            max_model_len=MAX_MODEL_LEN,
             gpu_memory_utilization=0.6,  # one decision at a time needs a small KV cache; less to allocate on wake
             max_num_seqs=4,  # fewer CUDA graphs to capture; the engine lock runs one request at a time anyway
             enable_sleep_mode=True,
@@ -173,6 +174,30 @@ class MarcAPI:
             "decision": decision,
             "decision_confidence": _token_confidence(gen.text, gen.token_ids, gen.logprobs, self.tokenizer),
             "raw": None if decision else gen.text,
+            "latency_s": round(time.time() - started, 3),
+        }
+
+
+    @modal.method()
+    def chat(self, messages: list, temperature: float, max_tokens: int) -> dict:
+        """Plain OpenAI-style chat on the same bf16 weights, for the Grid (the orchestrator's hosted provider).
+        No system prompt is added: the caller's messages go through the model's own chat template."""
+        from vllm import SamplingParams  # noqa: PLC0415 - exists only in the container image
+
+        prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        n_prompt = len(self.tokenizer(prompt, add_special_tokens=False)["input_ids"])
+        if n_prompt + max_tokens > MAX_MODEL_LEN:
+            return {"error": "context", "prompt_tokens": n_prompt}
+        params = SamplingParams(temperature=temperature, max_tokens=max_tokens, stop=["<|im_end|>"])
+        started = time.time()
+        with self.engine_lock:
+            out = self.llm.generate([prompt], params, use_tqdm=False)[0]
+        gen = out.outputs[0]
+        return {
+            "content": gen.text,
+            "finish_reason": "length" if gen.finish_reason == "length" else "stop",
+            "prompt_tokens": len(out.prompt_token_ids),
+            "completion_tokens": len(gen.token_ids),
             "latency_s": round(time.time() - started, 3),
         }
 
@@ -230,7 +255,8 @@ def from_proxy(http, proxy_key: str) -> bool:
     return bool(proxy_key) and hmac.compare_digest(sent_key.encode(), proxy_key.encode())
 
 
-def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, proxy_key: str = "", require_proxy: bool = False):
+def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, proxy_key: str = "", require_proxy: bool = False,
+             chat=None, grid_key: str = ""):
     """The public API. ``decide`` runs inference on a request ``_validated`` accepted; everything else answers here,
     on the CPU, so only an accepted POST /decide ever wakes the GPU.
 
@@ -295,6 +321,59 @@ def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, prox
             raise HTTPException(429, refused)
         return decide(req)
 
+    chat_calls: deque = deque()  # time of each Grid chat call in the last minute: a ceiling over the whole route
+    chat_lock = threading.Lock()
+
+    @api.post("/v1/chat/completions")
+    def post_chat(request: dict, http: Request) -> dict:
+        """OpenAI-style chat for the Singularity Layer orchestrator ONLY (shared secret x-marc-grid-key, constant-time
+        compare; with no key configured the route is closed). Payment and metering happen in the orchestrator."""
+        sent = http.headers.get("x-marc-grid-key", "")
+        if chat is None or not grid_key or not hmac.compare_digest(sent.encode(), grid_key.encode()):
+            raise HTTPException(403, "forbidden")
+        if len(json.dumps(request)) > 200_000:
+            raise HTTPException(413, "request too large")
+        messages = request.get("messages")
+        if (
+            not isinstance(messages, list)
+            or not 1 <= len(messages) <= 64
+            or not all(
+                isinstance(m, dict) and m.get("role") in ("system", "user", "assistant") and isinstance(m.get("content"), str)
+                for m in messages
+            )
+        ):
+            raise HTTPException(400, "messages must be 1 to 64 {role, content} objects with string content")
+        temperature = request.get("temperature", 0.0)
+        max_tokens = request.get("max_tokens", 1024)
+        if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
+            raise HTTPException(400, "temperature must be a number from 0 to 2")
+        if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or not 1 <= max_tokens <= 4096:
+            raise HTTPException(400, "max_tokens must be an integer from 1 to 4096")
+        now = time.monotonic()
+        with chat_lock:
+            while chat_calls and now - chat_calls[0] > 60:
+                chat_calls.popleft()
+            if len(chat_calls) >= PAID_GLOBAL_PER_MINUTE:
+                raise HTTPException(429, "busy: try again shortly")
+            chat_calls.append(now)
+        result = chat([{"role": m["role"], "content": m["content"]} for m in messages], float(temperature), max_tokens)
+        if result.get("error") == "context":
+            raise HTTPException(400, "prompt plus max_tokens is over the context window")
+        return {
+            "object": "chat.completion",
+            "model": MODEL,
+            "choices": [
+                {"index": 0, "message": {"role": "assistant", "content": result["content"]},
+                 "finish_reason": result["finish_reason"]}
+            ],
+            "usage": {
+                "prompt_tokens": result["prompt_tokens"],
+                "completion_tokens": result["completion_tokens"],
+                "total_tokens": result["prompt_tokens"] + result["completion_tokens"],
+            },
+            "latency_s": result["latency_s"],
+        }
+
     return api
 
 
@@ -312,7 +391,10 @@ web_image = (
     max_containers=1,  # one limiter sees every caller
     scaledown_window=300,  # a CPU container costs about a cent an hour; staying up keeps the limiter's windows
     timeout=300,
-    secrets=[modal.Secret.from_name("marc-proxy-key")],  # MARC_PROXY_KEY, shared with the marc-api Worker
+    secrets=[
+        modal.Secret.from_name("marc-proxy-key"),  # MARC_PROXY_KEY, shared with the marc-api Worker
+        modal.Secret.from_name("marc-grid-key"),  # MARC_GRID_KEY, shared with the Grid orchestrator only
+    ],
 )
 @modal.concurrent(max_inputs=64)
 @modal.asgi_app(label="marc-decision-api")
@@ -327,6 +409,8 @@ def web():
         json.loads(Path("/srv/benchmarks.json").read_text()),
         os.environ.get("MARC_PROXY_KEY", ""),
         require_proxy=True,
+        chat=lambda messages, temperature, max_tokens: gpu.chat.remote(messages, temperature, max_tokens),
+        grid_key=os.environ.get("MARC_GRID_KEY", ""),
     )
 
 
