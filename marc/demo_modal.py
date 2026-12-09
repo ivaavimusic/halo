@@ -221,9 +221,19 @@ def caller_address(http, proxy_key: str) -> str:
     return http.client.host if http.client else "unknown"
 
 
-def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, proxy_key: str = ""):
+def from_proxy(http, proxy_key: str) -> bool:
+    """True when the request carries the shared key only the marc-api Worker holds (constant-time compare)."""
+    sent_key = http.headers.get("x-marc-proxy-key", "")
+    return bool(proxy_key) and hmac.compare_digest(sent_key.encode(), proxy_key.encode())
+
+
+def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, proxy_key: str = "", require_proxy: bool = False):
     """The public API. ``decide`` runs inference on a request ``_validated`` accepted; everything else answers here,
-    on the CPU, so only an accepted POST /decide ever wakes the GPU."""
+    on the CPU, so only an accepted POST /decide ever wakes the GPU.
+
+    ``require_proxy``: POST /decide answers 403 unless it comes through the marc-api Worker (shared key). The Worker is
+    where payment and the demo limit are enforced, so the raw modal.run URL can not be used to skip either. A request
+    with ``x-marc-paid: 1`` from the Worker (it only sets that for a signed, paid call) skips the demo rate limit."""
     from fastapi import FastAPI, HTTPException, Request  # noqa: PLC0415 - exists only in the container image
     from fastapi.middleware.cors import CORSMiddleware  # noqa: PLC0415 - exists only in the container image
 
@@ -257,6 +267,11 @@ def make_api(limiter: RateLimiter, decide, samples: list, benchmarks: dict, prox
             req = _validated(request)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
+        via_proxy = from_proxy(http, proxy_key)
+        if require_proxy and not via_proxy:
+            raise HTTPException(403, "use https://marc-api.x402layer.cc")
+        if via_proxy and http.headers.get("x-marc-paid") == "1":
+            return decide(req)  # paid by the caller: priced per call, not limited like the free demo
         caller = caller_address(http, proxy_key)
         if not logged_first_caller.is_set():
             logged_first_caller.set()
@@ -297,6 +312,7 @@ def web():
         json.loads(Path("/srv/samples.json").read_text()),
         json.loads(Path("/srv/benchmarks.json").read_text()),
         os.environ.get("MARC_PROXY_KEY", ""),
+        require_proxy=True,
     )
 
 

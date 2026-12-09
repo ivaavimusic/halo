@@ -1,6 +1,7 @@
 # marc-api: Cloudflare Worker in front of the MARC decision API on Modal.
 #   npx wrangler@4 deploy                         (from this directory)
 #   npx wrangler@4 secret put MARC_PROXY_KEY      (the same value as the Modal Secret "marc-proxy-key")
+#   npx wrangler@4 secret put MARC_DIRECT_KEY     (hex HMAC-SHA256 of the sgl-compute SUPABASE_SERVICE_ROLE_KEY, message "sgl.marc-direct.v1")
 name = "marc-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"

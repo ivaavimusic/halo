@@ -14,10 +14,10 @@ pytestmark = pytest.mark.cpu
 GOOD = {"intent": "pick one", "candidates": [{"service_id": "a"}, {"service_id": "b"}]}
 
 
-def _app(proxy_key=""):
+def _app(proxy_key="", require_proxy=False):
     limiter = demo.RateLimiter()
     calls = []
-    api = demo.make_api(limiter, lambda req: calls.append(req) or {"decision": None}, [], {}, proxy_key)
+    api = demo.make_api(limiter, lambda req: calls.append(req) or {"decision": None}, [], {}, proxy_key, require_proxy)
     return limiter, calls, TestClient(api)
 
 
@@ -73,6 +73,32 @@ def test_no_configured_key_ignores_forwarded_headers():
     limiter, _, client = _app(proxy_key="")
     client.post("/decide", json=GOOD, headers={"x-marc-client-ip": "3.3.3.3", "x-marc-proxy-key": ""})
     assert list(limiter.by_client) == ["testclient"]
+
+
+def test_required_proxy_refuses_a_direct_call_and_a_wrong_key():
+    _, calls, client = _app(proxy_key="k" * 64, require_proxy=True)
+    assert client.post("/decide", json=GOOD).status_code == 403
+    assert client.post("/decide", json=GOOD, headers={"x-marc-proxy-key": "wrong", "x-marc-paid": "1"}).status_code == 403
+    assert calls == []
+    assert client.post("/decide", json=GOOD, headers={"x-marc-proxy-key": "k" * 64}).status_code == 200
+
+
+def test_required_proxy_with_no_configured_key_refuses_everything():
+    _, calls, client = _app(proxy_key="", require_proxy=True)
+    assert client.post("/decide", json=GOOD, headers={"x-marc-proxy-key": "", "x-marc-paid": "1"}).status_code == 403
+    assert calls == []
+
+
+def test_paid_header_skips_the_demo_limit_only_through_the_proxy():
+    limiter, _, client = _app(proxy_key="k" * 64, require_proxy=True)
+    paid = {"x-marc-proxy-key": "k" * 64, "x-marc-paid": "1", "x-marc-client-ip": "9.9.9.9"}
+    for _ in range(demo.RATE_PER_MINUTE + 3):
+        assert client.post("/decide", json=GOOD, headers=paid).status_code == 200
+    assert limiter.by_client == {}
+    free = {"x-marc-proxy-key": "k" * 64, "x-marc-client-ip": "9.9.9.9"}
+    for _ in range(demo.RATE_PER_MINUTE):
+        assert client.post("/decide", json=GOOD, headers=free).status_code == 200
+    assert client.post("/decide", json=GOOD, headers=free).status_code == 429
 
 
 @pytest.mark.parametrize(
