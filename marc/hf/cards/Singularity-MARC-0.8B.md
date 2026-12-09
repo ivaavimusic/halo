@@ -15,6 +15,9 @@ tags:
   - singularity-layer
   - marc
   - decision-model
+  - routing
+  - router
+  - service-routing
   - tool-selection
   - service-selection
   - workflow-composition
