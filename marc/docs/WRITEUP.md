@@ -384,7 +384,7 @@ in `marc/runs/registry.jsonl`.
 | White Circle | policy screen of all 15,772 released rows (harmful request, harmful help, planted-instruction following) | $0 billed |
 | OpenRouter | GPT-6.1-Terra baseline (120-row sample and MARC-realworld) | $0.82 ($11.86 in all with the frontier comparison below) |
 | OpenRouter, Nebius, Mistral | frontier comparison: ten models on real questions, the holdout and a 150-row sample | $15.81 (OpenRouter $11.04, Nebius $3.79, Mistral $0.97) |
-| Modal | the demo app's decision API (vLLM on an L4, scales to zero) | to be filled at launch |
-| Lovable | the demo app | to be filled at launch |
+| Modal | MARC in production: the demo app's decision API, the Singularity Layer marketplace planner's service picks, and MARC on the Singularity Grid (OpenAI-compatible `/v1/chat/completions`, paid per call with x402 on Base and Solana or with credits). vLLM on one L4, scales to zero, several calls served at once | $1.74 so far |
+| Lovable | the demo app at marc.singularitylayer.cc | Lovable plan, no metered cost |
 | TypeSafe | the Jev baseline, including the real-question sets (not a partner track) | $0.20 |
 | Apple MacBook (M4, 16 GB) | the on-device speed rows (MLX) | local |
